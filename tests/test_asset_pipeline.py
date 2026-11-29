@@ -6,6 +6,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -147,6 +148,36 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual([d['id'] for d in m['documents']], [f'EFTA{i:08d}' for i in range(771, 778)])
         for item in m['retained_assets']:
             self.assertEqual(sha256(ROOT / item['target']), item['sha256'])
+
+    def test_efta_catalog_covers_manifest_and_preserves_reference_layout(self):
+        catalog = json.loads((ROOT / 'assets/efta-catalog.json').read_text(encoding='utf-8'))
+        self.assertEqual(catalog['schema_version'], 1)
+        manifest = load_manifest(ROOT / catalog['acquisition_manifest'])
+        managed = {item['target'] for doc in manifest['documents']
+                   for item in [doc, *doc['images'], *doc['transforms']]}
+        self.assertEqual(catalog['acquisition_targets'], sorted(managed))
+        paths = []
+        for folder, names in catalog['folders'].items():
+            self.assertEqual(names, sorted(set(names)))
+            for name in names:
+                self.assertRegex(name, r'^EFTA\d{8}(?:-[^.]+)?\.(?:pdf|png)$')
+                relative = f'{folder}/{name}'
+                safe_path(self.root, relative)
+                paths.append(relative)
+        self.assertEqual(len(paths), len(set(paths)))
+        self.assertTrue(managed <= set(paths))
+        self.assertIn('4th/Corridors/EFTA00001114-000-W-to-X.png', paths)
+        self.assertIn('6th/Corridors/EFTA00001210-000-HH-look-to-II.png', paths)
+        self.assertIn('Cellar/Corridors/EFTA00001245-000-look-to-JJ.png', paths)
+        self.assertIn('4th/4th-somehwere', catalog['folders'])
+        self.assertEqual(len([p for p in paths if p.startswith('_Other-floorplans/')]), 3)
+        self.assertFalse(any(p.startswith('_Other-floorplans/') for p in managed))
+
+    def test_checkout_allowlist_includes_catalogue_but_not_reference_files(self):
+        from stage_checkout import plan
+        paths = {item['target'] for item in plan(ROOT)}
+        self.assertTrue({'assets/efta-catalog.json', 'docs/efta-catalog.md'} <= paths)
+        self.assertFalse(any(re.search(r'(?:^|/)EFTA\d{8}.*\.(?:pdf|png)$', p) for p in paths))
 
 
 class DOJTests(unittest.IsolatedAsyncioTestCase):

@@ -2,6 +2,13 @@
 
 All notable changes are recorded here using Keep a Changelog conventions. This project follows Semantic Versioning 2.0.0; the supplied viewer was unversioned before this update.
 
+## [Unreleased]
+
+### Added
+
+- Folder-by-folder EFTA catalogue and JSON snapshot covering 1,515 files in 85 folders, with the 21 current acquisition targets identified separately from reference-only files.
+- Catalogue links in setup documentation and inclusion in the explicit checkout allowlist.
+
 ## [1.3.0] - 2026-11-29
 
 ### Added

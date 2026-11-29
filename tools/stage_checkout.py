@@ -7,12 +7,12 @@ from asset_pipeline import AssetError, install_file, load_manifest, safe_path, s
 
 SUPPORT = [
     '.gitattributes', '.gitignore', 'requirements-assets.txt', 'README.md', 'CHANGELOG.md',
-    'index.html', '9E71_3d_viewer_offline.html', 'assets/manifest.json',
+    'index.html', '9E71_3d_viewer_offline.html', 'assets/manifest.json', 'assets/efta-catalog.json',
     'tools/asset_pipeline.py', 'tools/doj_provider.py', 'tools/setup_assets.py',
     'tools/audit_assets.py', 'tools/build_asset_manifest.py', 'tools/stage_checkout.py',
     'tools/embed_walk_data.py', 'tests/test_asset_pipeline.py', 'tests/index.test.cjs',
     'tests/walkthrough.test.cjs', 'tests/browser-smoke.cjs',
-    'docs/asset-pipeline.md', 'docs/storage-audit.md', 'docs/reproducibility-report.md',
+    'docs/asset-pipeline.md', 'docs/efta-catalog.md', 'docs/storage-audit.md', 'docs/reproducibility-report.md',
     'docs/publication-checklist.md', 'docs/decisions/0001-offline-walkthrough.md',
     'docs/decisions/0002-reproducible-assets.md',
 ]

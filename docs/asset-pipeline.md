@@ -10,6 +10,8 @@ The local audit is `.asset-work/audit/baseline.json`: all 1,561 pre-existing fil
 
 The manifest records `publication_status: availability_unverified` until a live official check establishes current availability. This is emitted in every CLI result; successful offline verification does not silently promote it to active. Known withdrawals/disabled entries are rejected.
 
+The [EFTA file catalogue](efta-catalog.md) records exact filenames for all 85 existing reference folders. Its [JSON snapshot](../assets/efta-catalog.json) separates the 21 current acquisition targets from the complete 1,515-file layout. It is a folder-placement reference; acquisition sources, transformations and verification continue to come from `assets/manifest.json`.
+
 ## Installation
 
 Use the Python environment and prerequisites in the README. Only DOJ acquisition needs Playwright; extraction/transforms and image verification need Pillow. Inspection of manifest targets with `--dry-run` needs only Python. The implementation was tested on Windows with Python 3.12.14, Pillow 12.0.0 and Poppler 26.09.0. Paths use `pathlib`; commands work on POSIX after replacing executable/path separators. Include the Poppler binary directory on PATH or set `--pdfimages "path\to\pdfimages.exe"`. Do not use a page renderer in its place.
@@ -62,7 +64,7 @@ There is no evidence of cropping, perspective correction, colour adjustment, tex
 
 ## Clean-checkout reconstruction and tests
 
-There is no Git repository here yet. The following creates a local review candidate from the explicit allowlist in `tools/stage_checkout.py`; it does not publish and includes retained assets still awaiting rights review:
+The following creates a local review candidate from the explicit allowlist in `tools/stage_checkout.py`; it does not publish and includes the catalogue alongside retained assets:
 
 ```cmd
 python tools\stage_checkout.py

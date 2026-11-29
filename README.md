@@ -6,6 +6,8 @@ Version **1.3.0** adds a reproducible, manifest-driven asset pipeline to the loc
 
 The self-contained 3D viewer opens without external assets. The file index additionally needs seven reviewed architectural floor-plan PDFs and their extracted/rotated images. Other local reference photographs are outside the reviewed publication scope.
 
+The [EFTA file catalogue](docs/efta-catalog.md) lists the exact expected filenames in every reference folder, with a [JSON catalogue](assets/efta-catalog.json) for tooling. It distinguishes the 21 files produced by current acquisition from the complete 1,515-file reference layout.
+
 Git preserves file bytes through `.gitattributes` so the manifest's pinned asset checksums remain valid across Windows checkouts.
 
 Install **Python 3.12** (3.10+ syntax supported), **Poppler** (`pdfimages` on PATH), and **Chrome or Edge** for DOJ downloads. The tested extractor is Poppler **26.09.0**. Use a virtual environment; with `uv`, `uv venv --python 3.12` then `uv pip install -r requirements-assets.txt`, or with Python:
