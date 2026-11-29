@@ -4,10 +4,14 @@ __pycache__/
 *.py[cod]
 .asset-work/
 .asset-cache/
+# Generated PDF embeds local reference images; rebuild after fetching.
+output/pdf/
 asset-errors.jsonl
 # These names identify EFTA reference material, not original modelling work.
 **/EFTA*.pdf
 **/EFTA*.png
+# Published visual catalogue; individual EFTA source files remain ignored.
+!docs/efta-contact-sheet.pdf
 # The seven reviewed sheets are reproducible; other EFTA images stay local
 # pending review. Original SVG, geometry and manual tracing remain eligible.
 # Unreviewed local records are never publication inputs.

@@ -22,6 +22,27 @@ The machine-readable [catalogue](../assets/efta-catalog.json) preserves every ex
 
 Run `.venv\Scripts\python tools\setup_assets.py --verify` to verify these 21 files against the pinned checksums. The seven `.png` files without a suffix are raw extractions; the seven `-000.png` files are the historical edited filenames (six clockwise rotations and one zero-degree transform).
 
+## PDF visual reference
+
+Download the [prebuilt contact sheet](efta-contact-sheet.pdf) (172 pages, approximately 38 MB) to browse all 1,505 images without fetching the source images first.
+
+After fetching the reference images, build a landscape A4 contact sheet with 12 thumbnails per page, exact filename captions, a linked folder index and PDF bookmarks:
+
+```cmd
+.venv\Scripts\python -m pip install -r requirements-contact-sheet.txt
+.venv\Scripts\python tools\build_efta_contact_sheet.py
+```
+
+The output is `output/pdf/efta-contact-sheet.pdf`. It contains the 1,505 PNG images in 84 image folders. The ten PDF source entries are listed on the cover rather than rendered again. Folder boundaries start new pages; images retain their stored orientation and aspect ratio. The output is a visual navigation reference with reduced-resolution thumbnails.
+
+Use `--root "path\to\fetched-project"` for images stored elsewhere and `--output "path\to\new-reference.pdf"` to choose a new output. Existing output files are preserved; choose another output name to rebuild. The generator reads only catalogue-listed images and makes no network requests or source edits. By default, missing images stop the build. `--allow-missing` explicitly produces labelled placeholders and reports the missing count; it can be used after the current 21-file acquisition, which supplies only 14 PNG images.
+
+Generated PDFs under `output/pdf/` remain ignored by Git. The published snapshot at `docs/efta-contact-sheet.pdf` embeds thumbnails and is version-controlled alongside the script, optional pinned dependencies and tests; all are included in clean checkout staging. Verify the generator with synthetic fixtures:
+
+```cmd
+.venv\Scripts\python -m unittest discover -s tests -p test_contact_sheet.py
+```
+
 ## Complete reference layout
 
 The lists below describe the full existing collection, including the 21 acquisition targets. **The other 1,494 files are not created by the current acquisition script**: 1,491 reference PNGs and three `_Other-floorplans` PDFs. Their filenames and folder assignments are recorded as observed; source extraction/edits and current official availability are not established by this catalogue. Missing reference-only files therefore do not mean the current acquisition failed.

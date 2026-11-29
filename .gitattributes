@@ -1,2 +1,3 @@
 # Preserve exact bytes for checksum-pinned assets and reproducible checkouts.
 * -text
+*.pdf binary

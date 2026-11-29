@@ -176,7 +176,8 @@ class PipelineTests(unittest.TestCase):
     def test_checkout_allowlist_includes_catalogue_but_not_reference_files(self):
         from stage_checkout import plan
         paths = {item['target'] for item in plan(ROOT)}
-        self.assertTrue({'assets/efta-catalog.json', 'docs/efta-catalog.md'} <= paths)
+        self.assertTrue({'assets/efta-catalog.json', 'docs/efta-catalog.md',
+                         'docs/efta-contact-sheet.pdf'} <= paths)
         self.assertFalse(any(re.search(r'(?:^|/)EFTA\d{8}.*\.(?:pdf|png)$', p) for p in paths))
 
 

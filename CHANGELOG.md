@@ -8,6 +8,8 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 - Folder-by-folder EFTA catalogue and JSON snapshot covering 1,515 files in 85 folders, with the 21 current acquisition targets identified separately from reference-only files.
 - Catalogue links in setup documentation and inclusion in the explicit checkout allowlist.
+- Rebuildable PDF image contact sheets with exact filename labels, folder bookmarks, a linked index, explicit missing-image handling and optional pinned PDF dependencies.
+- Published 172-page PDF contact sheet in `docs/efta-contact-sheet.pdf`, covering all 1,505 images and linked from the README and catalogue.
 
 ## [1.3.0] - 2026-11-29
 

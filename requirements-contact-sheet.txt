@@ -1,0 +1,4 @@
+# Optional PDF authoring and verification; separate from asset acquisition.
+Pillow==12.0.0
+reportlab==4.4.9
+pypdf==6.21.4

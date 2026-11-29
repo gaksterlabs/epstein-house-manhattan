@@ -8,6 +8,8 @@ The self-contained 3D viewer opens without external assets. The file index addit
 
 The [EFTA file catalogue](docs/efta-catalog.md) lists the exact expected filenames in every reference folder, with a [JSON catalogue](assets/efta-catalog.json) for tooling. It distinguishes the 21 files produced by current acquisition from the complete 1,515-file reference layout.
 
+Download the [EFTA image contact sheet](docs/efta-contact-sheet.pdf) (172 pages, approximately 38 MB) for thumbnails of all 1,505 images, exact filenames, folder bookmarks and a linked index. See [PDF visual reference](docs/efta-catalog.md#pdf-visual-reference) for rebuild instructions after fetching images.
+
 Git preserves file bytes through `.gitattributes` so the manifest's pinned asset checksums remain valid across Windows checkouts.
 
 Install **Python 3.12** (3.10+ syntax supported), **Poppler** (`pdfimages` on PATH), and **Chrome or Edge** for DOJ downloads. The tested extractor is Poppler **26.09.0**. Use a virtual environment; with `uv`, `uv venv --python 3.12` then `uv pip install -r requirements-assets.txt`, or with Python:
