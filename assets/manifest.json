@@ -1,0 +1,731 @@
+{
+  "schema_version": 1,
+  "project_version": "1.3.0",
+  "review_date": "2026-11-29",
+  "scope": "Seven reviewed architectural floor-plan photographs. Other local references are not approved publication inputs.",
+  "documents": [
+    {
+      "id": "EFTA00000771",
+      "dataset": 1,
+      "filename": "EFTA00000771.pdf",
+      "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000771.pdf",
+      "target": "Cellar/EFTA00000771.pdf",
+      "sha256": "1990f970d43fd9101c94186a879f51ed8a81908dda3e6492ea0284a3ceed4569",
+      "size_bytes": 473595,
+      "pages": [
+        1
+      ],
+      "review_status": "architectural_reviewed",
+      "publication_status": "availability_unverified",
+      "official_availability": "manual_verified_download_pending",
+      "description": "Basement architectural floor-plan photograph",
+      "usage": "File-index plan/source/PDF previews; source for preserved manual tracing. Not a model texture.",
+      "provenance_notes": [
+        "Visually reviewed architectural sheet on 2026-11-29.",
+        "Local PDF and recursively discovered archive PDF have identical SHA-256.",
+        "Official URL pattern verified against DOJ listing; individual availability requires a live verified session.",
+        "Public access does not grant redistribution rights. No legal licence determination made."
+      ],
+      "archive_relative_path": "0001/EFTA00000771.pdf",
+      "pdfimages_list": [
+        "   1     0 image    1152   769  index   1   8  image  no         8  0    96    96  458K  53%"
+      ],
+      "images": [
+        {
+          "target": "Cellar/EFTA00000771.png",
+          "sha256": "f605ffaa0273e5be59bb1ffb167b1c097052e2f1e0afdd4f904c90847d18ee5f",
+          "size_bytes": 1011584,
+          "dimensions": [
+            1152,
+            769
+          ],
+          "rgb_sha256": "54a0bf569ffecceb684fccb7c6f7949914b9cfe0c634a5d0d2a696b4f1005b59",
+          "page": 1,
+          "index": 0,
+          "extension": "png",
+          "embedded_identifier": "page=1,image=0,object=8:0",
+          "mask_handling": "No mask reported for this image; pdfimages mask slots are separate selectors."
+        }
+      ],
+      "transforms": [
+        {
+          "target": "Cellar/EFTA00000771-000.png",
+          "sha256": "13eb53c005cab42a27a4792d8ffcb46f025bc01ff9ba5924f4dd3076593bbdb6",
+          "size_bytes": 1022820,
+          "dimensions": [
+            769,
+            1152
+          ],
+          "rgb_sha256": "c536c76b1064b2690afcb5283fea3e2616d5cc9a1fc9b84e504c9883b83ac40d",
+          "source": "Cellar/EFTA00000771.png",
+          "operation": "rotate_rgb_png",
+          "degrees_ccw": 270,
+          "encoding": {
+            "format": "PNG",
+            "mode": "RGB",
+            "compress_level": 6,
+            "pillow_version": "12.0.0"
+          },
+          "accepted_legacy_sha256": [
+            "c2efe8a1a3569d20a25caa0febe842d9e1de80e48922fe8ef34f13a6c51437e4"
+          ],
+          "legacy_size_bytes": 467111,
+          "note": "Lossless RGB equality proven. Legacy PNG contains variable timestamp/palette metadata; preserve existing bytes."
+        }
+      ],
+      "derived_texture_paths": []
+    },
+    {
+      "id": "EFTA00000772",
+      "dataset": 1,
+      "filename": "EFTA00000772.pdf",
+      "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000772.pdf",
+      "target": "1st/EFTA00000772.pdf",
+      "sha256": "2ec1cc602bffee90a443373e0669e2d04e8befcdcbe5c58808b3cdf1f599c00b",
+      "size_bytes": 556727,
+      "pages": [
+        1
+      ],
+      "review_status": "architectural_reviewed",
+      "publication_status": "availability_unverified",
+      "official_availability": "manual_verified_download_pending",
+      "description": "1 floor architectural floor-plan photograph",
+      "usage": "File-index plan/source/PDF previews; source for preserved manual tracing. Not a model texture.",
+      "provenance_notes": [
+        "Visually reviewed architectural sheet on 2026-11-29.",
+        "Local PDF and recursively discovered archive PDF have identical SHA-256.",
+        "Official URL pattern verified against DOJ listing; individual availability requires a live verified session.",
+        "Public access does not grant redistribution rights. No legal licence determination made."
+      ],
+      "archive_relative_path": "0001/EFTA00000772.pdf",
+      "pdfimages_list": [
+        "   1     0 image    1152   769  index   1   8  image  no         8  0    96    96  539K  62%"
+      ],
+      "images": [
+        {
+          "target": "1st/EFTA00000772.png",
+          "sha256": "5149c7296b82c2415b25d0c9b599ca600f2789842749db9220a6f8fd4cf65d7a",
+          "size_bytes": 1172794,
+          "dimensions": [
+            1152,
+            769
+          ],
+          "rgb_sha256": "177ba0e5be304cb13ef7276156eda732244d82368ec32ed3eb8ad4ba645cf9e1",
+          "page": 1,
+          "index": 0,
+          "extension": "png",
+          "embedded_identifier": "page=1,image=0,object=8:0",
+          "mask_handling": "No mask reported for this image; pdfimages mask slots are separate selectors."
+        }
+      ],
+      "transforms": [
+        {
+          "target": "1st/EFTA00000772-000.png",
+          "sha256": "9ba8eeae3d3e0b44eb288b17e1ead5a00e8c2891e886c845ab4e73e5aeb6bad0",
+          "size_bytes": 1176158,
+          "dimensions": [
+            1152,
+            769
+          ],
+          "rgb_sha256": "177ba0e5be304cb13ef7276156eda732244d82368ec32ed3eb8ad4ba645cf9e1",
+          "source": "1st/EFTA00000772.png",
+          "operation": "rotate_rgb_png",
+          "degrees_ccw": 0,
+          "encoding": {
+            "format": "PNG",
+            "mode": "RGB",
+            "compress_level": 6,
+            "pillow_version": "12.0.0"
+          },
+          "accepted_legacy_sha256": [
+            "0873e1a886a166256dd47a9e39b535dadfd342fd30a56d4e54e2e86da53e09ee"
+          ],
+          "legacy_size_bytes": 566785,
+          "note": "Lossless RGB equality proven. Legacy PNG contains variable timestamp/palette metadata; preserve existing bytes."
+        }
+      ],
+      "derived_texture_paths": []
+    },
+    {
+      "id": "EFTA00000773",
+      "dataset": 1,
+      "filename": "EFTA00000773.pdf",
+      "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000773.pdf",
+      "target": "2nd/EFTA00000773.pdf",
+      "sha256": "729cf9b070467db4852bd1bd2fe67dff734b24e1043d5dfc7d7f3fb62b18082a",
+      "size_bytes": 570472,
+      "pages": [
+        1
+      ],
+      "review_status": "architectural_reviewed",
+      "publication_status": "availability_unverified",
+      "official_availability": "manual_verified_download_pending",
+      "description": "2 floor architectural floor-plan photograph",
+      "usage": "File-index plan/source/PDF previews; source for preserved manual tracing. Not a model texture.",
+      "provenance_notes": [
+        "Visually reviewed architectural sheet on 2026-11-29.",
+        "Local PDF and recursively discovered archive PDF have identical SHA-256.",
+        "Official URL pattern verified against DOJ listing; individual availability requires a live verified session.",
+        "Public access does not grant redistribution rights. No legal licence determination made."
+      ],
+      "archive_relative_path": "0001/EFTA00000773.pdf",
+      "pdfimages_list": [
+        "   1     0 image    1152   769  index   1   8  image  no         8  0    96    96  552K  64%"
+      ],
+      "images": [
+        {
+          "target": "2nd/EFTA00000773.png",
+          "sha256": "3841fde6226954470b75e56ade3153ad2820e05b90272afd3eb497fd7067725e",
+          "size_bytes": 1264182,
+          "dimensions": [
+            1152,
+            769
+          ],
+          "rgb_sha256": "1a02780802f4d77f274f7bbaef64cc60d3c6ef2cb5b30035d305ed94fa65736d",
+          "page": 1,
+          "index": 0,
+          "extension": "png",
+          "embedded_identifier": "page=1,image=0,object=8:0",
+          "mask_handling": "No mask reported for this image; pdfimages mask slots are separate selectors."
+        }
+      ],
+      "transforms": [
+        {
+          "target": "2nd/EFTA00000773-000.png",
+          "sha256": "b087daad24d9ce3fa72f0fb0001c35e3c11aa042ff91a98b020b594b9e2d9e7f",
+          "size_bytes": 1229981,
+          "dimensions": [
+            769,
+            1152
+          ],
+          "rgb_sha256": "9924ded23ed740a532c21cf0970d799de84f5682cbaca10e53cb139d6e47ac83",
+          "source": "2nd/EFTA00000773.png",
+          "operation": "rotate_rgb_png",
+          "degrees_ccw": 270,
+          "encoding": {
+            "format": "PNG",
+            "mode": "RGB",
+            "compress_level": 6,
+            "pillow_version": "12.0.0"
+          },
+          "accepted_legacy_sha256": [
+            "6a0b5bd37a5fd2e8d50dfc1e600d4003f211e6c7474873acc8f29c104e0ceb66"
+          ],
+          "legacy_size_bytes": 554322,
+          "note": "Lossless RGB equality proven. Legacy PNG contains variable timestamp/palette metadata; preserve existing bytes."
+        }
+      ],
+      "derived_texture_paths": []
+    },
+    {
+      "id": "EFTA00000774",
+      "dataset": 1,
+      "filename": "EFTA00000774.pdf",
+      "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000774.pdf",
+      "target": "3rd/EFTA00000774.pdf",
+      "sha256": "fee8b87ea0148bcb145bae91b2c81568011970b077d7ec7faa3008569f832388",
+      "size_bytes": 581276,
+      "pages": [
+        1
+      ],
+      "review_status": "architectural_reviewed",
+      "publication_status": "availability_unverified",
+      "official_availability": "manual_verified_download_pending",
+      "description": "3 floor architectural floor-plan photograph",
+      "usage": "File-index plan/source/PDF previews; source for preserved manual tracing. Not a model texture.",
+      "provenance_notes": [
+        "Visually reviewed architectural sheet on 2026-11-29.",
+        "Local PDF and recursively discovered archive PDF have identical SHA-256.",
+        "Official URL pattern verified against DOJ listing; individual availability requires a live verified session.",
+        "Public access does not grant redistribution rights. No legal licence determination made."
+      ],
+      "archive_relative_path": "0001/EFTA00000774.pdf",
+      "pdfimages_list": [
+        "   1     0 image    1152   769  index   1   8  image  no         8  0    96    96  563K  65%"
+      ],
+      "images": [
+        {
+          "target": "3rd/EFTA00000774.png",
+          "sha256": "bce7a24a9532ca81245eeb4d51bc235a2d1a7ed753b7fa3204649f97f7c95a23",
+          "size_bytes": 1284770,
+          "dimensions": [
+            1152,
+            769
+          ],
+          "rgb_sha256": "28cc2a764b449364a172740bc35da6b01c17d779093f9a4e9309e58af1adfed3",
+          "page": 1,
+          "index": 0,
+          "extension": "png",
+          "embedded_identifier": "page=1,image=0,object=8:0",
+          "mask_handling": "No mask reported for this image; pdfimages mask slots are separate selectors."
+        }
+      ],
+      "transforms": [
+        {
+          "target": "3rd/EFTA00000774-000.png",
+          "sha256": "38bdd089e054f89baa47884480fb660cf0ee898b9b34b72419804d6cffef4d36",
+          "size_bytes": 1291102,
+          "dimensions": [
+            769,
+            1152
+          ],
+          "rgb_sha256": "0e99b4a8509633bd8eda9c262f7e09cb4773c3e50bc0cdcd54dcfe2abf8a4c40",
+          "source": "3rd/EFTA00000774.png",
+          "operation": "rotate_rgb_png",
+          "degrees_ccw": 270,
+          "encoding": {
+            "format": "PNG",
+            "mode": "RGB",
+            "compress_level": 6,
+            "pillow_version": "12.0.0"
+          },
+          "accepted_legacy_sha256": [
+            "7d78840ff571a4805446438312af214f48fb473dd168b00ee950ae3ceb0b2c46"
+          ],
+          "legacy_size_bytes": 582941,
+          "note": "Lossless RGB equality proven. Legacy PNG contains variable timestamp/palette metadata; preserve existing bytes."
+        }
+      ],
+      "derived_texture_paths": []
+    },
+    {
+      "id": "EFTA00000775",
+      "dataset": 1,
+      "filename": "EFTA00000775.pdf",
+      "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000775.pdf",
+      "target": "4th/EFTA00000775.pdf",
+      "sha256": "72a6c185545b24cd34ac382550218725c9b11e9bba137b41851d13efc592a43d",
+      "size_bytes": 554061,
+      "pages": [
+        1
+      ],
+      "review_status": "architectural_reviewed",
+      "publication_status": "availability_unverified",
+      "official_availability": "manual_verified_download_pending",
+      "description": "4 floor architectural floor-plan photograph",
+      "usage": "File-index plan/source/PDF previews; source for preserved manual tracing. Not a model texture.",
+      "provenance_notes": [
+        "Visually reviewed architectural sheet on 2026-11-29.",
+        "Local PDF and recursively discovered archive PDF have identical SHA-256.",
+        "Official URL pattern verified against DOJ listing; individual availability requires a live verified session.",
+        "Public access does not grant redistribution rights. No legal licence determination made."
+      ],
+      "archive_relative_path": "0001/EFTA00000775.pdf",
+      "pdfimages_list": [
+        "   1     0 image    1152   769  index   1   8  image  no         8  0    96    96  537K  62%"
+      ],
+      "images": [
+        {
+          "target": "4th/EFTA00000775.png",
+          "sha256": "79650cef03d405e5676f1a148fb281c84e798c076a4506c2042fba550a865175",
+          "size_bytes": 1204081,
+          "dimensions": [
+            1152,
+            769
+          ],
+          "rgb_sha256": "c82667d898bbd5536d5d0bc8aa553d5774f618f7785a7fe136f515513a6c945d",
+          "page": 1,
+          "index": 0,
+          "extension": "png",
+          "embedded_identifier": "page=1,image=0,object=8:0",
+          "mask_handling": "No mask reported for this image; pdfimages mask slots are separate selectors."
+        }
+      ],
+      "transforms": [
+        {
+          "target": "4th/EFTA00000775-000.png",
+          "sha256": "0d1de9962c55be43bde7d521d7d2671f60540550b1defc6a9088376262a36a2f",
+          "size_bytes": 1201793,
+          "dimensions": [
+            769,
+            1152
+          ],
+          "rgb_sha256": "330cfc5a0bf7f3e52748a80dcc085de2a10fd5b34bda6aed93a823ef718b1693",
+          "source": "4th/EFTA00000775.png",
+          "operation": "rotate_rgb_png",
+          "degrees_ccw": 270,
+          "encoding": {
+            "format": "PNG",
+            "mode": "RGB",
+            "compress_level": 6,
+            "pillow_version": "12.0.0"
+          },
+          "accepted_legacy_sha256": [
+            "628f207a6c616087beec6e83940bf899b88b236b6f8658a7a43ae8bada45e9aa"
+          ],
+          "legacy_size_bytes": 554968,
+          "note": "Lossless RGB equality proven. Legacy PNG contains variable timestamp/palette metadata; preserve existing bytes."
+        }
+      ],
+      "derived_texture_paths": []
+    },
+    {
+      "id": "EFTA00000776",
+      "dataset": 1,
+      "filename": "EFTA00000776.pdf",
+      "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000776.pdf",
+      "target": "5th/EFTA00000776.pdf",
+      "sha256": "6c227ef526ca680ee83a4d26ee845d5d397b479add0dabfcac31613d47af49fc",
+      "size_bytes": 517295,
+      "pages": [
+        1
+      ],
+      "review_status": "architectural_reviewed",
+      "publication_status": "availability_unverified",
+      "official_availability": "manual_verified_download_pending",
+      "description": "5 floor architectural floor-plan photograph",
+      "usage": "File-index plan/source/PDF previews; source for preserved manual tracing. Not a model texture.",
+      "provenance_notes": [
+        "Visually reviewed architectural sheet on 2026-11-29.",
+        "Local PDF and recursively discovered archive PDF have identical SHA-256.",
+        "Official URL pattern verified against DOJ listing; individual availability requires a live verified session.",
+        "Public access does not grant redistribution rights. No legal licence determination made."
+      ],
+      "archive_relative_path": "0001/EFTA00000776.pdf",
+      "pdfimages_list": [
+        "   1     0 image    1152   769  index   1   8  image  no         8  0    96    96  501K  58%"
+      ],
+      "images": [
+        {
+          "target": "5th/EFTA00000776.png",
+          "sha256": "74959bfc05d4d452a0e7fe41fdc8b33a84e9bbbeae47a26a14550f8656622a87",
+          "size_bytes": 1107932,
+          "dimensions": [
+            1152,
+            769
+          ],
+          "rgb_sha256": "378359c08579b1e354e3433cfba0444d57f14f4afe70826cb7a494e3395338e7",
+          "page": 1,
+          "index": 0,
+          "extension": "png",
+          "embedded_identifier": "page=1,image=0,object=8:0",
+          "mask_handling": "No mask reported for this image; pdfimages mask slots are separate selectors."
+        }
+      ],
+      "transforms": [
+        {
+          "target": "5th/EFTA00000776-000.png",
+          "sha256": "d61b2952c38c4efd8cf028110a1cb264907bc174379ce1db49c8c9f85f78c376",
+          "size_bytes": 1103348,
+          "dimensions": [
+            769,
+            1152
+          ],
+          "rgb_sha256": "0a51f936a9569be87a800ee7b092fbd9a53cfe1d4234eedcb1dcd75c2e2eb00a",
+          "source": "5th/EFTA00000776.png",
+          "operation": "rotate_rgb_png",
+          "degrees_ccw": 270,
+          "encoding": {
+            "format": "PNG",
+            "mode": "RGB",
+            "compress_level": 6,
+            "pillow_version": "12.0.0"
+          },
+          "accepted_legacy_sha256": [
+            "1cbf263ae738a37bc0f9acbd2f5dc80088e4e752928dbb6e72afe7c1aa5c98bf"
+          ],
+          "legacy_size_bytes": 512075,
+          "note": "Lossless RGB equality proven. Legacy PNG contains variable timestamp/palette metadata; preserve existing bytes."
+        }
+      ],
+      "derived_texture_paths": []
+    },
+    {
+      "id": "EFTA00000777",
+      "dataset": 1,
+      "filename": "EFTA00000777.pdf",
+      "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000777.pdf",
+      "target": "6th/EFTA00000777.pdf",
+      "sha256": "b9902fe76ce1cf97491246b5fb6d103fd4e77bac8cd60d39b008a0ba65b020c7",
+      "size_bytes": 558975,
+      "pages": [
+        1
+      ],
+      "review_status": "architectural_reviewed",
+      "publication_status": "availability_unverified",
+      "official_availability": "manual_verified_download_pending",
+      "description": "6 floor architectural floor-plan photograph",
+      "usage": "File-index plan/source/PDF previews; source for preserved manual tracing. Not a model texture.",
+      "provenance_notes": [
+        "Visually reviewed architectural sheet on 2026-11-29.",
+        "Local PDF and recursively discovered archive PDF have identical SHA-256.",
+        "Official URL pattern verified against DOJ listing; individual availability requires a live verified session.",
+        "Public access does not grant redistribution rights. No legal licence determination made."
+      ],
+      "archive_relative_path": "0001/EFTA00000777.pdf",
+      "pdfimages_list": [
+        "   1     0 image    1152   769  index   1   8  image  no         8  0    96    96  541K  63%"
+      ],
+      "images": [
+        {
+          "target": "6th/EFTA00000777.png",
+          "sha256": "b359e720eb7e6f9af0a540987939f455e5d9f6bb28141aa6449e967930539021",
+          "size_bytes": 1116260,
+          "dimensions": [
+            1152,
+            769
+          ],
+          "rgb_sha256": "15ca15dad5cb00b5ac547459fe3fd90b39d741d8ca14f188162ecd0e264aca70",
+          "page": 1,
+          "index": 0,
+          "extension": "png",
+          "embedded_identifier": "page=1,image=0,object=8:0",
+          "mask_handling": "No mask reported for this image; pdfimages mask slots are separate selectors."
+        }
+      ],
+      "transforms": [
+        {
+          "target": "6th/EFTA00000777-000.png",
+          "sha256": "48859d8dfd1de9d321304bb7446fd1d77673f01db8e039d2f99c2c8277709b73",
+          "size_bytes": 1131066,
+          "dimensions": [
+            769,
+            1152
+          ],
+          "rgb_sha256": "3a55dbe58de0dbeb1e122193b5ce8c98b44ff85c2eef8d7527a95010702fbe61",
+          "source": "6th/EFTA00000777.png",
+          "operation": "rotate_rgb_png",
+          "degrees_ccw": 270,
+          "encoding": {
+            "format": "PNG",
+            "mode": "RGB",
+            "compress_level": 6,
+            "pillow_version": "12.0.0"
+          },
+          "accepted_legacy_sha256": [
+            "92ea713bada73cfe43c3a1812f6ded2237d34818939bc268d928b38e2f945af7"
+          ],
+          "legacy_size_bytes": 556753,
+          "note": "Lossless RGB equality proven. Legacy PNG contains variable timestamp/palette metadata; preserve existing bytes."
+        }
+      ],
+      "derived_texture_paths": []
+    }
+  ],
+  "retained_assets": [
+    {
+      "target": "1st/9E71_floor1_plan.svg",
+      "sha256": "01fba5c268144c54ac16fa12b063e3acb46e8f7e1bc5c7c1828ca7033ba594c8",
+      "size_bytes": 51355,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "1st/9E71_floor1_trace_check.jpg",
+      "sha256": "f5e8304754969fe8c86be93d6d41260f5a45ff9bccd7880c50796a1c7213c240",
+      "size_bytes": 551547,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "2nd/9E71_floor2_plan.svg",
+      "sha256": "c21fca0e39dd636f236cb17f788cfe03abfdae92d4cf7cab2aebaeef558eb66b",
+      "size_bytes": 41527,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "2nd/9E71_floor2_trace_check.jpg",
+      "sha256": "624fc4af61a4d3e308879f7aeee3cdce2d284f66453029993910de6783081791",
+      "size_bytes": 544066,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "3rd/9E71_floor3_plan.svg",
+      "sha256": "c3fcd859e5bbecc2c3d79054fef17cef84cf7911105e823f8b9aa13bc45cef43",
+      "size_bytes": 45910,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "3rd/9E71_floor3_trace_check.jpg",
+      "sha256": "b748b9ea779a5bdbf4faa5f86e5c4b45842cba906e6ec29eee9f7fe99bdb055d",
+      "size_bytes": 658640,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "4th/9E71_floor4_plan.svg",
+      "sha256": "6404e0321cf96deb6b57d98a524f05b43be5f5ef395258e47959fb8421f72d81",
+      "size_bytes": 40904,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "4th/9E71_floor4_trace_check.jpg",
+      "sha256": "ced5db6327488902fea1e608ddcd05dff2cc94aa97824bba2e267f1c8620cf7b",
+      "size_bytes": 581527,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "5th/9E71_floor5_plan.svg",
+      "sha256": "cdd7944ea6bac4dad5b6dab186b991c9608449f906769cba4a7583c7923b4f0e",
+      "size_bytes": 44086,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "5th/9E71_floor5_trace_check.jpg",
+      "sha256": "9904b6b7bbdcafdb309dd6436725efb18e31620ba347fb5ba343cb358f754abd",
+      "size_bytes": 540586,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "6th/9E71_floor6_plan.svg",
+      "sha256": "02de6475f1bf7fe539abff246b2ba44518706427bb9472d195a6e87f00621caa",
+      "size_bytes": 31999,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "6th/9E71_floor6_trace_check.jpg",
+      "sha256": "5d0a7ad30468ed6ac4d9db18b161197f30fd1cf287ff7c469c753e821fa6ad37",
+      "size_bytes": 457518,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "9E71_all_floors_geometry.json",
+      "sha256": "9ffa6051af00c558d6e7488ff62664cf12e66cc91fd9a2b6fc4e3df0ca775296",
+      "size_bytes": 342756,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "_3D-models/9E71_model.dae",
+      "sha256": "f5cae67b0f00007dc858ee573fe40b684aff7a8035d26c194f4df80115bdc437",
+      "size_bytes": 2707129,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "_3D-models/9E71_model.glb",
+      "sha256": "4fcd6b469fe11ae8390f3e0c34b6fddc28fad8b2a273a73b4b4d66f171553e79",
+      "size_bytes": 942056,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/9E71_basement_plan_v2.svg",
+      "sha256": "2010493dbe8f2af487767c1ad96239701b00802661f98e0eca567cd6519cdefe",
+      "size_bytes": 409807,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/9E71_floor1_plan_v2.svg",
+      "sha256": "c127ea53c80ffe82dde5aab3e2e7a18423e3699c3476ae0382f5c79248bd8fd5",
+      "size_bytes": 470590,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/9E71_floor2_plan_v2.svg",
+      "sha256": "f21ccdd08ad0cf37ead6f38979cea150835367be3aece1f6cada58babf3c063f",
+      "size_bytes": 473795,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/9E71_floor3_plan_v2.svg",
+      "sha256": "22f66ca1ed0599acf251b0f8f4915902c76b23a766b60f252a2bac4176009251",
+      "size_bytes": 523678,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/9E71_floor4_plan_v2.svg",
+      "sha256": "02276d5f6ebcca384b6664bf67e2dfb7086d51a6d52e699091daf54643121139",
+      "size_bytes": 459996,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/9E71_floor5_plan_v2.svg",
+      "sha256": "8d28ced5e9d6a265a7fafb08cb11403a68fba888b081beb758b7343f4a0965c5",
+      "size_bytes": 489693,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/9E71_floor6_plan_v2.svg",
+      "sha256": "50c76eb81d2b11b36bfad744ff0a1f946794e6d9aab65d96dce86df202a6bf89",
+      "size_bytes": 350734,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/9E71_floor_plans_v1.vsdx",
+      "sha256": "77885f2fe5729c7fbd008a009e02d031b2470befd8e84e239f1727883a5f0e88",
+      "size_bytes": 293928,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/9E71_floor_plans_v2.vsdx",
+      "sha256": "c4c9b55c0705adad3d2a47d1781fce73245b25a33b2e91069ae5a7a7bfdb95b5",
+      "size_bytes": 2438432,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/9E71_floor_plans_v3.vsdx",
+      "sha256": "dded9847facbdb00649487bcd8257b30eaeaa8527059c17aed4d36f6083dbde2",
+      "size_bytes": 2670859,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/Epstein.vsdx",
+      "sha256": "280b023fe79dbff0730ea8b66aa41b0a2d74291374c8e4930e79ccd65e4d46d8",
+      "size_bytes": 45957361,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/EpsteinHouse-A3.docx",
+      "sha256": "ab3c64017cc2ddc77f5eccbf3724f4055a60aa9600b4b893eadcf21a86f52643",
+      "size_bytes": 26245367,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/stencils/Bath and Kitchen Plan.vssx",
+      "sha256": "ff25e497ec5446dd8933d77eba4e940722afe592e44fef22c0eeb1b4bd896a8f",
+      "size_bytes": 204868,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/stencils/Building Core.vssx",
+      "sha256": "017cc1edde87b1dc0170ea7df510cf012f01b573d11efdd8936b9990fa7865ff",
+      "size_bytes": 224710,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/stencils/Walls, Doors and Windows.vssx",
+      "sha256": "64ab8fb8ae1808c6ddd116a14eb0058ed7eba3615edd74fd0a124dad3a441aae",
+      "size_bytes": 267918,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    },
+    {
+      "target": "Visio/stencils/Walls, Shell and Structure.vssx",
+      "sha256": "fea05cfafedd5fdb7683fe0cc6940961ce0b258acb41d98de72b09041ea6d6b6",
+      "size_bytes": 461069,
+      "reason": "Original or unproven authoring process; keep byte-for-byte.",
+      "publication_review": "rights_and_content_review_required"
+    }
+  ],
+  "unresolved": [
+    "Other EFTA reference photographs: content, rights, actual use and extraction mapping unreviewed.",
+    "Three _Other-floorplans PDFs are outside Data Set 1 candidate range; retained locally, excluded from acquisition.",
+    "No photograph-textured model or reproducible model mesh exporter exists in the supplied project.",
+    "Visio/stencil/DOCX and tracing artefacts require rights/content review before publication.",
+    "Official verified-session PDF request and range support must be tested manually."
+  ]
+}

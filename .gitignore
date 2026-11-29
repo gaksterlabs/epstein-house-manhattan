@@ -1,0 +1,16 @@
+# Acquired/generated files; existing files are deliberately preserved.
+.venv/
+__pycache__/
+*.py[cod]
+.asset-work/
+.asset-cache/
+asset-errors.jsonl
+# These names identify EFTA reference material, not original modelling work.
+**/EFTA*.pdf
+**/EFTA*.png
+# The seven reviewed sheets are reproducible; other EFTA images stay local
+# pending review. Original SVG, geometry and manual tracing remain eligible.
+# Unreviewed local records are never publication inputs.
+efta-numbers.txt
+*.lnk
+docs/*-preview.png
