@@ -4,12 +4,46 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-30
+
 ### Added
 
-- Folder-by-folder EFTA catalogue and JSON snapshot covering 1,515 files in 85 folders, with the 21 current acquisition targets identified separately from reference-only files.
-- Catalogue links in setup documentation and inclusion in the explicit checkout allowlist.
-- Rebuildable PDF image contact sheets with exact filename labels, folder bookmarks, a linked index, explicit missing-image handling and optional pinned PDF dependencies.
-- Published 172-page PDF contact sheet in `docs/efta-contact-sheet.pdf`, covering all 1,505 images and linked from the README and catalogue.
+- First-floor room extraction pilot: native-resolution masks, transparent trace crops, boundary SVGs, context images, logical groups and physical components, including unlabelled spaces.
+- Versioned spatial adapters, source bindings, evidence schemas, persistent correction inputs, reproducible contact sheets, validation overlays and exact raster recomposition checks.
+- Local review page with polygon editing, source provenance, uncertainty warnings and galleries imported from existing owner-organized photographs, including owner-reported identification-sign evidence.
+- Floor-by-floor continuation plan with independent registration, repeated-label and void checks, and review checkpoints.
+- Independent architectural annotation data and non-destructive annotated-scan ingestion with affine/projective control-point registration and residual errors. Remaining floors are inventoried and gated pending pilot review.
+
+### Changed
+
+- Explicitly ignore resumable EFTA PDF download checkpoints alongside all downloaded PDFs and extracted PNGs, including custom download directories.
+
+### Fixed
+
+- Avoid repeated missing-directory probes while importing photo associations in a plans-only checkout; absent photos remain explicitly reported.
+
+## [2.0.0] - 2026-11-30
+
+### Added
+
+- Full acquisition specification for 1,501 source PDFs and 1,505 PNGs, including exact descriptive filenames, checksums and existing rotations.
+- Explicit `--scope plans` subset, repeatable local archives, full-collection regression tests and a maintainer manifest builder.
+- Folder-by-folder EFTA catalogue and JSON snapshot, now covering all reference files and acquisition targets.
+- Rebuildable PDF contact sheets with exact filename labels, folder bookmarks, linked index and explicit missing-image handling.
+- Published 172-page PDF contact sheet covering all 1,505 images, with documentation and clean-checkout staging support.
+
+### Changed
+
+- **Breaking:** reference/floor directories and geometry JSON now live under `house-plan`; viewer and model exports live under `3d-models`. Root HTML entry points redirect to the new locations. External asset paths must be updated.
+- Setup, dry-run, report, offline and verification default to the full collection, with 3,006 asset targets. Source PDFs not already in reference folders are retained in `assets/pdfs`.
+- Reference photograph extraction explicitly decodes embedded images to lossless PNG, preserving the existing naming convention and bytes.
+- Documentation, file links, acquisition targets, staging and tests follow the reorganized layout. uv caches are ignored.
+
+### Fixed
+
+- Browser shutdown transport errors no longer obscure cancellation or the original acquisition error.
+
+See `docs/installation-report.md` for fresh-environment installation, real DOJ acquisition, full local reconstruction and test results.
 
 ## [1.3.0] - 2026-11-29
 

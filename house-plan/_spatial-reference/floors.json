@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "floors": [
+    {
+      "key": "cellar",
+      "floor_id": "CELLAR",
+      "svg": "house-plan/_base-floorplans/cellar_plan.svg",
+      "trace_image": "house-plan/_base-floorplans/cellar_trace_check.jpg",
+      "original_image": null,
+      "efta_document_id": "EFTA00001491",
+      "extraction_enabled": false,
+      "svg_to_source": null,
+      "source_to_floor": null,
+      "floor_to_building": null,
+      "metric_status": "unresolved",
+      "floor_elevation_m": null,
+      "source_notes": [
+        "Base SVG cites EFTA00001491; legacy basement geometry cites EFTA00000771. Relationship unresolved."
+      ]
+    },
+    {
+      "key": "floor1",
+      "floor_id": "F1",
+      "svg": "house-plan/_base-floorplans/floor1_plan.svg",
+      "trace_image": "house-plan/_base-floorplans/floor1_trace_check.jpg",
+      "original_image": "house-plan/1st/EFTA00000772-000.png",
+      "efta_document_id": "EFTA00000772",
+      "extraction_enabled": true,
+      "svg_to_source": [
+        1.2,
+        0,
+        0,
+        1.2,
+        -186,
+        -310.08
+      ],
+      "source_to_floor": [
+        0.0127,
+        0,
+        0,
+        -0.0127,
+        -0.9144,
+        29.2608
+      ],
+      "floor_to_building": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "metric_status": "estimated",
+      "floor_elevation_m": 0.0,
+      "source_notes": [],
+      "registration": {
+        "method": "Existing traced feet grid and visible trace-edge anchors",
+        "status": "provisional",
+        "estimated_alignment_error_px": 1.0,
+        "control_points": [
+          {
+            "svg": [
+              807,
+              400.4
+            ],
+            "source_px": [
+              782.4,
+              170.4
+            ]
+          },
+          {
+            "svg": [
+              253,
+              1048.4
+            ],
+            "source_px": [
+              117.6,
+              948.0
+            ]
+          },
+          {
+            "svg": [
+              247,
+              1484.4
+            ],
+            "source_px": [
+              110.4,
+              1471.2
+            ]
+          },
+          {
+            "svg": [
+              829,
+              1658.4
+            ],
+            "source_px": [
+              808.8,
+              1680.0
+            ]
+          }
+        ],
+        "notes": "Nominal traced scale, not a survey. No original-photo homography."
+      }
+    },
+    {
+      "key": "floor2",
+      "floor_id": "F2",
+      "svg": "house-plan/_base-floorplans/floor2_plan.svg",
+      "trace_image": "house-plan/_base-floorplans/floor2_trace_check.jpg",
+      "original_image": "house-plan/2nd/EFTA00000773-000.png",
+      "efta_document_id": "EFTA00000773",
+      "extraction_enabled": false,
+      "svg_to_source": null,
+      "source_to_floor": null,
+      "floor_to_building": null,
+      "metric_status": "unresolved",
+      "floor_elevation_m": null,
+      "source_notes": []
+    },
+    {
+      "key": "floor3",
+      "floor_id": "F3",
+      "svg": "house-plan/_base-floorplans/floor3_plan.svg",
+      "trace_image": "house-plan/_base-floorplans/floor3_trace_check.jpg",
+      "original_image": "house-plan/3rd/EFTA00000774-000.png",
+      "efta_document_id": "EFTA00000774",
+      "extraction_enabled": false,
+      "svg_to_source": null,
+      "source_to_floor": null,
+      "floor_to_building": null,
+      "metric_status": "unresolved",
+      "floor_elevation_m": null,
+      "source_notes": []
+    },
+    {
+      "key": "floor4",
+      "floor_id": "F4",
+      "svg": "house-plan/_base-floorplans/floor4_plan.svg",
+      "trace_image": "house-plan/_base-floorplans/floor4_trace_check.jpg",
+      "original_image": "house-plan/4th/EFTA00000775-000.png",
+      "efta_document_id": "EFTA00000775",
+      "extraction_enabled": false,
+      "svg_to_source": null,
+      "source_to_floor": null,
+      "floor_to_building": null,
+      "metric_status": "unresolved",
+      "floor_elevation_m": null,
+      "source_notes": []
+    },
+    {
+      "key": "floor5",
+      "floor_id": "F5",
+      "svg": "house-plan/_base-floorplans/floor5_plan.svg",
+      "trace_image": "house-plan/_base-floorplans/floor5_trace_check.jpg",
+      "original_image": "house-plan/5th/EFTA00000776-000.png",
+      "efta_document_id": "EFTA00000776",
+      "extraction_enabled": false,
+      "svg_to_source": null,
+      "source_to_floor": null,
+      "floor_to_building": null,
+      "metric_status": "unresolved",
+      "floor_elevation_m": null,
+      "source_notes": []
+    },
+    {
+      "key": "floor6",
+      "floor_id": "F6",
+      "svg": "house-plan/_base-floorplans/floor6_plan.svg",
+      "trace_image": "house-plan/_base-floorplans/floor6_trace_check.jpg",
+      "original_image": "house-plan/6th/EFTA00000777-000.png",
+      "efta_document_id": "EFTA00000777",
+      "extraction_enabled": false,
+      "svg_to_source": null,
+      "source_to_floor": null,
+      "floor_to_building": null,
+      "metric_status": "unresolved",
+      "floor_elevation_m": null,
+      "source_notes": []
+    }
+  ]
+}

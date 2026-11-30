@@ -4,17 +4,25 @@ __pycache__/
 *.py[cod]
 .asset-work/
 .asset-cache/
+.uv-cache/
 # Generated PDF embeds local reference images; rebuild after fetching.
 output/pdf/
 asset-errors.jsonl
-# These names identify EFTA reference material, not original modelling work.
+# Downloaded DOJ sources and extracted/rotated images, at any folder depth.
 **/EFTA*.pdf
 **/EFTA*.png
+# Resumable downloads, including custom download directories.
+**/EFTA*.pdf.part
+**/EFTA*.pdf.part.*
 # Published visual catalogue; individual EFTA source files remain ignored.
 !docs/efta-contact-sheet.pdf
-# The seven reviewed sheets are reproducible; other EFTA images stay local
-# pending review. Original SVG, geometry and manual tracing remain eligible.
+# The full reference collection is reproducible and stays local.
+# Original SVG, geometry and manual tracing remain eligible.
 # Unreviewed local records are never publication inputs.
 efta-numbers.txt
 *.lnk
 docs/*-preview.png
+# Rebuildable room derivatives; authored spatial/evidence/correction inputs stay versioned.
+house-plan/_room-extracts/
+# Original owner scans remain local evidence; registration JSON stays versioned.
+house-plan/_annotation-scans/

@@ -1,70 +1,32 @@
 # EFTA file catalogue
 
-Snapshot: **2026-11-29**. All paths are relative to the project root.
+Snapshot: **2026-11-30**. Paths are relative to the project root.
 
-The complete reference layout has **1,515 files in 85 folders**: 10 PDFs and 1,505 PNGs, covering 1,501 distinct EFTA IDs.
+The reorganized reference layout contains **1,515 files in 85 folders**: **1,505 PNGs and 10 PDFs**, covering **1,501 distinct EFTA IDs**.
 
-The machine-readable [catalogue](../assets/efta-catalog.json) preserves every exact filename. `folders` maps each relative folder to its filenames; `acquisition_targets` lists the paths currently produced by [setup_assets.py](../tools/setup_assets.py). The [acquisition manifest](../assets/manifest.json) supplies their source, extraction, rotation and checksum specifications.
+Default acquisition now retrieves **all 1,501 source PDFs** and extracts all images. The additional 1,491 PDFs are stored in `assets/pdfs/`, giving **3,006 asset targets** overall. The seven-sheet subset is available with `--scope plans`.
 
-## Expected after current acquisition
+The [JSON catalogue](../assets/efta-catalog.json) records exact reference placement in `folders` and every installed asset in `acquisition_targets`. The [full manifest](../assets/reference-manifest.json) pins source PDFs, extraction selectors, rotations, dimensions and checksums. The [architectural manifest](../assets/manifest.json) retains the smaller subset.
 
-**21 files in seven folders** are expected after a successful full acquisition and extraction run. A `--document` selection produces only the selected document's files. Downloaded cache copies and temporary/log files are outside this catalogue.
-
-| Folder | PDF | Extracted image | Upright/edited image |
-| --- | --- | --- | --- |
-| `Cellar/` | `EFTA00000771.pdf` | `EFTA00000771.png` | `EFTA00000771-000.png` |
-| `1st/` | `EFTA00000772.pdf` | `EFTA00000772.png` | `EFTA00000772-000.png` |
-| `2nd/` | `EFTA00000773.pdf` | `EFTA00000773.png` | `EFTA00000773-000.png` |
-| `3rd/` | `EFTA00000774.pdf` | `EFTA00000774.png` | `EFTA00000774-000.png` |
-| `4th/` | `EFTA00000775.pdf` | `EFTA00000775.png` | `EFTA00000775-000.png` |
-| `5th/` | `EFTA00000776.pdf` | `EFTA00000776.png` | `EFTA00000776-000.png` |
-| `6th/` | `EFTA00000777.pdf` | `EFTA00000777.png` | `EFTA00000777-000.png` |
-
-Run `.venv\Scripts\python tools\setup_assets.py --verify` to verify these 21 files against the pinned checksums. The seven `.png` files without a suffix are raw extractions; the seven `-000.png` files are the historical edited filenames (six clockwise rotations and one zero-degree transform).
+```cmd
+.venv\Scripts\python tools\setup_assets.py --source doj
+.venv\Scripts\python tools\setup_assets.py --verify
+```
 
 ## PDF visual reference
 
-Download the [prebuilt contact sheet](efta-contact-sheet.pdf) (172 pages, approximately 38 MB) to browse all 1,505 images without fetching the source images first.
-
-After fetching the reference images, build a landscape A4 contact sheet with 12 thumbnails per page, exact filename captions, a linked folder index and PDF bookmarks:
+The [published contact sheet](efta-contact-sheet.pdf) is the historical 172-page snapshot from before the folder reorganization. Filenames are unchanged; folder paths now begin with `house-plan/`. Rebuild a current contact sheet after acquisition:
 
 ```cmd
 .venv\Scripts\python -m pip install -r requirements-contact-sheet.txt
 .venv\Scripts\python tools\build_efta_contact_sheet.py
 ```
 
-The output is `output/pdf/efta-contact-sheet.pdf`. It contains the 1,505 PNG images in 84 image folders. The ten PDF source entries are listed on the cover rather than rendered again. Folder boundaries start new pages; images retain their stored orientation and aspect ratio. The output is a visual navigation reference with reduced-resolution thumbnails.
-
-Use `--root "path\to\fetched-project"` for images stored elsewhere and `--output "path\to\new-reference.pdf"` to choose a new output. Existing output files are preserved; choose another output name to rebuild. The generator reads only catalogue-listed images and makes no network requests or source edits. By default, missing images stop the build. `--allow-missing` explicitly produces labelled placeholders and reports the missing count; it can be used after the current 21-file acquisition, which supplies only 14 PNG images.
-
-Generated PDFs under `output/pdf/` remain ignored by Git. The published snapshot at `docs/efta-contact-sheet.pdf` embeds thumbnails and is version-controlled alongside the script, optional pinned dependencies and tests; all are included in clean checkout staging. Verify the generator with synthetic fixtures:
-
-```cmd
-.venv\Scripts\python -m unittest discover -s tests -p test_contact_sheet.py
-```
+The generator reads catalogue-listed images without network access, preserves aspect ratio, labels exact filenames, and writes `output/pdf/efta-contact-sheet.pdf`. Missing images stop the build unless `--allow-missing` is explicitly supplied. Existing output files are preserved. Thumbnails are reduced-resolution visual references.
 
 ## Complete reference layout
 
-The lists below describe the full existing collection, including the 21 acquisition targets. **The other 1,494 files are not created by the current acquisition script**: 1,491 reference PNGs and three `_Other-floorplans` PDFs. Their filenames and folder assignments are recorded as observed; source extraction/edits and current official availability are not established by this catalogue. Missing reference-only files therefore do not mean the current acquisition failed.
-
-Preserve case, punctuation and existing spellings, including `4th/4th-somehwere`, `Stair-well-(D)` and the descriptive image suffixes. Do not infer extraction indices, room boundaries or download URLs from filenames. This snapshot contains names only; reference PDFs/images remain ignored by Git. Folder assignment is an existing organisational label, not independently verified room identification.
-
-When adding or reviewing acquisition sources, update the manifest and `acquisition_targets` together. Change the folder lists only after comparing against the intended reference layout; a fresh clone contains no reference files and cannot regenerate the full snapshot by scanning its disk.
-
-### `1st/`
-
-4 files: 3 produced by current acquisition; 1 reference-only.
-
-```text
-EFTA00000772-000.png
-EFTA00000772.pdf
-EFTA00000772.png
-EFTA00001485-000.png
-```
-
-### `1st/A/`
-
-56 files: 0 produced by current acquisition; 56 reference-only.
+### `house-plan/1st/A/`
 
 ```text
 EFTA00000014-000.png
@@ -125,9 +87,7 @@ EFTA00001460-000.png
 EFTA00001461-000.png
 ```
 
-### `1st/B/`
-
-41 files: 0 produced by current acquisition; 41 reference-only.
+### `house-plan/1st/B/`
 
 ```text
 EFTA00000031-000.png
@@ -173,9 +133,7 @@ EFTA00001456-000.png
 EFTA00001457-000.png
 ```
 
-### `1st/C/`
-
-22 files: 0 produced by current acquisition; 22 reference-only.
+### `house-plan/1st/C/`
 
 ```text
 EFTA00000043-000.png
@@ -202,9 +160,7 @@ EFTA00000911-000.png
 EFTA00001454-000.png
 ```
 
-### `1st/Corridor/`
-
-4 files: 0 produced by current acquisition; 4 reference-only.
+### `house-plan/1st/Corridor/`
 
 ```text
 EFTA00000801-000.png
@@ -213,9 +169,7 @@ EFTA00000968-000.png
 EFTA00000969-000.png
 ```
 
-### `1st/E/`
-
-17 files: 0 produced by current acquisition; 17 reference-only.
+### `house-plan/1st/E/`
 
 ```text
 EFTA00000058-000.png
@@ -237,17 +191,22 @@ EFTA00000937-000.png
 EFTA00001453-000.png
 ```
 
-### `1st/Elevator/`
+### `house-plan/1st/`
 
-1 files: 0 produced by current acquisition; 1 reference-only.
+```text
+EFTA00000772-000.png
+EFTA00000772.pdf
+EFTA00000772.png
+EFTA00001485-000.png
+```
+
+### `house-plan/1st/Elevator/`
 
 ```text
 EFTA00000051-000.png
 ```
 
-### `1st/F/`
-
-32 files: 0 produced by current acquisition; 32 reference-only.
+### `house-plan/1st/F/`
 
 ```text
 EFTA00000064-000.png
@@ -284,9 +243,7 @@ EFTA00001451-000.png
 EFTA00001452-000.png
 ```
 
-### `1st/G/`
-
-28 files: 0 produced by current acquisition; 28 reference-only.
+### `house-plan/1st/G/`
 
 ```text
 EFTA00000070-000.png
@@ -319,9 +276,7 @@ EFTA00000967-000.png
 EFTA00001449-000.png
 ```
 
-### `1st/H/`
-
-17 files: 0 produced by current acquisition; 17 reference-only.
+### `house-plan/1st/H/`
 
 ```text
 EFTA00000069-000.png
@@ -343,9 +298,7 @@ EFTA00001447-000.png
 EFTA00001448-000.png
 ```
 
-### `1st/I/`
-
-21 files: 0 produced by current acquisition; 21 reference-only.
+### `house-plan/1st/I/`
 
 ```text
 EFTA00000082-000.png
@@ -371,9 +324,14 @@ EFTA00000984-000.png
 EFTA00001444-000.png
 ```
 
-### `2nd/`
+### `house-plan/2nd/Corridors/`
 
-4 files: 3 produced by current acquisition; 1 reference-only.
+```text
+EFTA00000695-000.png
+EFTA00000696-000.png
+```
+
+### `house-plan/2nd/`
 
 ```text
 EFTA00000773-000.png
@@ -382,18 +340,7 @@ EFTA00000773.png
 EFTA00001486-000.png
 ```
 
-### `2nd/Corridors/`
-
-2 files: 0 produced by current acquisition; 2 reference-only.
-
-```text
-EFTA00000695-000.png
-EFTA00000696-000.png
-```
-
-### `2nd/J/`
-
-15 files: 0 produced by current acquisition; 15 reference-only.
+### `house-plan/2nd/J/`
 
 ```text
 EFTA00000102-000.png
@@ -413,9 +360,7 @@ EFTA00001442-000.png
 EFTA00001443-000.png
 ```
 
-### `2nd/K/`
-
-20 files: 0 produced by current acquisition; 20 reference-only.
+### `house-plan/2nd/K/`
 
 ```text
 EFTA00000107-000.png
@@ -440,9 +385,7 @@ EFTA00001440-000.png
 EFTA00001441-000.png
 ```
 
-### `2nd/L/`
-
-37 files: 0 produced by current acquisition; 37 reference-only.
+### `house-plan/2nd/L/`
 
 ```text
 EFTA00000114-000.png
@@ -484,9 +427,7 @@ EFTA00001438-000.png
 EFTA00001439-000.png
 ```
 
-### `2nd/M/`
-
-15 files: 0 produced by current acquisition; 15 reference-only.
+### `house-plan/2nd/M/`
 
 ```text
 EFTA00000123-000.png
@@ -506,9 +447,7 @@ EFTA00001025-000.png
 EFTA00001436-000.png
 ```
 
-### `2nd/N/`
-
-11 files: 0 produced by current acquisition; 11 reference-only.
+### `house-plan/2nd/N/`
 
 ```text
 EFTA00000137-000.png
@@ -524,9 +463,7 @@ EFTA00000686-000.png
 EFTA00001435-000.png
 ```
 
-### `2nd/O/`
-
-43 files: 0 produced by current acquisition; 43 reference-only.
+### `house-plan/2nd/O/`
 
 ```text
 EFTA00000144-000.png
@@ -574,20 +511,7 @@ EFTA00001433-000.png
 EFTA00001434-000.png
 ```
 
-### `3rd/`
-
-4 files: 3 produced by current acquisition; 1 reference-only.
-
-```text
-EFTA00000774-000.png
-EFTA00000774.pdf
-EFTA00000774.png
-EFTA00001487-000.png
-```
-
-### `3rd/3rd-somewhere/`
-
-11 files: 0 produced by current acquisition; 11 reference-only.
+### `house-plan/3rd/3rd-somewhere/`
 
 ```text
 EFTA00000637-000.png
@@ -603,9 +527,7 @@ EFTA00000646-000.png
 EFTA00000647-000.png
 ```
 
-### `3rd/Corridors/`
-
-8 files: 0 produced by current acquisition; 8 reference-only.
+### `house-plan/3rd/Corridors/`
 
 ```text
 EFTA00000213-000.png
@@ -618,9 +540,16 @@ EFTA00001095-000.png
 EFTA00001096-000.png
 ```
 
-### `3rd/P/`
+### `house-plan/3rd/`
 
-64 files: 0 produced by current acquisition; 64 reference-only.
+```text
+EFTA00000774-000.png
+EFTA00000774.pdf
+EFTA00000774.png
+EFTA00001487-000.png
+```
+
+### `house-plan/3rd/P/`
 
 ```text
 EFTA00000162-000.png
@@ -689,9 +618,7 @@ EFTA00001425-000.png
 EFTA00001426-000.png
 ```
 
-### `3rd/Q/`
-
-20 files: 0 produced by current acquisition; 20 reference-only.
+### `house-plan/3rd/Q/`
 
 ```text
 EFTA00000175-000.png
@@ -716,9 +643,7 @@ EFTA00001063-000.png
 EFTA00001422-000.png
 ```
 
-### `3rd/R/`
-
-13 files: 0 produced by current acquisition; 13 reference-only.
+### `house-plan/3rd/R/`
 
 ```text
 EFTA00000179-000.png
@@ -736,9 +661,7 @@ EFTA00001420-000.png
 EFTA00001421-000.png
 ```
 
-### `3rd/S/`
-
-15 files: 0 produced by current acquisition; 15 reference-only.
+### `house-plan/3rd/S/`
 
 ```text
 EFTA00000184-000.png
@@ -758,9 +681,7 @@ EFTA00001418-000.png
 EFTA00001419-000.png
 ```
 
-### `3rd/T/`
-
-20 files: 0 produced by current acquisition; 20 reference-only.
+### `house-plan/3rd/T/`
 
 ```text
 EFTA00000191-000.png
@@ -785,9 +706,7 @@ EFTA00001075-000.png
 EFTA00001417-000.png
 ```
 
-### `3rd/U/`
-
-17 files: 0 produced by current acquisition; 17 reference-only.
+### `house-plan/3rd/U/`
 
 ```text
 EFTA00000203-000.png
@@ -809,9 +728,7 @@ EFTA00001415-000.png
 EFTA00001416-000.png
 ```
 
-### `3rd/V/`
-
-44 files: 0 produced by current acquisition; 44 reference-only.
+### `house-plan/3rd/V/`
 
 ```text
 EFTA00000208-000.png
@@ -860,20 +777,7 @@ EFTA00001412-000.png
 EFTA00001413-000.png
 ```
 
-### `4th/`
-
-4 files: 3 produced by current acquisition; 1 reference-only.
-
-```text
-EFTA00000775-000.png
-EFTA00000775.pdf
-EFTA00000775.png
-EFTA00001488-000.png
-```
-
-### `4th/4th-somehwere/`
-
-14 files: 0 produced by current acquisition; 14 reference-only.
+### `house-plan/4th/4th-somehwere/`
 
 ```text
 EFTA00000596-000.png
@@ -892,9 +796,7 @@ EFTA00001408-000.png
 EFTA00001409-000.png
 ```
 
-### `4th/Corridors/`
-
-9 files: 0 produced by current acquisition; 9 reference-only.
+### `house-plan/4th/Corridors/`
 
 ```text
 EFTA00000251-000.png
@@ -908,18 +810,23 @@ EFTA00001101-000.png
 EFTA00001114-000-W-to-X.png
 ```
 
-### `4th/Elevator/`
+### `house-plan/4th/`
 
-2 files: 0 produced by current acquisition; 2 reference-only.
+```text
+EFTA00000775-000.png
+EFTA00000775.pdf
+EFTA00000775.png
+EFTA00001488-000.png
+```
+
+### `house-plan/4th/Elevator/`
 
 ```text
 EFTA00000628-000.png
 EFTA00000629-000.png
 ```
 
-### `4th/W/`
-
-31 files: 0 produced by current acquisition; 31 reference-only.
+### `house-plan/4th/W/`
 
 ```text
 EFTA00000225-000.png
@@ -955,9 +862,7 @@ EFTA00001404-000.png
 EFTA00001405-000.png
 ```
 
-### `4th/X/`
-
-39 files: 0 produced by current acquisition; 39 reference-only.
+### `house-plan/4th/X/`
 
 ```text
 EFTA00000237-000.png
@@ -1001,9 +906,7 @@ EFTA00001400-000.png
 EFTA00001401-000.png
 ```
 
-### `4th/Y/`
-
-21 files: 0 produced by current acquisition; 21 reference-only.
+### `house-plan/4th/Y/`
 
 ```text
 EFTA00000255-000.png
@@ -1029,9 +932,7 @@ EFTA00001395-000.png
 EFTA00001396-000.png
 ```
 
-### `4th/Z/`
-
-32 files: 0 produced by current acquisition; 32 reference-only.
+### `house-plan/4th/Z/`
 
 ```text
 EFTA00000265-000.png
@@ -1068,29 +969,14 @@ EFTA00001393-000.png
 EFTA00001394-000.png
 ```
 
-### `5th/`
-
-4 files: 3 produced by current acquisition; 1 reference-only.
-
-```text
-EFTA00000776-000.png
-EFTA00000776.pdf
-EFTA00000776.png
-EFTA00001489-000.png
-```
-
-### `5th/5th-somewhere/`
-
-2 files: 0 produced by current acquisition; 2 reference-only.
+### `house-plan/5th/5th-somewhere/`
 
 ```text
 EFTA00001359-000.png
 EFTA00001360-000.png
 ```
 
-### `5th/AA/`
-
-18 files: 0 produced by current acquisition; 18 reference-only.
+### `house-plan/5th/AA/`
 
 ```text
 EFTA00000286-000.png
@@ -1113,9 +999,7 @@ EFTA00001147-000.png
 EFTA00001391-000.png
 ```
 
-### `5th/BB/`
-
-23 files: 0 produced by current acquisition; 23 reference-only.
+### `house-plan/5th/BB/`
 
 ```text
 EFTA00000291-000.png
@@ -1143,9 +1027,7 @@ EFTA00001389-000.png
 EFTA00001390-000.png
 ```
 
-### `5th/CC/`
-
-11 files: 0 produced by current acquisition; 11 reference-only.
+### `house-plan/5th/CC/`
 
 ```text
 EFTA00000301-000.png
@@ -1161,9 +1043,7 @@ EFTA00001157-000.png
 EFTA00001387-000.png
 ```
 
-### `5th/Corridors/`
-
-5 files: 0 produced by current acquisition; 5 reference-only.
+### `house-plan/5th/Corridors/`
 
 ```text
 EFTA00000284-000.png
@@ -1173,9 +1053,7 @@ EFTA00000593-000.png
 EFTA00001165-000.png
 ```
 
-### `5th/DD/`
-
-22 files: 0 produced by current acquisition; 22 reference-only.
+### `house-plan/5th/DD/`
 
 ```text
 EFTA00000305-000.png
@@ -1202,9 +1080,7 @@ EFTA00001385-000.png
 EFTA00001386-000.png
 ```
 
-### `5th/EE/`
-
-21 files: 0 produced by current acquisition; 21 reference-only.
+### `house-plan/5th/EE/`
 
 ```text
 EFTA00000313-000.png
@@ -1230,9 +1106,16 @@ EFTA00001383-000.png
 EFTA00001384-000.png
 ```
 
-### `5th/FF/`
+### `house-plan/5th/`
 
-35 files: 0 produced by current acquisition; 35 reference-only.
+```text
+EFTA00000776-000.png
+EFTA00000776.pdf
+EFTA00000776.png
+EFTA00001489-000.png
+```
+
+### `house-plan/5th/FF/`
 
 ```text
 EFTA00000321-000.png
@@ -1272,9 +1155,7 @@ EFTA00001364-000.png
 EFTA00001365-000.png
 ```
 
-### `5th/GG/`
-
-25 files: 0 produced by current acquisition; 25 reference-only.
+### `house-plan/5th/GG/`
 
 ```text
 EFTA00000332-000.png
@@ -1304,9 +1185,7 @@ EFTA00001381-000.png
 EFTA00001382-000.png
 ```
 
-### `5th/Utility/`
-
-6 files: 0 produced by current acquisition; 6 reference-only.
+### `house-plan/5th/Utility/`
 
 ```text
 EFTA00000338-000.png
@@ -1317,20 +1196,7 @@ EFTA00000591-000.png
 EFTA00000592-000.png
 ```
 
-### `6th/`
-
-4 files: 3 produced by current acquisition; 1 reference-only.
-
-```text
-EFTA00000777-000.png
-EFTA00000777.pdf
-EFTA00000777.png
-EFTA00001490-000.png
-```
-
-### `6th/6th-somewhere/`
-
-4 files: 0 produced by current acquisition; 4 reference-only.
+### `house-plan/6th/6th-somewhere/`
 
 ```text
 EFTA00000532-000.png
@@ -1339,9 +1205,7 @@ EFTA00000534-000.png
 EFTA00000535-000.png
 ```
 
-### `6th/Corridors/`
-
-4 files: 0 produced by current acquisition; 4 reference-only.
+### `house-plan/6th/Corridors/`
 
 ```text
 EFTA00000346-000.png
@@ -1350,9 +1214,16 @@ EFTA00001193-000.png
 EFTA00001210-000-HH-look-to-II.png
 ```
 
-### `6th/HH/`
+### `house-plan/6th/`
 
-38 files: 0 produced by current acquisition; 38 reference-only.
+```text
+EFTA00000777-000.png
+EFTA00000777.pdf
+EFTA00000777.png
+EFTA00001490-000.png
+```
+
+### `house-plan/6th/HH/`
 
 ```text
 EFTA00000348-000.png
@@ -1395,9 +1266,7 @@ EFTA00001379-000.png
 EFTA00001380-000.png
 ```
 
-### `6th/II/`
-
-52 files: 0 produced by current acquisition; 52 reference-only.
+### `house-plan/6th/II/`
 
 ```text
 EFTA00000362-000.png
@@ -1454,20 +1323,37 @@ EFTA00001376-000.png
 EFTA00001377-000.png
 ```
 
-### `Cellar/`
-
-4 files: 3 produced by current acquisition; 1 reference-only.
+### `house-plan/_Other-floorplans/`
 
 ```text
-EFTA00000771-000.png
-EFTA00000771.pdf
-EFTA00000771.png
-EFTA00001491-000.png
+EFTA00257881.pdf
+EFTA00258225.pdf
+EFTA00258277.pdf
 ```
 
-### `Cellar/Corridors/`
+### `house-plan/_Unknown/`
 
-13 files: 0 produced by current acquisition; 13 reference-only.
+```text
+EFTA00000466-000.png
+EFTA00000467-000.png
+EFTA00000468-000.png
+EFTA00000469-000.png
+EFTA00000470-000.png
+EFTA00000471-000.png
+EFTA00000472-000.png
+EFTA00000473-000.png
+EFTA00000474-000.png
+EFTA00000475-000.png
+EFTA00000476-000.png
+EFTA00000477-000.png
+EFTA00000478-000.png
+EFTA00000479-000.png
+EFTA00000480-000.png
+EFTA00000481-000.png
+EFTA00001483-000.png
+```
+
+### `house-plan/Cellar/Corridors/`
 
 ```text
 EFTA00000384-000.png
@@ -1485,9 +1371,16 @@ EFTA00001265-000.png
 EFTA00001272-000.png
 ```
 
-### `Cellar/JJ/`
+### `house-plan/Cellar/`
 
-29 files: 0 produced by current acquisition; 29 reference-only.
+```text
+EFTA00000771-000.png
+EFTA00000771.pdf
+EFTA00000771.png
+EFTA00001491-000.png
+```
+
+### `house-plan/Cellar/JJ/`
 
 ```text
 EFTA00000385-000.png
@@ -1521,9 +1414,7 @@ EFTA00001462-000.png
 EFTA00001463-000.png
 ```
 
-### `Cellar/KK/`
-
-43 files: 0 produced by current acquisition; 43 reference-only.
+### `house-plan/Cellar/KK/`
 
 ```text
 EFTA00000392-000.png
@@ -1571,9 +1462,7 @@ EFTA00001466-000.png
 EFTA00001467-000.png
 ```
 
-### `Cellar/LL/`
-
-29 files: 0 produced by current acquisition; 29 reference-only.
+### `house-plan/Cellar/LL/`
 
 ```text
 EFTA00000411-000.png
@@ -1607,9 +1496,7 @@ EFTA00001469-000.png
 EFTA00001470-000.png
 ```
 
-### `Cellar/MM/`
-
-28 files: 0 produced by current acquisition; 28 reference-only.
+### `house-plan/Cellar/MM/`
 
 ```text
 EFTA00000423-000.png
@@ -1642,9 +1529,7 @@ EFTA00001472-000.png
 EFTA00001473-000.png
 ```
 
-### `Cellar/NN/`
-
-24 files: 0 produced by current acquisition; 24 reference-only.
+### `house-plan/Cellar/NN/`
 
 ```text
 EFTA00000434-000.png
@@ -1673,9 +1558,7 @@ EFTA00001476-000.png
 EFTA00001477-000.png
 ```
 
-### `Cellar/Not-sure/`
-
-16 files: 0 produced by current acquisition; 16 reference-only.
+### `house-plan/Cellar/Not-sure/`
 
 ```text
 EFTA00001280-000.png
@@ -1696,9 +1579,7 @@ EFTA00001478-000.png
 EFTA00001484-000.png
 ```
 
-### `Cellar/OO/`
-
-8 files: 0 produced by current acquisition; 8 reference-only.
+### `house-plan/Cellar/OO/`
 
 ```text
 EFTA00000438-000.png
@@ -1711,9 +1592,7 @@ EFTA00001302-000.png
 EFTA00001303-000.png
 ```
 
-### `Cellar/PP/`
-
-10 files: 0 produced by current acquisition; 10 reference-only.
+### `house-plan/Cellar/PP/`
 
 ```text
 EFTA00000445-000.png
@@ -1728,9 +1607,7 @@ EFTA00000453-000.png
 EFTA00000454-000.png
 ```
 
-### `Cellar/Shipping-room/`
-
-4 files: 0 produced by current acquisition; 4 reference-only.
+### `house-plan/Cellar/Shipping-room/`
 
 ```text
 EFTA00001479-000.png
@@ -1739,9 +1616,7 @@ EFTA00001481-000.png
 EFTA00001482-000.png
 ```
 
-### `Entryway/`
-
-16 files: 0 produced by current acquisition; 16 reference-only.
+### `house-plan/Entryway/`
 
 ```text
 EFTA00000010-000.png
@@ -1762,9 +1637,7 @@ EFTA00000858-000.png
 EFTA00001498-000.png
 ```
 
-### `Outside/`
-
-24 files: 0 produced by current acquisition; 24 reference-only.
+### `house-plan/Outside/`
 
 ```text
 EFTA00000001-000.png
@@ -1793,9 +1666,7 @@ EFTA00000848-000.png
 EFTA00000849-000.png
 ```
 
-### `Stair-well-(D)/`
-
-46 files: 0 produced by current acquisition; 46 reference-only.
+### `house-plan/Stair-well-(D)/`
 
 ```text
 EFTA00000052-000.png
@@ -1846,9 +1717,7 @@ EFTA00001496-000.png
 EFTA00001497-000.png
 ```
 
-### `Stair-well-2nd-Mezzanine/`
-
-13 files: 0 produced by current acquisition; 13 reference-only.
+### `house-plan/Stair-well-2nd-Mezzanine/`
 
 ```text
 EFTA00000122-000.png
@@ -1866,9 +1735,7 @@ EFTA00000994-000.png
 EFTA00000995-000.png
 ```
 
-### `Stairs-1st-down-cellar/`
-
-4 files: 0 produced by current acquisition; 4 reference-only.
+### `house-plan/Stairs-1st-down-cellar/`
 
 ```text
 EFTA00000701-000.png
@@ -1877,9 +1744,7 @@ EFTA00000703-000.png
 EFTA00000704-000.png
 ```
 
-### `Stairs-1st-up-2nd/`
-
-11 files: 0 produced by current acquisition; 11 reference-only.
+### `house-plan/Stairs-1st-up-2nd/`
 
 ```text
 EFTA00000091-000.png
@@ -1895,9 +1760,7 @@ EFTA00000100-000.png
 EFTA00000101-000.png
 ```
 
-### `Stairs-2nd-down-1st/`
-
-4 files: 0 produced by current acquisition; 4 reference-only.
+### `house-plan/Stairs-2nd-down-1st/`
 
 ```text
 EFTA00000697-000.png
@@ -1906,9 +1769,7 @@ EFTA00000699-000.png
 EFTA00000700-000.png
 ```
 
-### `Stairs-2nd-up-3rd/`
-
-5 files: 0 produced by current acquisition; 5 reference-only.
+### `house-plan/Stairs-2nd-up-3rd/`
 
 ```text
 EFTA00000154-000.png
@@ -1918,9 +1779,7 @@ EFTA00000157-000.png
 EFTA00000158-000.png
 ```
 
-### `Stairs-3rd-down-2nd/`
-
-4 files: 0 produced by current acquisition; 4 reference-only.
+### `house-plan/Stairs-3rd-down-2nd/`
 
 ```text
 EFTA00000664-000.png
@@ -1929,9 +1788,7 @@ EFTA00000666-000.png
 EFTA00000667-000.png
 ```
 
-### `Stairs-3rd-up-4th/`
-
-14 files: 0 produced by current acquisition; 14 reference-only.
+### `house-plan/Stairs-3rd-up-4th/`
 
 ```text
 EFTA00000159-000.png
@@ -1950,9 +1807,7 @@ EFTA00001099-000.png
 EFTA00001100-000.png
 ```
 
-### `Stairs-4th-down-3rd/`
-
-10 files: 0 produced by current acquisition; 10 reference-only.
+### `house-plan/Stairs-4th-down-3rd/`
 
 ```text
 EFTA00000631-000.png
@@ -1967,9 +1822,7 @@ EFTA00001047-000.png
 EFTA00001048-000.png
 ```
 
-### `Stairs-4th-up-5th/`
-
-6 files: 0 produced by current acquisition; 6 reference-only.
+### `house-plan/Stairs-4th-up-5th/`
 
 ```text
 EFTA00000280-000.png
@@ -1980,18 +1833,14 @@ EFTA00001140-000.png
 EFTA00001141-000.png
 ```
 
-### `Stairs-5th-down-4th/`
-
-2 files: 0 produced by current acquisition; 2 reference-only.
+### `house-plan/Stairs-5th-down-4th/`
 
 ```text
 EFTA00000594-000.png
 EFTA00000595-000.png
 ```
 
-### `Stairs-5th-up-6th/`
-
-6 files: 0 produced by current acquisition; 6 reference-only.
+### `house-plan/Stairs-5th-up-6th/`
 
 ```text
 EFTA00000342-000.png
@@ -2002,9 +1851,7 @@ EFTA00001191-000.png
 EFTA00001192-000.png
 ```
 
-### `Stairs-6th-down-5th/`
-
-6 files: 0 produced by current acquisition; 6 reference-only.
+### `house-plan/Stairs-6th-down-5th/`
 
 ```text
 EFTA00000380-000.png
@@ -2015,9 +1862,7 @@ EFTA00000552-000.png
 EFTA00000553-000.png
 ```
 
-### `Stairs-6th-up-roof/`
-
-3 files: 0 produced by current acquisition; 3 reference-only.
+### `house-plan/Stairs-6th-up-roof/`
 
 ```text
 EFTA00000377-000.png
@@ -2025,9 +1870,7 @@ EFTA00000378-000.png
 EFTA00000379-000.png
 ```
 
-### `Stairs-cellar-down-subcellar/`
-
-9 files: 0 produced by current acquisition; 9 reference-only.
+### `house-plan/Stairs-cellar-down-subcellar/`
 
 ```text
 EFTA00000383-000.png
@@ -2041,9 +1884,7 @@ EFTA00001314-000.png
 EFTA00001315-000.png
 ```
 
-### `Stairs-spiral/`
-
-34 files: 0 produced by current acquisition; 34 reference-only.
+### `house-plan/Stairs-spiral/`
 
 ```text
 EFTA00000455-000.png
@@ -2082,9 +1923,7 @@ EFTA00001241-000.png
 EFTA00001242-000.png
 ```
 
-### `Subcellar/`
-
-38 files: 0 produced by current acquisition; 38 reference-only.
+### `house-plan/Subcellar/`
 
 ```text
 EFTA00000750-000.png
@@ -2125,38 +1964,4 @@ EFTA00001342-000.png
 EFTA00001343-000.png
 EFTA00001344-000.png
 EFTA00001345-000.png
-```
-
-### `_Other-floorplans/`
-
-3 files: 0 produced by current acquisition; 3 reference-only.
-
-```text
-EFTA00257881.pdf
-EFTA00258225.pdf
-EFTA00258277.pdf
-```
-
-### `_Unknown/`
-
-17 files: 0 produced by current acquisition; 17 reference-only.
-
-```text
-EFTA00000466-000.png
-EFTA00000467-000.png
-EFTA00000468-000.png
-EFTA00000469-000.png
-EFTA00000470-000.png
-EFTA00000471-000.png
-EFTA00000472-000.png
-EFTA00000473-000.png
-EFTA00000474-000.png
-EFTA00000475-000.png
-EFTA00000476-000.png
-EFTA00000477-000.png
-EFTA00000478-000.png
-EFTA00000479-000.png
-EFTA00000480-000.png
-EFTA00000481-000.png
-EFTA00001483-000.png
 ```

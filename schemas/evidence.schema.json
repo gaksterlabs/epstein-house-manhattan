@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:9e71:evidence:1.0.0",
+  "title": "Evidence, independent annotations, scans and future surfaces",
+  "$defs": {
+    "review": {"enum": ["unreviewed", "needs_correction", "manually_reviewed", "verified"]},
+    "confidence": {"enum": ["unknown", "possible", "probable", "confirmed", "conflicting_evidence"]},
+    "photograph": {
+      "type": "object", "required": ["image_id", "efta_document_id", "source_path", "sha256", "classifications", "associations", "sign_room_id", "camera_room_id", "visible_room_ids", "camera", "observations", "interpretations", "review_status"],
+      "properties": {
+        "image_id": {"type": "string"}, "efta_document_id": {"type": "string", "pattern": "^EFTA[0-9]{8}$"},
+        "source_path": {"type": "string"}, "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "source_page": {"type": ["integer", "null"], "minimum": 1}, "original_url": {"type": ["string", "null"]},
+        "classifications": {"type": "array", "uniqueItems": true, "items": {"enum": ["room_identification_sign", "room_overview", "architectural_detail", "doorway", "window", "ceiling", "floor", "wall_surface", "permanent_fixture", "furniture", "mechanical_equipment", "inter_room_view", "corridor", "unclassified"]}},
+        "associations": {"type": "array", "items": {"type": "object", "required": ["room_id", "method", "rationale", "source", "confidence", "review_status"], "properties": {"room_id": {"type": "string"}, "method": {"enum": ["direct_photographic", "project_owner_confirmed", "svg_derived", "floorplan_derived", "inferred_photographic", "unresolved"]}, "confidence": {"$ref": "#/$defs/confidence"}, "review_status": {"$ref": "#/$defs/review"}}}},
+        "sign_room_id": {"type": ["string", "null"]}, "camera_room_id": {"type": ["string", "null"]},
+        "visible_room_ids": {"type": ["array", "null"], "items": {"type": "string"}},
+        "camera": {
+          "type": "object", "required": ["position_building_m", "yaw_building_deg", "viewing_true_bearing_deg", "pitch_deg", "roll_deg", "horizontal_fov_deg", "uncertainty", "projection_matrix"],
+          "properties": {
+            "position_building_m": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+            "yaw_building_deg": {"type": ["number", "null"]}, "viewing_true_bearing_deg": {"type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 360},
+            "pitch_deg": {"type": ["number", "null"]}, "roll_deg": {"type": ["number", "null"]}, "horizontal_fov_deg": {"type": ["number", "null"], "exclusiveMinimum": 0, "exclusiveMaximum": 180}
+          }
+        },
+        "observations": {"type": "array"}, "interpretations": {"type": "array"},
+        "review_status": {"$ref": "#/$defs/review"}, "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "feature": {
+      "type": "object", "required": ["feature_id", "feature_type", "floor_id", "space_ids", "geometry", "coordinate_frame", "source_references", "interpretation_method", "confidence", "review_status", "supporting_evidence", "alternative_interpretations", "temporal_qualifier", "notes"],
+      "properties": {
+        "feature_id": {"type": "string"}, "feature_type": {"enum": ["door", "window", "fireplace", "column", "alcove", "stairs", "ceiling_feature", "permanent_fixture", "partition", "landmark", "unknown"]},
+        "coordinate_frame": {"const": "floor_local"}, "geometry": {"type": ["object", "null"]},
+        "interpretation_method": {"enum": ["existing_svg", "manual_interpretation", "architectural_drawing", "photographic_corroboration", "automated_detection", "geometric_inference"]},
+        "confidence": {"$ref": "#/$defs/confidence"}, "review_status": {"$ref": "#/$defs/review"},
+        "door": {"type": "object", "required": ["exists", "opening_width_m", "hinge_position", "swing_direction", "door_type", "present_in_photo_period"], "properties": {"exists": {"type": ["boolean", "null"]}, "opening_width_m": {"type": ["number", "null"], "minimum": 0}, "hinge_position": {"type": ["object", "null"]}, "swing_direction": {"type": ["string", "null"]}, "door_type": {"type": ["string", "null"]}, "present_in_photo_period": {"type": ["boolean", "null"]}}}
+      }
+    },
+    "scan_registration": {
+      "type": "object", "required": ["scan_id", "original_path", "sha256", "dimensions_px", "floor_id", "control_points", "transform_type", "matrix", "residual_errors_px", "rms_error_px", "review_status", "derivative_path"],
+      "properties": {
+        "transform_type": {"enum": ["unresolved", "affine", "homography", "nonuniform_warp"]},
+        "matrix": {"type": ["array", "null"]}, "rms_error_px": {"type": ["number", "null"], "minimum": 0},
+        "control_points": {"type": "array", "items": {"type": "object", "required": ["scan_px", "floor_local", "landmark", "confidence"]}},
+        "review_status": {"$ref": "#/$defs/review"}
+      }
+    },
+    "surface": {
+      "type": "object", "required": ["surface_id", "space_id", "kind", "geometry_status", "appearance_status", "source_photographs", "uv", "projections", "coverage_map"],
+      "properties": {
+        "kind": {"enum": ["wall", "floor", "ceiling"]},
+        "geometry_status": {"enum": ["verified", "inferred", "unknown"]},
+        "appearance_status": {"enum": ["photographically_documented", "inferred", "unknown"]},
+        "wall_location_relative_to_room": {"type": ["string", "null"]}, "inward_normal_building": {"type": ["array", "null"]}, "outward_normal_building": {"type": ["array", "null"]},
+        "true_bearing_deg": {"type": ["number", "null"]}, "curve": {"type": ["object", "null"]},
+        "projections": {"type": "array", "items": {"type": "object", "required": ["image_id", "camera_projection_matrix", "homography", "occlusion_mask", "blend_weight", "provenance"]}}
+      }
+    }
+  }
+}

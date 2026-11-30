@@ -1,5 +1,7 @@
 # Storage audit - 2026-11-29
 
+Historical seven-sheet scope and pre-reorganization paths. See [the current installation report](installation-report.md) for the 2.0.0 full-collection specification and measurements.
+
 Sizes are decimal bytes/MB (1 MB = 1,000,000 bytes). Initial inventory excludes no existing project files. New virtual environments, test staging and caches are excluded from comparisons. Full per-file checksums are retained locally at `.asset-work/audit/baseline.json`; they are not acquisition/publication inputs.
 
 ## Original snapshot

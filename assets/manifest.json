@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_version": "1.3.0",
+  "project_version": "2.1.0",
   "review_date": "2026-11-29",
   "scope": "Seven reviewed architectural floor-plan photographs. Other local references are not approved publication inputs.",
   "documents": [
@@ -9,7 +9,7 @@
       "dataset": 1,
       "filename": "EFTA00000771.pdf",
       "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000771.pdf",
-      "target": "Cellar/EFTA00000771.pdf",
+      "target": "house-plan/Cellar/EFTA00000771.pdf",
       "sha256": "1990f970d43fd9101c94186a879f51ed8a81908dda3e6492ea0284a3ceed4569",
       "size_bytes": 473595,
       "pages": [
@@ -32,7 +32,7 @@
       ],
       "images": [
         {
-          "target": "Cellar/EFTA00000771.png",
+          "target": "house-plan/Cellar/EFTA00000771.png",
           "sha256": "f605ffaa0273e5be59bb1ffb167b1c097052e2f1e0afdd4f904c90847d18ee5f",
           "size_bytes": 1011584,
           "dimensions": [
@@ -49,7 +49,7 @@
       ],
       "transforms": [
         {
-          "target": "Cellar/EFTA00000771-000.png",
+          "target": "house-plan/Cellar/EFTA00000771-000.png",
           "sha256": "13eb53c005cab42a27a4792d8ffcb46f025bc01ff9ba5924f4dd3076593bbdb6",
           "size_bytes": 1022820,
           "dimensions": [
@@ -57,7 +57,7 @@
             1152
           ],
           "rgb_sha256": "c536c76b1064b2690afcb5283fea3e2616d5cc9a1fc9b84e504c9883b83ac40d",
-          "source": "Cellar/EFTA00000771.png",
+          "source": "house-plan/Cellar/EFTA00000771.png",
           "operation": "rotate_rgb_png",
           "degrees_ccw": 270,
           "encoding": {
@@ -80,7 +80,7 @@
       "dataset": 1,
       "filename": "EFTA00000772.pdf",
       "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000772.pdf",
-      "target": "1st/EFTA00000772.pdf",
+      "target": "house-plan/1st/EFTA00000772.pdf",
       "sha256": "2ec1cc602bffee90a443373e0669e2d04e8befcdcbe5c58808b3cdf1f599c00b",
       "size_bytes": 556727,
       "pages": [
@@ -103,7 +103,7 @@
       ],
       "images": [
         {
-          "target": "1st/EFTA00000772.png",
+          "target": "house-plan/1st/EFTA00000772.png",
           "sha256": "5149c7296b82c2415b25d0c9b599ca600f2789842749db9220a6f8fd4cf65d7a",
           "size_bytes": 1172794,
           "dimensions": [
@@ -120,7 +120,7 @@
       ],
       "transforms": [
         {
-          "target": "1st/EFTA00000772-000.png",
+          "target": "house-plan/1st/EFTA00000772-000.png",
           "sha256": "9ba8eeae3d3e0b44eb288b17e1ead5a00e8c2891e886c845ab4e73e5aeb6bad0",
           "size_bytes": 1176158,
           "dimensions": [
@@ -128,7 +128,7 @@
             769
           ],
           "rgb_sha256": "177ba0e5be304cb13ef7276156eda732244d82368ec32ed3eb8ad4ba645cf9e1",
-          "source": "1st/EFTA00000772.png",
+          "source": "house-plan/1st/EFTA00000772.png",
           "operation": "rotate_rgb_png",
           "degrees_ccw": 0,
           "encoding": {
@@ -151,7 +151,7 @@
       "dataset": 1,
       "filename": "EFTA00000773.pdf",
       "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000773.pdf",
-      "target": "2nd/EFTA00000773.pdf",
+      "target": "house-plan/2nd/EFTA00000773.pdf",
       "sha256": "729cf9b070467db4852bd1bd2fe67dff734b24e1043d5dfc7d7f3fb62b18082a",
       "size_bytes": 570472,
       "pages": [
@@ -174,7 +174,7 @@
       ],
       "images": [
         {
-          "target": "2nd/EFTA00000773.png",
+          "target": "house-plan/2nd/EFTA00000773.png",
           "sha256": "3841fde6226954470b75e56ade3153ad2820e05b90272afd3eb497fd7067725e",
           "size_bytes": 1264182,
           "dimensions": [
@@ -191,7 +191,7 @@
       ],
       "transforms": [
         {
-          "target": "2nd/EFTA00000773-000.png",
+          "target": "house-plan/2nd/EFTA00000773-000.png",
           "sha256": "b087daad24d9ce3fa72f0fb0001c35e3c11aa042ff91a98b020b594b9e2d9e7f",
           "size_bytes": 1229981,
           "dimensions": [
@@ -199,7 +199,7 @@
             1152
           ],
           "rgb_sha256": "9924ded23ed740a532c21cf0970d799de84f5682cbaca10e53cb139d6e47ac83",
-          "source": "2nd/EFTA00000773.png",
+          "source": "house-plan/2nd/EFTA00000773.png",
           "operation": "rotate_rgb_png",
           "degrees_ccw": 270,
           "encoding": {
@@ -222,7 +222,7 @@
       "dataset": 1,
       "filename": "EFTA00000774.pdf",
       "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000774.pdf",
-      "target": "3rd/EFTA00000774.pdf",
+      "target": "house-plan/3rd/EFTA00000774.pdf",
       "sha256": "fee8b87ea0148bcb145bae91b2c81568011970b077d7ec7faa3008569f832388",
       "size_bytes": 581276,
       "pages": [
@@ -245,7 +245,7 @@
       ],
       "images": [
         {
-          "target": "3rd/EFTA00000774.png",
+          "target": "house-plan/3rd/EFTA00000774.png",
           "sha256": "bce7a24a9532ca81245eeb4d51bc235a2d1a7ed753b7fa3204649f97f7c95a23",
           "size_bytes": 1284770,
           "dimensions": [
@@ -262,7 +262,7 @@
       ],
       "transforms": [
         {
-          "target": "3rd/EFTA00000774-000.png",
+          "target": "house-plan/3rd/EFTA00000774-000.png",
           "sha256": "38bdd089e054f89baa47884480fb660cf0ee898b9b34b72419804d6cffef4d36",
           "size_bytes": 1291102,
           "dimensions": [
@@ -270,7 +270,7 @@
             1152
           ],
           "rgb_sha256": "0e99b4a8509633bd8eda9c262f7e09cb4773c3e50bc0cdcd54dcfe2abf8a4c40",
-          "source": "3rd/EFTA00000774.png",
+          "source": "house-plan/3rd/EFTA00000774.png",
           "operation": "rotate_rgb_png",
           "degrees_ccw": 270,
           "encoding": {
@@ -293,7 +293,7 @@
       "dataset": 1,
       "filename": "EFTA00000775.pdf",
       "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000775.pdf",
-      "target": "4th/EFTA00000775.pdf",
+      "target": "house-plan/4th/EFTA00000775.pdf",
       "sha256": "72a6c185545b24cd34ac382550218725c9b11e9bba137b41851d13efc592a43d",
       "size_bytes": 554061,
       "pages": [
@@ -316,7 +316,7 @@
       ],
       "images": [
         {
-          "target": "4th/EFTA00000775.png",
+          "target": "house-plan/4th/EFTA00000775.png",
           "sha256": "79650cef03d405e5676f1a148fb281c84e798c076a4506c2042fba550a865175",
           "size_bytes": 1204081,
           "dimensions": [
@@ -333,7 +333,7 @@
       ],
       "transforms": [
         {
-          "target": "4th/EFTA00000775-000.png",
+          "target": "house-plan/4th/EFTA00000775-000.png",
           "sha256": "0d1de9962c55be43bde7d521d7d2671f60540550b1defc6a9088376262a36a2f",
           "size_bytes": 1201793,
           "dimensions": [
@@ -341,7 +341,7 @@
             1152
           ],
           "rgb_sha256": "330cfc5a0bf7f3e52748a80dcc085de2a10fd5b34bda6aed93a823ef718b1693",
-          "source": "4th/EFTA00000775.png",
+          "source": "house-plan/4th/EFTA00000775.png",
           "operation": "rotate_rgb_png",
           "degrees_ccw": 270,
           "encoding": {
@@ -364,7 +364,7 @@
       "dataset": 1,
       "filename": "EFTA00000776.pdf",
       "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000776.pdf",
-      "target": "5th/EFTA00000776.pdf",
+      "target": "house-plan/5th/EFTA00000776.pdf",
       "sha256": "6c227ef526ca680ee83a4d26ee845d5d397b479add0dabfcac31613d47af49fc",
       "size_bytes": 517295,
       "pages": [
@@ -387,7 +387,7 @@
       ],
       "images": [
         {
-          "target": "5th/EFTA00000776.png",
+          "target": "house-plan/5th/EFTA00000776.png",
           "sha256": "74959bfc05d4d452a0e7fe41fdc8b33a84e9bbbeae47a26a14550f8656622a87",
           "size_bytes": 1107932,
           "dimensions": [
@@ -404,7 +404,7 @@
       ],
       "transforms": [
         {
-          "target": "5th/EFTA00000776-000.png",
+          "target": "house-plan/5th/EFTA00000776-000.png",
           "sha256": "d61b2952c38c4efd8cf028110a1cb264907bc174379ce1db49c8c9f85f78c376",
           "size_bytes": 1103348,
           "dimensions": [
@@ -412,7 +412,7 @@
             1152
           ],
           "rgb_sha256": "0a51f936a9569be87a800ee7b092fbd9a53cfe1d4234eedcb1dcd75c2e2eb00a",
-          "source": "5th/EFTA00000776.png",
+          "source": "house-plan/5th/EFTA00000776.png",
           "operation": "rotate_rgb_png",
           "degrees_ccw": 270,
           "encoding": {
@@ -435,7 +435,7 @@
       "dataset": 1,
       "filename": "EFTA00000777.pdf",
       "official_url": "https://www.justice.gov/epstein/files/DataSet%201/EFTA00000777.pdf",
-      "target": "6th/EFTA00000777.pdf",
+      "target": "house-plan/6th/EFTA00000777.pdf",
       "sha256": "b9902fe76ce1cf97491246b5fb6d103fd4e77bac8cd60d39b008a0ba65b020c7",
       "size_bytes": 558975,
       "pages": [
@@ -458,7 +458,7 @@
       ],
       "images": [
         {
-          "target": "6th/EFTA00000777.png",
+          "target": "house-plan/6th/EFTA00000777.png",
           "sha256": "b359e720eb7e6f9af0a540987939f455e5d9f6bb28141aa6449e967930539021",
           "size_bytes": 1116260,
           "dimensions": [
@@ -475,7 +475,7 @@
       ],
       "transforms": [
         {
-          "target": "6th/EFTA00000777-000.png",
+          "target": "house-plan/6th/EFTA00000777-000.png",
           "sha256": "48859d8dfd1de9d321304bb7446fd1d77673f01db8e039d2f99c2c8277709b73",
           "size_bytes": 1131066,
           "dimensions": [
@@ -483,7 +483,7 @@
             1152
           ],
           "rgb_sha256": "3a55dbe58de0dbeb1e122193b5ce8c98b44ff85c2eef8d7527a95010702fbe61",
-          "source": "6th/EFTA00000777.png",
+          "source": "house-plan/6th/EFTA00000777.png",
           "operation": "rotate_rgb_png",
           "degrees_ccw": 270,
           "encoding": {
@@ -504,105 +504,105 @@
   ],
   "retained_assets": [
     {
-      "target": "1st/9E71_floor1_plan.svg",
+      "target": "house-plan/1st/9E71_floor1_plan.svg",
       "sha256": "01fba5c268144c54ac16fa12b063e3acb46e8f7e1bc5c7c1828ca7033ba594c8",
       "size_bytes": 51355,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "1st/9E71_floor1_trace_check.jpg",
+      "target": "house-plan/1st/9E71_floor1_trace_check.jpg",
       "sha256": "f5e8304754969fe8c86be93d6d41260f5a45ff9bccd7880c50796a1c7213c240",
       "size_bytes": 551547,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "2nd/9E71_floor2_plan.svg",
+      "target": "house-plan/2nd/9E71_floor2_plan.svg",
       "sha256": "c21fca0e39dd636f236cb17f788cfe03abfdae92d4cf7cab2aebaeef558eb66b",
       "size_bytes": 41527,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "2nd/9E71_floor2_trace_check.jpg",
+      "target": "house-plan/2nd/9E71_floor2_trace_check.jpg",
       "sha256": "624fc4af61a4d3e308879f7aeee3cdce2d284f66453029993910de6783081791",
       "size_bytes": 544066,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "3rd/9E71_floor3_plan.svg",
+      "target": "house-plan/3rd/9E71_floor3_plan.svg",
       "sha256": "c3fcd859e5bbecc2c3d79054fef17cef84cf7911105e823f8b9aa13bc45cef43",
       "size_bytes": 45910,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "3rd/9E71_floor3_trace_check.jpg",
+      "target": "house-plan/3rd/9E71_floor3_trace_check.jpg",
       "sha256": "b748b9ea779a5bdbf4faa5f86e5c4b45842cba906e6ec29eee9f7fe99bdb055d",
       "size_bytes": 658640,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "4th/9E71_floor4_plan.svg",
+      "target": "house-plan/4th/9E71_floor4_plan.svg",
       "sha256": "6404e0321cf96deb6b57d98a524f05b43be5f5ef395258e47959fb8421f72d81",
       "size_bytes": 40904,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "4th/9E71_floor4_trace_check.jpg",
+      "target": "house-plan/4th/9E71_floor4_trace_check.jpg",
       "sha256": "ced5db6327488902fea1e608ddcd05dff2cc94aa97824bba2e267f1c8620cf7b",
       "size_bytes": 581527,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "5th/9E71_floor5_plan.svg",
+      "target": "house-plan/5th/9E71_floor5_plan.svg",
       "sha256": "cdd7944ea6bac4dad5b6dab186b991c9608449f906769cba4a7583c7923b4f0e",
       "size_bytes": 44086,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "5th/9E71_floor5_trace_check.jpg",
+      "target": "house-plan/5th/9E71_floor5_trace_check.jpg",
       "sha256": "9904b6b7bbdcafdb309dd6436725efb18e31620ba347fb5ba343cb358f754abd",
       "size_bytes": 540586,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "6th/9E71_floor6_plan.svg",
+      "target": "house-plan/6th/9E71_floor6_plan.svg",
       "sha256": "02de6475f1bf7fe539abff246b2ba44518706427bb9472d195a6e87f00621caa",
       "size_bytes": 31999,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "6th/9E71_floor6_trace_check.jpg",
+      "target": "house-plan/6th/9E71_floor6_trace_check.jpg",
       "sha256": "5d0a7ad30468ed6ac4d9db18b161197f30fd1cf287ff7c469c753e821fa6ad37",
       "size_bytes": 457518,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "9E71_all_floors_geometry.json",
+      "target": "house-plan/9E71_all_floors_geometry.json",
       "sha256": "9ffa6051af00c558d6e7488ff62664cf12e66cc91fd9a2b6fc4e3df0ca775296",
       "size_bytes": 342756,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "_3D-models/9E71_model.dae",
+      "target": "3d-models/9E71_model.dae",
       "sha256": "f5cae67b0f00007dc858ee573fe40b684aff7a8035d26c194f4df80115bdc437",
       "size_bytes": 2707129,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",
       "publication_review": "rights_and_content_review_required"
     },
     {
-      "target": "_3D-models/9E71_model.glb",
+      "target": "3d-models/9E71_model.glb",
       "sha256": "4fcd6b469fe11ae8390f3e0c34b6fddc28fad8b2a273a73b4b4d66f171553e79",
       "size_bytes": 942056,
       "reason": "Original or unproven authoring process; keep byte-for-byte.",

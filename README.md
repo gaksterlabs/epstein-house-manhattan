@@ -1,48 +1,61 @@
 # 9 East 71st Street model viewer
 
-Version **1.3.0** adds a reproducible, manifest-driven asset pipeline to the local file index and keyboard walkthrough. Original SVG, JSON, GLB, DAE and Visio work is preserved. The supplied model uses geometric materials: it does not yet contain photograph textures.
+Version **2.1.0** reconstructs the complete reference collection after cloning: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
 ## Rebuild assets after cloning
 
-The self-contained 3D viewer opens without external assets. The file index additionally needs seven reviewed architectural floor-plan PDFs and their extracted/rotated images. Other local reference photographs are outside the reviewed publication scope.
+Install **Python 3.12**, **Poppler 26.09.0** (`pdfimages` on PATH), and **Chrome or Edge** for DOJ downloads. Python 3.10+ syntax is supported; exact extraction bytes are pinned to the tested Poppler build. On Windows, install Poppler with `winget install --id oschwartz10612.Poppler --exact --version 26.09.0-0 --source winget`, then add its `Library\bin` directory to PATH or pass `--pdfimages "path\to\pdfimages.exe"`.
 
-The [EFTA file catalogue](docs/efta-catalog.md) lists the exact expected filenames in every reference folder, with a [JSON catalogue](assets/efta-catalog.json) for tooling. It distinguishes the 21 files produced by current acquisition from the complete 1,515-file reference layout.
+Create a fresh environment and install the pinned dependencies:
 
-Download the [EFTA image contact sheet](docs/efta-contact-sheet.pdf) (172 pages, approximately 38 MB) for thumbnails of all 1,505 images, exact filenames, folder bookmarks and a linked index. See [PDF visual reference](docs/efta-catalog.md#pdf-visual-reference) for rebuild instructions after fetching images.
+```cmd
+uv venv --python 3.12
+uv pip install -r requirements-assets.txt
+```
 
-Git preserves file bytes through `.gitattributes` so the manifest's pinned asset checksums remain valid across Windows checkouts.
-
-Install **Python 3.12** (3.10+ syntax supported), **Poppler** (`pdfimages` on PATH), and **Chrome or Edge** for DOJ downloads. The tested extractor is Poppler **26.09.0**. Use a virtual environment; with `uv`, `uv venv --python 3.12` then `uv pip install -r requirements-assets.txt`, or with Python:
+Without uv:
 
 ```cmd
 py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-assets.txt
 ```
 
-Prefer an existing local archive (replace the example path with yours):
-
-```cmd
-.venv\Scripts\python tools\setup_assets.py --source local --archive "path\to\archive"
-```
-
-For official acquisition:
+Fetch the **full collection** from DOJ:
 
 ```cmd
 .venv\Scripts\python tools\setup_assets.py --source doj
 ```
 
-A visible browser opens. Complete the DOJ age verification yourself, then press Enter in the terminal. Sessions are temporary; scripts do not answer the prompt, fabricate cookies or save credentials. `--browser-channel msedge` selects Edge. For Playwright's bundled Chromium, first run `.venv\Scripts\python -m playwright install chromium`, then use `--browser-channel chromium`.
+A visible browser opens. Complete DOJ age verification yourself, then press Enter in the terminal. Sessions are temporary. For Edge add `--browser-channel msedge`. Acquisition is throttled to at least two seconds between requests; a fresh full download therefore takes at least 50 minutes, plus transfer and extraction time. Interrupted runs reuse completed verified files. Different existing files are preserved and reported as conflicts.
+
+Alternatively, install from a local PDF archive. This uses the same pins and extracts images from the PDFs; it does not require pre-extracted PNGs. Repeat `--archive` for additional archive roots:
 
 ```cmd
-.venv\Scripts\python tools\setup_assets.py --offline --cache "path\to\verified-pdfs"
-.venv\Scripts\python tools\setup_assets.py --verify
+.venv\Scripts\python tools\setup_assets.py --source local --archive "path\to\archive" --archive "path\to\other-pdfs"
+```
+
+For faster local extraction, add `--concurrency 4`. This prepares at most four documents at once; online request throttling still applies.
+
+Inspect and verify the installation:
+
+```cmd
 .venv\Scripts\python tools\setup_assets.py --dry-run
+.venv\Scripts\python tools\setup_assets.py --verify
+.venv\Scripts\python tools\setup_assets.py --offline
 .venv\Scripts\python tools\setup_assets.py --report
 ```
 
-`--root` selects an isolated destination, `--download-dir` selects the DOJ PDF destination, and `--pdfimages` accepts an executable path. Default paths are relative to the project, independent of the current working directory. Inspection commands perform no writes or downloads; verification/report exit nonzero for missing or invalid files. Normal runs preserve different existing files and report conflicts. A second successful run creates no assets and makes no network requests.
+The default scope is **all 1,501 PDFs**: EFTA00000001–EFTA00001498 and EFTA00257881, EFTA00258225, EFTA00258277. It creates **3,006 distinct asset targets**, including every file in the 1,515-file reference layout. The additional 1,491 source PDFs live in `assets/pdfs/`; the ten PDFs already belonging to reference folders stay there. Browser downloads are cached under `.asset-cache/pdfs/`. All source PDFs, PNGs, caches and environments are ignored by Git.
 
-See [asset pipeline](docs/asset-pipeline.md) for architecture, extraction, provenance, troubleshooting and adding assets; [storage audit](docs/storage-audit.md), [verification report](docs/reproducibility-report.md), and [publication checklist](docs/publication-checklist.md) for evidence and remaining review gates. No code/model licence has been selected. Third-party source rights are separate; public availability is not permission to redistribute every embedded photograph.
+For the smaller viewer-only installation, add `--scope plans` to setup, verification and inspection commands. It selects the seven floor-plan sheets and their 14 raw/upright PNGs. `--document EFTA00000001` limits any scope to a specific ID (repeatable). `--root` selects an isolated destination; default paths follow the checkout, regardless of the current terminal directory.
+
+The [EFTA catalogue](docs/efta-catalog.md) and [JSON snapshot](assets/efta-catalog.json) preserve your folder placement and exact filenames. The [full manifest](assets/reference-manifest.json) pins every PDF and generated image; [the architectural manifest](assets/manifest.json) preserves the smaller reviewed subset. Fetching local references does not approve them for redistribution. No code/model licence has been selected.
+
+The [published contact sheet](docs/efta-contact-sheet.pdf) contains 172 pages of image thumbnails. It is the historical pre-reorganization snapshot; filenames remain the same, while current paths are in the catalogue. See the [asset pipeline](docs/asset-pipeline.md) for rebuilding it with current paths and details of extraction and provenance.
+
+### Directory migration from 1.x
+
+Version 2.0.0 intentionally changes asset paths: floor/reference directories move under `house-plan`, `_3D-models` becomes `3d-models`, the standalone viewer moves into `3d-models`, and geometry JSON moves into `house-plan`. Update scripts or external links that use those paths. Root `index.html` and `9E71_3d_viewer_offline.html` remain compatibility redirects.
 
 ## File index
 
@@ -50,11 +63,11 @@ Open `index.html` as the starting page. Choose a floor, then switch between its 
 
 Switch to **3D model & walkthrough** to use the embedded viewer. Switching back to plans preserves the viewer's camera and walkthrough position. Plan selection and 3D floor selection are independent: use the viewer's floor controls inside 3D. Model downloads and the traced geometry JSON are also linked in the sidebar. The standalone viewer includes a **File index** link back to this page.
 
-Keep `index.html`, the viewer and their existing subdirectories together. The index works directly from disk without installation or a server. PDF previews depend on the browser's built-in PDF support; **Open full size** is also available.
+Keep the project directory layout together; the application index is `house-plan/index.html`. The index works directly from disk without installation or a server. PDF previews depend on the browser's built-in PDF support; **Open full size** is also available.
 
 ## Open the viewer
 
-Open `9E71_3d_viewer_offline.html` in a desktop browser with WebGL enabled. No installation, build, server or account is required. Geometry, JavaScript and navigation data are embedded in the HTML, so it can be copied and opened on its own. The existing Google Fonts stylesheet is optional; system fonts work offline.
+Open `3d-models/9E71_3d_viewer_offline.html` in a desktop browser with WebGL enabled. No installation, build, server or account is required. Geometry, JavaScript and navigation data are embedded in the HTML, so it can be copied and opened on its own. The existing Google Fonts stylesheet is optional; system fonts work offline.
 
 Choose **Walk inside**. The camera starts on the first floor at an eye height of **1.65 metres / approximately 5 ft 5 in**, walking at 4.2 ft/s (1.28 m/s). The camera follows the existing lowered entrance and its steps.
 
@@ -78,7 +91,7 @@ The existing interior partitions have **no door openings**. Walkthrough therefor
 
 Floor changes preserve your plan position when it is safe; otherwise they choose a nearby supported point outside a wall. Walk mode shows the current floor at full wall height without floor spread. Leaving it restores the orbit camera, spread, wall-height settings, and floor visibility. Orbit preset buttons also exit walk mode.
 
-Room boundaries and codes come from `9E71_all_floors_geometry.json`; they are not inferred from the nearest label. Untraced spaces remain unlabelled. The source drawings and tracing retain their original accuracy limitations, including the older basement layout and estimated elevations. See the viewer's estimate notes for details. This update does not alter the exported GLB/DAE geometry.
+Room boundaries and codes come from `house-plan/9E71_all_floors_geometry.json`; they are not inferred from the nearest label. Untraced spaces remain unlabelled. The source drawings and tracing retain their original accuracy limitations, including the older basement layout and estimated elevations. See the viewer's estimate notes for details. This update does not alter the exported GLB/DAE geometry.
 
 Navigation constants (`EYE_HEIGHT`, `RADIUS`, movement speed) and the walkthrough implementation are embedded in the viewer. After changing traced source polygons, refresh the embedded lookup data with Python 3:
 
@@ -88,7 +101,29 @@ python tools\embed_walk_data.py
 
 No third-party Python or Node packages are required. The script refreshes navigation boundaries only; it does not regenerate the original model meshes.
 
-## Validation
+## Room extraction pilot
+
+The first-floor pilot follows the [room framework and addenda](docs/specifications/README.md). It reuses SVG identifiers and boundaries, preserves the existing photograph organization, and keeps architectural uncertainty explicit. It produces **nine logical groups A–I and fifteen physical spaces**, including six unlabelled spaces. Other floors are inventoried but remain gated pending human review and independent registration.
+
+```cmd
+uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
+.venv\Scripts\python tools\rooms.py extract --floor floor1
+.venv\Scripts\python tools\rooms.py validate --all
+.venv\Scripts\python tools\rooms.py review
+```
+
+Open [the local review page](http://127.0.0.1:8765/) after starting the server. Generated references live under `house-plan/_room-extracts/floor1/`: `contact-sheet.png`, `spaces-contact-sheet.png`, `validation-overlay.png`, `reconstruction.png`, room directories and processing reports. Generated outputs are ignored by Git; authored spatial configuration, evidence annotations and corrections are kept separately. No existing source asset is changed.
+
+See [discovery and revised plan](docs/room-extraction-discovery.md), [coordinate conventions](house-plan/_spatial-reference/coordinate-system.md), and [commands, review and unresolved issues](docs/room-extraction.md). The unregistered original photo produces no aligned `_plan.png`; metric scale and room B's curved outline remain estimates. Photo folder placement and room-sign evidence do not establish camera location or viewing direction.
+
+The [additional-floor continuation plan](docs/room-continuation-plan.md) sequences floors 2–6, then cellar, with independent registration, stable components and review checkpoints for each floor.
+
+```cmd
+.venv\Scripts\python -m unittest discover -s tests -p "test_rooms.py"
+node tests\rooms-browser-smoke.cjs
+```
+
+## Viewer and asset validation
 
 With Node.js 22 or later:
 
@@ -103,3 +138,13 @@ The geometry tests cover embedded-script syntax, source-data fidelity, zone look
 Architecture rationale: `docs/decisions/0001-offline-walkthrough.md`.
 
 Index tests check every file link and the source-sheet mapping. The browser smoke test also checks index previews, format switching, zoom, embedded PDFs, retained 3D iframe and compact layout. Index screenshots are written to `.asset-work/browser-previews/index-preview.png` and `.asset-work/browser-previews/index-mobile-preview.png`.
+
+Asset tests and clean-checkout staging:
+
+```cmd
+.venv\Scripts\python -m pip install -r requirements-contact-sheet.txt
+.venv\Scripts\python -m unittest discover -s tests -p "test_*.py"
+.venv\Scripts\python tools\stage_checkout.py --stage .asset-work\clean-checkout
+```
+
+Node index tests and browser smoke require at least `--scope plans` assets installed. Python unit tests use synthetic PDFs/images. See [installation evidence](docs/installation-report.md) for the tested scope and remaining live-network limitations.

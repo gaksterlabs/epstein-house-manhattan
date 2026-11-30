@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0.0",
+  "svg_sha256": "01fba5c268144c54ac16fa12b063e3acb46e8f7e1bc5c7c1828ca7033ba594c8",
+  "spaces": [
+    {
+      "space_id": "F1-F-01",
+      "source_index": 0,
+      "source_label": "F",
+      "geometry_sha256": "29488cb6297297c8958084e388acc294358f2455682dc5b4d67093c7766fe8ac",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown"
+    },
+    {
+      "space_id": "F1-G-01",
+      "source_index": 1,
+      "source_label": "G",
+      "geometry_sha256": "a5c9d3f390b2f46b6d904c3a2ae47cb746afb9c4416a129ee30f3c3a6e47a4ac",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown"
+    },
+    {
+      "space_id": "F1-E-01",
+      "source_index": 2,
+      "source_label": "E",
+      "geometry_sha256": "12f3e3bfe119d9f5040e03480c4ecef9d404f946e5f653cff91e472ddf913002",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown"
+    },
+    {
+      "space_id": "F1-D-01",
+      "source_index": 3,
+      "source_label": "D",
+      "geometry_sha256": "870d0d01f6919df96d1d0be0d13fb554b7a4ac64f9c983a56ca6597157f7d58e",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown"
+    },
+    {
+      "space_id": "F1-UNLABELLED-001",
+      "source_index": 4,
+      "source_label": null,
+      "geometry_sha256": "779c8b781c6817d0b1fea9e8ad1272d2891cf6cd0fe018d59606bd04afd82f66",
+      "spatial_classification": "unknown",
+      "source_description": "Hallway",
+      "classification_method": "existing_svg",
+      "confidence": "possible"
+    },
+    {
+      "space_id": "F1-H-01",
+      "source_index": 5,
+      "source_label": "H",
+      "geometry_sha256": "0bdc7f6f2072df40f13ca3a99ad2f26bb28f6b588f14237c744c600a1d581d8b",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown"
+    },
+    {
+      "space_id": "F1-I-01",
+      "source_index": 6,
+      "source_label": "I",
+      "geometry_sha256": "ca8fae37dace4b91daa98e9db111a75029191fec54ee8c6d78438729bd4fc865",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown"
+    },
+    {
+      "space_id": "F1-UNLABELLED-002",
+      "source_index": 7,
+      "source_label": null,
+      "geometry_sha256": "c9a3f1645f5a0b7ea23701cb3021c1e5a3a26da53c013c309f7d2ca095560dfa",
+      "spatial_classification": "elevator_shaft",
+      "source_description": "Elevator",
+      "classification_method": "existing_svg",
+      "confidence": "possible"
+    },
+    {
+      "space_id": "F1-UNLABELLED-003",
+      "source_index": 8,
+      "source_label": null,
+      "geometry_sha256": "247246311e9fd30c4698c1fab23924ef1266661d04ebb7c11b8d5ea820c94c24",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Stair",
+      "classification_method": "existing_svg",
+      "confidence": "possible"
+    },
+    {
+      "space_id": "F1-A-01",
+      "source_index": 9,
+      "source_label": "A",
+      "geometry_sha256": "aecf255da2e4bc9678077d7f961c3a229dd06f8d2ffacdc8d2ddfb090d866154",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown"
+    },
+    {
+      "space_id": "F1-UNLABELLED-004",
+      "source_index": 10,
+      "source_label": null,
+      "geometry_sha256": "d11918955f609c84e5478c1955cfaaa845e6cb49e704da8ddfe2e3bd719f977f",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Entry hallway and steps",
+      "classification_method": "existing_svg",
+      "confidence": "possible"
+    },
+    {
+      "space_id": "F1-B-01",
+      "source_index": 11,
+      "source_label": "B",
+      "geometry_sha256": "95bd32b1d031cff108a7fee92ac400f534f59a2839219ad1ea06292eadaecc90",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown"
+    },
+    {
+      "space_id": "F1-UNLABELLED-005",
+      "source_index": 12,
+      "source_label": null,
+      "geometry_sha256": "92aa07c1361d1707f3b495d1773b32aca3a9f4239bc8a23bc20439bd992be8ff",
+      "spatial_classification": "unknown",
+      "source_description": "?",
+      "classification_method": "existing_svg",
+      "confidence": "possible"
+    },
+    {
+      "space_id": "F1-UNLABELLED-006",
+      "source_index": 13,
+      "source_label": null,
+      "geometry_sha256": "840684d93e151938f9fa3ad6d6ff1b35533a8e002296b180b039dce527157e66",
+      "spatial_classification": "unknown",
+      "source_description": "?",
+      "classification_method": "existing_svg",
+      "confidence": "possible"
+    },
+    {
+      "space_id": "F1-C-01",
+      "source_index": 14,
+      "source_label": "C",
+      "geometry_sha256": "cfcafbe25cec036eb97865c60a057863cd900f7f8d8b066bbc5787b54704f494",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown"
+    }
+  ]
+}

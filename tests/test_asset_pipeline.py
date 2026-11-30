@@ -10,6 +10,8 @@ import re
 import subprocess
 import sys
 import tempfile
+import threading
+from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
@@ -165,19 +167,96 @@ class PipelineTests(unittest.TestCase):
                 safe_path(self.root, relative)
                 paths.append(relative)
         self.assertEqual(len(paths), len(set(paths)))
-        self.assertTrue(managed <= set(paths))
-        self.assertIn('4th/Corridors/EFTA00001114-000-W-to-X.png', paths)
-        self.assertIn('6th/Corridors/EFTA00001210-000-HH-look-to-II.png', paths)
-        self.assertIn('Cellar/Corridors/EFTA00001245-000-look-to-JJ.png', paths)
-        self.assertIn('4th/4th-somehwere', catalog['folders'])
-        self.assertEqual(len([p for p in paths if p.startswith('_Other-floorplans/')]), 3)
-        self.assertFalse(any(p.startswith('_Other-floorplans/') for p in managed))
+        self.assertEqual(len(paths), 1515)
+        self.assertEqual(len(manifest['documents']), 1501)
+        self.assertEqual(managed - set(paths), {
+            f'assets/pdfs/EFTA{i:08d}.pdf' for i in range(1, 1499) if not 771 <= i <= 777})
+        self.assertTrue(set(paths) <= managed)
+        self.assertIn('house-plan/4th/Corridors/EFTA00001114-000-W-to-X.png', paths)
+        self.assertIn('house-plan/6th/Corridors/EFTA00001210-000-HH-look-to-II.png', paths)
+        self.assertIn('house-plan/Cellar/Corridors/EFTA00001245-000-look-to-JJ.png', paths)
+        self.assertIn('house-plan/4th/4th-somehwere', catalog['folders'])
+        self.assertEqual(len([p for p in paths if p.startswith('house-plan/_Other-floorplans/')]), 3)
+
+    def test_default_scope_is_full_collection_and_plans_is_explicit(self):
+        for options, count in [([], 1501), (['--scope', 'plans'], 7)]:
+            output = io.StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(main([*options, '--dry-run']), 0)
+            self.assertEqual(len(output.getvalue().splitlines()), count)
+
+    def test_reference_schema_requires_pins_and_rejects_withdrawals(self):
+        doc = {**self.doc, 'review_status': 'local_reference', 'extraction_mode': 'png'}
+        p = self.write('references.json', json.dumps({'schema_version': 2, 'documents': [doc]}).encode())
+        self.assertEqual(load_manifest(p)['documents'][0]['extraction_mode'], 'png')
+        for key, value, code in [('sha256', '', 'invalid_manifest'),
+                                 ('publication_status', 'withdrawn', 'review_required'),
+                                 ('extraction_mode', 'render', 'invalid_manifest')]:
+            p.write_text(json.dumps({'schema_version': 2, 'documents': [{**doc, key: value}]}))
+            self.assert_code(code, load_manifest, p)
+
+    def test_reference_extraction_decodes_to_png_and_keeps_descriptive_filename(self):
+        from PIL import Image
+        image = self.root / 'fixture.png'
+        Image.new('RGB', (3, 2), (12, 34, 56)).save(image)
+        target = 'house-plan/4th/Corridors/EFTA00000771-000-W-to-X.png'
+        item = {**record(image.read_bytes(), target), 'dimensions': [3, 2],
+                'page': 1, 'index': 0, 'extension': 'png'}
+        self.doc.update(images=[item], extraction_mode='png')
+        pdf = self.write('input.pdf', PDF)
+        def extract(command, **kwargs):
+            self.assertIn('-png', command)
+            self.assertNotIn('-all', command)
+            Path(command[-1] + '-000.png').write_bytes(image.read_bytes())
+        with patch('asset_pipeline.subprocess.run', side_effect=extract) as poppler:
+            self.assertEqual(prepare(self.doc, pdf, self.root / 'out', 'pdfimages'), 2)
+            self.assertEqual(prepare(self.doc, pdf, self.root / 'out', 'pdfimages'), 0)
+            self.assertEqual(poppler.call_count, 1)
+        self.assertEqual((self.root / 'out' / target).read_bytes(), image.read_bytes())
+
+    def test_multiple_archives_are_supported(self):
+        p = self.write('manifest.json', json.dumps({'schema_version': 1, 'documents': [self.doc]}).encode())
+        archive = self.write('second/deep/EFTA00000771.pdf', PDF)
+        output = self.root / 'installed'
+        options = ['--manifest', str(p), '--source', 'local', '--root', str(output),
+                   '--archive', str(self.root / 'empty'), '--archive', str(archive.parents[1])]
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(main(options), 0)
+        self.assertEqual((output / self.doc['target']).read_bytes(), PDF)
+
+    def test_local_concurrency_prepares_distinct_documents_together(self):
+        second = {**self.doc, 'id': 'EFTA00000772', 'filename': 'EFTA00000772.pdf',
+                  'target': 'floor/EFTA00000772.pdf',
+                  'official_url': self.doc['official_url'].replace('771', '772')}
+        manifest = self.write('manifest.json', json.dumps({'schema_version': 1,
+                             'documents': [self.doc, second]}).encode())
+        self.write('archive/EFTA00000771.pdf', PDF)
+        self.write('archive/EFTA00000772.pdf', PDF)
+        barrier = threading.Barrier(2)
+        original = prepare
+        def together(*args):
+            barrier.wait(timeout=3)
+            return original(*args)
+        with patch('setup_assets.prepare', side_effect=together), redirect_stdout(io.StringIO()):
+            self.assertEqual(main(['--manifest', str(manifest), '--source', 'local',
+                '--archive', str(self.root / 'archive'), '--root', str(self.root / 'out'),
+                '--concurrency', '2']), 0)
+        for doc in [self.doc, second]:
+            self.assertEqual((self.root / 'out' / doc['target']).read_bytes(), PDF)
 
     def test_checkout_allowlist_includes_catalogue_but_not_reference_files(self):
         from stage_checkout import plan
         paths = {item['target'] for item in plan(ROOT)}
         self.assertTrue({'assets/efta-catalog.json', 'docs/efta-catalog.md',
                          'docs/efta-contact-sheet.pdf'} <= paths)
+        self.assertTrue({'tools/rooms.py', 'tools/room_review.py', 'tools/room-review.html',
+                         'schemas/room.schema.json', 'requirements-rooms.txt',
+                         'house-plan/_spatial-reference/floor1-spaces.json',
+                         'docs/room-continuation-plan.md'} <= paths)
+        for floor in ['cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6']:
+            for suffix in ['plan.svg', 'trace_check.jpg']:
+                self.assertIn(f'house-plan/_base-floorplans/{floor}_{suffix}', paths)
+        self.assertFalse(any('/_room-extracts/' in p or p.startswith('.asset-') for p in paths))
         self.assertFalse(any(re.search(r'(?:^|/)EFTA\d{8}.*\.(?:pdf|png)$', p) for p in paths))
 
 
@@ -192,6 +271,20 @@ class DOJTests(unittest.IsolatedAsyncioTestCase):
 
     def provider(self):
         return DOJProvider(self.root)
+
+    async def test_cancel_during_browser_setup_preserves_cancellation_if_driver_closed(self):
+        page = SimpleNamespace(goto=AsyncMock(side_effect=asyncio.CancelledError()))
+        context = SimpleNamespace(new_page=AsyncMock(return_value=page))
+        browser = SimpleNamespace(new_context=AsyncMock(return_value=context),
+                                  close=AsyncMock(side_effect=RuntimeError('driver disconnected')))
+        playwright = SimpleNamespace(chromium=SimpleNamespace(launch=AsyncMock(return_value=browser)),
+                                     stop=AsyncMock(side_effect=RuntimeError('driver disconnected')))
+        start = SimpleNamespace(start=AsyncMock(return_value=playwright))
+        with patch('playwright.async_api.async_playwright', return_value=start):
+            with self.assertRaises(asyncio.CancelledError):
+                await self.provider().__aenter__()
+        browser.close.assert_awaited_once()
+        playwright.stop.assert_awaited_once()
 
     async def test_authenticated_request_path_and_full_body_pin(self):
         p = self.provider()

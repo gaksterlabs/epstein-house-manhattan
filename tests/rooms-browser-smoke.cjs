@@ -1,0 +1,68 @@
+// Real Chromium checks for the loopback review UI. Sources/corrections are never written.
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const {spawn}=require('node:child_process');
+
+(async()=>{
+  const root=path.resolve(__dirname,'..'),work=path.join(root,'.asset-work');
+  await fs.mkdir(work,{recursive:true});
+  const temp=await fs.mkdtemp(path.join(work,'rooms-browser-'));
+  let server,browser,ws;
+  try{
+    server=spawn(path.join(root,'.venv','Scripts','python.exe'),['tools/rooms.py','review','--port','0'],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});
+    const origin=await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(Error('Review server did not start')),20000);let output='';
+      server.stdout.on('data',chunk=>{output+=chunk;const m=output.match(/http:\/\/127\.0\.0\.1:\d+/);if(m){clearTimeout(timer);resolve(m[0]);}});
+      server.on('error',reject);server.on('exit',code=>{if(code)reject(Error('Review server exited '+code));});
+    });
+    const candidates=[process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean);
+    let executable;for(const name of candidates){try{await fs.access(name);executable=name;break;}catch{}}
+    if(!executable)throw Error('Chrome/Edge not found; set CHROME_PATH');
+    const profile=path.join(temp,'profile');
+    browser=spawn(executable,['--headless=new','--no-sandbox','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-extensions','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{stdio:'ignore',windowsHide:true});
+    let port;for(let i=0;i<150;i++){try{port=+(await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];break;}catch{await new Promise(r=>setTimeout(r,100));}}
+    assert.ok(port,'Chromium starts');
+    const pages=await(await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+    ws=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);
+    await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
+    let next=1;const pending=new Map(),exceptions=[];
+    ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);if(pending.has(m.id)){const p=pending.get(m.id);clearTimeout(p.timer);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}};
+    const cdp=(method,params={})=>new Promise((resolve,reject)=>{const id=next++;const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout '+method));},20000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}));});
+    const evaluate=async expression=>{const r=await cdp('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+    const until=async(expression,label)=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await new Promise(r=>setTimeout(r,100));}throw Error('Timed out: '+label);};
+    await cdp('Runtime.enable');await cdp('Page.enable');
+    await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});
+    await cdp('Page.navigate',{url:origin});
+    await until('document.querySelector("#room")?.options.length===24','first-floor entities');
+    assert.equal(await evaluate('document.querySelector("#floor").options.length'),7);
+    assert.equal(await evaluate('document.querySelectorAll("#overlays path").length'),15);
+    await until('document.querySelector("#preview").naturalWidth>0','trace preview');
+    assert.equal(await evaluate('document.querySelectorAll("#gallery figure").length'),56);
+    for(const mode of ['geometry','mask','context','trace']){
+      await evaluate(`document.querySelector('#mode').value='${mode}';document.querySelector('#mode').dispatchEvent(new Event('change'))`);
+      await until(`document.querySelector('#preview').src.includes('_${mode}.')&&document.querySelector('#preview').complete&&document.querySelector('#preview').naturalWidth>0`,mode+' preview');
+    }
+    await evaluate("document.querySelector('#room').value='F1-F-01';document.querySelector('#room').dispatchEvent(new Event('change'));document.querySelector('#edit-panel').open=true;document.querySelector('#edit').checked=true;document.querySelector('#edit').dispatchEvent(new Event('change'))");
+    assert.equal(await evaluate('document.querySelectorAll("#vertices circle").length'),16);
+    const before=await evaluate('document.querySelector("#plan").getAttribute("viewBox")');
+    await evaluate('document.querySelector("#zoom-in").click()');
+    assert.notEqual(await evaluate('document.querySelector("#plan").getAttribute("viewBox")'),before);
+    await evaluate("document.querySelector('#fit').click();document.querySelector('#enhancement').value='grayscale(1)';document.querySelector('#enhancement').dispatchEvent(new Event('change'))");
+    assert.equal(await evaluate('document.querySelector("#floor-image").style.filter'),'grayscale(1)');
+    await evaluate("document.querySelector('#enhancement').value='none';document.querySelector('#enhancement').dispatchEvent(new Event('change'));document.querySelector('#edit-panel').open=false;document.querySelector('#edit').checked=false;document.querySelector('#edit').dispatchEvent(new Event('change'))");
+    const previews=path.join(work,'browser-previews');await fs.mkdir(previews,{recursive:true});
+    await fs.writeFile(path.join(previews,'rooms-review-desktop.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    await evaluate("document.querySelector('#floor').value='floor2';document.querySelector('#floor').dispatchEvent(new Event('change'));document.querySelector('#photo-filter').value='sign';document.querySelector('#photo-filter').dispatchEvent(new Event('change'))");
+    assert.equal(await evaluate('document.querySelectorAll("#gallery figure.sign").length'),1);
+    assert.ok(await evaluate('document.querySelector("#gallery").textContent.includes("F2-J")'));
+    assert.ok(await evaluate('document.querySelector("#gallery").textContent.includes("Camera room: unresolved")'));
+    await evaluate("document.querySelector('#floor').value='floor1';document.querySelector('#floor').dispatchEvent(new Event('change'));document.querySelector('#photo-filter').value='all';document.querySelector('#photo-filter').dispatchEvent(new Event('change'))");
+    await cdp('Emulation.setDeviceMetricsOverride',{width:430,height:950,deviceScaleFactor:1,mobile:true});
+    await evaluate('window.scrollTo(0,0)');
+    assert.ok(await evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'),'compact layout fits viewport');
+    await fs.writeFile(path.join(previews,'rooms-review-compact.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    assert.deepEqual(exceptions,[],'no browser exceptions');
+    console.log('Room review browser smoke passed: 24 entities, overlays, four previews, editing controls, zoom, gallery/sign evidence and compact layout.');
+  }finally{ws?.close();browser?.kill();server?.kill();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

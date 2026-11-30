@@ -94,21 +94,28 @@ def install_file(source: Path, target: Path, item: dict) -> bool:
 
 def load_manifest(path: Path) -> dict:
     m = json.loads(path.read_text(encoding='utf-8'))
-    if m.get('schema_version') != 1 or not isinstance(m.get('documents'), list):
-        raise AssetError('invalid_manifest', 'Expected manifest schema_version 1 and documents')
+    schema = m.get('schema_version')
+    if schema not in (1, 2) or not isinstance(m.get('documents'), list):
+        raise AssetError('invalid_manifest', 'Expected manifest schema_version 1 or 2 and documents')
     ids, targets = set(), set()
     for d in m['documents']:
         ident = d['id']
         if not re.fullmatch(r'EFTA\d{8}', ident) or ident in ids:
             raise AssetError('invalid_manifest', f'Invalid/duplicate document ID: {ident}')
         ids.add(ident)
-        if d['dataset'] != 1 or not 1 <= int(ident[4:]) <= 1498:
-            raise AssetError('invalid_manifest', f'Outside reviewed candidate corpus: {ident}')
-        expected = f'https://www.justice.gov/epstein/files/DataSet%201/{ident}.pdf'
+        allowed_dataset = (d['dataset'] == 1 and 1 <= int(ident[4:]) <= 1498)
+        if schema == 2 and d['dataset'] == 8 and ident in {'EFTA00257881', 'EFTA00258225', 'EFTA00258277'}:
+            allowed_dataset = True
+        if not allowed_dataset:
+            raise AssetError('invalid_manifest', f'Outside supported reference corpus: {ident}')
+        expected = f'https://www.justice.gov/epstein/files/DataSet%20{d["dataset"]}/{ident}.pdf'
         if d['official_url'] != expected or urlparse(expected).hostname != 'www.justice.gov':
             raise AssetError('invalid_manifest', f'Unexpected official URL: {ident}')
-        if d['review_status'] != 'architectural_reviewed' or d['publication_status'] not in ('active', 'availability_unverified'):
+        allowed_reviews = {'architectural_reviewed'} if schema == 1 else {'architectural_reviewed', 'local_reference'}
+        if d['review_status'] not in allowed_reviews or d['publication_status'] not in ('active', 'availability_unverified'):
             raise AssetError('review_required', f'{ident}: not approved for acquisition')
+        if d.get('extraction_mode', 'native') not in ('native', 'png'):
+            raise AssetError('invalid_manifest', f'Unsupported extraction mode: {ident}')
         if d['filename'] != ident + '.pdf' or not d['pages'] or any(type(p) is not int or p < 1 for p in d['pages']):
             raise AssetError('invalid_manifest', f'Invalid filename/pages: {ident}')
         for item in [d, *d['images'], *d['transforms']]:
@@ -193,7 +200,8 @@ def prepare(doc: dict, pdf: Path, root: Path, pdfimages: str) -> int:
                 # png preserves Flate images without a lossy conversion; -all keeps
                 # JPEG/JPX/JBIG2 encodings. No page rendering is used.
                 try:
-                    subprocess.run([pdfimages, '-f', str(page), '-l', str(page), '-all', '-png', str(pdf), str(prefix)],
+                    encoding = ['-png'] if doc.get('extraction_mode') == 'png' else ['-all', '-png']
+                    subprocess.run([pdfimages, '-f', str(page), '-l', str(page), *encoding, str(pdf), str(prefix)],
                                    check=True, capture_output=True, timeout=180)
                 except FileNotFoundError as exc:
                     raise AssetError('missing_tool', 'pdfimages not found; set --pdfimages or PATH') from exc

@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "building_id": "9E71",
+  "rear_true_bearing_deg": 30.0,
+  "bearing_status": "approximate",
+  "axes": {
+    "x": "SE / across",
+    "y": "NE / rear",
+    "z": "up"
+  },
+  "units": "metres",
+  "origin": "front-left property line and front building line at provisional first-floor main finished floor",
+  "legacy_feet_to_metres": 0.3048,
+  "legacy_first_floor_z_ft": 9.5,
+  "first_floor_z_m": 0.0,
+  "orientation": {
+    "top": "NE",
+    "right": "SE",
+    "bottom": "SW",
+    "left": "NW"
+  }
+}

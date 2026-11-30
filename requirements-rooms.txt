@@ -1,0 +1,7 @@
+# Offline room extraction after installation; Pillow is shared with contact sheets.
+Pillow==12.0.0
+shapely==2.1.2
+svgpathtools==1.7.2
+jsonschema==4.25.1
+# Explicit dependency for reproducible control-point least-squares fitting.
+numpy==2.5.5

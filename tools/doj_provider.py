@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+from contextlib import suppress
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 import json
@@ -76,17 +77,23 @@ class DOJProvider:
             await self.page.goto(LISTING, wait_until='domcontentloaded')
             await self.manual('Complete the DOJ age verification in the visible browser.')
         except BaseException as exc:
-            if hasattr(self, 'browser'):
-                await self.browser.close()
-            await self.pw.stop()
+            await self.close()
             if isinstance(exc, (AssetError, KeyboardInterrupt, asyncio.CancelledError)):
                 raise
             raise AssetError('browser_failure', f'Visible browser/DOJ navigation failed: {exc}') from exc
         return self
 
     async def __aexit__(self, *args):
-        await self.browser.close()
-        await self.pw.stop()
+        await self.close()
+
+    async def close(self):
+        # Ctrl+C can disconnect the driver before cleanup. Preserve the original
+        # cancellation/download error instead of replacing it with a close error.
+        if hasattr(self, 'browser'):
+            with suppress(Exception):
+                await self.browser.close()
+        with suppress(Exception):
+            await self.pw.stop()
 
     async def manual(self, reason: str):
         print(reason, flush=True)

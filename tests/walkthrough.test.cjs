@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const html = fs.readFileSync(path.join(__dirname, '..', '9E71_3d_viewer_offline.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', '3d-models/9E71_3d_viewer_offline.html'), 'utf8');
 const model = html.slice(html.lastIndexOf('const M ='), html.indexOf('/* WALK_DATA_START */'));
 const data = html.split('/* WALK_DATA_START */')[1].split('/* WALK_DATA_END */')[0];
 const geometry = html.split('/* WALK_GEOMETRY_START */')[1].split('/* WALK_GEOMETRY_END */')[0];
@@ -20,7 +20,7 @@ test('room lookup uses boundaries, including concave polygons, without a nearest
   assert.equal(W.inRing(3, 3, [[0,0],[4,0],[4,1],[1,1],[1,4],[0,4]]), false);
 });
 test('embedded boundaries match the traced source and preserve repeated codes', () => {
-  const source = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '9E71_all_floors_geometry.json'), 'utf8'));
+  const source = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'house-plan/9E71_all_floors_geometry.json'), 'utf8'));
   for (const [key, lv] of Object.entries(source.levels)) {
     const rooms = key === 'basement' ? lv.zones : lv.spaces;
     assert.equal(JSON.stringify(D[key].map(r => r.polygon)), JSON.stringify(rooms.filter(r => r.polygon).map(r => r.polygon)));

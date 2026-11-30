@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1860" height="2398" viewBox="0 0 1860 2398" font-family="Helvetica,Arial,sans-serif">
+<title>9 East 71st Street – Cellar plan (approximate redraw)</title>
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f4f5f7"/><path d="M0 0V8" stroke="#c3c8cf" stroke-width="1"/></pattern></defs>
+<rect width="1860" height="2398" fill="white"/>
+<g id="context" inkscape:groupmode="layer" inkscape:label="Context"><text x="215" y="150" font-size="34" font-weight="bold" fill="#1d2227">9 EAST 71ST STREET</text><text x="215" y="195" font-size="25" fill="#6b727c">CELLAR / BASEMENT · REDRAWN</text><text x="715" y="2120" text-anchor="middle" font-size="16" fill="#6b727c">STREET END (INFERRED)</text></g>
+<g transform="translate(192.94117647058823 306.3411764705882) scale(1.4705882352941178)">
+<g id="unresolved" inkscape:groupmode="layer" inkscape:label="Not traced">
+<polygon points="15.0,15.0 695.0,26.0 695.0,1195.0 18.0,1195.0" fill="url(#hatch)" stroke="#1d2227" stroke-width="5"/>
+</g>
+<g id="spaces" inkscape:groupmode="layer" inkscape:label="Rooms and search zones">
+<polygon points="29.0,35.0 236.0,35.0 245.0,347.0 31.0,347.0" fill="white" stroke="#1d2227" stroke-width="5"/><polygon points="29.0,35.0 236.0,35.0 245.0,347.0 31.0,347.0" fill="#3a2fb8" fill-opacity=".09" stroke="#3a2fb8" stroke-width="5" stroke-opacity=".85"/>
+<polygon points="273.0,41.0 680.0,47.0 679.0,278.0 539.0,278.0 539.0,353.0 275.0,353.0" fill="white" stroke="#1d2227" stroke-width="5"/><polygon points="273.0,41.0 680.0,47.0 679.0,278.0 539.0,278.0 539.0,353.0 275.0,353.0" fill="#245b43" fill-opacity=".09" stroke="#245b43" stroke-width="5" stroke-opacity=".85"/>
+<polygon points="548.0,291.0 611.0,291.0 610.0,398.0 548.0,398.0" fill="white" stroke="#1d2227" stroke-width="5"/><polygon points="548.0,291.0 611.0,291.0 610.0,398.0 548.0,398.0" fill="#245b43" fill-opacity=".09" stroke="#245b43" stroke-width="5" stroke-opacity=".85"/>
+<polygon points="624.0,291.0 680.0,291.0 680.0,353.0 624.0,353.0" fill="white" stroke="#1d2227" stroke-width="5"/><polygon points="624.0,291.0 680.0,291.0 680.0,353.0 624.0,353.0" fill="#245b43" fill-opacity=".09" stroke="#245b43" stroke-width="5" stroke-opacity=".85"/>
+<polygon points="33.0,376.0 327.0,377.0 326.0,527.0 33.0,527.0" fill="white" stroke="#1d2227" stroke-width="5"/><polygon points="33.0,376.0 327.0,377.0 326.0,527.0 33.0,527.0" fill="#008bb0" fill-opacity=".09" stroke="#008bb0" stroke-width="5" stroke-opacity=".85"/>
+<polygon points="40.0,552.0 313.0,552.0 319.0,943.0 42.0,943.0" fill="white" stroke="#1d2227" stroke-width="5"/><polygon points="40.0,552.0 313.0,552.0 319.0,943.0 42.0,943.0" fill="#dc3f2a" fill-opacity=".09" stroke="#dc3f2a" stroke-width="5" stroke-opacity=".85"/>
+<polygon points="40.0,973.0 319.0,973.0 321.0,1120.0 40.0,1120.0" fill="white" stroke="#1d2227" stroke-width="5"/><polygon points="40.0,973.0 319.0,973.0 321.0,1120.0 40.0,1120.0" fill="#70a52b" fill-opacity=".09" stroke="#70a52b" stroke-width="5" stroke-opacity=".85"/>
+<polygon points="523.0,654.0 672.0,654.0 670.0,865.0 598.0,865.0 598.0,691.0 523.0,691.0" fill="white" stroke="#1d2227" stroke-width="5"/><polygon points="523.0,654.0 672.0,654.0 670.0,865.0 598.0,865.0 598.0,691.0 523.0,691.0" fill="#008bb0" fill-opacity=".09" stroke="#008bb0" stroke-width="5" stroke-opacity=".85"/>
+<polygon points="450.0,709.0 574.0,709.0 575.0,852.0 450.0,852.0" fill="white" stroke="#1d2227" stroke-width="5"/><polygon points="450.0,709.0 574.0,709.0 575.0,852.0 450.0,852.0" fill="#dc3f2a" fill-opacity=".09" stroke="#dc3f2a" stroke-width="5" stroke-opacity=".85"/>
+<polygon points="452.0,879.0 671.0,879.0 670.0,1146.0 452.0,1146.0" fill="white" stroke="#1d2227" stroke-width="5"/><polygon points="452.0,879.0 671.0,879.0 670.0,1146.0 452.0,1146.0" fill="#008bb0" fill-opacity=".09" stroke="#008bb0" stroke-width="5" stroke-opacity=".85"/>
+</g>
+<g id="partitions" inkscape:groupmode="layer" inkscape:label="Approximate internal subdivisions" stroke="#6b727c" stroke-width="1" stroke-dasharray="5 3" fill="none">
+<path d="M535 42V277 M535 117H679 M33 442H327 M242 377V527 M40 640H315 M40 750H316 M41 865H318"/>
+</g>
+<g id="labels" inkscape:groupmode="layer" inkscape:label="Room and zone labels" text-anchor="middle" fill="#1d2227">
+<text x="135" y="178" font-size="24" font-weight="bold" fill="#3a2fb8">KK</text>
+<text x="135" y="198" font-size="10" letter-spacing=".5">SERVANTS’</text>
+<text x="135" y="212" font-size="10" letter-spacing=".5">DINING ROOM</text>
+<text x="470" y="166" font-size="24" font-weight="bold" fill="#245b43">JJ</text>
+<text x="470" y="186" font-size="10" letter-spacing=".5">KITCHEN</text>
+<text x="470" y="200" font-size="10" letter-spacing=".5">COLD / SERVING ROOMS</text>
+<text x="580" y="331" font-size="24" font-weight="bold" fill="#245b43">JJ</text>
+<text x="580" y="351" font-size="10" letter-spacing=".5"></text>
+<text x="652" y="308" font-size="24" font-weight="bold" fill="#245b43">JJ</text>
+<text x="652" y="328" font-size="10" letter-spacing=".5"></text>
+<text x="178" y="436" font-size="24" font-weight="bold" fill="#008bb0">LL</text>
+<text x="178" y="456" font-size="10" letter-spacing=".5">KITCHEN STORES</text>
+<text x="178" y="470" font-size="10" letter-spacing=".5">PRESERVE / POT CLOSETS</text>
+<text x="179" y="732" font-size="24" font-weight="bold" fill="#dc3f2a">MM</text>
+<text x="179" y="752" font-size="10" letter-spacing=".5">STORE / TRUNK ROOMS</text>
+<text x="179" y="766" font-size="10" letter-spacing=".5">SERVANTS’ ROOM</text>
+<text x="180" y="1034" font-size="24" font-weight="bold" fill="#70a52b"></text>
+<text x="180" y="1054" font-size="10" letter-spacing=".5">RECEIVING AND</text>
+<text x="180" y="1068" font-size="10" letter-spacing=".5">SHIPPING ROOM</text>
+<text x="635" y="753" font-size="24" font-weight="bold" fill="#008bb0">NN</text>
+<text x="635" y="773" font-size="10" letter-spacing=".5">CLOSET / ROOM</text>
+<text x="511" y="768" font-size="24" font-weight="bold" fill="#dc3f2a">OO</text>
+<text x="511" y="788" font-size="10" letter-spacing=".5"></text>
+<text x="560" y="998" font-size="24" font-weight="bold" fill="#008bb0">NN</text>
+<text x="560" y="1018" font-size="10" letter-spacing=".5">SERVANTS’</text>
+<text x="560" y="1032" font-size="10" letter-spacing=".5">SITTING ROOM</text>
+<text x="395" y="635" font-size="11" fill="#6b727c">CORRIDOR</text><text x="558" y="559" font-size="11" fill="#6b727c">STORAGE ROOM</text>
+</g></g>
+<g id="notes" inkscape:groupmode="layer" inkscape:label="Source and limitations" fill="#1d2227"><text x="1280" y="355" font-size="20" font-weight="bold">SOURCE / NOTES</text><text x="1280" y="390" font-size="15">EFTA00001491-000</text><text x="1280" y="415" font-size="15">Basement floor plan, July 2019</text><text x="1280" y="455" font-size="14">Photograph perspective corrected.</text><text x="1280" y="480" font-size="14">Room boundaries approximate.</text><text x="1280" y="505" font-size="14">Hatching: unresolved geometry.</text><text x="1280" y="530" font-size="14">Dashed: approximate subdivisions.</text><text x="1280" y="555" font-size="14">No verified dimensions or scale.</text><text x="1280" y="580" font-size="14">Green zone code not transcribed.</text></g></svg>

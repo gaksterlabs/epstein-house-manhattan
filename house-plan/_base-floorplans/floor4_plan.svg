@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 1860 2398" width="1860" height="2398" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>9 East 71st Street – 4th Floor plan (redrawn)</title>
+<style>
+ .wall{fill:#1d2227;fill-rule:evenodd} .thin{stroke:#1d2227;stroke-width:1.1;fill:none} .hair{stroke:#6b727c;stroke-width:.8;fill:none}
+ .dash{stroke:#6b727c;stroke-width:1;fill:none;stroke-dasharray:6 4} .lotline{stroke:#6b727c;stroke-width:1;fill:none;stroke-dasharray:14 4 2 4}
+ .room{fill:#1d2227;font-weight:500;letter-spacing:.07em} .q{fill:#6b727c;font-style:italic} .agent{fill:#1d2227;font-style:italic}
+ .ctx{fill:#6b727c;letter-spacing:.14em} .dim{fill:#1d2227} .dimline{stroke:#1d2227;stroke-width:.9;fill:none}
+ .zcode{font-weight:800;letter-spacing:.02em} .h1{fill:#1d2227;font-weight:700;letter-spacing:.06em} .h2{fill:#1d2227;font-weight:700;letter-spacing:.12em}
+ .body{fill:#1d2227} .mute{fill:#6b727c}
+</style>
+<defs>
+ <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f4f5f7"/><line x1="0" y1="0" x2="0" y2="9" stroke="#c3c8cf" stroke-width="1.6"/></pattern>
+ <pattern id="tile" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#fafafa"/><path d="M24 0H0V24" fill="none" stroke="#c9cdd3" stroke-width="1"/></pattern>
+ <pattern id="roof" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#eceef1"/><line x1="0" y1="6" x2="12" y2="6" stroke="#cfd3d9" stroke-width="1"/></pattern>
+<clipPath id="c0"><path d="M281.0 1729.4 L605.0 1729.4 L605.0 2083.6 L485.0 2083.6 L485.0 2107.0 L381.0 2107.0 L381.0 2083.6 L281.0 2083.6 Z "/></clipPath>
+<clipPath id="c1"><path d="M631.0 1735.2 L1087.0 1735.2 L1087.0 2079.6 L631.0 2079.6 Z "/></clipPath>
+<clipPath id="c2"><path d="M259.0 1633.6 L321.0 1633.6 L321.0 1551.4 L259.0 1551.4 L259.0 1482.8 L763.0 1482.8 L763.0 1700.0 L259.0 1700.0 Z "/></clipPath>
+<clipPath id="c3"><path d="M809.0 1404.6 L955.0 1404.6 L955.0 1678.6 L809.0 1678.6 Z "/></clipPath>
+<clipPath id="c4"><path d="M245.0 1042.6 L795.0 1042.6 L795.0 1453.6 L245.0 1453.6 Z "/></clipPath>
+<clipPath id="c5"><path d="M821.0 835.2 L901.0 835.2 L901.0 1363.6 L821.0 1363.6 Z "/></clipPath>
+<clipPath id="c6"><path d="M295.0 373.4 L705.0 373.4 L705.0 684.4 L295.0 684.4 Z "/></clipPath>
+<clipPath id="c7"><path d="M723.0 377.2 L1127.0 377.2 L1127.0 686.4 L1155.0 686.4 L1155.0 827.4 L723.0 827.4 Z "/></clipPath>
+<clipPath id="c8"><path d="M293.0 792.2 L331.0 792.2 L331.0 700.2 L707.0 700.2 L707.0 811.6 L805.0 843.0 L805.0 1003.4 L293.0 1003.4 Z "/></clipPath>
+<clipPath id="c9"><path d="M1155.6 1295.8 L1088.4 1363.0 L993.6 1363.0 L926.4 1295.8 L926.4 1201.0 L993.6 1133.8 L1088.4 1133.8 L1155.6 1201.0 Z "/></clipPath>
+<clipPath id="c10"><path d="M1017.0 1462.4 L1143.0 1462.4 L1143.0 1586.4 L1017.0 1586.4 Z "/></clipPath>
+<clipPath id="c11"><path d="M1035.0 925.2 L1175.0 925.2 L1175.0 1062.2 L1035.0 1062.2 Z "/></clipPath>
+</defs>
+<rect width="1860" height="2398" fill="#ffffff"/>
+<g id="context" inkscape:groupmode="layer" inkscape:label="Context (lot, yard, street)">
+<rect x="215.0" y="2178.4" width="1000.0" height="140.0" fill="#f3f4f6"/>
+<rect x="215.0" y="135.0" width="1000.0" height="193.4" fill="#f7f8f9"/>
+<rect class="lotline" x="215.0" y="135.0" width="1000.0" height="2043.4"/>
+<text class="ctx" x="715.0" y="238.4" font-size="13" text-anchor="middle" >REAR YARD BELOW</text>
+<text class="ctx" x="715.0" y="2264.4" font-size="16" text-anchor="middle" >EAST 71ST STREET</text>
+<text class="ctx" x="1207.0" y="2198.4" font-size="10.5" text-anchor="end" >BUILDING LINE</text>
+<rect x="215.0" y="2138.4" width="1000.0" height="40.0" fill="url(#roof)"/>
+<text class="ctx" x="715.0" y="2162.4" font-size="9" text-anchor="middle" >SETBACK (INFERRED)</text>
+</g>
+<g id="unresolved" inkscape:groupmode="layer" inkscape:label="Not traced">
+<path d="M914.2 1329.9 L915.3 1328.4 L916.6 1327.0 L917.9 1325.7 L919.4 1324.6 L921.0 1323.7 L922.7 1322.9 L924.5 1322.2 L926.3 1321.8 L928.1 1321.5 L930.0 1321.4 L931.9 1321.5 L933.7 1321.8 L935.5 1322.2 L937.3 1322.9 L938.5 1323.4 L982.2 1367.1 L982.7 1368.3 L983.4 1370.1 L983.8 1371.9 L983.9 1372.2 L984.8 1372.2 L986.6 1372.4 L987.7 1372.6 L989.0 1374.0 L1093.0 1374.0 L1160.5 1306.4 L1161.7 1305.9 L1163.5 1305.2 L1165.3 1304.8 L1167.1 1304.5 L1169.0 1304.4 L1170.9 1304.5 L1172.7 1304.8 L1174.5 1305.2 L1176.3 1305.9 L1178.0 1306.7 L1179.6 1307.6 L1181.1 1308.7 L1182.4 1310.0 L1183.7 1311.4 L1184.8 1312.9 L1185.8 1314.5 L1186.6 1316.1 L1187.0 1317.4 L1187.0 1447.5 L1186.6 1448.6 L1185.8 1450.3 L1184.9 1451.8 L1183.8 1453.3 L1182.6 1454.7 L1181.3 1456.0 L1179.8 1457.1 L1178.3 1458.0 L1176.6 1458.9 L1174.9 1459.5 L1173.2 1460.0 L1171.4 1460.3 L1169.5 1460.4 L1167.7 1460.4 L1165.9 1460.2 L1164.1 1459.8 L1162.3 1459.3 L1160.7 1458.5 L1159.1 1457.6 L1157.5 1456.6 L1156.1 1455.4 L1154.9 1454.1 L1154.0 1453.1 L1154.0 1451.4 L1006.0 1451.4 L1006.0 1597.4 L1154.0 1597.4 L1154.0 1595.7 L1155.0 1594.5 L1156.3 1593.2 L1157.8 1592.0 L1159.4 1591.0 L1161.1 1590.1 L1162.8 1589.4 L1164.7 1588.8 L1166.5 1588.5 L1168.4 1588.4 L1170.3 1588.4 L1172.2 1588.6 L1174.1 1589.0 L1175.9 1589.6 L1177.6 1590.4 L1179.3 1591.3 L1180.8 1592.5 L1182.2 1593.7 L1183.5 1595.1 L1184.7 1596.6 L1185.7 1598.2 L1186.5 1599.9 L1187.0 1601.3 L1187.0 2096.4 L1186.6 2097.7 L1185.8 2099.4 L1184.8 2101.0 L1183.7 2102.5 L1182.4 2103.8 L1181.1 2105.1 L1179.6 2106.2 L1178.0 2107.2 L1176.3 2108.0 L1175.0 2108.4 L1110.0 2108.4 L1108.7 2108.0 L1107.0 2107.2 L1105.4 2106.2 L1103.9 2105.1 L1102.6 2103.8 L1101.3 2102.5 L1100.2 2101.0 L1099.2 2099.4 L1098.4 2097.7 L1097.8 2095.9 L1097.4 2094.1 L1097.1 2092.3 L1097.0 2090.6 L1098.0 2090.6 L1098.0 1724.2 L966.9 1724.2 L965.6 1723.7 L963.8 1722.9 L962.2 1721.9 L960.7 1720.7 L959.3 1719.4 L958.1 1718.0 L957.0 1716.5 L956.0 1714.8 L955.2 1713.1 L954.6 1711.3 L954.2 1709.4 L954.0 1707.5 L954.0 1705.6 L954.1 1703.8 L954.4 1701.9 L955.0 1700.1 L955.7 1698.3 L956.5 1696.6 L957.6 1695.0 L958.8 1693.5 L960.1 1692.2 L961.6 1691.0 L963.2 1689.9 L963.8 1689.6 L966.0 1689.6 L966.0 1393.6 L923.9 1393.6 L922.5 1393.1 L920.7 1392.2 L919.1 1391.2 L917.6 1390.0 L916.2 1388.7 L914.9 1387.2 L913.8 1385.7 L912.9 1384.0 L912.1 1382.2 L911.6 1380.4 L911.2 1378.5 L911.0 1376.6 L911.0 1374.7 L911.0 1374.6 L912.0 1374.6 L912.0 1334.4 L912.4 1333.1 L913.2 1331.5 Z  M241.2 1569.8 L242.3 1568.3 L243.6 1567.0 L244.9 1565.7 L246.4 1564.6 L248.0 1563.6 L249.7 1562.8 L251.0 1562.4 L298.0 1562.4 L299.3 1562.8 L301.0 1563.6 L302.6 1564.6 L304.1 1565.7 L305.4 1567.0 L306.7 1568.3 L307.8 1569.8 L308.8 1571.4 L309.6 1573.1 L310.0 1574.4 L310.0 1610.6 L309.6 1611.9 L308.8 1613.6 L307.8 1615.2 L306.7 1616.7 L305.4 1618.0 L304.1 1619.3 L302.6 1620.4 L301.0 1621.4 L299.3 1622.2 L298.0 1622.6 L251.0 1622.6 L249.7 1622.2 L248.0 1621.4 L246.4 1620.4 L244.9 1619.3 L243.6 1618.0 L242.3 1616.7 L241.2 1615.2 L240.2 1613.6 L239.4 1611.9 L239.0 1610.6 L239.0 1574.4 L239.4 1573.1 L240.2 1571.4 Z  M933.7 1175.0 L931.9 1175.3 L930.0 1175.4 L928.1 1175.3 L926.3 1175.0 L924.5 1174.6 L922.7 1173.9 L921.0 1173.1 L919.4 1172.2 L917.9 1171.1 L916.6 1169.8 L915.3 1168.4 L914.2 1166.9 L913.2 1165.3 L912.4 1163.7 L912.0 1162.4 L912.0 850.4 L912.4 849.1 L913.2 847.4 L914.2 845.8 L915.3 844.3 L916.6 843.0 L917.9 841.7 L919.4 840.6 L921.0 839.6 L922.7 838.8 L924.0 838.4 L1166.0 838.4 L1166.0 837.4 L1166.2 837.3 L1168.0 837.2 L1169.8 837.1 L1171.6 837.3 L1173.4 837.7 L1175.2 838.2 L1176.8 838.8 L1178.5 839.6 L1180.0 840.6 L1181.4 841.7 L1182.7 843.0 L1183.9 844.4 L1185.0 845.8 L1185.9 847.4 L1186.6 849.1 L1187.0 850.1 L1187.0 902.2 L1186.6 903.5 L1185.8 905.2 L1184.8 906.8 L1183.7 908.3 L1182.4 909.6 L1181.1 910.9 L1179.6 912.0 L1178.0 913.0 L1176.3 913.8 L1175.0 914.2 L1024.0 914.2 L1024.0 1073.2 L1175.0 1073.2 L1176.3 1073.6 L1178.0 1074.4 L1179.6 1075.4 L1181.1 1076.5 L1182.4 1077.8 L1183.7 1079.1 L1184.8 1080.6 L1185.8 1082.2 L1186.6 1083.9 L1187.0 1085.2 L1187.0 1179.4 L1186.6 1180.7 L1185.8 1182.3 L1184.8 1183.9 L1183.7 1185.4 L1182.4 1186.8 L1181.1 1188.1 L1179.6 1189.2 L1178.0 1190.1 L1176.3 1190.9 L1174.5 1191.6 L1172.7 1192.0 L1170.9 1192.3 L1169.0 1192.4 L1167.1 1192.3 L1165.3 1192.0 L1163.5 1191.6 L1161.7 1190.9 L1160.5 1190.4 L1093.0 1122.8 L989.0 1122.8 L938.5 1173.4 L937.3 1173.9 L935.5 1174.6 Z  M281.6 1020.9 L280.8 1022.6 L279.8 1024.2 L278.7 1025.7 L277.4 1027.0 L276.1 1028.3 L274.6 1029.4 L273.0 1030.4 L271.3 1031.2 L270.0 1031.6 L251.0 1031.6 L249.7 1031.2 L248.0 1030.4 L246.4 1029.4 L244.9 1028.3 L243.6 1027.0 L242.3 1025.7 L241.2 1024.2 L240.2 1022.6 L239.4 1020.9 L239.0 1019.6 L239.0 364.4 L239.4 363.1 L240.2 361.4 L241.2 359.8 L242.3 358.3 L243.6 357.0 L244.9 355.7 L246.4 354.6 L248.0 353.6 L249.7 352.8 L251.0 352.4 L272.0 352.4 L273.3 352.8 L275.0 353.6 L276.6 354.6 L278.1 355.7 L279.4 357.0 L280.7 358.3 L281.8 359.8 L282.8 361.4 L283.6 363.1 L284.0 364.4 L284.0 695.4 L308.0 695.4 L309.3 695.8 L311.0 696.6 L312.6 697.6 L314.1 698.7 L315.4 700.0 L316.7 701.3 L317.8 702.8 L318.8 704.4 L319.6 706.1 L320.0 707.4 L320.0 769.2 L319.6 770.5 L318.8 772.2 L317.8 773.8 L316.7 775.3 L315.4 776.6 L314.1 777.9 L312.6 779.0 L311.0 780.0 L309.3 780.8 L308.0 781.2 L282.0 781.2 L282.0 1014.4 L283.0 1014.4 L282.9 1015.5 L282.6 1017.3 L282.2 1019.1 Z  M1140.2 359.8 L1141.3 358.3 L1142.6 357.0 L1143.9 355.7 L1145.4 354.6 L1147.0 353.6 L1148.7 352.8 L1150.0 352.4 L1175.0 352.4 L1176.3 352.8 L1178.0 353.6 L1179.6 354.6 L1181.1 355.7 L1182.4 357.0 L1183.7 358.3 L1184.8 359.8 L1185.8 361.4 L1186.6 363.1 L1187.0 364.4 L1187.0 663.7 L1186.6 664.7 L1185.9 666.4 L1185.0 668.0 L1183.9 669.4 L1182.7 670.8 L1181.4 672.1 L1180.0 673.2 L1178.5 674.2 L1176.8 675.0 L1175.2 675.6 L1173.4 676.1 L1171.6 676.5 L1169.8 676.7 L1168.0 676.6 L1166.2 676.5 L1166.0 676.4 L1166.0 675.4 L1150.0 675.4 L1148.7 675.0 L1147.0 674.2 L1145.4 673.2 L1143.9 672.1 L1142.6 670.8 L1141.3 669.5 L1140.2 668.0 L1139.2 666.4 L1138.4 664.7 L1138.0 663.4 L1138.0 366.2 L1137.5 366.2 L1137.8 364.9 L1138.4 363.1 L1139.2 361.4 Z " fill="url(#hatch)" fill-rule="evenodd"/>
+</g>
+<g id="spaces" inkscape:groupmode="layer" inkscape:label="Rooms and search zones">
+<path d="M281.0 1729.4 L605.0 1729.4 L605.0 2083.6 L485.0 2083.6 L485.0 2107.0 L381.0 2107.0 L381.0 2083.6 L281.0 2083.6 Z " fill="#3a2fb8" fill-opacity=".09" stroke="#3a2fb8" stroke-width="13" stroke-opacity=".8" clip-path="url(#c0)"/>
+<path d="M631.0 1735.2 L1087.0 1735.2 L1087.0 2079.6 L631.0 2079.6 Z " fill="#17753a" fill-opacity=".09" stroke="#17753a" stroke-width="13" stroke-opacity=".8" clip-path="url(#c1)"/>
+<path d="M259.0 1633.6 L321.0 1633.6 L321.0 1551.4 L259.0 1551.4 L259.0 1482.8 L763.0 1482.8 L763.0 1700.0 L259.0 1700.0 Z " fill="#dc3f2a" fill-opacity=".09" stroke="#dc3f2a" stroke-width="13" stroke-opacity=".8" clip-path="url(#c2)"/>
+<path d="M809.0 1404.6 L955.0 1404.6 L955.0 1678.6 L809.0 1678.6 Z " fill="#ffffff" stroke="#3b4048" stroke-width="8" stroke-opacity=".55" clip-path="url(#c3)"/>
+<path d="M245.0 1042.6 L795.0 1042.6 L795.0 1453.6 L245.0 1453.6 Z " fill="#ffffff"/>
+<path d="M821.0 835.2 L901.0 835.2 L901.0 1363.6 L821.0 1363.6 Z " fill="#ffffff" stroke="#3b4048" stroke-width="8" stroke-opacity=".55" clip-path="url(#c5)"/>
+<path d="M295.0 373.4 L705.0 373.4 L705.0 684.4 L295.0 684.4 Z " fill="#3a2fb8" fill-opacity=".09" stroke="#3a2fb8" stroke-width="13" stroke-opacity=".8" clip-path="url(#c6)"/>
+<path d="M723.0 377.2 L1127.0 377.2 L1127.0 686.4 L1155.0 686.4 L1155.0 827.4 L723.0 827.4 Z " fill="#1f8fc9" fill-opacity=".09" stroke="#1f8fc9" stroke-width="13" stroke-opacity=".8" clip-path="url(#c7)"/>
+<path d="M293.0 792.2 L331.0 792.2 L331.0 700.2 L707.0 700.2 L707.0 811.6 L805.0 843.0 L805.0 1003.4 L293.0 1003.4 Z " fill="#3a2fb8" fill-opacity=".09" stroke="#3a2fb8" stroke-width="13" stroke-opacity=".8" clip-path="url(#c8)"/>
+<path d="M1155.6 1295.8 L1088.4 1363.0 L993.6 1363.0 L926.4 1295.8 L926.4 1201.0 L993.6 1133.8 L1088.4 1133.8 L1155.6 1201.0 Z " fill="#ffffff"/><g clip-path="url(#c9)">
+<path class="hair" d="M1089.1 1268.3 L1060.9 1296.5 L1021.1 1296.5 L992.9 1268.3 L992.9 1228.5 L1021.1 1200.3 L1060.9 1200.3 L1089.1 1228.5 Z"/>
+<line class="hair" x1="1089.1" y1="1268.3" x2="1155.6" y2="1295.8"/>
+<line class="hair" x1="1079.8" y1="1277.6" x2="1133.4" y2="1318.0"/>
+<line class="hair" x1="1070.2" y1="1287.2" x2="1110.6" y2="1340.8"/>
+<line class="hair" x1="1060.9" y1="1296.5" x2="1088.4" y2="1363.0"/>
+<line class="hair" x1="1047.8" y1="1296.5" x2="1057.1" y2="1363.0"/>
+<line class="hair" x1="1034.2" y1="1296.5" x2="1024.9" y2="1363.0"/>
+<line class="hair" x1="1021.1" y1="1296.5" x2="993.6" y2="1363.0"/>
+<line class="hair" x1="1011.8" y1="1287.2" x2="971.4" y2="1340.8"/>
+<line class="hair" x1="1002.2" y1="1277.6" x2="948.6" y2="1318.0"/>
+<line class="hair" x1="992.9" y1="1268.3" x2="926.4" y2="1295.8"/>
+<line class="hair" x1="992.9" y1="1255.2" x2="926.4" y2="1264.5"/>
+<line class="hair" x1="992.9" y1="1241.6" x2="926.4" y2="1232.3"/>
+<line class="hair" x1="992.9" y1="1228.5" x2="926.4" y2="1201.0"/>
+<line class="hair" x1="1002.2" y1="1219.2" x2="948.6" y2="1178.8"/>
+<line class="hair" x1="1011.8" y1="1209.6" x2="971.4" y2="1156.0"/>
+<line class="hair" x1="1021.1" y1="1200.3" x2="993.6" y2="1133.8"/>
+<line class="hair" x1="1034.2" y1="1200.3" x2="1024.9" y2="1133.8"/>
+<line class="hair" x1="1047.8" y1="1200.3" x2="1057.1" y2="1133.8"/>
+<line class="hair" x1="1060.9" y1="1200.3" x2="1088.4" y2="1133.8"/>
+<line class="hair" x1="1070.2" y1="1209.6" x2="1110.6" y2="1156.0"/>
+<line class="hair" x1="1079.8" y1="1219.2" x2="1133.4" y2="1178.8"/>
+<line class="hair" x1="1089.1" y1="1228.5" x2="1155.6" y2="1201.0"/>
+<line class="hair" x1="1089.1" y1="1241.6" x2="1155.6" y2="1232.3"/>
+<line class="hair" x1="1089.1" y1="1255.2" x2="1155.6" y2="1264.5"/>
+</g>
+<path d="M1017.0 1462.4 L1143.0 1462.4 L1143.0 1586.4 L1017.0 1586.4 Z " fill="#dcefd9"/>
+<line class="hair" x1="1017.0" y1="1586.4" x2="1143.0" y2="1462.4"/>
+<line class="hair" x1="1017.0" y1="1462.4" x2="1143.0" y2="1586.4"/>
+<path d="M1035.0 925.2 L1175.0 925.2 L1175.0 1062.2 L1035.0 1062.2 Z " fill="#ffffff"/><g clip-path="url(#c11)">
+<line class="hair" x1="1055.0" y1="1062.2" x2="1055.0" y2="925.2"/>
+<line class="hair" x1="1075.0" y1="1062.2" x2="1075.0" y2="925.2"/>
+<line class="hair" x1="1095.0" y1="1062.2" x2="1095.0" y2="925.2"/>
+<line class="hair" x1="1115.0" y1="1062.2" x2="1115.0" y2="925.2"/>
+<line class="hair" x1="1135.0" y1="1062.2" x2="1135.0" y2="925.2"/>
+<line class="hair" x1="1155.0" y1="1062.2" x2="1155.0" y2="925.2"/>
+</g>
+</g>
+<g id="fixtures" inkscape:groupmode="layer" inkscape:label="Stair wells and openings in floors">
+<ellipse class="thin" cx="521.0" cy="1248.4" rx="96.0" ry="66.0"/>
+<text class="mute" x="521.0" y="1252.4" font-size="10.5" text-anchor="middle" letter-spacing=".06em">OPEN TO BELOW</text>
+<rect class="hair" x="435.0" y="1512.4" width="210.0" height="130.99999999999994"/>
+</g>
+<g id="walls" inkscape:groupmode="layer" inkscape:label="Walls (solid between traced rooms)">
+<path class="wall" d="M1215.0 328.4 L1215.0 2138.4 L215.0 2138.4 L215.0 328.4 Z M281.0 1729.4 L281.0 2083.6 L381.0 2083.6 L381.0 2107.0 L485.0 2107.0 L485.0 2083.6 L605.0 2083.6 L605.0 1729.4 Z M1087.0 1735.2 L631.0 1735.2 L631.0 2079.6 L1087.0 2079.6 Z M321.0 1633.6 L259.0 1633.6 L259.0 1700.0 L763.0 1700.0 L763.0 1482.8 L259.0 1482.8 L259.0 1551.4 L321.0 1551.4 Z M245.0 1042.6 L245.0 1453.6 L795.0 1453.6 L795.0 1042.6 Z M331.0 792.2 L293.0 792.2 L293.0 1003.4 L805.0 1003.4 L805.0 843.0 L756.3 827.4 L1155.0 827.4 L1155.0 686.4 L1127.0 686.4 L1127.0 377.2 L723.0 377.2 L723.0 816.7 L707.0 811.6 L707.0 700.2 L331.0 700.2 Z M705.0 373.4 L295.0 373.4 L295.0 684.4 L705.0 684.4 Z M809.0 1404.6 L809.0 1678.6 L955.0 1678.6 L955.0 1404.6 Z M1143.0 1462.4 L1017.0 1462.4 L1017.0 1586.4 L1143.0 1586.4 Z M1088.4 1363.0 L1155.6 1295.8 L1155.6 1201.0 L1088.4 1133.8 L993.6 1133.8 L926.4 1201.0 L926.4 1295.8 L993.6 1363.0 Z M821.0 835.2 L821.0 1363.6 L901.0 1363.6 L901.0 835.2 Z M1175.0 925.2 L1035.0 925.2 L1035.0 1062.2 L1175.0 1062.2 Z M912.4 1333.1 L912.0 1334.4 L912.0 1374.6 L911.0 1374.6 L911.0 1374.7 L911.0 1376.6 L911.2 1378.5 L911.6 1380.4 L912.1 1382.2 L912.9 1384.0 L913.8 1385.7 L914.9 1387.2 L916.2 1388.7 L917.6 1390.0 L919.1 1391.2 L920.7 1392.2 L922.5 1393.1 L923.9 1393.6 L966.0 1393.6 L966.0 1689.6 L963.8 1689.6 L963.2 1689.9 L961.6 1691.0 L960.1 1692.2 L958.8 1693.5 L957.6 1695.0 L956.5 1696.6 L955.7 1698.3 L955.0 1700.1 L954.4 1701.9 L954.1 1703.8 L954.0 1705.6 L954.0 1707.5 L954.2 1709.4 L954.6 1711.3 L955.2 1713.1 L956.0 1714.8 L957.0 1716.5 L958.1 1718.0 L959.3 1719.4 L960.7 1720.7 L962.2 1721.9 L963.8 1722.9 L965.6 1723.7 L966.9 1724.2 L1098.0 1724.2 L1098.0 2090.6 L1097.0 2090.6 L1097.1 2092.3 L1097.4 2094.1 L1097.8 2095.9 L1098.4 2097.7 L1099.2 2099.4 L1100.2 2101.0 L1101.3 2102.5 L1102.6 2103.8 L1103.9 2105.1 L1105.4 2106.2 L1107.0 2107.2 L1108.7 2108.0 L1110.0 2108.4 L1175.0 2108.4 L1176.3 2108.0 L1178.0 2107.2 L1179.6 2106.2 L1181.1 2105.1 L1182.4 2103.8 L1183.7 2102.5 L1184.8 2101.0 L1185.8 2099.4 L1186.6 2097.7 L1187.0 2096.4 L1187.0 1601.3 L1186.5 1599.9 L1185.7 1598.2 L1184.7 1596.6 L1183.5 1595.1 L1182.2 1593.7 L1180.8 1592.5 L1179.3 1591.3 L1177.6 1590.4 L1175.9 1589.6 L1174.1 1589.0 L1172.2 1588.6 L1170.3 1588.4 L1168.4 1588.4 L1166.5 1588.5 L1164.7 1588.8 L1162.8 1589.4 L1161.1 1590.1 L1159.4 1591.0 L1157.8 1592.0 L1156.3 1593.2 L1155.0 1594.5 L1154.0 1595.7 L1154.0 1597.4 L1006.0 1597.4 L1006.0 1451.4 L1154.0 1451.4 L1154.0 1453.1 L1154.9 1454.1 L1156.1 1455.4 L1157.5 1456.6 L1159.1 1457.6 L1160.7 1458.5 L1162.3 1459.3 L1164.1 1459.8 L1165.9 1460.2 L1167.7 1460.4 L1169.5 1460.4 L1171.4 1460.3 L1173.2 1460.0 L1174.9 1459.5 L1176.6 1458.9 L1178.3 1458.0 L1179.8 1457.1 L1181.3 1456.0 L1182.6 1454.7 L1183.8 1453.3 L1184.9 1451.8 L1185.8 1450.3 L1186.6 1448.6 L1187.0 1447.5 L1187.0 1317.4 L1186.6 1316.1 L1185.8 1314.5 L1184.8 1312.9 L1183.7 1311.4 L1182.4 1310.0 L1181.1 1308.7 L1179.6 1307.6 L1178.0 1306.7 L1176.3 1305.9 L1174.5 1305.2 L1172.7 1304.8 L1170.9 1304.5 L1169.0 1304.4 L1167.1 1304.5 L1165.3 1304.8 L1163.5 1305.2 L1161.7 1305.9 L1160.5 1306.4 L1093.0 1374.0 L989.0 1374.0 L987.7 1372.6 L986.6 1372.4 L984.8 1372.2 L983.9 1372.2 L983.8 1371.9 L983.4 1370.1 L982.7 1368.3 L982.2 1367.1 L938.5 1323.4 L937.3 1322.9 L935.5 1322.2 L933.7 1321.8 L931.9 1321.5 L930.0 1321.4 L928.1 1321.5 L926.3 1321.8 L924.5 1322.2 L922.7 1322.9 L921.0 1323.7 L919.4 1324.6 L917.9 1325.7 L916.6 1327.0 L915.3 1328.4 L914.2 1329.9 L913.2 1331.5 Z M239.4 1573.1 L239.0 1574.4 L239.0 1610.6 L239.4 1611.9 L240.2 1613.6 L241.2 1615.2 L242.3 1616.7 L243.6 1618.0 L244.9 1619.3 L246.4 1620.4 L248.0 1621.4 L249.7 1622.2 L251.0 1622.6 L298.0 1622.6 L299.3 1622.2 L301.0 1621.4 L302.6 1620.4 L304.1 1619.3 L305.4 1618.0 L306.7 1616.7 L307.8 1615.2 L308.8 1613.6 L309.6 1611.9 L310.0 1610.6 L310.0 1574.4 L309.6 1573.1 L308.8 1571.4 L307.8 1569.8 L306.7 1568.3 L305.4 1567.0 L304.1 1565.7 L302.6 1564.6 L301.0 1563.6 L299.3 1562.8 L298.0 1562.4 L251.0 1562.4 L249.7 1562.8 L248.0 1563.6 L246.4 1564.6 L244.9 1565.7 L243.6 1567.0 L242.3 1568.3 L241.2 1569.8 L240.2 1571.4 Z M937.3 1173.9 L938.5 1173.4 L989.0 1122.8 L1093.0 1122.8 L1160.5 1190.4 L1161.7 1190.9 L1163.5 1191.6 L1165.3 1192.0 L1167.1 1192.3 L1169.0 1192.4 L1170.9 1192.3 L1172.7 1192.0 L1174.5 1191.6 L1176.3 1190.9 L1178.0 1190.1 L1179.6 1189.2 L1181.1 1188.1 L1182.4 1186.8 L1183.7 1185.4 L1184.8 1183.9 L1185.8 1182.3 L1186.6 1180.7 L1187.0 1179.4 L1187.0 1085.2 L1186.6 1083.9 L1185.8 1082.2 L1184.8 1080.6 L1183.7 1079.1 L1182.4 1077.8 L1181.1 1076.5 L1179.6 1075.4 L1178.0 1074.4 L1176.3 1073.6 L1175.0 1073.2 L1024.0 1073.2 L1024.0 914.2 L1175.0 914.2 L1176.3 913.8 L1178.0 913.0 L1179.6 912.0 L1181.1 910.9 L1182.4 909.6 L1183.7 908.3 L1184.8 906.8 L1185.8 905.2 L1186.6 903.5 L1187.0 902.2 L1187.0 850.1 L1186.6 849.1 L1185.9 847.4 L1185.0 845.8 L1183.9 844.4 L1182.7 843.0 L1181.4 841.7 L1180.0 840.6 L1178.5 839.6 L1176.8 838.8 L1175.2 838.2 L1173.4 837.7 L1171.6 837.3 L1169.8 837.1 L1168.0 837.2 L1166.2 837.3 L1166.0 837.4 L1166.0 838.4 L924.0 838.4 L922.7 838.8 L921.0 839.6 L919.4 840.6 L917.9 841.7 L916.6 843.0 L915.3 844.3 L914.2 845.8 L913.2 847.4 L912.4 849.1 L912.0 850.4 L912.0 1162.4 L912.4 1163.7 L913.2 1165.3 L914.2 1166.9 L915.3 1168.4 L916.6 1169.8 L917.9 1171.1 L919.4 1172.2 L921.0 1173.1 L922.7 1173.9 L924.5 1174.6 L926.3 1175.0 L928.1 1175.3 L930.0 1175.4 L931.9 1175.3 L933.7 1175.0 L935.5 1174.6 Z M282.6 1017.3 L282.9 1015.5 L283.0 1014.4 L282.0 1014.4 L282.0 781.2 L308.0 781.2 L309.3 780.8 L311.0 780.0 L312.6 779.0 L314.1 777.9 L315.4 776.6 L316.7 775.3 L317.8 773.8 L318.8 772.2 L319.6 770.5 L320.0 769.2 L320.0 707.4 L319.6 706.1 L318.8 704.4 L317.8 702.8 L316.7 701.3 L315.4 700.0 L314.1 698.7 L312.6 697.6 L311.0 696.6 L309.3 695.8 L308.0 695.4 L284.0 695.4 L284.0 364.4 L283.6 363.1 L282.8 361.4 L281.8 359.8 L280.7 358.3 L279.4 357.0 L278.1 355.7 L276.6 354.6 L275.0 353.6 L273.3 352.8 L272.0 352.4 L251.0 352.4 L249.7 352.8 L248.0 353.6 L246.4 354.6 L244.9 355.7 L243.6 357.0 L242.3 358.3 L241.2 359.8 L240.2 361.4 L239.4 363.1 L239.0 364.4 L239.0 1019.6 L239.4 1020.9 L240.2 1022.6 L241.2 1024.2 L242.3 1025.7 L243.6 1027.0 L244.9 1028.3 L246.4 1029.4 L248.0 1030.4 L249.7 1031.2 L251.0 1031.6 L270.0 1031.6 L271.3 1031.2 L273.0 1030.4 L274.6 1029.4 L276.1 1028.3 L277.4 1027.0 L278.7 1025.7 L279.8 1024.2 L280.8 1022.6 L281.6 1020.9 L282.2 1019.1 Z M1138.4 363.1 L1137.8 364.9 L1137.5 366.2 L1138.0 366.2 L1138.0 663.4 L1138.4 664.7 L1139.2 666.4 L1140.2 668.0 L1141.3 669.5 L1142.6 670.8 L1143.9 672.1 L1145.4 673.2 L1147.0 674.2 L1148.7 675.0 L1150.0 675.4 L1166.0 675.4 L1166.0 676.4 L1166.2 676.5 L1168.0 676.6 L1169.8 676.7 L1171.6 676.5 L1173.4 676.1 L1175.2 675.6 L1176.8 675.0 L1178.5 674.2 L1180.0 673.2 L1181.4 672.1 L1182.7 670.8 L1183.9 669.4 L1185.0 668.0 L1185.9 666.4 L1186.6 664.7 L1187.0 663.7 L1187.0 364.4 L1186.6 363.1 L1185.8 361.4 L1184.8 359.8 L1183.7 358.3 L1182.4 357.0 L1181.1 355.7 L1179.6 354.6 L1178.0 353.6 L1176.3 352.8 L1175.0 352.4 L1150.0 352.4 L1148.7 352.8 L1147.0 353.6 L1145.4 354.6 L1143.9 355.7 L1142.6 357.0 L1141.3 358.3 L1140.2 359.8 L1139.2 361.4 Z"/>
+</g>
+<g id="labels" inkscape:groupmode="layer" inkscape:label="Zone letters and labels">
+<text class="zcode" x="442.8" y="1926.5" font-size="46.0" text-anchor="middle" fill="#3a2fb8">Z</text>
+<text class="agent" x="442.8" y="1947.5" font-size="14.0" text-anchor="middle" >“Meditation room”</text>
+<text class="zcode" x="859.0" y="1923.5" font-size="46.0" text-anchor="middle" fill="#17753a">Y</text>
+<text class="zcode" x="685.0" y="1590.5" font-size="46.0" text-anchor="middle" fill="#dc3f2a">Z</text>
+<text class="q" x="521.0" y="1073.4" font-size="14.4" text-anchor="middle" >STAIR HALL</text>
+<text class="zcode" x="500.0" y="545.0" font-size="46.0" text-anchor="middle" fill="#3a2fb8">X</text>
+<text class="zcode" x="925.0" y="544.5" font-size="46.0" text-anchor="middle" fill="#1f8fc9">W</text>
+<text class="zcode" x="485.0" y="864.5" font-size="46.0" text-anchor="middle" fill="#3a2fb8">X</text>
+<rect x="996.2" y="1241.4" width="89.5" height="15.1" fill="#ffffff" fill-opacity=".85"/>
+<text class="room" x="1041.0" y="1252.5" font-size="11.6" text-anchor="middle" >BACK STAIR</text>
+<rect x="1048.0" y="1517.4" width="64.0" height="15.1" fill="#ffffff" fill-opacity=".85"/>
+<text class="agent" x="1080.0" y="1528.5" font-size="11.6" text-anchor="middle" >“Elevator”</text>
+<rect x="1081.1" y="986.7" width="47.8" height="15.1" fill="#ffffff" fill-opacity=".85"/>
+<text class="q" x="1105.0" y="997.8" font-size="11.6" text-anchor="middle" >STAIR</text>
+</g>
+<g id="dims" inkscape:groupmode="layer" inkscape:label="Overall dimensions">
+<line class="dimline" x1="215.0" y1="89.0" x2="1215.0" y2="89.0"/>
+<line class="dimline" x1="215.0" y1="81.0" x2="215.0" y2="127.0"/>
+<line class="dimline" x1="210.0" y1="94.0" x2="220.0" y2="84.0"/>
+<line class="dimline" x1="1215.0" y1="81.0" x2="1215.0" y2="127.0"/>
+<line class="dimline" x1="1210.0" y1="94.0" x2="1220.0" y2="84.0"/>
+<text class="dim" x="715.0" y="81.0" font-size="15" text-anchor="middle" >50'-0"  lot width</text>
+<line class="dimline" x1="105.0" y1="2178.4" x2="105.0" y2="135.0"/>
+<line class="dimline" x1="97.0" y1="2178.4" x2="207.0" y2="2178.4"/>
+<line class="dimline" x1="100.0" y1="2183.4" x2="110.0" y2="2173.4"/>
+<line class="dimline" x1="97.0" y1="135.0" x2="207.0" y2="135.0"/>
+<line class="dimline" x1="100.0" y1="140.0" x2="110.0" y2="130.0"/>
+<text class="dim" x="96.0" y="1156.7" font-size="15" text-anchor="middle" transform="rotate(-90 96.0 1156.7)">102'-2"  lot depth</text>
+<line class="dimline" x1="155.0" y1="2178.4" x2="155.0" y2="328.4"/>
+<line class="dimline" x1="147.0" y1="2178.4" x2="207.0" y2="2178.4"/>
+<line class="dimline" x1="150.0" y1="2183.4" x2="160.0" y2="2173.4"/>
+<line class="dimline" x1="147.0" y1="328.4" x2="207.0" y2="328.4"/>
+<line class="dimline" x1="150.0" y1="333.4" x2="160.0" y2="323.4"/>
+<text class="dim" x="146.0" y="1253.4" font-size="15" text-anchor="middle" transform="rotate(-90 146.0 1253.4)">92'-6"  building below</text>
+</g>
+<g id="titleblock" inkscape:groupmode="layer" inkscape:label="Title, keys and notes">
+<text class="h1" x="1290.0" y="167" font-size="34" text-anchor="start" >9 EAST 71ST STREET</text>
+<text class="mute" x="1290.0" y="195" font-size="18" text-anchor="start" >New York, NY</text>
+<text class="h2" x="1290.0" y="245" font-size="24" text-anchor="start" >4TH FLOOR PLAN</text>
+<text class="mute" x="1290.0" y="271" font-size="15.5" text-anchor="start" >Redrawn from source · not a survey</text>
+<line x1="1290.0" y1="293" x2="1810.0" y2="293" stroke="#1d2227" stroke-width="1.2"/>
+<text class="body" x="1290.0" y="315" font-size="15.5" text-anchor="start" >Source: EFTA00000775.pdf – a photograph of renovation sheet</text>
+<text class="body" x="1290.0" y="337" font-size="15.5" text-anchor="start" >A-105, annotated by hand. Sheet header: Case # 31E-NY-3027571,</text>
+<text class="body" x="1290.0" y="359" font-size="15.5" text-anchor="start" >dated 7/6/19.</text>
+<line x1="1290.0" y1="385" x2="1810.0" y2="385" stroke="#1d2227" stroke-width="1.2"/>
+<text class="h2" x="1290.0" y="419" font-size="15" text-anchor="start" >SEARCH-ZONE KEY</text>
+<rect x="1290.0" y="437" width="26" height="22" fill="#1f8fc9" fill-opacity=".12" stroke="#1f8fc9" stroke-width="3.5"/>
+<text class="zcode" x="1330.0" y="454" font-size="18" text-anchor="start" fill="#1f8fc9">W</text>
+<text class="body" x="1386.0" y="454" font-size="15" text-anchor="start" >1 outline, blue marker</text>
+<rect x="1290.0" y="466" width="26" height="22" fill="#3a2fb8" fill-opacity=".12" stroke="#3a2fb8" stroke-width="3.5"/>
+<text class="zcode" x="1330.0" y="483" font-size="18" text-anchor="start" fill="#3a2fb8">X</text>
+<text class="body" x="1386.0" y="483" font-size="15" text-anchor="start" >2 outlines, purple marker</text>
+<rect x="1290.0" y="495" width="26" height="22" fill="#17753a" fill-opacity=".12" stroke="#17753a" stroke-width="3.5"/>
+<text class="zcode" x="1330.0" y="512" font-size="18" text-anchor="start" fill="#17753a">Y</text>
+<text class="body" x="1386.0" y="512" font-size="15" text-anchor="start" >1 outline, dark green marker</text>
+<rect x="1290.0" y="524" width="26" height="22" fill="#3a2fb8" fill-opacity=".12" stroke="#3a2fb8" stroke-width="3.5"/>
+<text class="zcode" x="1330.0" y="541" font-size="18" text-anchor="start" fill="#3a2fb8">Z</text>
+<text class="body" x="1386.0" y="541" font-size="15" text-anchor="start" >2 outlines, purple and red marker · “Meditation room”</text>
+<line x1="1290.0" y1="567" x2="1810.0" y2="567" stroke="#1d2227" stroke-width="1.2"/>
+<text class="h2" x="1290.0" y="601" font-size="15" text-anchor="start" >DRAWING KEY</text>
+<rect x="1290.0" y="617" width="64" height="16" fill="#1d2227"/>
+<text class="body" x="1372.0" y="631" font-size="15" text-anchor="start" >Solid: wall or mass between traced rooms</text>
+<rect x="1290.0" y="647" width="64" height="16" fill="url(#hatch)"/>
+<text class="body" x="1372.0" y="661" font-size="15" text-anchor="start" >Not traced: layout not legible or not outlined</text>
+<rect x="1292.0" y="679" width="60" height="12" fill="#ffffff" stroke="#3b4048" stroke-opacity=".55" stroke-width="4"/>
+<text class="body" x="1372.0" y="691" font-size="15" text-anchor="start" >Boxed in black by the agent, no letter</text>
+<text class="agent" x="1322.0" y="721" font-size="16" text-anchor="middle" >“abc”</text>
+<text class="body" x="1372.0" y="721" font-size="15" text-anchor="start" >The agent’s handwritten label</text>
+<rect x="1290.0" y="737" width="64" height="16" fill="#dcefd9"/>
+<text class="body" x="1372.0" y="751" font-size="15" text-anchor="start" >Elevator (tinted green on the sheet)</text>
+<line x1="1290.0" y1="777" x2="1810.0" y2="777" stroke="#1d2227" stroke-width="1.2"/>
+<text class="h2" x="1290.0" y="811" font-size="15" text-anchor="start" >READ BEFORE RELYING ON THIS</text>
+<text class="h2" x="1290.0" y="840" font-size="14" text-anchor="start" >1</text>
+<text class="body" x="1314.0" y="840" font-size="14.5" text-anchor="start" >Traced by hand from a 1152 × 769 px photograph, about 6.4 px</text>
+<text class="body" x="1314.0" y="861" font-size="14.5" text-anchor="start" >per foot. Expect outlines to be within roughly 6 in at best.</text>
+<text class="h2" x="1290.0" y="890" font-size="14" text-anchor="start" >2</text>
+<text class="body" x="1314.0" y="890" font-size="14.5" text-anchor="start" >Flattened onto a 50'-0" × 92'-6" footprint, the lot width and</text>
+<text class="body" x="1314.0" y="911" font-size="14.5" text-anchor="start" >building depth read from the basement sheet. Alignment between</text>
+<text class="body" x="1314.0" y="932" font-size="14.5" text-anchor="start" >floors was checked on the elevator.</text>
+<text class="h2" x="1290.0" y="961" font-size="14" text-anchor="start" >3</text>
+<text class="body" x="1314.0" y="961" font-size="14.5" text-anchor="start" >Rooms are drawn where the agent outlined them. Walls are</text>
+<text class="body" x="1314.0" y="982" font-size="14.5" text-anchor="start" >simply the solid left between outlines, so thicknesses are</text>
+<text class="body" x="1314.0" y="1003" font-size="14.5" text-anchor="start" >indicative. Doors and windows are not traced.</text>
+<text class="h2" x="1290.0" y="1032" font-size="14" text-anchor="start" >4</text>
+<text class="body" x="1314.0" y="1032" font-size="14.5" text-anchor="start" >Printed room names on the sheet are too small to read. Only</text>
+<text class="body" x="1314.0" y="1053" font-size="14.5" text-anchor="start" >the agent’s letters and handwriting are carried over.</text>
+<text class="h2" x="1290.0" y="1082" font-size="14" text-anchor="start" >5</text>
+<text class="body" x="1314.0" y="1082" font-size="14.5" text-anchor="start" >This floor only lines up with the floors below if its front</text>
+<text class="body" x="1314.0" y="1103" font-size="14.5" text-anchor="start" >wall is about 2 ft behind the building line. That setback is</text>
+<text class="body" x="1314.0" y="1124" font-size="14.5" text-anchor="start" >inferred from the elevator and chimney positions, not read</text>
+<text class="body" x="1314.0" y="1145" font-size="14.5" text-anchor="start" >from the sheet.</text>
+<text class="h2" x="1290.0" y="1174" font-size="14" text-anchor="start" >6</text>
+<text class="body" x="1314.0" y="1174" font-size="14.5" text-anchor="start" >Zone letters here are W, X, Y, Z. “W” is partly covered by</text>
+<text class="body" x="1314.0" y="1195" font-size="14.5" text-anchor="start" >marker and is my reading. “Meditation room” is the agent’s</text>
+<text class="body" x="1314.0" y="1216" font-size="14.5" text-anchor="start" >handwriting as best I can read it.</text>
+<line x1="1290.0" y1="1244" x2="1810.0" y2="1244" stroke="#1d2227" stroke-width="1.2"/>
+<rect x="1290.0" y="1296" width="100.0" height="9" fill="#1d2227" stroke="#1d2227" stroke-width="1"/>
+<rect x="1390.0" y="1296" width="100.0" height="9" fill="#ffffff" stroke="#1d2227" stroke-width="1"/>
+<rect x="1490.0" y="1296" width="200.0" height="9" fill="#1d2227" stroke="#1d2227" stroke-width="1"/>
+<text class="body" x="1290.0" y="1288" font-size="14" text-anchor="middle" >0</text>
+<text class="body" x="1390.0" y="1288" font-size="14" text-anchor="middle" >5</text>
+<text class="body" x="1490.0" y="1288" font-size="14" text-anchor="middle" >10</text>
+<text class="body" x="1690.0" y="1288" font-size="14" text-anchor="middle" >20</text>
+<text class="body" x="1702.0" y="1305" font-size="14" text-anchor="start" >ft</text>
+<path d="M1776.0 1250 L1789.0 1294 L1776.0 1284 L1763.0 1294 Z" fill="#1d2227"/><line x1="1776.0" y1="1284" x2="1776.0" y2="1312" stroke="#1d2227" stroke-width="1.5"/>
+<text class="h1" x="1776.0" y="1242" font-size="20" text-anchor="middle" >N</text>
+<text class="mute" x="1776.0" y="1330" font-size="12" text-anchor="middle" >assumed</text>
+</g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3NzAxM2NkZS02ZjhmLTQwNjEtOTA4Ny01YWFlNWFlMmYwNDAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNTTpI4bVIzO9eU1XjhN4OsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MTdlZjM4OC0yMjNmLTQ2ZTEtYmFiMy05MzZlYjZkODU3N2JscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoujUsngJBT60H8+l8tOzO8gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggdatTu1XGFdGwLiF9d5w7dYF90i5VhhD+lkUoeDQ/K2SkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKxfhYAbXAydR/QZqWXkiQsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYINAsbKngKcHPO2e9KdPpQMpW7wkWi2etZARVy1DZIN5nZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GYGjZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc3MDEzY2RlLTZmOGYtNDA2MS05MDg3LTVhYWU1YWUyZjA0MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmYxNjBiMDFlLWYyMzEtNGZmNS1hN2Y5LWFjNmVmY2IxNTBkOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB1q1O7VcYV0bAuIX13nDt1gX3SLlWGEP6WRSh4ND8rZKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggmelqVe3p+f7Vtn6Xa5uhHzajH2pbq8GMcWocruMWPoOiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggyRXFa5qVeO6qBMbO5g7Wdd4uP8aoqiHkgjDo1OFRMKp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPx6Yv1x21FCgN3lP1aQOTKUGSACni49Ef8jtuK5iwKH/xQiz6K/vbfvtTAE45+8qJDxM0gMwsDCef1O+Wl9Wb4=</c2pa:manifest></metadata></svg>

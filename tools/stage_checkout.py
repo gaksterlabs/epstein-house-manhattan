@@ -7,17 +7,36 @@ from asset_pipeline import AssetError, install_file, load_manifest, safe_path, s
 
 SUPPORT = [
     '.gitattributes', '.gitignore', 'requirements-assets.txt', 'requirements-contact-sheet.txt', 'README.md', 'CHANGELOG.md',
-    'index.html', '9E71_3d_viewer_offline.html', 'assets/manifest.json', 'assets/efta-catalog.json',
+    'index.html', '9E71_3d_viewer_offline.html', 'house-plan/index.html',
+    'house-plan/navigate-architectural-diagrams.md',
+    '3d-models/9E71_3d_viewer_offline.html', 'assets/manifest.json',
+    'assets/reference-manifest.json', 'assets/efta-catalog.json',
     'tools/asset_pipeline.py', 'tools/doj_provider.py', 'tools/setup_assets.py',
     'tools/audit_assets.py', 'tools/build_asset_manifest.py', 'tools/stage_checkout.py',
-    'tools/embed_walk_data.py', 'tools/build_efta_contact_sheet.py',
+    'tools/embed_walk_data.py', 'tools/build_efta_contact_sheet.py', 'tools/build_reference_manifest.py',
     'tests/test_asset_pipeline.py', 'tests/test_contact_sheet.py', 'tests/index.test.cjs',
     'tests/walkthrough.test.cjs', 'tests/browser-smoke.cjs',
     'docs/asset-pipeline.md', 'docs/efta-catalog.md', 'docs/efta-contact-sheet.pdf',
-    'docs/storage-audit.md', 'docs/reproducibility-report.md',
+    'docs/storage-audit.md', 'docs/reproducibility-report.md', 'docs/installation-report.md',
     'docs/publication-checklist.md', 'docs/decisions/0001-offline-walkthrough.md',
     'docs/decisions/0002-reproducible-assets.md',
+    'docs/decisions/0003-complete-reference-acquisition.md',
+    'requirements-rooms.txt', 'schemas/room.schema.json', 'schemas/evidence.schema.json',
+    'tools/rooms.py', 'tools/room_geometry.py', 'tools/room_review.py',
+    'tools/room-review.html', 'tools/register_plan_scan.py',
+    'tests/test_rooms.py', 'tests/rooms-browser-smoke.cjs',
+    'docs/decisions/0004-room-spatial-reference.md', 'docs/room-extraction-discovery.md',
+    'docs/room-extraction.md', 'docs/room-pilot-report.md', 'docs/room-continuation-plan.md',
+    'docs/specifications/README.md', 'docs/specifications/room-framework.md',
+    'docs/specifications/addendum-01.md', 'docs/specifications/addendum-02.md',
+    'house-plan/_spatial-reference/building.json', 'house-plan/_spatial-reference/floors.json',
+    'house-plan/_spatial-reference/floor1-spaces.json', 'house-plan/_spatial-reference/coordinate-system.md',
+    'house-plan/_room-corrections/floor1.json', 'house-plan/_room-evidence/features.json',
+    'house-plan/_room-evidence/photograph-overrides.json',
 ]
+SUPPORT += [f'house-plan/_base-floorplans/{floor}_{suffix}'
+            for floor in ['cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6']
+            for suffix in ['plan.svg', 'trace_check.jpg']]
 
 
 def plan(root):

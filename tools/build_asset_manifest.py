@@ -12,7 +12,7 @@ import tempfile
 
 from asset_pipeline import LocalArchiveProvider, sha256
 
-FOLDERS = ['Cellar', '1st', '2nd', '3rd', '4th', '5th', '6th']
+FOLDERS = ['house-plan/' + name for name in ['Cellar', '1st', '2nd', '3rd', '4th', '5th', '6th']]
 
 
 def image_record(path, target):
@@ -77,11 +77,11 @@ def build(root, archive, pdfimages):
         if not p.is_file() or any(x in {'.venv', '.asset-work', '.asset-cache', '__pycache__', '.git'} for x in rel.parts):
             continue
         if (p.suffix.lower() in {'.svg', '.jpg', '.glb', '.dae', '.vsdx', '.vssx', '.docx'}
-                and rel.parts[0] != 'docs') or rel.as_posix() == '9E71_all_floors_geometry.json':
+                and rel.parts[0] != 'docs') or rel.as_posix() == 'house-plan/9E71_all_floors_geometry.json':
             retained.append({'target': rel.as_posix(), 'sha256': sha256(p), 'size_bytes': p.stat().st_size,
                              'reason': 'Original or unproven authoring process; keep byte-for-byte.',
                              'publication_review': 'rights_and_content_review_required'})
-    return {'schema_version': 1, 'project_version': '1.3.0', 'review_date': '2026-11-29',
+    return {'schema_version': 1, 'project_version': '2.1.0', 'review_date': '2026-11-29',
             'scope': 'Seven reviewed architectural floor-plan photographs. Other local references are not approved publication inputs.',
             'documents': docs, 'retained_assets': retained,
             'unresolved': ['Other EFTA reference photographs: content, rights, actual use and extraction mapping unreviewed.',

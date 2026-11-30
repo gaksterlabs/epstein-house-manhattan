@@ -13,7 +13,7 @@ const {pathToFileURL} = require('node:url');
   const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'house-viewer-test-'));
   let child, ws;
   try {
-    let html = await fs.readFile(path.join(root, '9E71_3d_viewer_offline.html'), 'utf8');
+    let html = await fs.readFile(path.join(root, '3d-models/9E71_3d_viewer_offline.html'), 'utf8');
     // Instrument a temporary copy; production has no test/debug global.
     html = html.replace('  theme(); buildWalls(); sync(); size(); view("iso");',
       '  window.__viewerTest = {walk,camera,controls,stepWalk,enterWalk,exitWalk,changeFloor,jumpToRoom,updateWalker,L,root,renderer};\n  theme(); buildWalls(); sync(); size(); view("iso");');
@@ -136,7 +136,7 @@ const {pathToFileURL} = require('node:url');
     assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'), false);
     const mobileScreenshot = await cdp('Page.captureScreenshot', {format:'png'});
     await fs.writeFile(path.join(previewDir,'walkthrough-mobile-preview.png'), Buffer.from(mobileScreenshot.data,'base64'));
-    // Exercise the file index directly from disk, with the original asset paths.
+    // Exercise the original entry point and its redirect to the relocated index.
     await cdp('Emulation.setDeviceMetricsOverride', {width:1440,height:1000,deviceScaleFactor:1,mobile:false});
     await cdp('Page.navigate', {url:pathToFileURL(path.join(root,'index.html')).href});
     for (let i=0;i<100;i++) {
@@ -144,6 +144,7 @@ const {pathToFileURL} = require('node:url');
       await new Promise(r=>setTimeout(r,100));
     }
     assert.equal(await evaluate('document.querySelectorAll("[data-floor]").length'), 7);
+    assert.ok(await evaluate('location.pathname.endsWith("/house-plan/index.html")'), 'root index redirects');
     assert.ok(await evaluate('document.querySelector("#plan-image").naturalWidth > 0'), 'SVG preview loads from a file URL');
     for (let i=0;i<7;i++) {
       await evaluate(`document.querySelector('[data-floor="${i}"]').click()`);
@@ -158,7 +159,7 @@ const {pathToFileURL} = require('node:url');
     assert.equal(await evaluate('document.querySelector("#pdf-frame").getAttribute("src")'), '6th/EFTA00000777.pdf');
     assert.equal(await evaluate('document.querySelector("#pdf-frame").hidden'), false);
     await evaluate('document.querySelector("[data-format=svg]").click(); document.querySelector("#model-tab").click()');
-    assert.equal(await evaluate('document.querySelector("#model-frame").getAttribute("src")'), '9E71_3d_viewer_offline.html');
+    assert.equal(await evaluate('document.querySelector("#model-frame").getAttribute("src")'), '../3d-models/9E71_3d_viewer_offline.html');
     await evaluate('window.__keptFrame=document.querySelector("#model-frame"); document.querySelector("#plans-tab").click(); document.querySelector("#model-tab").click()');
     assert.equal(await evaluate('document.querySelector("#model-frame") === window.__keptFrame'), true, 'model iframe is retained between tabs');
     assert.equal(await evaluate('document.querySelector("#model-panel").hidden'), false);

@@ -1,5 +1,7 @@
 # Reproducibility verification - 2026-11-29
 
+Historical seven-sheet results. See [the 2.0.0 installation report](installation-report.md) for the full-collection scope and reorganized paths.
+
 ## Scope and environment
 
 Windows, Python 3.12.14, Pillow 12.0.0, Playwright 1.56.0, Poppler pdfimages 26.09.0, Node.js and installed Chrome. The original snapshot contains 1,561 files / 1,418,651,343 bytes. This report separates local proof, mock transport tests and live official access; those are different kinds of evidence.

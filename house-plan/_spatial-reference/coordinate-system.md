@@ -1,0 +1,34 @@
+# Coordinate conventions (schema 1.0.0)
+
+Source authority follows [the versioned framework and addenda](../../docs/specifications/README.md). All source files are immutable inputs. The current SVG is the authority for identifiers and traced geometry, not proof of a complete survey. Raster trace-check images retain photographic architectural details and handwriting; poor resolution does not establish feature absence.
+
+## Frames and transforms
+
+| Frame | Origin, axes and units | Transform storage |
+| --- | --- | --- |
+| Source image | Native top-left, X right, Y down, pixels | Every record preserves original dimensions |
+| SVG viewBox | Existing SVG coordinates, including nested element transforms | `svg_to_source` per floor |
+| Room crop | Bounding-box top-left, same axes, native pixels | `crop_to_source` and inverse |
+| Context crop | Context bounding-box top-left, same axes | Separate context offset and margin |
+| Floor-local | X SE/across, Y NE/rear; metres when calibrated | `source_to_floor`, nullable |
+| Building-local | Right-handed XYZ, Z up; metres | Floor-local XY via `floor_to_building`; Z via floor elevation |
+| Legacy model | Existing traced feet; front-left origin | Metres = feet × 0.3048; Z = (legacy Z − 9.5) × 0.3048 |
+| Existing viewer | Three.js Y up, `(legacy X, legacy Z, −legacy Y)` | Adapter only; existing viewer/mesh is unchanged |
+
+An affine `[a,b,c,d,e,f]` means `x' = a*x+c*y+e`, `y' = b*x+d*y+f`, or row-major homogeneous matrix `[[a,c,e],[b,d,f],[0,0,1]]`. `compose(A,B)` applies B then A. Crop bounds are `[left,top,right,bottom]`, with right/bottom exclusive for image crops. Rasterization uses Pillow binary polygon scan conversion; curve masks are adaptively approximated within 0.2 target pixels, while unchanged SVG commands survive in the isolated boundary SVG. Mask edges are quantized to native pixels; recomposition tests check raster placement, not architectural truth.
+
+For the first-floor pilot, `SVG→source = [1.2,0,0,1.2,-186,-310.08]`. The existing feet grid maps to source as `x=72+24*x_ft`, `y=2304−24*y_ft`. Source→floor-local is `[0.0127,0,0,-0.0127,-0.9144,29.2608]`. This is an **estimated** registration to the trace-check image, supported by visible traced edges to approximately one pixel. That approximate alignment error is not a fitted RMS residual. The configuration records the inferred anchors and method. Original architectural photograph registration is unresolved.
+
+The origin reuses the legacy front building line / left property-line intersection. The provisional vertical zero is first-floor **main** finished floor, not the lowered entrance. No verified vertical survey or ceiling heights are available. Other floors retain independent null image/metric transforms; identical scan dimensions never imply registration. Cellar SVG and legacy basement model cite different sources and are not automatically reconciled.
+
+## Orientation and camera bearings
+
+`building.json` holds rear true bearing (initially approximate 030°). Add 90°, 180° and 270° for right/SE, bottom/SW street frontage and left/NW. No true-north georeferencing or latitude/longitude origin is claimed. With a building vector `(dx,dy)`, geographic bearing is `(rear_bearing + degrees(atan2(dx,dy))) mod 360`. Building camera yaw is clockwise from +Y/rear; its true bearing is derived using the same offset. Camera pitch and roll remain separate.
+
+A wall's location relative to its room is separate from its surface normal. Inward and outward normals point in opposite directions. Wall true bearing, wall tangent, camera viewing bearing and geographic location must never share a field. Use opaque stable sequence IDs such as `F1-F-01-WALL-001`, `F1-F-01-SURFACE-001` and `F1-F-01-FEATURE-001`; bearing refinements do not rename them. Curves may store native commands, angular ranges or parametric descriptions instead of artificial straight wall IDs. No wall/feature catalogue has been invented for this pilot.
+
+## Logical rooms and physical components
+
+`F1-F` is the logical designation from SVG text F. `F1-F-01` is an internal physical-space ID. Repeated SVG letters form one group with multiple components. Exact duplicate styling polygons are deduplicated. Unlabelled geometry retains IDs such as `F1-UNLABELLED-001` with `source_label=null`. Stable bindings pin SVG checksum, source ordinal, label and geometry checksum. Changed sources require explicit binding review, rather than silent renumbering. A closed boundary is not automatically occupied floor area; unreviewed space classification stays unknown.
+
+Corrections store trace-check pixel geometry. Features store floor-local geometry independently of boundaries. Incoming scans use explicit scan-pixel→floor-local affine or homography matrices; original pixels, control points, residual errors and review status are preserved. Nonuniform distortion can be represented as a future reviewed warp; a global fit is not labelled a nonuniform correction.

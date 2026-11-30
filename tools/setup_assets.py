@@ -16,10 +16,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--manifest', type=Path, default=ROOT / 'assets/manifest.json')
+    p.add_argument('--manifest', type=Path, help='Override the selected acquisition manifest')
+    p.add_argument('--scope', choices=['all', 'plans'], default='all', help='All 1,501 PDFs (default), or seven floor-plan sheets')
     p.add_argument('--root', type=Path, default=ROOT, help='Destination project root; use staging for validation')
     p.add_argument('--source', choices=['local', 'cache', 'doj'], default='cache')
-    p.add_argument('--archive', type=Path, help='Recursively searched local archive')
+    p.add_argument('--archive', type=Path, action='append', default=[], help='Recursively searched local archive; repeatable')
     p.add_argument('--cache', type=Path, help='Recursively searched verified PDF cache')
     p.add_argument('--download-dir', type=Path, help='Verified DOJ download destination (defaults to cache)')
     p.add_argument('--offline', action='store_true', help='Use configured local roots only; prohibit DOJ network access')
@@ -27,9 +28,9 @@ def parser():
     mode.add_argument('--verify', action='store_true', help='Verify installed assets; no writes or network')
     mode.add_argument('--dry-run', action='store_true', help='Plan only; no writes or network')
     mode.add_argument('--report', action='store_true', help='Report installed/missing assets; no writes or network')
-    p.add_argument('--document', action='append', default=[], help='Limit to a reviewed EFTA ID; repeatable')
+    p.add_argument('--document', action='append', default=[], help='Limit to a manifest EFTA ID; repeatable')
     p.add_argument('--pdfimages', default='pdfimages', help='Poppler pdfimages executable or path')
-    p.add_argument('--concurrency', type=int, default=1, help='Concurrent DOJ documents, 1-4')
+    p.add_argument('--concurrency', type=int, default=1, help='Concurrent document preparation/downloads, 1-4')
     p.add_argument('--interval', type=float, default=2.0, help='Minimum seconds between all DOJ requests (>=2)')
     p.add_argument('--retries', type=int, default=3, help='Retries for transient failures (0-5)')
     p.add_argument('--browser-channel', choices=['chrome', 'msedge', 'chromium'], default='chrome')
@@ -45,12 +46,13 @@ async def run(args):
         raise AssetError('configuration', '--offline cannot use --source doj')
     if not 1 <= args.concurrency <= 4 or args.interval < 2 or not 0 <= args.retries <= 5:
         raise AssetError('configuration', 'Require concurrency 1-4, interval >=2, retries 0-5')
-    manifest = load_manifest(args.manifest)
+    manifest_path = args.manifest or ROOT / ('assets/reference-manifest.json' if args.scope == 'all' else 'assets/manifest.json')
+    manifest = load_manifest(manifest_path)
     docs = manifest['documents']
     if args.document:
         unknown = set(args.document) - {d['id'] for d in docs}
         if unknown:
-            raise AssetError('configuration', f'IDs absent from reviewed manifest: {sorted(unknown)}')
+            raise AssetError('configuration', f'IDs absent from selected manifest: {sorted(unknown)}')
         docs = [d for d in docs if d['id'] in args.document]
     root = args.root.resolve()
     cache = args.cache or root / '.asset-cache/pdfs'
@@ -83,30 +85,36 @@ async def run(args):
         return int(any(r['status'] == 'error' for r in results))
 
     roots = [download_dir, cache]
-    if args.archive:
-        roots.append(args.archive)
+    roots.extend(args.archive)
     # Installed targets are reusable offline. Search only the selected PDF's exact
     # target directory rather than unreviewed imagery or unrelated PDF corpora.
     from asset_pipeline import safe_path
     roots.extend(safe_path(root, d['target']).parent for d in docs)
     local = CacheProvider(list(dict.fromkeys(roots)))
-    archive = LocalArchiveProvider([args.archive]) if args.archive else None
+    archive = LocalArchiveProvider(args.archive) if args.archive else None
     pending = []
-    for d in docs:
-        try:
+    # Build the filename index before workers share the read-only provider.
+    provider = archive if args.source == 'local' else local
+    provider.discover()
+    slots = asyncio.Semaphore(args.concurrency)
+
+    async def local_one(d):
+        async with slots:
             try:
-                # Explicit local provider confirms archive availability even when
-                # installed targets or caches already exist.
-                pdf = archive.get(d) if args.source == 'local' else local.get(d)
-            except AssetError as exc:
-                if exc.code == 'missing_document' and args.source == 'doj':
-                    pending.append(d)
-                    continue
-                raise
-            changed = prepare(d, pdf, root, args.pdfimages)
-            emit(d, 'prepared' if changed else 'unchanged', created_files=changed, provider='local')
-        except (AssetError, OSError) as exc:
-            emit(d, 'error', code=getattr(exc, 'code', 'filesystem_error'), message=str(exc))
+                try:
+                    # Explicit local acquisition confirms archive availability.
+                    pdf = await asyncio.to_thread(provider.get, d)
+                except AssetError as exc:
+                    if exc.code == 'missing_document' and args.source == 'doj':
+                        pending.append(d)
+                        return
+                    raise
+                changed = await asyncio.to_thread(prepare, d, pdf, root, args.pdfimages)
+                emit(d, 'prepared' if changed else 'unchanged', created_files=changed, provider='local')
+            except (AssetError, OSError) as exc:
+                emit(d, 'error', code=getattr(exc, 'code', 'filesystem_error'), message=str(exc))
+
+    await asyncio.gather(*(local_one(d) for d in docs))
     if pending:
         from doj_provider import DOJProvider
         try:
@@ -116,7 +124,8 @@ async def run(args):
                 async def one(d):
                     try:
                         pdf = await provider.get(d)
-                        changed = prepare(d, pdf, root, args.pdfimages)
+                        async with slots:
+                            changed = await asyncio.to_thread(prepare, d, pdf, root, args.pdfimages)
                         emit(d, 'prepared', created_files=changed, provider='doj')
                     except (AssetError, OSError) as exc:
                         emit(d, 'error', code=getattr(exc, 'code', 'filesystem_error'), message=str(exc))
