@@ -1,0 +1,351 @@
+{
+  "schema_version": "1.0.0",
+  "svg_sha256": "c3fcd859e5bbecc2c3d79054fef17cef84cf7911105e823f8b9aa13bc45cef43",
+  "legacy_reconciliation": {
+    "source": "house-plan/9E71_all_floors_geometry.json",
+    "status": "estimated legacy XY frame reused",
+    "labelled_boundary_checks": [
+      {
+        "space_id": "F3-S-01",
+        "source_label": "S",
+        "legacy_space_index": 0,
+        "hausdorff_distance_ft": 1.4273168140722167e-14
+      },
+      {
+        "space_id": "F3-Q-01",
+        "source_label": "Q",
+        "legacy_space_index": 1,
+        "hausdorff_distance_ft": 3.552713678800501e-15
+      },
+      {
+        "space_id": "F3-P-01",
+        "source_label": "P",
+        "legacy_space_index": 2,
+        "hausdorff_distance_ft": 3.552713678800501e-15
+      },
+      {
+        "space_id": "F3-P-02",
+        "source_label": "P",
+        "legacy_space_index": 3,
+        "hausdorff_distance_ft": 1.5888218580782548e-14
+      },
+      {
+        "space_id": "F3-T-01",
+        "source_label": "T",
+        "legacy_space_index": 6,
+        "hausdorff_distance_ft": 7.105427357601002e-15
+      },
+      {
+        "space_id": "F3-R-01",
+        "source_label": "R",
+        "legacy_space_index": 7,
+        "hausdorff_distance_ft": 7.944109290391274e-15
+      },
+      {
+        "space_id": "F3-R-02",
+        "source_label": "R",
+        "legacy_space_index": 8,
+        "hausdorff_distance_ft": 7.944109290391274e-15
+      },
+      {
+        "space_id": "F3-U-01",
+        "source_label": "U",
+        "legacy_space_index": 20,
+        "hausdorff_distance_ft": 1.1580429779916289e-14
+      },
+      {
+        "space_id": "F3-V-01",
+        "source_label": "V",
+        "legacy_space_index": 21,
+        "hausdorff_distance_ft": 1.5888218580782548e-14
+      }
+    ]
+  },
+  "spaces": [
+    {
+      "space_id": "F3-S-01",
+      "source_index": 0,
+      "source_label": "S",
+      "geometry_sha256": "29622e858402a66106378924ab9221d8000cb563ce49b60525c38143d8ff2595",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-Q-01",
+      "source_index": 1,
+      "source_label": "Q",
+      "geometry_sha256": "129fdbf9e498dbb1290e15b5905422f75c69561dcec2cbe72ce9f93f914a6a77",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-P-01",
+      "source_index": 2,
+      "source_label": "P",
+      "geometry_sha256": "f91bd0d2879c4ab2219a483b2a14e179b517757e056f86f5ca514ae97446abfc",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "Held-out trace alignment residual at this P component is about 1.44 px; inspect its top-left corner."
+      ]
+    },
+    {
+      "space_id": "F3-P-02",
+      "source_index": 3,
+      "source_label": "P",
+      "geometry_sha256": "a3db2bbe21a729d63df58823084e11a3125bb3b0ba778507fb8d5d261fb07a88",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-001",
+      "source_index": 4,
+      "source_label": null,
+      "geometry_sha256": "1a950612ec0eb373ca03672c0337222bd45d48ee5522281514f050e99c3e0bbd",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-002",
+      "source_index": 5,
+      "source_label": null,
+      "geometry_sha256": "fa1be7f58dfb85fa44092b2cc0d41b76e83012eac3f5f48ab55585c072606e23",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-T-01",
+      "source_index": 6,
+      "source_label": "T",
+      "geometry_sha256": "6a2847562c120324d7d5125c3958a4547f474b00050bf9db60a9d671ba68e683",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-R-01",
+      "source_index": 7,
+      "source_label": "R",
+      "geometry_sha256": "87dd0b180e29b3a58eecf2e89810f71d692abf1327193b9279195811a097df31",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-R-02",
+      "source_index": 8,
+      "source_label": "R",
+      "geometry_sha256": "9c3a55d69e6afb2254ed8a46c8a89c004f26951e1b7ca51b6015c700c86998ad",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-003",
+      "source_index": 9,
+      "source_label": null,
+      "geometry_sha256": "162c882ef4031425b9770f31e010a2f3b00002eed121710c4296fde891c5b93f",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-004",
+      "source_index": 10,
+      "source_label": null,
+      "geometry_sha256": "19013bd3d6560cc8f7eddcb4e621be95d64c2db78955b5bc02a5acdf7294da4a",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "Legacy JSON links plain tufted carpet to this central outline; SVG notes also refer to front-room carpet. Retain the observations without assigning appearance to a surface."
+      ]
+    },
+    {
+      "space_id": "F3-UNLABELLED-005",
+      "source_index": 11,
+      "source_label": null,
+      "geometry_sha256": "36ba5376eb6aca09e6c8134a33c678a3c04da0ed76f87abddbb9cacdac98e83e",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-006",
+      "source_index": 12,
+      "source_label": null,
+      "geometry_sha256": "2cbb49354ba6351362f59a90f042d0d3713701ca81c52906dcf80c38807b5f20",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-007",
+      "source_index": 13,
+      "source_label": null,
+      "geometry_sha256": "fd8e0d5ec1de49e958bdf6d201068917f184347cf8eebb8bf1ffd1f064fd09f2",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-008",
+      "source_index": 14,
+      "source_label": null,
+      "geometry_sha256": "30e516393199d1592c4378dbb18a2fead728d8ab198a2bb4bbf8b36c3880bba9",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-009",
+      "source_index": 15,
+      "source_label": null,
+      "geometry_sha256": "ed3aa1c34cd15470882e0c32c8730066736adaf136c7d14c71012047e138838c",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-010",
+      "source_index": 16,
+      "source_label": null,
+      "geometry_sha256": "b95f51a7b2be1824006920f054a8c22a8329f2ee7deedff0eec716086f17eb98",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-011",
+      "source_index": 17,
+      "source_label": null,
+      "geometry_sha256": "757b37210f56fa89eaac037a521ab9dbc921df120a225cc402236af49e49224c",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-012",
+      "source_index": 18,
+      "source_label": null,
+      "geometry_sha256": "2ec7d8f8deeffd622c53368e1fb5ced2c3ef035ede9ecd314a3e83a3f21556bb",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-013",
+      "source_index": 19,
+      "source_label": null,
+      "geometry_sha256": "aec8d067e9adb5ab9e2638a2a7e481da1172a1f9b97dfed108e6080439c2b6c1",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-U-01",
+      "source_index": 20,
+      "source_label": "U",
+      "geometry_sha256": "de31fc95a6e619564af413bbcf470ad25240187ed3324f0edaadd867d0ca687b",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "Held-out trace alignment residual at U is about 1.72 px; inspect its top-left corner."
+      ]
+    },
+    {
+      "space_id": "F3-V-01",
+      "source_index": 21,
+      "source_label": "V",
+      "geometry_sha256": "deec8ae55827d75d4cd19281f944afcddb85f1f7f48ed162af4c013f31f2d8ab",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-014",
+      "source_index": 22,
+      "source_label": null,
+      "geometry_sha256": "6727fceb9e93299f3cc91c95144a86d21098b09d5f606d1fa7b0633113a3e952",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Back stair",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Circulation outline does not establish solid floor coverage, stair openings or landing elevations."
+      ]
+    },
+    {
+      "space_id": "F3-UNLABELLED-015",
+      "source_index": 23,
+      "source_label": null,
+      "geometry_sha256": "c9a3f1645f5a0b7ea23701cb3021c1e5a3a26da53c013c309f7d2ca095560dfa",
+      "spatial_classification": "elevator_shaft",
+      "source_description": "Elevator",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": []
+    },
+    {
+      "space_id": "F3-UNLABELLED-016",
+      "source_index": 24,
+      "source_label": null,
+      "geometry_sha256": "29893a34f9847499f650b52a4c568686a07702af8aedaadd758331c8e176041d",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Stair",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Circulation outline does not establish solid floor coverage, stair openings or landing elevations."
+      ]
+    }
+  ]
+}

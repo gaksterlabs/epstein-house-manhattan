@@ -4,6 +4,13 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-01
+
+### Added
+
+- Third-floor reference extraction for seven SVG groups P–V and 25 physical spaces, retaining both P/R components and sixteen unlabelled outlines with an independent registration and six held-out alignment checks.
+- Explicit logical-group photograph scope in metadata and the review gallery; physical-component and camera assignments remain unresolved.
+
 ## [2.2.0] - 2026-12-01
 
 ### Added

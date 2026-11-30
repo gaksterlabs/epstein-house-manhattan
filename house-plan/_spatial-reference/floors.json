@@ -315,13 +315,276 @@
       "trace_image": "house-plan/_base-floorplans/floor3_trace_check.jpg",
       "original_image": "house-plan/3rd/EFTA00000774-000.png",
       "efta_document_id": "EFTA00000774",
-      "extraction_enabled": false,
-      "svg_to_source": null,
-      "source_to_floor": null,
-      "floor_to_building": null,
-      "metric_status": "unresolved",
+      "extraction_enabled": true,
+      "svg_to_source": [
+        1.2004407211689503,
+        0,
+        0,
+        1.2001103465669525,
+        -186.56008281089828,
+        -310.19226735549887
+      ],
+      "source_to_floor": [
+        0.01269533741337913,
+        0.0,
+        0.0,
+        -0.012698832272878652,
+        -0.9081568008476943,
+        29.25973642450859
+      ],
+      "floor_to_building": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "metric_status": "estimated",
       "floor_elevation_m": null,
-      "source_notes": []
+      "source_notes": [
+        "Third-floor elevation remains unresolved; the legacy viewer level is not adopted as measured vertical geometry."
+      ],
+      "registration": {
+        "method": "Independent axis-aligned least-squares fit of existing trace-overlay line centers",
+        "status": "provisional",
+        "reference": "house-plan/_spatial-reference/floor3-registration.json",
+        "control_points": [
+          {
+            "landmark": "Q traced top-left corner",
+            "svg": [
+              579,
+              388.4
+            ],
+            "source_px": [
+              508.0,
+              156.012111
+            ]
+          },
+          {
+            "landmark": "Q traced bottom-left corner",
+            "svg": [
+              579,
+              708.4
+            ],
+            "source_px": [
+              508.0,
+              540.033569
+            ]
+          },
+          {
+            "landmark": "Q traced top-right corner",
+            "svg": [
+              785,
+              388.4
+            ],
+            "source_px": [
+              756.452312,
+              156.012111
+            ]
+          },
+          {
+            "landmark": "Q traced bottom-right corner",
+            "svg": [
+              785,
+              708.4
+            ],
+            "source_px": [
+              756.452312,
+              540.033569
+            ]
+          },
+          {
+            "landmark": "T traced top-left corner",
+            "svg": [
+              249,
+              874.4
+            ],
+            "source_px": [
+              112.033333,
+              739.0
+            ]
+          },
+          {
+            "landmark": "T traced bottom-left corner",
+            "svg": [
+              249,
+              1048.4
+            ],
+            "source_px": [
+              112.033333,
+              947.951673
+            ]
+          },
+          {
+            "landmark": "T traced top-right corner",
+            "svg": [
+              435,
+              874.4
+            ],
+            "source_px": [
+              336.139706,
+              739.0
+            ]
+          },
+          {
+            "landmark": "T traced bottom-right corner",
+            "svg": [
+              435,
+              1048.4
+            ],
+            "source_px": [
+              336.139706,
+              947.951673
+            ]
+          },
+          {
+            "landmark": "V traced top-left corner",
+            "svg": [
+              631,
+              1728.4
+            ],
+            "source_px": [
+              570.848315,
+              1764.200873
+            ]
+          },
+          {
+            "landmark": "V traced bottom-left corner",
+            "svg": [
+              631,
+              2128.4
+            ],
+            "source_px": [
+              570.848315,
+              2244.086957
+            ]
+          },
+          {
+            "landmark": "V traced top-right corner",
+            "svg": [
+              1141,
+              1728.4
+            ],
+            "source_px": [
+              1182.849392,
+              1764.200873
+            ]
+          },
+          {
+            "landmark": "V traced bottom-right corner",
+            "svg": [
+              1141,
+              2128.4
+            ],
+            "source_px": [
+              1182.849392,
+              2244.086957
+            ]
+          }
+        ],
+        "check_points": [
+          {
+            "landmark": "P-01 traced top-left corner",
+            "svg": [
+              829,
+              378.4
+            ],
+            "source_px": [
+              809.244919,
+              145.222222
+            ]
+          },
+          {
+            "landmark": "P-02 traced top-left corner",
+            "svg": [
+              913,
+              652.4
+            ],
+            "source_px": [
+              909.66858,
+              472.036765
+            ]
+          },
+          {
+            "landmark": "R-01 traced top-left corner",
+            "svg": [
+              461,
+              878.4
+            ],
+            "source_px": [
+              366.990338,
+              744.495601
+            ]
+          },
+          {
+            "landmark": "R-02 traced top-left corner",
+            "svg": [
+              655,
+              888.4
+            ],
+            "source_px": [
+              600.0,
+              756.048632
+            ]
+          },
+          {
+            "landmark": "U traced top-left corner",
+            "svg": [
+              281,
+              1732.4
+            ],
+            "source_px": [
+              152.375,
+              1768.268164
+            ]
+          },
+          {
+            "landmark": "central traced top-left corner",
+            "svg": [
+              331,
+              1082.4
+            ],
+            "source_px": [
+              211.02139,
+              988.0
+            ]
+          }
+        ],
+        "svg_to_source": [
+          1.2004407211689503,
+          0,
+          0,
+          1.2001103465669525,
+          -186.56008281089828,
+          -310.19226735549887
+        ],
+        "residual_errors_px": [
+          0.501761175163319,
+          0.4996975181927031,
+          0.6713960624523392,
+          0.6698552123132111,
+          0.3660568435665463,
+          0.32052842578361307,
+          0.5404416722990363,
+          0.5107034953579201,
+          0.14086771659505865,
+          0.0782797659284407,
+          0.317903367521194,
+          0.2955445131556684
+        ],
+        "rms_error_px": 0.447674775570443,
+        "check_residual_errors_px": [
+          1.442326643801952,
+          0.7575437433053166,
+          0.5317346051841519,
+          0.27859638904914014,
+          1.7231046699486154,
+          0.840851262593859
+        ],
+        "check_rms_error_px": 1.0559874413858665,
+        "check_max_error_px": 1.7231046699486154
+      }
     },
     {
       "key": "floor4",

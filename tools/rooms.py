@@ -444,6 +444,7 @@ def metadata(root, entity, floor, building, dimensions, basis, photos, annotatio
         "orientation":building["orientation"],"rear_true_bearing_deg":building["rear_true_bearing_deg"],
         "dimensions_m":None,"floor_elevation_m":floor["floor_elevation_m"],"ceiling_height_m":None,
         "walls":[],"architectural_features":feature_ids,"adjacent_rooms":[],"photograph_ids":[p["image_id"] for p in related],
+        "photograph_scope":{"logical_room_id":parent,"physical_space_id":None},
         "identification":identities,"review_status":status,"confidence":"unknown",
         "review_records":[s["correction"] for s in entity["spaces"] if s["correction"]],
         "basis_sha256":basis,"context":{"bounding_box_px":context,"requested_margin_px":margin,

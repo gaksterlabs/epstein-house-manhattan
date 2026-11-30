@@ -1,6 +1,6 @@
 # 9 East 71st Street model viewer
 
-Version **2.2.0** reconstructs the complete reference collection after cloning: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.3.0** reconstructs the complete reference collection after cloning: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
 ## Rebuild assets after cloning
 
@@ -103,7 +103,7 @@ No third-party Python or Node packages are required. The script refreshes naviga
 
 ## Room extraction and review
 
-The first-floor pilot follows the [room framework and addenda](docs/specifications/README.md). It reuses SVG identifiers and boundaries, preserves the existing photograph organization, and keeps architectural uncertainty explicit. It produces **nine logical groups A–I and fifteen physical spaces**, including six unlabelled spaces. The approved floor-2 catalogue is available below; floors 3–6 and cellar remain gated pending independent registration and review.
+The first-floor pilot follows the [room framework and addenda](docs/specifications/README.md). It reuses SVG identifiers and boundaries, preserves the existing photograph organization, and keeps architectural uncertainty explicit. It produces **nine logical groups A–I and fifteen physical spaces**, including six unlabelled spaces. The approved floor-2 and floor-3 catalogues are available below; floors 4–6 and cellar remain gated pending independent registration and review.
 
 ```cmd
 uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
@@ -118,7 +118,9 @@ See [discovery and revised plan](docs/room-extraction-discovery.md), [coordinate
 
 The [additional-floor continuation plan](docs/room-continuation-plan.md) sequences floors 2–6, then cellar, with independent registration, stable components and review checkpoints for each floor.
 
-**Floor 2 (approved for release 2.2.0):** six logical groups J–O and ten physical spaces, including four unlabelled stair/elevator entities. [Open floor 2](http://127.0.0.1:8765/?floor=floor2) after starting the review server. Run `.venv\Scripts\python tools\rooms.py extract --floor floor2` and see the [second-floor report](docs/room-floor2-report.md). Floor 2's elevation remains unresolved; floors 3–6 and cellar remain gated. See the [basis-migration instructions](docs/room-extraction.md#correction-basis-migration) before upgrading existing authored reviews.
+**Floor 2 (approved for release 2.2.0):** six logical groups J–O and ten physical spaces, including four unlabelled stair/elevator entities. [Open floor 2](http://127.0.0.1:8765/?floor=floor2) after starting the review server. Run `.venv\Scripts\python tools\rooms.py extract --floor floor2` and see the [second-floor report](docs/room-floor2-report.md). Floor 2's elevation remains unresolved. See the [basis-migration instructions](docs/room-extraction.md#correction-basis-migration) before upgrading existing authored reviews.
+
+**Floor 3 (approved for release 2.3.0):** seven logical groups P–V and 25 physical spaces, including two components each for P/R and sixteen unlabelled outlines. [Review floor 3](http://127.0.0.1:8765/?floor=floor3), run `.venv\Scripts\python tools\rooms.py extract --floor floor3`, or read the [third-floor report](docs/room-floor3-report.md). Photograph associations remain at logical-group level. Floors 4–6 and cellar remain gated.
 
 ```cmd
 .venv\Scripts\python -m unittest discover -s tests -p "test_rooms.py"

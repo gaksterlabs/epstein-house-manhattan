@@ -81,7 +81,7 @@ def build(root, archive, pdfimages):
             retained.append({'target': rel.as_posix(), 'sha256': sha256(p), 'size_bytes': p.stat().st_size,
                              'reason': 'Original or unproven authoring process; keep byte-for-byte.',
                              'publication_review': 'rights_and_content_review_required'})
-    return {'schema_version': 1, 'project_version': '2.2.0', 'review_date': '2026-11-29',
+    return {'schema_version': 1, 'project_version': '2.3.0', 'review_date': '2026-11-29',
             'scope': 'Seven reviewed architectural floor-plan photographs. Other local references are not approved publication inputs.',
             'documents': docs, 'retained_assets': retained,
             'unresolved': ['Other EFTA reference photographs: content, rights, actual use and extraction mapping unreviewed.',

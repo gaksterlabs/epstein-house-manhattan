@@ -1,6 +1,6 @@
 # Room extraction and evidence catalogue
 
-Project release **2.2.0**, using pipeline **1.1.0** with unchanged metadata schema **1.0.0**. The first-floor pilot is retained and floor 2 is now independently registered for review. Floors 3–6 and cellar remain gated. [Discovery and revised plan](room-extraction-discovery.md), [decision 0004](decisions/0004-room-spatial-reference.md) and [decision 0005](decisions/0005-floor-scoped-review-and-registration.md) document architecture and source conflicts.
+Project release **2.3.0**, using pipeline **1.1.0** with unchanged metadata schema **1.0.0**. The first-floor pilot is retained and floor 2 has been approved for release. The independently registered floor-3 extraction has also been approved for release; floors 4–6 and cellar remain gated. [Discovery and revised plan](room-extraction-discovery.md), [decision 0004](decisions/0004-room-spatial-reference.md) and [decision 0005](decisions/0005-floor-scoped-review-and-registration.md) document architecture and source conflicts.
 
 ## Install and run on Windows
 
@@ -10,6 +10,7 @@ Python 3.12 is the tested environment. Install the shared Pillow and the pinned 
 uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
 .venv\Scripts\python tools\rooms.py extract --floor floor1
 .venv\Scripts\python tools\rooms.py extract --floor floor2
+.venv\Scripts\python tools\rooms.py extract --floor floor3
 .venv\Scripts\python tools\rooms.py extract --room F1-F
 .venv\Scripts\python tools\rooms.py extract --all
 .venv\Scripts\python tools\rooms.py validate --all
@@ -17,7 +18,7 @@ uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
 .venv\Scripts\python tools\rooms.py review --port 8765
 ```
 
-Without uv, use `.venv\Scripts\python -m pip install -r requirements-rooms.txt` in an environment containing pip. Processing needs no network after installation. `--root` precedes the subcommand when targeting an isolated checkout. `--context-margin 32` changes extraction context. `--all` processes enabled floors only and records the per-floor gates; explicitly requesting floor3 or another unenabled floor returns an error. Room selection reconciles the whole parent floor so physical components, logical unions, indexes and contact sheets cannot disagree; unchanged entity assets are skipped using fingerprints and file hashes. Selected-floor runs preserve other processed floors' outputs and retain all completed floors in the aggregate manifest/report. Structured events go to stdout; validation/errors return nonzero on failures.
+Without uv, use `.venv\Scripts\python -m pip install -r requirements-rooms.txt` in an environment containing pip. Processing needs no network after installation. `--root` precedes the subcommand when targeting an isolated checkout. `--context-margin 32` changes extraction context. `--all` processes enabled floors only and records the per-floor gates; explicitly requesting floor4 or another unenabled floor returns an error. Room selection reconciles the whole parent floor so physical components, logical unions, indexes and contact sheets cannot disagree; unchanged entity assets are skipped using fingerprints and file hashes. Selected-floor runs preserve other processed floors' outputs and retain all completed floors in the aggregate manifest/report. Structured events go to stdout; validation/errors return nonzero on failures.
 
 ## Inputs and outputs
 
@@ -31,13 +32,15 @@ Each crop uses the same native-pixel bounding box except context, which document
 
 The current pilot produces nine logical groups A–I, nine labelled physical components and six unlabelled entities (hallway, elevator, stair, entry hall/steps and two uncertain spaces). These source descriptions remain uncertain classifications; they do not assert inhabitable floor slabs. Room function, historical names, verified dimensions, ceilings, camera estimates and undocumented features remain null/empty.
 
-The [second-floor continuation](room-floor2-report.md) adds six logical groups J–O and ten physical spaces. O retains its uncertain SVG interpretation; four unlabelled stair/elevator entities remain distinct. Floor 2's existing estimated XY model frame is reused, while Z elevation remains unresolved.
+The approved [second-floor continuation](room-floor2-report.md) adds six logical groups J–O and ten physical spaces. O retains its uncertain SVG interpretation; four unlabelled stair/elevator entities remain distinct. Floor 2's existing estimated XY model frame is reused, while Z elevation remains unresolved.
+
+The approved [third-floor catalogue](room-floor3-report.md) adds seven logical groups P–V and 25 physical spaces, including repeated P/R components and sixteen unlabelled entities. Its gallery and optional `photograph_scope` metadata make logical-group association explicit; physical-component assignment remains unresolved. Earlier schema-1.0 records without this optional field remain valid.
 
 ## Review workflow
 
 Start the loopback server, then open [127.0.0.1:8765](http://127.0.0.1:8765/). The interface offers floor/room selection, source/overlays, zoom/pan, trace/boundary/mask/context previews, approximate orientation, coordinates, uncertainty and owner-associated photo galleries. Unprocessed floors expose their inventory and gallery, without pretending their image transforms are resolved. Contrast/grayscale/brightness/inversion are temporary CSS viewing aids; the unfiltered original remains linked separately.
 
-Use [the floor 2 direct link](http://127.0.0.1:8765/?floor=floor2) to open its review. Correction and regeneration routes support any explicitly registered, enabled floor; other floors remain blocked.
+Use the [floor 2 direct link](http://127.0.0.1:8765/?floor=floor2) or [floor 3 direct link](http://127.0.0.1:8765/?floor=floor3) to open their reviews. Correction and regeneration routes support any explicitly registered, enabled floor; other floors remain blocked.
 
 Choose a **physical space**, open the review panel, and drag existing vertices or edit Polygon/MultiPolygon GeoJSON to add/remove vertices, holes or components. Record reviewer, note and status, then save. Regenerate explicitly to refresh all dependent unions and artifacts. Logical unions are never independently edited. A changed boundary requested as verified is saved as manually corrected; verify it on a subsequent inspection. Source/configuration checksum mismatches reject stale corrections until explicitly reconciled. Earlier correction records are retained in history. Confidence remains independent of review status; reviewing a shape does not establish historical certainty.
 
@@ -105,3 +108,5 @@ Human review must resolve provisional SVG→trace alignment, room B's approximat
 Generated assets stay local and outside the publication staging allowlist. Release 2.1.0 staging includes the pilot tools, schemas, authored configuration/correction inputs and fourteen paired base SVG/JPEG sources needed to rebuild it; downloaded EFTA files, generated room assets, unrelated authoring documents and archives remain excluded. The owner approved committing and pushing this release after reviewing the pilot. Review each additional floor's contact sheet and overlay before proceeding to the next floor.
 
 See the [additional-floor continuation plan](room-continuation-plan.md) for sequencing and acceptance criteria.
+
+The [third-floor report](room-floor3-report.md) documents repeated P/R components and sixteen unlabelled outlines. Photograph association scope remains the logical room group; the optional `photograph_scope` field records that no specific physical component has been assigned. The review gallery states this scope for both group and component selections.

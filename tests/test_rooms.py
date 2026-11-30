@@ -148,6 +148,50 @@ class PipelineTests(unittest.TestCase):
         save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
         return floor
 
+    def add_third_floor(self):
+        floor=copy.deepcopy(self.floor)
+        floor.update(key='floor3',floor_id='F3',svg='house-plan/_base-floorplans/floor3_plan.svg',
+            trace_image='house-plan/_base-floorplans/floor3_trace_check.jpg',svg_to_source=[.6,0,0,.9,15,2],floor_elevation_m=None)
+        shutil.copyfile(self.root/self.floor['svg'],self.root/floor['svg'])
+        shutil.copyfile(self.root/self.floor['trace_image'],self.root/floor['trace_image'])
+        bindings=read_json(self.root/'house-plan/_spatial-reference/floor1-spaces.json')
+        for s in bindings['spaces']:s['space_id']=s['space_id'].replace('F1-','F3-',1)
+        save_json(self.root/'house-plan/_spatial-reference/floor3-spaces.json',bindings)
+        data=read_json(self.root/'house-plan/_spatial-reference/floors.json');data['floors'].append(floor)
+        save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
+        image=self.root/'house-plan/3rd/BB/EFTA00000016-000.png';image.parent.mkdir(parents=True)
+        shutil.copyfile(self.root/'house-plan/1st/A/EFTA00000014-000.png',image)
+        catalogue=read_json(self.root/'assets/efta-catalog.json');catalogue['folders']['house-plan/3rd/BB']=[image.name]
+        save_json(self.root/'assets/efta-catalog.json',catalogue)
+        return floor
+
+    def test_third_floor_disconnected_group_and_prior_floor_preservation(self):
+        self.run_extract();self.add_second_floor();extract(self.root,'floor2')
+        for key,prefix in [('floor1','F1'),('floor2','F2')]:
+            r=next(r for r in read_json(self.root/f'house-plan/_room-extracts/{key}/rooms.json')['entities'] if r['entity_id']==prefix+'-A-01')
+            save_correction(self.root,{'floor':key,'space_id':r['entity_id'],'basis_sha256':r['basis_sha256'],
+                'geometry_px':None,'review_status':'needs_correction','reviewer':'Owner','notes':'Prior floor review'})
+            extract(self.root,key)
+        prior={p:(sha(p),p.stat().st_mtime_ns) for key in ['floor1','floor2']
+               for p in (self.root/'house-plan/_room-extracts'/key).rglob('*') if p.is_file()}
+        reviews={p:p.read_bytes() for p in (self.root/'house-plan/_room-corrections').glob('*.json')}
+        self.add_third_floor();extract(self.root,'floor3')
+        self.assertEqual(prior,{p:(sha(p),p.stat().st_mtime_ns) for p in prior})
+        self.assertEqual(reviews,{p:p.read_bytes() for p in reviews})
+        self.assertEqual(read_json(self.root/'house-plan/_room-extracts/manifest.json')['processed_floors'],['floor1','floor2','floor3'])
+        groups=read_json(self.root/'house-plan/_room-extracts/floor3/rooms.json')['entities']
+        group=next(r for r in groups if r['entity_id']=='F3-BB')
+        self.assertEqual(group['component_ids'],['F3-BB-01','F3-BB-02'])
+        self.assertEqual(group['geometry_px']['type'],'MultiPolygon')
+        self.assertEqual(group['photograph_ids'],['EFTA00000016-000'])
+        self.assertEqual(group['photograph_scope'],{'logical_room_id':'F3-BB','physical_space_id':None})
+        component=next(r for r in groups if r['entity_id']=='F3-BB-02')
+        self.assertEqual(component['photograph_scope'],group['photograph_scope'])
+        box=group['bounding_box_px'];mask=Image.open(self.root/'house-plan/_room-extracts/floor3/F3-BB'/group['assets']['mask'])
+        self.assertEqual(mask.getpixel((57-box[0],10-box[1])),0,'Gap between disconnected components stays transparent')
+        mask.close()
+        self.assertFalse(validate(self.root)['errors'])
+
     def test_second_floor_preserves_first_floor_reviews_outputs_and_aggregate_reports(self):
         r=next(r for r in self.run_extract() if r['entity_id']=='F1-A-01')
         save_correction(self.root,{'floor':'floor1','space_id':r['entity_id'],'basis_sha256':r['basis_sha256'],
@@ -235,6 +279,8 @@ class PipelineTests(unittest.TestCase):
         records=self.run_extract();self.assertEqual(len(records),8)
         bb=next(r for r in records if r['entity_id']=='F1-BB')
         self.assertEqual(bb['component_ids'],['F1-BB-01','F1-BB-02']);self.assertEqual(bb['geometry_px']['type'],'MultiPolygon')
+        component=next(r for r in records if r['entity_id']=='F1-BB-01')
+        self.assertEqual(component['photograph_scope'],{'logical_room_id':'F1-BB','physical_space_id':None})
         self.assertEqual(next(r for r in records if r['entity_id']=='F1-UNLABELLED-001')['source_label'],None)
         self.assertEqual(self.before,{p:sha(p) for p in self.before})
         self.assertFalse(validate(self.root)['errors'])
