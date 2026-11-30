@@ -22,7 +22,7 @@ from room_geometry import (read_svg, transform, valid_geometry, bbox, raster_mas
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "house-plan/_room-extracts"
 VERSION = "1.0.0"
-PIPELINE_VERSION = "1.1.0"
+PIPELINE_VERSION = "1.2.0"
 REVIEW = {"unreviewed", "automatically_extracted", "needs_correction", "manually_corrected", "verified"}
 FRAME_KEYS=("key","floor_id","svg","trace_image","svg_to_source","source_to_floor",
             "floor_to_building","metric_status","floor_elevation_m")
@@ -474,6 +474,35 @@ def contact_sheet(root, floor, records, physical=False):
     save_image(root/OUTPUT/floor["key"]/("spaces-contact-sheet.png" if physical else "contact-sheet.png"),im)
 
 
+def classify_overlaps(root, floor, spaces, overlaps):
+    """Document pinned source conflicts without excusing new or edited intersections."""
+    bindings=read_json(root/f"house-plan/_spatial-reference/{floor['key']}-spaces.json")
+    observations=bindings.get("source_overlap_observations",[])
+    by_id={s["space_id"]:s for s in spaces};documented={}
+    for observation in observations:
+        ids=observation["space_ids"];key=frozenset(ids)
+        if len(ids)!=2 or len(key)!=2 or key in documented or not key<=by_id.keys():
+            raise ValueError("Invalid or duplicate source-overlap observation")
+        if not observation.get("rationale","").strip():
+            raise ValueError("Source-overlap observation requires a rationale")
+        first,second=(by_id[eid] for eid in ids)
+        original=first["source_geometry"]["geometry"].intersection(second["source_geometry"]["geometry"])
+        if original.is_empty or digest(original.wkb)!=observation["source_intersection_sha256"]:
+            raise ValueError("Source-overlap observation does not match pinned SVG geometry")
+        documented[key]=(transform(original,floor["svg_to_source"]),observation)
+    unresolved=[];unexpected=[]
+    for overlap in overlaps:
+        key=frozenset(overlap["space_ids"]);pinned=documented.get(key)
+        first,second=(by_id[eid] for eid in overlap["space_ids"])
+        actual=first["geometry"].intersection(second["geometry"])
+        if pinned and actual.symmetric_difference(pinned[0]).area<1e-6:
+            unresolved.append({**overlap,"status":"unresolved_source_conflict","source":floor["svg"],
+                "rationale":pinned[1]["rationale"],"source_intersection_sha256":pinned[1]["source_intersection_sha256"]})
+        else:
+            unexpected.append(overlap)
+    return unresolved,unexpected
+
+
 def floor_artifacts(root, floor, source, records):
     physical = [r for r in records if r["entity_type"]=="physical_space"]
     reconstruction = Image.new("RGBA",source.size)
@@ -567,12 +596,15 @@ def extract(root, selected=None, margin=32):
             records.append(r)
         save_json(state_path,current)
         overlap=floor_artifacts(root,floor,source,records)
+        source_overlaps,overlap=classify_overlaps(root,floor,spaces,overlap)
         contact_sheet(root,floor,records);contact_sheet(root,floor,records,physical=True)
         save_json(root/OUTPUT/floor["key"]/"rooms.json",{"schema_version":VERSION,"floor":floor,"basis_sha256":basis,"entities":records})
         report={"floor":floor["key"],"successful_extractions":[r["entity_id"] for r in records],"logical_rooms":sum(r["entity_type"]=="logical_room" for r in records),
                 "physical_spaces":len(spaces),"recomposition_pixel_exact":True,"unexpected_overlaps":overlap,
                 "errors":[],"warnings":sorted(set(w for r in records for w in r["warnings"])),
                 "requires_manual_review":[r["entity_id"] for r in records if r["review_status"]!="verified"]}
+        if source_overlaps:
+            report["unresolved_source_overlaps"]=source_overlaps
         save_json(root/OUTPUT/floor["key"]/"processing-report.json",report);reports.append(report)
         print(json.dumps({"event":"floor_extracted","floor":floor["key"],"entities":len(records),"changed_entity_files":changed,"review_required":len(report["requires_manual_review"])}))
     if not reports:
@@ -641,6 +673,8 @@ def validate(root, selected=None):
                     if r["source"]["sha256"][key]!=sha(safe(root,path)): errors.append(f"{r['entity_id']}: source checksum mismatch")
             source=Image.open(safe(root,floor["trace_image"])).convert("RGBA")
             overlaps=floor_artifacts(root,floor,source,index["entities"])
+            source_overlaps,overlaps=classify_overlaps(root,floor,spaces,overlaps)
+            warnings.extend(f"{floor['key']}: unresolved source overlap: {o['space_ids']}; {o['rationale']}" for o in source_overlaps)
             if overlaps: errors.append(f"{floor['key']}: unexpected physical-space overlaps: {overlaps}")
             warnings.extend(read_json(root/OUTPUT/floor["key"]/"processing-report.json")["warnings"])
         except (ValueError,OSError,KeyError,ValidationError) as exc:

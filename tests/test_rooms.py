@@ -192,6 +192,45 @@ class PipelineTests(unittest.TestCase):
         mask.close()
         self.assertFalse(validate(self.root)['errors'])
 
+    def test_fourth_floor_preserves_three_reviews_and_filename_association_scope(self):
+        self.run_extract();self.add_second_floor();extract(self.root,'floor2')
+        third=self.add_third_floor();extract(self.root,'floor3')
+        for key,prefix in [('floor1','F1'),('floor2','F2'),('floor3','F3')]:
+            entity=next(r for r in read_json(self.root/f'house-plan/_room-extracts/{key}/rooms.json')['entities'] if r['entity_id']==prefix+'-A-01')
+            save_correction(self.root,{'floor':key,'space_id':entity['entity_id'],'basis_sha256':entity['basis_sha256'],
+                'geometry_px':None,'review_status':'needs_correction','reviewer':'Owner','notes':'Retain this review'})
+            extract(self.root,key)
+        prior={p:(sha(p),p.stat().st_mtime_ns) for key in ['floor1','floor2','floor3']
+               for p in (self.root/'house-plan/_room-extracts'/key).rglob('*') if p.is_file()}
+        reviews={p:p.read_bytes() for p in (self.root/'house-plan/_room-corrections').glob('*.json')}
+        fourth=copy.deepcopy(third)
+        fourth.update(key='floor4',floor_id='F4',svg_to_source=[.7,0,0,.8,5,4])
+        bindings=read_json(self.root/'house-plan/_spatial-reference/floor3-spaces.json')
+        for s in bindings['spaces']:s['space_id']=s['space_id'].replace('F3-','F4-',1)
+        bindings['spaces'][0]['source_description']='Stair hall; OPEN TO BELOW annotation'
+        bindings['spaces'][0]['notes']=['Extraction region does not establish occupied floor coverage.']
+        save_json(self.root/'house-plan/_spatial-reference/floor4-spaces.json',bindings)
+        data=read_json(self.root/'house-plan/_spatial-reference/floors.json');data['floors'].append(fourth)
+        save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
+        image=self.root/'house-plan/4th/EFTA00001114-000-A-to-BB.png';image.parent.mkdir(parents=True)
+        shutil.copyfile(self.root/'house-plan/1st/A/EFTA00000014-000.png',image)
+        catalogue=read_json(self.root/'assets/efta-catalog.json');catalogue['folders']['house-plan/4th']=[image.name]
+        save_json(self.root/'assets/efta-catalog.json',catalogue)
+        extract(self.root,'floor4')
+        self.assertEqual(prior,{p:(sha(p),p.stat().st_mtime_ns) for p in prior})
+        self.assertEqual(reviews,{p:p.read_bytes() for p in reviews})
+        self.assertEqual(read_json(self.root/'house-plan/_room-extracts/manifest.json')['processed_floors'],['floor1','floor2','floor3','floor4'])
+        entities=read_json(self.root/'house-plan/_room-extracts/floor4/rooms.json')['entities']
+        room=next(r for r in entities if r['entity_id']=='F4-A-01')
+        self.assertEqual(room['spatial_classification'],'unknown');self.assertIsNone(room['floor_elevation_m'])
+        self.assertIn('Extraction region does not establish occupied floor coverage.',room['warnings'])
+        self.assertEqual(room['photograph_scope'],{'logical_room_id':'F4-A','physical_space_id':None})
+        photo=next(p for p in build_photos(self.root,inventory(self.root,config(self.root)[1]))['photographs'] if p['source_filename']==image.name)
+        self.assertEqual({a['room_id'] for a in photo['associations']},{'F4-A','F4-BB'})
+        self.assertEqual(set(photo['classifications']),{'corridor','inter_room_view'})
+        self.assertIsNone(photo['camera_room_id']);self.assertIsNone(photo['visible_room_ids'])
+        self.assertFalse(validate(self.root)['errors'])
+
     def test_second_floor_preserves_first_floor_reviews_outputs_and_aggregate_reports(self):
         r=next(r for r in self.run_extract() if r['entity_id']=='F1-A-01')
         save_correction(self.root,{'floor':'floor1','space_id':r['entity_id'],'basis_sha256':r['basis_sha256'],
@@ -351,6 +390,35 @@ class PipelineTests(unittest.TestCase):
         building=read_json(self.root/'house-plan/_spatial-reference/building.json');building['rear_true_bearing_deg']=31
         save_json(self.root/'house-plan/_spatial-reference/building.json',building)
         with self.assertRaisesRegex(ValueError,'Stale manual correction'):self.run_extract()
+
+    def test_documented_source_overlap_is_unresolved_and_cannot_excuse_changed_geometry(self):
+        source=self.root/self.floor['svg']
+        source.write_text(source.read_text().replace('M5 5H35V35H5Z','M5 5H50V35H5Z'),encoding='utf8')
+        path=self.root/'house-plan/_spatial-reference/floor1-spaces.json'
+        bindings=read_json(path);spaces=read_svg(source)['spaces']
+        bindings['svg_sha256']=sha(source)
+        bindings['spaces'][0]['geometry_sha256']=digest(spaces[0]['geometry'].wkb)
+        save_json(path,bindings);self.run_extract()
+        self.assertTrue(any('overlap' in e for e in validate(self.root)['errors']))
+        intersection=spaces[0]['geometry'].intersection(spaces[1]['geometry'])
+        bindings['source_overlap_observations']=[{'space_ids':['F1-A-01','F1-BB-01'],
+            'source_intersection_sha256':digest(intersection.wkb),'rationale':'Original trace conflict; boundaries retained pending review.'}]
+        save_json(path,bindings);records=self.run_extract();result=validate(self.root)
+        self.assertFalse(result['errors']);self.assertTrue(any('unresolved source overlap' in w for w in result['warnings']))
+        report=read_json(self.root/'house-plan/_room-extracts/floor1/processing-report.json')
+        self.assertFalse(report['unexpected_overlaps'])
+        self.assertEqual(report['unresolved_source_overlaps'][0]['status'],'unresolved_source_conflict')
+        r=next(r for r in records if r['entity_id']=='F1-A-01')
+        # Same intersection area, different footprint: an area-only exemption would miss this.
+        changed=Polygon([(10,5),(55,5),(55,15),(10,15)])
+        self.assertEqual(changed.intersection(spaces[1]['geometry']).area,intersection.area)
+        save_correction(self.root,{'floor':'floor1','space_id':r['entity_id'],'basis_sha256':r['basis_sha256'],
+            'geometry_px':mapping(changed),'review_status':'manually_corrected','reviewer':'Owner','notes':'Changed intersection'})
+        self.run_extract();self.assertTrue(any('overlap' in e for e in validate(self.root)['errors']))
+        bindings['source_overlap_observations'][0]['source_intersection_sha256']='0'*64
+        save_json(path,bindings)
+        save_json(self.root/'house-plan/_room-corrections/floor1.json',{'schema_version':'1.0.0','corrections':{}})
+        with self.assertRaisesRegex(ValueError,'pinned SVG geometry'):self.run_extract()
 
     def test_unexpected_overlap_is_reported(self):
         r=next(r for r in self.run_extract() if r['entity_id']=='F1-A-01')

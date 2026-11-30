@@ -4,6 +4,13 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-01
+
+### Added
+
+- Independently registered fourth-floor review catalogue for W–Z and twelve physical spaces, retaining separate X/Z components, six unlabelled outlines, open-to-below uncertainty, inferred setback and existing W-to-X photographic filename evidence.
+- Pipeline 1.2.0 distinguishes explicitly pinned, unresolved SVG overlap observations from newly introduced intersections without altering source boundaries.
+
 ## [2.3.0] - 2026-12-01
 
 ### Added

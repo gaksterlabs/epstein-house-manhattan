@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0.0",
+  "svg_sha256": "6404e0321cf96deb6b57d98a524f05b43be5f5ef395258e47959fb8421f72d81",
+  "legacy_reconciliation": {
+    "source": "house-plan/9E71_all_floors_geometry.json",
+    "status": "estimated legacy XY frame reused; two-foot front setback remains inferred",
+    "labelled_boundary_checks": [
+      {
+        "space_id": "F4-Z-01",
+        "source_label": "Z",
+        "legacy_space_index": 0,
+        "hausdorff_distance_ft": 1.0695084443661336e-14
+      },
+      {
+        "space_id": "F4-Y-01",
+        "source_label": "Y",
+        "legacy_space_index": 1,
+        "hausdorff_distance_ft": 3.552713678800501e-15
+      },
+      {
+        "space_id": "F4-Z-02",
+        "source_label": "Z",
+        "legacy_space_index": 2,
+        "hausdorff_distance_ft": 7.105427357601002e-15
+      },
+      {
+        "space_id": "F4-X-01",
+        "source_label": "X",
+        "legacy_space_index": 6,
+        "hausdorff_distance_ft": 0.0
+      },
+      {
+        "space_id": "F4-W-01",
+        "source_label": "W",
+        "legacy_space_index": 7,
+        "hausdorff_distance_ft": 0.0
+      },
+      {
+        "space_id": "F4-X-02",
+        "source_label": "X",
+        "legacy_space_index": 8,
+        "hausdorff_distance_ft": 8.881784197001252e-16
+      }
+    ]
+  },
+  "spaces": [
+    {
+      "space_id": "F4-Z-01",
+      "source_index": 0,
+      "source_label": "Z",
+      "geometry_sha256": "218611a457bcdfb5a01d7a6807e3ebf865d7861f5f746bb8f5ba2aa8a6400d35",
+      "spatial_classification": "unknown",
+      "source_description": "Meditation room (uncertain handwritten reading)",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "SVG/legacy transcription of handwriting; no room function is confirmed."
+      ]
+    },
+    {
+      "space_id": "F4-Y-01",
+      "source_index": 1,
+      "source_label": "Y",
+      "geometry_sha256": "696bdad7e3cc5789690261890091d77b38dbc4092b254a3ce3aaf2fb069fb385",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F4-Z-02",
+      "source_index": 2,
+      "source_label": "Z",
+      "geometry_sha256": "b086d002b1d2a60951a8ee6820c71f31ef0de39b26629c7365ad90c0f66fe384",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "Legacy source notes three Z marks within this outline and an inner black-boxed room; no extra physical subdivision is established by the SVG spaces layer."
+      ]
+    },
+    {
+      "space_id": "F4-UNLABELLED-001",
+      "source_index": 3,
+      "source_label": null,
+      "geometry_sha256": "4458b3c7ed28777d5c2aec56dcd0d3ee117a962fe093abf42d0c07679268942f",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F4-UNLABELLED-002",
+      "source_index": 4,
+      "source_label": null,
+      "geometry_sha256": "ff92dfee1e930266532f3a09e83dcbf754a65c7737cbfc6eaedc79497d209227",
+      "spatial_classification": "unknown",
+      "source_description": "Stair hall; contains OPEN TO BELOW annotation",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "SVG ellipse cx=521, cy=1248.4, rx=96, ry=66 is annotated OPEN TO BELOW inside this stair-hall outline. Retain the whole source outline as an extraction region, not solid occupied floor; exact void boundaries and elevations remain unverified. No floor slab is inferred or ellipse subtracted from the authoritative source boundary."
+      ]
+    },
+    {
+      "space_id": "F4-UNLABELLED-003",
+      "source_index": 5,
+      "source_label": null,
+      "geometry_sha256": "62d5a6966f2ff8a9a66c94c6d5800dd53199056d7e5e785af7575dc2279ef981",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F4-X-01",
+      "source_index": 6,
+      "source_label": "X",
+      "geometry_sha256": "f3f57d38bbaa970f58ec7497b98a7ead6c0cbb06c23e6cecba173b24a06b8d35",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F4-W-01",
+      "source_index": 7,
+      "source_label": "W",
+      "geometry_sha256": "fb7cd4278e9357da63aedd2fcfe2fd8bde7f0099966f7f0a7e6d39358aa7ae9b",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "W is partly covered by marker in the source; retain the existing SVG W designation with its uncertain reading.",
+        "W and X-02 intersect in the immutable SVG near their shared sloping corner. The source conflict is unresolved; both original boundaries are retained for owner review."
+      ]
+    },
+    {
+      "space_id": "F4-X-02",
+      "source_index": 8,
+      "source_label": "X",
+      "geometry_sha256": "d1529bdca93a709a8558a7167642068cfdcbbf18095a6f83df9ac9b634c776a2",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "W and X-02 intersect in the immutable SVG near their shared sloping corner. The source conflict is unresolved; both original boundaries are retained for owner review."
+      ]
+    },
+    {
+      "space_id": "F4-UNLABELLED-004",
+      "source_index": 9,
+      "source_label": null,
+      "geometry_sha256": "6727fceb9e93299f3cc91c95144a86d21098b09d5f606d1fa7b0633113a3e952",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Back stair",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Circulation outline does not establish solid floor coverage, stair openings or landing elevations."
+      ]
+    },
+    {
+      "space_id": "F4-UNLABELLED-005",
+      "source_index": 10,
+      "source_label": null,
+      "geometry_sha256": "c9a3f1645f5a0b7ea23701cb3021c1e5a3a26da53c013c309f7d2ca095560dfa",
+      "spatial_classification": "elevator_shaft",
+      "source_description": "Elevator",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": []
+    },
+    {
+      "space_id": "F4-UNLABELLED-006",
+      "source_index": 11,
+      "source_label": null,
+      "geometry_sha256": "bc37e2cb46e024d88b7a4f16bc17b3490955c7c2bd8d33490f477833757be254",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Stair",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Circulation outline does not establish solid floor coverage, stair openings or landing elevations."
+      ]
+    }
+  ],
+  "source_overlap_observations": [
+    {
+      "space_ids": [
+        "F4-W-01",
+        "F4-X-02"
+      ],
+      "source_intersection_sha256": "000c984e19301ec315f0da58f7152e49f0a71210136f8fc1efcd17ecd8e2c396",
+      "source_area_svg2": 177.77784999349922,
+      "source_bounds_svg": [
+        723.0,
+        816.7265306122449,
+        756.3121019108279,
+        827.4
+      ],
+      "rationale": "W and X-02 intersect in the immutable SVG near their shared sloping corner. The source conflict is unresolved; both original boundaries are retained for owner review."
+    }
+  ]
+}

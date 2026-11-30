@@ -1,6 +1,6 @@
 # Additional-floor continuation plan
 
-Baseline: project **2.3.0**, room pipeline **1.1.0**, schema **1.0.0**. The owner approved the first-floor pilot on 2026-11-30 and floors [2](room-floor2-report.md) and [3](room-floor3-report.md) for release on 2026-12-01. Floor 4 is next; floors 4–6 and cellar remain disabled until independently registered. Positive extraction review does not turn approximate architectural evidence into verified geometry.
+Baseline: project **2.4.0**, room pipeline **1.2.0**, schema **1.0.0**. The owner approved the first-floor pilot on 2026-11-30 and floors [2](room-floor2-report.md) and [3](room-floor3-report.md) for release on 2026-12-01. [Floor 4](room-floor4-report.md) was approved for release 2.4.0 on 2026-12-01, with its source uncertainty retained. Floors 5–6 and cellar remain disabled until independently registered; floor 5 is next. Positive extraction review does not turn approximate architectural evidence into verified geometry.
 
 ## Sequence and source expectations
 

@@ -40,6 +40,10 @@ SUPPORT = [
     'house-plan/_spatial-reference/floor3-spaces.json',
     'house-plan/_spatial-reference/floor3-registration.json',
     'house-plan/_room-corrections/floor3.json', 'docs/room-floor3-report.md',
+    'house-plan/_spatial-reference/floor4-spaces.json',
+    'house-plan/_spatial-reference/floor4-registration.json',
+    'house-plan/_room-corrections/floor4.json', 'docs/room-floor4-report.md',
+    'docs/decisions/0006-source-overlap-observations.md',
 ]
 SUPPORT += [f'house-plan/_base-floorplans/{floor}_{suffix}'
             for floor in ['cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6']

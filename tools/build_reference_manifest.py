@@ -62,7 +62,7 @@ def build(reference: Path, archives: list[Path], plans: dict):
         documents.append(doc)
         if len(documents) % 100 == 0:
             print(f'Pinned {len(documents)}/{len(groups)} source documents', flush=True)
-    manifest = {'schema_version': 2, 'project_version': '2.3.0',
+    manifest = {'schema_version': 2, 'project_version': '2.4.0',
                 'scope': 'Complete explicitly catalogued local reference collection; not a publication licence.',
                 'documents': documents, 'retained_assets': plans['retained_assets']}
     targets = sorted(item['target'] for doc in documents for item in [doc, *doc['images'], *doc['transforms']])
