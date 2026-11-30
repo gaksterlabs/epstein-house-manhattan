@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "svg_sha256": "c21fca0e39dd636f236cb17f788cfe03abfdae92d4cf7cab2aebaeef558eb66b",
+  "legacy_reconciliation": {
+    "source": "house-plan/9E71_all_floors_geometry.json",
+    "status": "estimated legacy XY frame reused",
+    "labelled_boundary_checks": [
+      {
+        "source_label": "L",
+        "hausdorff_distance_ft": 1.4210854715202004e-14
+      },
+      {
+        "source_label": "K",
+        "hausdorff_distance_ft": 1.5888218580782548e-14
+      },
+      {
+        "source_label": "J",
+        "hausdorff_distance_ft": 7.105427357601002e-15
+      },
+      {
+        "source_label": "M",
+        "hausdorff_distance_ft": 7.105427357601002e-15
+      },
+      {
+        "source_label": "N",
+        "hausdorff_distance_ft": 7.944109290391274e-15
+      },
+      {
+        "source_label": "O",
+        "hausdorff_distance_ft": 1.4273168140722167e-14
+      }
+    ]
+  },
+  "spaces": [
+    {
+      "space_id": "F2-L-01",
+      "source_index": 0,
+      "source_label": "L",
+      "geometry_sha256": "464f7a2a2fb466bea62af0023a10da15f29d4a99fff157bb1b928e6b9c33ed77",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F2-K-01",
+      "source_index": 1,
+      "source_label": "K",
+      "geometry_sha256": "4fd65a815f711e1360a540a362223a35ac249510a5837bb696124af66f52a49b",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F2-J-01",
+      "source_index": 2,
+      "source_label": "J",
+      "geometry_sha256": "3900d38c8841368e25ab9fd22514d779ff89d96dbeab8da99883b91a9b7509c2",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F2-M-01",
+      "source_index": 3,
+      "source_label": "M",
+      "geometry_sha256": "9b4aa3e62c993ec4603fa7906fddc14cc600669c9a0f5099b67306408a6c20d0",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F2-N-01",
+      "source_index": 4,
+      "source_label": "N",
+      "geometry_sha256": "ee72d8aeca504854e774dc654ff20821ef3647c9e9defbc7662cf14225abe608",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F2-O-01",
+      "source_index": 5,
+      "source_label": "O",
+      "geometry_sha256": "491a33128ebdd20dc992ed4c1a49267b14288bd4015bfea2077515f0cd1d7716",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "SVG designation O is an uncertain reading of a circled printed tag; preserved without reinterpretation."
+      ]
+    },
+    {
+      "space_id": "F2-UNLABELLED-001",
+      "source_index": 6,
+      "source_label": null,
+      "geometry_sha256": "e3dba01ba1a5ee5457e3e919c03e5622db279c47b08be0d3c7d15aefa9f1e196",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Stair hall",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Circulation outline does not establish solid floor coverage, stair openings or landing elevations."
+      ]
+    },
+    {
+      "space_id": "F2-UNLABELLED-002",
+      "source_index": 7,
+      "source_label": null,
+      "geometry_sha256": "6727fceb9e93299f3cc91c95144a86d21098b09d5f606d1fa7b0633113a3e952",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Back stair landing",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Circulation outline does not establish solid floor coverage, stair openings or landing elevations."
+      ]
+    },
+    {
+      "space_id": "F2-UNLABELLED-003",
+      "source_index": 8,
+      "source_label": null,
+      "geometry_sha256": "c9a3f1645f5a0b7ea23701cb3021c1e5a3a26da53c013c309f7d2ca095560dfa",
+      "spatial_classification": "elevator_shaft",
+      "source_description": "Elevator",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": []
+    },
+    {
+      "space_id": "F2-UNLABELLED-004",
+      "source_index": 9,
+      "source_label": null,
+      "geometry_sha256": "29893a34f9847499f650b52a4c568686a07702af8aedaadd758331c8e176041d",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Stair",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Circulation outline does not establish solid floor coverage, stair openings or landing elevations."
+      ]
+    }
+  ]
+}

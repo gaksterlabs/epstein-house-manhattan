@@ -15,7 +15,9 @@ def save_correction(root, body):
     _,floors=config(root)
     floor=next((f for f in floors if f["key"]==body.get("floor")),None)
     if not floor or not floor["extraction_enabled"]:
-        raise ValueError("Only enabled pilot floors can be corrected")
+        raise ValueError("Only explicitly enabled floors can be corrected")
+    if not floor["svg_to_source"]:
+        raise ValueError("Floor registration is unresolved")
     spaces,basis,dimensions=load_spaces(root,floor)
     space=next((s for s in spaces if s["space_id"]==body.get("space_id")),None)
     if not space:
@@ -28,7 +30,7 @@ def save_correction(root, body):
             record["review_status"]="manually_corrected"
             record["notes"]+=" [Changed boundary saved as manually corrected; verify in a separate review.]"
     path=root/f"house-plan/_room-corrections/{floor['key']}.json"
-    data=read_json(path)
+    data=read_json(path) if path.exists() else {"schema_version":"1.0.0","corrections":{}}
     old=data["corrections"].get(space["space_id"])
     if old and {k:v for k,v in old.items() if k!="history"}!=record:
         record["history"]=old.get("history",[])+[{k:v for k,v in old.items() if k!="history"}]
@@ -57,14 +59,15 @@ def handler(root, token, port):
             path=unquote(urlsplit(self.path).path)
             if path=="/api/state":
                 try:
-                    manifest=read_json(root/OUTPUT/"manifest.json")
-                    floors=[]
-                    for f in manifest["floors"]:
-                        index=root/OUTPUT/f["key"]/"rooms.json"
-                        floors.append({**f,"entities":read_json(index)["entities"] if index.exists() else []})
-                    return self.reply(200,{"token":token,"building":config(root)[0],"floors":floors,
-                        "photographs":read_json(root/OUTPUT/"photographs.json")["photographs"],
-                        "annotations":annotations(root)})
+                    with mutation_lock:
+                        manifest=read_json(root/OUTPUT/"manifest.json")
+                        floors=[]
+                        for f in manifest["floors"]:
+                            index=root/OUTPUT/f["key"]/"rooms.json"
+                            floors.append({**f,"entities":read_json(index)["entities"] if index.exists() else []})
+                        return self.reply(200,{"token":token,"building":config(root)[0],"floors":floors,
+                            "photographs":read_json(root/OUTPUT/"photographs.json")["photographs"],
+                            "annotations":annotations(root)})
                 except (OSError,ValueError) as exc:
                     return self.reply(409,{"error":f"Run rooms.py extract first: {exc}"})
             if path=="/":
@@ -93,9 +96,11 @@ def handler(root, token, port):
                     with mutation_lock:
                         return self.reply(200,{"saved":save_correction(root,body),"regeneration_required":True})
                 if route=="/api/regenerate":
-                    if body.get("floor")!="floor1":raise ValueError("Only first-floor pilot regeneration is enabled")
+                    floor=next((f for f in config(root)[1] if f["key"]==body.get("floor")),None)
+                    if not floor or not floor["extraction_enabled"] or not floor["svg_to_source"]:
+                        raise ValueError("Select a registered, explicitly enabled floor")
                     with mutation_lock:
-                        return self.reply(200,{"reports":extract(root,"floor1",body.get("context_margin",32))})
+                        return self.reply(200,{"reports":extract(root,floor["key"],body.get("context_margin",32))})
                 return self.reply(404,{"error":"Unknown operation"})
             except Exception as exc:
                 return self.reply(400,{"error":str(exc)})

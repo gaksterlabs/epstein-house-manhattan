@@ -1,6 +1,6 @@
-# Room extraction and evidence pilot
+# Room extraction and evidence catalogue
 
-Project release **2.1.0**; pipeline/schema version remains **1.0.0**. The first-floor main level is the pilot; remaining floor extraction is deliberately gated. [Discovery and revised plan](room-extraction-discovery.md) and [decision 0004](decisions/0004-room-spatial-reference.md) document architecture and source conflicts.
+Project release **2.2.0**, using pipeline **1.1.0** with unchanged metadata schema **1.0.0**. The first-floor pilot is retained and floor 2 is now independently registered for review. Floors 3–6 and cellar remain gated. [Discovery and revised plan](room-extraction-discovery.md), [decision 0004](decisions/0004-room-spatial-reference.md) and [decision 0005](decisions/0005-floor-scoped-review-and-registration.md) document architecture and source conflicts.
 
 ## Install and run on Windows
 
@@ -9,6 +9,7 @@ Python 3.12 is the tested environment. Install the shared Pillow and the pinned 
 ```cmd
 uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
 .venv\Scripts\python tools\rooms.py extract --floor floor1
+.venv\Scripts\python tools\rooms.py extract --floor floor2
 .venv\Scripts\python tools\rooms.py extract --room F1-F
 .venv\Scripts\python tools\rooms.py extract --all
 .venv\Scripts\python tools\rooms.py validate --all
@@ -16,13 +17,13 @@ uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
 .venv\Scripts\python tools\rooms.py review --port 8765
 ```
 
-Without uv, use `.venv\Scripts\python -m pip install -r requirements-rooms.txt` in an environment containing pip. Processing needs no network after installation. `--root` precedes the subcommand when targeting an isolated checkout. `--context-margin 32` changes extraction context. `--all` processes enabled floors only and records the pending-review gate; explicitly requesting floor2 or another unenabled floor returns an error. Room selection reconciles the whole parent floor so physical components, logical unions, indexes and contact sheets cannot disagree; unchanged entity assets are skipped using fingerprints and file hashes. Structured events go to stdout; validation/errors return nonzero on failures.
+Without uv, use `.venv\Scripts\python -m pip install -r requirements-rooms.txt` in an environment containing pip. Processing needs no network after installation. `--root` precedes the subcommand when targeting an isolated checkout. `--context-margin 32` changes extraction context. `--all` processes enabled floors only and records the per-floor gates; explicitly requesting floor3 or another unenabled floor returns an error. Room selection reconciles the whole parent floor so physical components, logical unions, indexes and contact sheets cannot disagree; unchanged entity assets are skipped using fingerprints and file hashes. Selected-floor runs preserve other processed floors' outputs and retain all completed floors in the aggregate manifest/report. Structured events go to stdout; validation/errors return nonzero on failures.
 
 ## Inputs and outputs
 
 - `house-plan/_base-floorplans/`: existing immutable SVG/JPEG inputs. SVG letters are read only from the labels layer; no OCR or raster label reinterpretation. Closed top-level shapes in the spaces layer drive masks. Stair-tread decoration and title-block labels are excluded. Nested transforms, curves, holes and disconnected masks are supported; rounded rectangles or crossing subpaths require explicit paths/corrections instead of silent repair.
-- `house-plan/_spatial-reference/`: authored building/floor configuration and stable first-floor space bindings. See [coordinate conventions](../house-plan/_spatial-reference/coordinate-system.md).
-- `house-plan/_room-corrections/floor1.json`: persistent authored boundary/review decisions, independent of generated outputs.
+- `house-plan/_spatial-reference/`: authored building/floor configuration, stable space bindings and floor 2's independent registration measurements/checks. See [coordinate conventions](../house-plan/_spatial-reference/coordinate-system.md).
+- `house-plan/_room-corrections/{floor}.json`: persistent authored boundary/review decisions, independent of generated outputs.
 - `house-plan/_room-evidence/`: authored feature annotations, scan registrations and photograph overrides. Nothing writes into original photographs or SVGs.
 - `house-plan/_room-extracts/`: ignored, reproducible outputs: inventory manifest, photograph catalogue, processing/validation reports; per-floor indexes, contact sheets, exact recomposition and full validation overlay; per-entity metadata and transparent trace crop, binary mask, original-command boundary SVG and rectangular context PNG.
 
@@ -30,13 +31,32 @@ Each crop uses the same native-pixel bounding box except context, which document
 
 The current pilot produces nine logical groups A–I, nine labelled physical components and six unlabelled entities (hallway, elevator, stair, entry hall/steps and two uncertain spaces). These source descriptions remain uncertain classifications; they do not assert inhabitable floor slabs. Room function, historical names, verified dimensions, ceilings, camera estimates and undocumented features remain null/empty.
 
+The [second-floor continuation](room-floor2-report.md) adds six logical groups J–O and ten physical spaces. O retains its uncertain SVG interpretation; four unlabelled stair/elevator entities remain distinct. Floor 2's existing estimated XY model frame is reused, while Z elevation remains unresolved.
+
 ## Review workflow
 
 Start the loopback server, then open [127.0.0.1:8765](http://127.0.0.1:8765/). The interface offers floor/room selection, source/overlays, zoom/pan, trace/boundary/mask/context previews, approximate orientation, coordinates, uncertainty and owner-associated photo galleries. Unprocessed floors expose their inventory and gallery, without pretending their image transforms are resolved. Contrast/grayscale/brightness/inversion are temporary CSS viewing aids; the unfiltered original remains linked separately.
 
+Use [the floor 2 direct link](http://127.0.0.1:8765/?floor=floor2) to open its review. Correction and regeneration routes support any explicitly registered, enabled floor; other floors remain blocked.
+
 Choose a **physical space**, open the review panel, and drag existing vertices or edit Polygon/MultiPolygon GeoJSON to add/remove vertices, holes or components. Record reviewer, note and status, then save. Regenerate explicitly to refresh all dependent unions and artifacts. Logical unions are never independently edited. A changed boundary requested as verified is saved as manually corrected; verify it on a subsequent inspection. Source/configuration checksum mismatches reject stale corrections until explicitly reconciled. Earlier correction records are retained in history. Confidence remains independent of review status; reviewing a shape does not establish historical certainty.
 
 `schemas/room.schema.json` validates spatial records. `schemas/evidence.schema.json` defines photographs, features, scan registrations and texture surfaces. GeoJSON coordinates use the explicitly named project frame, not longitude/latitude. Schemas are versioned and deliberately extensible; geometry validity, identity consistency and source bounds are also checked in code.
+
+## Correction basis migration
+
+Pipeline 1.0 hashed the complete floors.json into each authored review. Pipeline 1.1 uses canonical floor-scoped checksums so a different floor's registration does not invalidate an unchanged review. The selected floor's frame, source SVG/JPEG, bindings and building frame still participate. Unknown or stale checksums are never accepted automatically.
+
+For legacy authored corrections, migrate **before editing floors.json**, then refresh that floor's metadata:
+
+```cmd
+.venv\Scripts\python tools\rooms.py migrate-correction-basis --floor floor1
+.venv\Scripts\python tools\rooms.py extract --floor floor1
+```
+
+The command requires the old source/configuration checksum and pinned bindings to match. It preserves geometry, reviewer, notes, review status and prior history, and records old/new bases plus the legacy floors checksum. It does not promote architectural confidence or verified status. The current project's first-floor corrections were empty; a zero-record migration audit documents this.
+
+If other floors have already changed, `--legacy-floors path\to\exact-older-floors.json` can supply a byte-exact prior snapshot. Its checksum must match the legacy review, and the selected floor frame must still equal the current frame. A changed source, binding or local coordinate frame is rejected for explicit reconciliation. Fresh inputs already using the current scheme do not need migration.
 
 ## Existing photographs and sign authority
 

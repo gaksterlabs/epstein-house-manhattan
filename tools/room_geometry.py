@@ -7,10 +7,38 @@ from PIL import Image, ImageDraw
 from shapely import affinity
 from shapely.geometry import Polygon, MultiPolygon, Point, mapping, shape
 from shapely.ops import unary_union
-from svgpathtools import parse_path, Line
 
 IDENTITY = [1, 0, 0, 1, 0, 0]  # SVG affine order: a,b,c,d,e,f
 NS = "{http://www.w3.org/2000/svg}"
+
+
+def fit_axis_aligned_registration(control_points, check_points=()):
+    """Fit independent X/Y scale and translation from authored SVG/raster correspondences."""
+    if len(control_points)<4:
+        raise ValueError("Use at least four distributed control points")
+    for record in [*control_points,*check_points]:
+        if any(len(record[key])!=2 or not all(math.isfinite(v) for v in record[key])
+               for key in ("svg","source_px")):
+            raise ValueError("Registration points must be finite 2D coordinates")
+    coefficients=[]
+    for axis in (0,1):
+        src=[p["svg"][axis] for p in control_points]
+        dst=[p["source_px"][axis] for p in control_points]
+        center=sum(src)/len(src);target=sum(dst)/len(dst)
+        variance=sum((v-center)**2 for v in src)
+        if variance<1e-12:raise ValueError("Registration control points must span both axes")
+        scale=sum((x-center)*(y-target) for x,y in zip(src,dst))/variance
+        if scale<=0:raise ValueError("Axis-aligned registration must preserve source orientation")
+        coefficients.append((scale,target-scale*center))
+    (sx,tx),(sy,ty)=coefficients;matrix=[sx,0,0,sy,tx,ty]
+    def residuals(records):
+        return [math.dist(point(matrix,r["svg"]),r["source_px"]) for r in records]
+    fitted=residuals(control_points);checked=residuals(check_points)
+    return {"svg_to_source":matrix,"residual_errors_px":fitted,
+            "rms_error_px":math.sqrt(sum(v*v for v in fitted)/len(fitted)),
+            "check_residual_errors_px":checked,
+            "check_rms_error_px":math.sqrt(sum(v*v for v in checked)/len(checked)) if checked else None,
+            "check_max_error_px":max(checked) if checked else None}
 
 
 def point(matrix, xy):
@@ -109,6 +137,8 @@ def rings_geometry(rings, fill_rule="nonzero"):
 
 def path_geometry(d, matrix=IDENTITY, tolerance=0.2, fill_rule="nonzero"):
     """Flatten curves adaptively in target units; original commands are retained elsewhere."""
+    # The read-only review server needs stored geometry, not SciPy's SVG-processing stack.
+    from svgpathtools import parse_path, Line
     rings = []
     for subpath in parse_path(d).continuous_subpaths():
         if not subpath.isclosed():

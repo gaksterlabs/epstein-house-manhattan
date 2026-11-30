@@ -4,6 +4,20 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-01
+
+### Added
+
+- Second-floor extraction for SVG groups J–O and ten physical spaces, including four unlabelled circulation/elevator entities, with independently fitted registration and held-out alignment checks.
+- Floor-specific review/regeneration and direct review links, preservation of all processed-floor reports, and explicit audited migration to floor-scoped correction checksums.
+
+### Fixed
+
+- Registering another floor no longer invalidates unchanged first-floor reviews or replaces its processing report in the catalogue.
+- Preserve unresolved floor elevations and the SVG's uncertain O designation in second-floor metadata and review warnings.
+- Load the SVG processing stack when geometry work is requested, keeping it out of read-only review-server startup.
+- Keep plan images and boundary overlays synchronized while switching floors, including rapid selections and slow source-image loads.
+
 ## [2.1.0] - 2026-11-30
 
 ### Added

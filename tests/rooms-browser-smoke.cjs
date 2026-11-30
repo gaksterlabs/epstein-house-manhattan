@@ -2,17 +2,19 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
+const os=require('node:os');
 const {spawn}=require('node:child_process');
 
 (async()=>{
   const root=path.resolve(__dirname,'..'),work=path.join(root,'.asset-work');
   await fs.mkdir(work,{recursive:true});
-  const temp=await fs.mkdtemp(path.join(work,'rooms-browser-'));
+  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'house-rooms-browser-'));
   let server,browser,ws;
   try{
     server=spawn(path.join(root,'.venv','Scripts','python.exe'),['tools/rooms.py','review','--port','0'],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});
     const origin=await new Promise((resolve,reject)=>{
-      const timer=setTimeout(()=>reject(Error('Review server did not start')),20000);let output='';
+      // Cold native-library imports can be slow on a Windows/network workspace.
+      const timer=setTimeout(()=>reject(Error('Review server did not start')),60000);let output='';
       server.stdout.on('data',chunk=>{output+=chunk;const m=output.match(/http:\/\/127\.0\.0\.1:\d+/);if(m){clearTimeout(timer);resolve(m[0]);}});
       server.on('error',reject);server.on('exit',code=>{if(code)reject(Error('Review server exited '+code));});
     });
@@ -21,7 +23,7 @@ const {spawn}=require('node:child_process');
     if(!executable)throw Error('Chrome/Edge not found; set CHROME_PATH');
     const profile=path.join(temp,'profile');
     browser=spawn(executable,['--headless=new','--no-sandbox','--no-first-run','--no-default-browser-check','--disable-background-networking','--disable-extensions','--remote-debugging-port=0',`--user-data-dir=${profile}`,'about:blank'],{stdio:'ignore',windowsHide:true});
-    let port;for(let i=0;i<150;i++){try{port=+(await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];break;}catch{await new Promise(r=>setTimeout(r,100));}}
+    let port;for(let i=0;i<300;i++){try{port=+(await fs.readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];break;}catch{await new Promise(r=>setTimeout(r,100));}}
     assert.ok(port,'Chromium starts');
     const pages=await(await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     ws=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);
@@ -35,6 +37,7 @@ const {spawn}=require('node:child_process');
     await cdp('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});
     await cdp('Page.navigate',{url:origin});
     await until('document.querySelector("#room")?.options.length===24','first-floor entities');
+    await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"','first-floor reference image');
     assert.equal(await evaluate('document.querySelector("#floor").options.length'),7);
     assert.equal(await evaluate('document.querySelectorAll("#overlays path").length'),15);
     await until('document.querySelector("#preview").naturalWidth>0','trace preview');
@@ -54,15 +57,35 @@ const {spawn}=require('node:child_process');
     const previews=path.join(work,'browser-previews');await fs.mkdir(previews,{recursive:true});
     await fs.writeFile(path.join(previews,'rooms-review-desktop.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
     await evaluate("document.querySelector('#floor').value='floor2';document.querySelector('#floor').dispatchEvent(new Event('change'));document.querySelector('#photo-filter').value='sign';document.querySelector('#photo-filter').dispatchEvent(new Event('change'))");
+    await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor2"','matching second-floor reference image');
+    assert.equal(await evaluate('document.querySelector("#room").options.length'),16,'second-floor groups and physical spaces');
+    assert.equal(await evaluate('document.querySelectorAll("#overlays path").length'),10,'second-floor physical overlays');
+    assert.equal(await evaluate('document.querySelector("#regenerate").textContent'),'Regenerate F2');
+    assert.ok(await evaluate('document.querySelector("#preview").src.includes("/floor2/F2-J/")'));
     assert.equal(await evaluate('document.querySelectorAll("#gallery figure.sign").length'),1);
     assert.ok(await evaluate('document.querySelector("#gallery").textContent.includes("F2-J")'));
     assert.ok(await evaluate('document.querySelector("#gallery").textContent.includes("Camera room: unresolved")'));
+    await evaluate("document.querySelector('#photo-filter').value='all';document.querySelector('#photo-filter').dispatchEvent(new Event('change'))");
+    await until('document.querySelector("#preview").naturalWidth>0','second-floor trace preview');
+    await fs.writeFile(path.join(previews,'rooms-floor2-desktop.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    await evaluate("document.querySelector('#room').value='F2-O';document.querySelector('#room').dispatchEvent(new Event('change'))");
+    assert.ok(await evaluate('document.querySelector("#warnings").textContent.includes("uncertain reading")'));
+    await cdp('Page.navigate',{url:origin+'/?floor=floor2'});
+    await until('document.querySelector("#room")?.options.length===16','floor-2 deep link');
+    await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor2"','deep-linked second-floor reference');
+    assert.equal(await evaluate('document.querySelector("#floor").value'),'floor2');
+    await evaluate("document.querySelector('#floor').value='floor3';document.querySelector('#floor').dispatchEvent(new Event('change'))");
+    assert.equal(await evaluate('document.querySelector("#regenerate").disabled'),true,'unregistered floors remain gated');
+    await evaluate("for(const key of ['floor1','floor2','floor3','floor2']){document.querySelector('#floor').value=key;document.querySelector('#floor').dispatchEvent(new Event('change'));}");
+    await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor2"','rapid-switch image generation guard');
+    assert.ok(await evaluate('document.querySelector("#floor-image").getAttribute("href").includes("floor2_trace_check.jpg")'));
     await evaluate("document.querySelector('#floor').value='floor1';document.querySelector('#floor').dispatchEvent(new Event('change'));document.querySelector('#photo-filter').value='all';document.querySelector('#photo-filter').dispatchEvent(new Event('change'))");
+    await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"','restored first-floor reference');
     await cdp('Emulation.setDeviceMetricsOverride',{width:430,height:950,deviceScaleFactor:1,mobile:true});
     await evaluate('window.scrollTo(0,0)');
     assert.ok(await evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'),'compact layout fits viewport');
     await fs.writeFile(path.join(previews,'rooms-review-compact.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
     assert.deepEqual(exceptions,[],'no browser exceptions');
-    console.log('Room review browser smoke passed: 24 entities, overlays, four previews, editing controls, zoom, gallery/sign evidence and compact layout.');
+    console.log('Room review browser smoke passed: F1/F2 entities and overlays, previews, editing controls, deep links, gallery/sign evidence, floor gates and compact layout.');
   }finally{ws?.close();browser?.kill();server?.kill();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -17,9 +17,11 @@ from shapely.geometry import Polygon, MultiPolygon, mapping
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 from room_geometry import (read_svg, element_geometry, path_geometry, transform, svg_transform,
-    point, compose, inverse, valid_geometry, raster_mask, bbox, building_bearing)
+    point, compose, inverse, valid_geometry, raster_mask, bbox, building_bearing,
+    fit_axis_aligned_registration)
 from rooms import (extract, validate, sha, digest, save_json, read_json, source_basis,
-                   build_photos, inventory, config, evidence_schema, entity_schema)
+                   build_photos, inventory, config, evidence_schema, entity_schema,
+                   legacy_source_basis,migrate_correction_basis)
 from room_review import save_correction, handler
 from register_plan_scan import fit_registration, ingest
 
@@ -27,6 +29,16 @@ PROJECT=Path(__file__).resolve().parents[1]
 
 
 class GeometryTests(unittest.TestCase):
+    def test_independent_axis_registration_and_check_residuals(self):
+        controls=[{'svg':[x,y],'source_px':[1.3*x+7,.9*y-2]} for x,y in [(0,0),(100,0),(0,100),(100,100)]]
+        check=[{'svg':[40,60],'source_px':[59,52.5]}]
+        fit=fit_axis_aligned_registration(controls,check)
+        self.assertEqual(fit['svg_to_source'],[1.3,0,0,.9,7,-2])
+        self.assertLess(fit['rms_error_px'],1e-10);self.assertAlmostEqual(fit['check_max_error_px'],.5)
+        with self.assertRaises(ValueError):fit_axis_aligned_registration(controls[:2])
+        mirror=[{'svg':r['svg'],'source_px':[-r['source_px'][0],r['source_px'][1]]} for r in controls]
+        with self.assertRaisesRegex(ValueError,'orientation'):fit_axis_aligned_registration(mirror)
+
     def test_scan_affine_and_projective_registration(self):
         points=[{'scan_px':[x,y],'floor_local':[.02*x+1,-.03*y+5],'landmark':'synthetic','confidence':'possible'}
                 for x,y in [(0,0),(100,0),(0,100),(100,100),(30,60)]]
@@ -120,6 +132,104 @@ class PipelineTests(unittest.TestCase):
 
     def run_extract(self):
         extract(self.root,'floor1');return read_json(self.root/'house-plan/_room-extracts/floor1/rooms.json')['entities']
+
+    def add_second_floor(self, elevation=-3.0):
+        floor=copy.deepcopy(self.floor)
+        floor.update(key='floor2',floor_id='F2',svg='house-plan/_base-floorplans/floor2_plan.svg',
+            trace_image='house-plan/_base-floorplans/floor2_trace_check.jpg',
+            svg_to_source=[.8,0,0,.7,8,9],source_to_floor=[.02,0,0,-.03,0,3],
+            floor_to_building=[1,0,0,1,2,4],metric_status='estimated',floor_elevation_m=elevation)
+        shutil.copyfile(self.root/self.floor['svg'],self.root/floor['svg'])
+        shutil.copyfile(self.root/self.floor['trace_image'],self.root/floor['trace_image'])
+        bindings=read_json(self.root/'house-plan/_spatial-reference/floor1-spaces.json')
+        for s in bindings['spaces']:s['space_id']=s['space_id'].replace('F1-','F2-',1)
+        save_json(self.root/'house-plan/_spatial-reference/floor2-spaces.json',bindings)
+        data=read_json(self.root/'house-plan/_spatial-reference/floors.json');data['floors'].append(floor)
+        save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
+        return floor
+
+    def test_second_floor_preserves_first_floor_reviews_outputs_and_aggregate_reports(self):
+        r=next(r for r in self.run_extract() if r['entity_id']=='F1-A-01')
+        save_correction(self.root,{'floor':'floor1','space_id':r['entity_id'],'basis_sha256':r['basis_sha256'],
+            'geometry_px':r['geometry_px'],'review_status':'verified','reviewer':'Owner','notes':'Fixture review'})
+        self.run_extract()
+        root=self.root/'house-plan/_room-extracts/floor1'
+        before={p:(sha(p),p.stat().st_mtime_ns) for p in root.rglob('*') if p.is_file()}
+        correction=self.root/'house-plan/_room-corrections/floor1.json';authored=correction.read_bytes()
+        basis=source_basis(self.root,self.floor)
+        second=self.add_second_floor()
+        self.assertEqual(source_basis(self.root,self.floor),basis)
+        extract(self.root,'floor2')
+        self.assertEqual(before,{p:(sha(p),p.stat().st_mtime_ns) for p in before})
+        self.assertEqual(correction.read_bytes(),authored)
+        manifest=read_json(self.root/'house-plan/_room-extracts/manifest.json')
+        self.assertEqual(manifest['processed_floors'],['floor1','floor2'])
+        self.assertEqual([r['floor'] for r in read_json(self.root/'house-plan/_room-extracts/processing-report.json')['floors']],['floor1','floor2'])
+        records=read_json(self.root/'house-plan/_room-extracts/floor2/rooms.json')['entities']
+        a=next(r for r in records if r['entity_id']=='F2-A-01')
+        self.assertEqual(a['bounding_box_px'],[12,12,36,34]);self.assertEqual(a['source_label'],'A')
+        self.assertEqual(a['floor_elevation_m'],-3.0)
+        self.assertEqual(a['transforms']['source_to_floor'],second['source_to_floor'])
+        self.assertFalse(validate(self.root)['errors'])
+        self.run_extract()
+        self.assertEqual(read_json(self.root/'house-plan/_room-extracts/manifest.json')['processed_floors'],['floor1','floor2'])
+
+    def test_explicit_legacy_basis_migration_preserves_geometry_review_and_history(self):
+        r=next(r for r in self.run_extract() if r['entity_id']=='F1-A-01')
+        record={'basis_sha256':legacy_source_basis(self.root,self.floor),'geometry_px':r['geometry_px'],
+            'review_status':'verified','reviewer':'Owner','notes':'Legacy verified review'}
+        path=self.root/'house-plan/_room-corrections/floor1.json'
+        save_json(path,{'schema_version':'1.0.0','corrections':{r['entity_id']:record}})
+        with self.assertRaisesRegex(ValueError,'Stale manual correction'):self.run_extract()
+        audit=migrate_correction_basis(self.root,'floor1')
+        self.assertEqual(audit['migrated_space_ids'],['F1-A-01'])
+        migrated=read_json(path)['corrections']['F1-A-01']
+        self.assertEqual(migrated['history'][-1],record)
+        for key in ['geometry_px','review_status','reviewer','notes']:self.assertEqual(migrated[key],record[key])
+        checksum=sha(path);migrate_correction_basis(self.root,'floor1');self.assertEqual(sha(path),checksum)
+        self.run_extract();self.add_second_floor()
+        self.assertFalse(validate(self.root,'floor1')['errors'])
+
+    def test_stale_legacy_basis_cannot_be_migrated_or_overwritten(self):
+        r=next(r for r in self.run_extract() if r['entity_id']=='F1-A-01')
+        path=self.root/'house-plan/_room-corrections/floor1.json'
+        save_json(path,{'schema_version':'1.0.0','corrections':{r['entity_id']:{
+            'basis_sha256':legacy_source_basis(self.root,self.floor),'geometry_px':r['geometry_px'],
+            'review_status':'verified','reviewer':'Owner','notes':'Legacy review'}}})
+        original=path.read_bytes();self.add_second_floor()
+        with self.assertRaisesRegex(ValueError,'Stale manual correction'):migrate_correction_basis(self.root,'floor1')
+        self.assertEqual(path.read_bytes(),original)
+
+    def test_exact_legacy_snapshot_allows_other_floor_changes_but_not_local_frame_changes(self):
+        r=next(r for r in self.run_extract() if r['entity_id']=='F1-A-01')
+        snapshot=self.root/'legacy-floors.json'
+        snapshot.write_bytes((self.root/'house-plan/_spatial-reference/floors.json').read_bytes())
+        path=self.root/'house-plan/_room-corrections/floor1.json'
+        legacy={'schema_version':'1.0.0','corrections':{r['entity_id']:{
+            'basis_sha256':legacy_source_basis(self.root,self.floor),'geometry_px':r['geometry_px'],
+            'review_status':'verified','reviewer':'Owner','notes':'Legacy review'}}}
+        save_json(path,legacy);self.add_second_floor()
+        migrate_correction_basis(self.root,'floor1',snapshot)
+        self.assertEqual(read_json(path)['basis_migrations'][-1]['legacy_floors_sha256'],sha(snapshot))
+        self.run_extract()
+        save_json(path,legacy);before=path.read_bytes()
+        data=read_json(self.root/'house-plan/_spatial-reference/floors.json');data['floors'][0]['svg_to_source'][4]+=1
+        save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
+        with self.assertRaisesRegex(ValueError,'Floor frame changed'):migrate_correction_basis(self.root,'floor1',snapshot)
+        self.assertEqual(path.read_bytes(),before)
+
+    def test_unknown_second_floor_elevation_and_local_staleness(self):
+        self.run_extract();floor=self.add_second_floor(elevation=None);extract(self.root,'floor2')
+        index=read_json(self.root/'house-plan/_room-extracts/floor2/rooms.json')
+        r=next(r for r in index['entities'] if r['entity_id']=='F2-A-01')
+        self.assertIsNone(r['floor_elevation_m'])
+        self.assertTrue(any('Floor elevation unresolved' in w for w in r['warnings']))
+        save_correction(self.root,{'floor':'floor2','space_id':r['entity_id'],'basis_sha256':r['basis_sha256'],
+            'geometry_px':r['geometry_px'],'review_status':'needs_correction','reviewer':'Owner','notes':'F2 review'})
+        data=read_json(self.root/'house-plan/_spatial-reference/floors.json');data['floors'][1]['svg_to_source'][4]+=1
+        save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
+        with self.assertRaisesRegex(ValueError,'Stale manual correction'):extract(self.root,'floor2')
+        self.assertFalse(validate(self.root,'floor1')['errors'])
 
     def test_groups_components_unlabelled_and_source_identity(self):
         records=self.run_extract();self.assertEqual(len(records),8)
@@ -229,7 +339,8 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'SVG changed'):self.run_extract()
 
     def test_review_http_and_cross_origin_rejection(self):
-        records=self.run_extract();server=ThreadingHTTPServer(('127.0.0.1',0),handler(self.root,'test-token',0))
+        records=self.run_extract();self.add_second_floor();extract(self.root,'floor2')
+        server=ThreadingHTTPServer(('127.0.0.1',0),handler(self.root,'test-token',0))
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         self.addCleanup(server.server_close);self.addCleanup(server.shutdown)
         origin=f'http://127.0.0.1:{server.server_port}'
@@ -237,6 +348,18 @@ class PipelineTests(unittest.TestCase):
         data=json.dumps({'floor':'floor1','space_id':'F1-A-01','basis_sha256':records[0]['basis_sha256'],'geometry_px':None,'review_status':'needs_correction','reviewer':'Owner','notes':'Test review'}).encode()
         req=Request(origin+'/api/correction',data=data,headers={'Content-Type':'application/json','X-Review-Token':'test-token','Origin':origin})
         with urlopen(req) as response:self.assertEqual(json.load(response)['saved']['review_status'],'needs_correction')
+        second=next(r for r in read_json(self.root/'house-plan/_room-extracts/floor2/rooms.json')['entities'] if r['entity_id']=='F2-A-01')
+        second_body={'floor':'floor2','space_id':'F2-A-01','basis_sha256':second['basis_sha256'],'geometry_px':None,
+                     'review_status':'needs_correction','reviewer':'Owner','notes':'Second-floor review'}
+        headers={'Content-Type':'application/json','X-Review-Token':'test-token','Origin':origin}
+        with urlopen(Request(origin+'/api/correction',data=json.dumps(second_body).encode(),headers=headers)) as response:
+            self.assertEqual(json.load(response)['saved']['review_status'],'needs_correction')
+        with urlopen(Request(origin+'/api/regenerate',data=b'{"floor":"floor2"}',headers=headers)) as response:
+            self.assertEqual(json.load(response)['reports'][0]['floor'],'floor2')
+        with self.assertRaises(HTTPError) as rejected:
+            urlopen(Request(origin+'/api/regenerate',data=b'{"floor":"floor3"}',headers=headers))
+        self.assertEqual(rejected.exception.code,400)
+        self.assertEqual(read_json(self.root/'house-plan/_room-extracts/manifest.json')['processed_floors'],['floor1','floor2'])
         req=Request(origin+'/api/correction',data=data,headers={'Origin':'https://example.com'})
         with self.assertRaises(HTTPError) as e:urlopen(req)
         self.assertEqual(e.exception.code,403)

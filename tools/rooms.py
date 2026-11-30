@@ -1,4 +1,4 @@
-"""Deterministic, offline room extraction. Only the reviewed-scope first-floor pilot is enabled."""
+"""Deterministic, offline extraction of explicitly registered and enabled floors."""
 import argparse
 from collections import Counter
 import hashlib
@@ -22,7 +22,10 @@ from room_geometry import (read_svg, transform, valid_geometry, bbox, raster_mas
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "house-plan/_room-extracts"
 VERSION = "1.0.0"
+PIPELINE_VERSION = "1.1.0"
 REVIEW = {"unreviewed", "automatically_extracted", "needs_correction", "manually_corrected", "verified"}
+FRAME_KEYS=("key","floor_id","svg","trace_image","svg_to_source","source_to_floor",
+            "floor_to_building","metric_status","floor_elevation_m")
 
 
 def digest(data):
@@ -239,13 +242,63 @@ def build_photos(root, floor_inventory):
                 "No bulk photographic analysis performed; source images unchanged."]}
 
 
-def source_basis(root, floor):
+def legacy_source_basis(root, floor, floors_snapshot=None):
+    """1.0 checksum, retained solely for explicit audited correction migration."""
     paths = [floor["svg"], floor["trace_image"], "house-plan/_spatial-reference/building.json",
              "house-plan/_spatial-reference/floors.json",f"house-plan/_spatial-reference/{floor['key']}-spaces.json"]
-    return digest(json_bytes({p:sha(safe(root,p)) for p in paths}))
+    return digest(json_bytes({p:sha(floors_snapshot if floors_snapshot is not None and p=="house-plan/_spatial-reference/floors.json" else safe(root,p)) for p in paths}))
 
 
-def load_spaces(root, floor):
+def source_basis(root, floor):
+    """A floor's reviews depend on that floor's frame, never other floor registrations."""
+    sources=[floor["svg"],floor["trace_image"],f"house-plan/_spatial-reference/{floor['key']}-spaces.json"]
+    payload={"basis_scheme":"floor-scoped-v2","building":config(root)[0],
+             "floor_frame":{key:floor[key] for key in FRAME_KEYS},
+             "source_checksums":{p:sha(safe(root,p)) for p in sources}}
+    return digest(json.dumps(payload,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(",",":")).encode("utf-8"))
+
+
+def migrate_correction_basis(root, selected, floors_snapshot=None):
+    """Run before editing legacy floors.json. Stale legacy reviews are never guessed valid."""
+    floor=next((f for f in config(root)[1] if selected in (f["key"],f["floor_id"])),None)
+    if not floor or not floor["extraction_enabled"] or not floor["svg_to_source"]:
+        raise ValueError("Select a registered, enabled floor to migrate")
+    path=root/f"house-plan/_room-corrections/{floor['key']}.json"
+    data=read_json(path) if path.exists() else {"schema_version":VERSION,"corrections":{}}
+    if floors_snapshot is not None:
+        historical=next((f for f in read_json(floors_snapshot)["floors"] if f["key"]==floor["key"]),None)
+        if historical is None or any(historical.get(key)!=floor[key] for key in FRAME_KEYS):
+            raise ValueError("Floor frame changed; reconcile reviewed geometry before migrating its basis")
+    old_basis=legacy_source_basis(root,floor,floors_snapshot);new_basis=source_basis(root,floor)
+    dimensions=image_size(safe(root,floor["trace_image"]))
+    bindings=read_json(root/f"house-plan/_spatial-reference/{floor['key']}-spaces.json")
+    if bindings["svg_sha256"]!=sha(safe(root,floor["svg"])):
+        raise ValueError("Source SVG changed; review bindings before basis migration")
+    known={s["space_id"] for s in bindings["spaces"]}
+    migrated=[]
+    for eid,record in data["corrections"].items():
+        if eid not in known:raise ValueError(f"Unknown corrected space {eid}")
+        if record.get("basis_sha256")==new_basis:
+            validate_correction(record,new_basis,dimensions);continue
+        validate_correction(record,old_basis,dimensions)
+        previous={key:value for key,value in record.items() if key!="history"}
+        record["history"]=record.get("history",[])+[previous]
+        record["basis_sha256"]=new_basis
+        record["basis_migration"]={"from":old_basis,"to":new_basis,"scheme":"floor-scoped-v2",
+            "reason":"Explicit migration after matching current source/configuration checksums; geometry and review unchanged."}
+        migrated.append(eid)
+    audit={"floor":floor["key"],"from":old_basis,"to":new_basis,"scheme":"floor-scoped-v2","migrated_space_ids":migrated,
+           "legacy_floors_sha256":sha(floors_snapshot if floors_snapshot is not None else root/"house-plan/_spatial-reference/floors.json")}
+    if not data.get("basis_migrations") or data["basis_migrations"][-1]["to"]!=new_basis:
+        data.setdefault("basis_migrations",[]).append(audit)
+    # Check pinned geometry/labels as well as review checksums before accepting the migration.
+    load_spaces(root,floor,data["corrections"])
+    save_json(path,data)
+    print(json.dumps({"event":"correction_basis_migrated",**audit}))
+    return audit
+
+
+def load_spaces(root, floor, correction_data=None):
     data = read_svg(safe(root,floor["svg"]))
     bindings = read_json(root/f"house-plan/_spatial-reference/{floor['key']}-spaces.json")
     if bindings["svg_sha256"] != sha(safe(root,floor["svg"])):
@@ -254,7 +307,7 @@ def load_spaces(root, floor):
         raise ValueError("Unbound or missing source spaces")
     basis = source_basis(root,floor)
     correction_path = root/f"house-plan/_room-corrections/{floor['key']}.json"
-    corrections = read_json(correction_path)["corrections"] if correction_path.exists() else {}
+    corrections = correction_data if correction_data is not None else (read_json(correction_path)["corrections"] if correction_path.exists() else {})
     dimensions = image_size(safe(root,floor["trace_image"]))
     records = []
     ids = set()
@@ -350,8 +403,14 @@ def metadata(root, entity, floor, building, dimensions, basis, photos, annotatio
     warnings = ["Source SVG is a hand trace, not verified architectural geometry.",
                 "Architectural features may cross the mask; inspect the context crop.",
                 "Original architectural photo registration unresolved; no aligned plan PNG generated.",
-                "Metric scale/registration estimated; dimensions and heights are not verified."]
-    if entity["source_label"] == "B":
+                ("Metric scale/registration estimated; dimensions and heights are not verified." if floor["metric_status"]=="estimated"
+                 else "Metric transformation unresolved; native pixel coordinates are retained.")]
+    warnings.extend(floor["source_notes"])
+    for space in entity["spaces"]:
+        warnings.extend(space.get("notes",[]))
+    if floor["floor_elevation_m"] is None:
+        warnings.append("Floor elevation unresolved; no building Z position has been inferred.")
+    if floor["key"]=="floor1" and entity["source_label"] == "B":
         warnings.append("Round room B and its claimed window bay are approximate in the source trace.")
     statuses = [s["correction"]["review_status"] if s["correction"] else "automatically_extracted" for s in entity["spaces"]]
     status = statuses[0] if len(set(statuses))==1 else "needs_correction"
@@ -459,20 +518,21 @@ def extract(root, selected=None, margin=32):
     if selected and not any(selected in (f["key"],f["floor_id"]) or selected.startswith(f["floor_id"]+"-") for f in floors):
         raise ValueError("Unknown floor/room identifier")
     if selected and any((selected in (f["key"],f["floor_id"]) or selected.startswith(f["floor_id"]+"-")) and not f["extraction_enabled"] for f in floors):
-        raise ValueError("Extraction gated pending first-floor review and independent registration")
+        raise ValueError("Extraction gated pending floor-specific registration and review")
     inv=inventory(root,floors)
     photos=build_photos(root,inv)
     annotation_data=annotations(root)
     save_json(root/OUTPUT/"photographs.json",photos)
-    manifest={"schema_version":VERSION,"pipeline_version":VERSION,"floors":inv,
-              "photo_catalogue":"photographs.json","bulk_extraction_status":"paused_pending_first_floor_human_review"}
+    manifest={"schema_version":VERSION,"pipeline_version":PIPELINE_VERSION,"floors":inv,
+              "photo_catalogue":"photographs.json","bulk_extraction_status":"paused_at_per_floor_review_gates",
+              "gated_floors":[f["key"] for f in floors if not f["extraction_enabled"]]}
     reports=[]
     for floor in floors:
         if selected and selected not in (floor["key"],floor["floor_id"]) and not selected.startswith(floor["floor_id"]+"-"):
             continue
         if not floor["extraction_enabled"]:
             if selected:
-                raise ValueError(f"{floor['key']} extraction gated pending pilot review and independent registration")
+                raise ValueError(f"{floor['key']} extraction gated pending independent registration and review")
             continue
         if not floor["svg_to_source"]:
             raise ValueError("Source SVG registration unresolved")
@@ -516,9 +576,15 @@ def extract(root, selected=None, margin=32):
         print(json.dumps({"event":"floor_extracted","floor":floor["key"],"entities":len(records),"changed_entity_files":changed,"review_required":len(report["requires_manual_review"])}))
     if not reports:
         raise ValueError("No enabled floor matched the requested scope")
-    manifest["processed_floors"]=[r["floor"] for r in reports]
+    # Selected-floor regeneration must preserve every previously processed floor's index/report.
+    all_reports=[]
+    for floor in floors:
+        report_path=root/OUTPUT/floor["key"]/"processing-report.json"
+        if report_path.exists() and (root/OUTPUT/floor["key"]/"rooms.json").exists():
+            all_reports.append(read_json(report_path))
+    manifest["processed_floors"]=[r["floor"] for r in all_reports]
     save_json(root/OUTPUT/"manifest.json",manifest)
-    save_json(root/OUTPUT/"processing-report.json",{"schema_version":VERSION,"floors":reports,"photo_count":len(photos["photographs"]),
+    save_json(root/OUTPUT/"processing-report.json",{"schema_version":VERSION,"floors":all_reports,"photo_count":len(photos["photographs"]),
         "missing_photographs":[p["image_id"] for p in photos["photographs"] if p["missing_source"]],
         "unresolved_photo_floorplan_links":[p["image_id"] for p in photos["photographs"] if any(a.get("floorplan_link_status")=="unresolved" for a in p["associations"])],
         "unassociated_photographs":[p["image_id"] for p in photos["photographs"] if not p["associations"]]} )
@@ -595,6 +661,9 @@ def main():
         if name=="extract":sub.add_argument("--context-margin",type=int,default=32)
     review=commands.add_parser("review");review.add_argument("--port",type=int,default=8765)
     commands.add_parser("annotations-validate")
+    migration=commands.add_parser("migrate-correction-basis",help="Explicitly migrate legacy reviews before editing floors.json")
+    migration.add_argument("--floor",required=True)
+    migration.add_argument("--legacy-floors",type=Path,help="Exact older floors.json snapshot; selected floor frame must match current configuration")
     args=parser.parse_args();root=args.root.resolve()
     try:
         selected=getattr(args,"floor",None) or getattr(args,"room",None)
@@ -609,6 +678,8 @@ def main():
         elif args.command=="annotations-validate":
             data=annotations(root)
             print(json.dumps({"event":"annotations_validated",**{key:len(value) for key,value in data.items() if isinstance(value,list)}}))
+        elif args.command=="migrate-correction-basis":
+            migrate_correction_basis(root,args.floor,args.legacy_floors)
         else:
             from room_review import serve
             serve(root,args.port)

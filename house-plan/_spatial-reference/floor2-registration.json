@@ -1,0 +1,440 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "F2",
+  "method": "Independent axis-aligned least-squares fit of existing trace-overlay line centers",
+  "status": "provisional",
+  "sources": {
+    "svg": "house-plan/_base-floorplans/floor2_plan.svg",
+    "trace_image": "house-plan/_base-floorplans/floor2_trace_check.jpg",
+    "svg_sha256": "c21fca0e39dd636f236cb17f788cfe03abfdae92d4cf7cab2aebaeef558eb66b",
+    "trace_sha256": "624fc4af61a4d3e308879f7aeee3cdce2d284f66453029993910de6783081791"
+  },
+  "native_trace_dimensions_px": [
+    1344,
+    2400
+  ],
+  "control_points": [
+    {
+      "landmark": "K traced top-left corner",
+      "svg": [
+        861,
+        382.4
+      ],
+      "source_px": [
+        847.174512,
+        148.021505
+      ]
+    },
+    {
+      "landmark": "K traced bottom-left corner",
+      "svg": [
+        861,
+        662.4
+      ],
+      "source_px": [
+        847.174512,
+        483.995249
+      ]
+    },
+    {
+      "landmark": "K traced top-right corner",
+      "svg": [
+        1139,
+        382.4
+      ],
+      "source_px": [
+        1179.899642,
+        148.021505
+      ]
+    },
+    {
+      "landmark": "K traced bottom-right corner",
+      "svg": [
+        1139,
+        662.4
+      ],
+      "source_px": [
+        1179.899642,
+        483.995249
+      ]
+    },
+    {
+      "landmark": "O traced top-left corner",
+      "svg": [
+        281,
+        1684.4
+      ],
+      "source_px": [
+        151.0,
+        1711.008895
+      ]
+    },
+    {
+      "landmark": "O traced bottom-left corner",
+      "svg": [
+        281,
+        2122.4
+      ],
+      "source_px": [
+        151.0,
+        2235.996569
+      ]
+    },
+    {
+      "landmark": "O traced top-right corner",
+      "svg": [
+        1143,
+        1684.4
+      ],
+      "source_px": [
+        1184.721311,
+        1711.008895
+      ]
+    },
+    {
+      "landmark": "O traced bottom-right corner",
+      "svg": [
+        1143,
+        2122.4
+      ],
+      "source_px": [
+        1184.721311,
+        2235.996569
+      ]
+    }
+  ],
+  "check_points": [
+    {
+      "landmark": "M traced top-left corner",
+      "svg": [
+        267,
+        886.4
+      ],
+      "source_px": [
+        134.5,
+        753.007929
+      ]
+    },
+    {
+      "landmark": "N traced top-left corner",
+      "svg": [
+        271,
+        1470.4
+      ],
+      "source_px": [
+        138.579545,
+        1454.346424
+      ]
+    },
+    {
+      "landmark": "J traced top-left corner",
+      "svg": [
+        923,
+        706.4
+      ],
+      "source_px": [
+        921.021978,
+        537.0
+      ]
+    },
+    {
+      "landmark": "stair traced top-left corner",
+      "svg": [
+        257,
+        1046.4
+      ],
+      "source_px": [
+        122.213018,
+        945.012305
+      ]
+    }
+  ],
+  "svg_to_source": [
+    1.199204814164443,
+    0,
+    0,
+    1.2001315826557826,
+    -185.82045467476314,
+    -310.8840421031987
+  ],
+  "residual_errors_px": [
+    0.4802608803640081,
+    0.4876043066668007,
+    0.1759390521829402,
+    0.19509484041109512,
+    0.4212858214196273,
+    0.31940252435886923,
+    0.4188276961300313,
+    0.31615323544635404
+  ],
+  "rms_error_px": 0.3695088366925244,
+  "check_residual_errors_px": [
+    0.16345238827432426,
+    0.8073911896678794,
+    0.11357344707118462,
+    0.1802348093507949
+  ],
+  "check_rms_error_px": 0.42543528613857434,
+  "check_max_error_px": 0.8073911896678794,
+  "measurement": {
+    "method": "Mean coordinate of selected cyan overlay pixels within authored narrow line windows",
+    "threshold": "B>130, G>80, R<100, B>R+70, G>R+45 (8-bit RGB)",
+    "line_measurements": {
+      "K-left": {
+        "axis": "x",
+        "window_px": [
+          841,
+          185,
+          854,
+          450
+        ],
+        "center_px": 847.174512,
+        "counts": {
+          "846": 265,
+          "847": 265,
+          "848": 265,
+          "849": 76
+        }
+      },
+      "K-right": {
+        "axis": "x",
+        "window_px": [
+          1174,
+          185,
+          1188,
+          450
+        ],
+        "center_px": 1179.899642,
+        "counts": {
+          "1178": 42,
+          "1179": 265,
+          "1180": 265,
+          "1181": 265
+        }
+      },
+      "K-top": {
+        "axis": "y",
+        "window_px": [
+          870,
+          142,
+          1150,
+          157
+        ],
+        "center_px": 148.021505,
+        "counts": {
+          "147": 272,
+          "148": 280,
+          "149": 280,
+          "150": 5
+        }
+      },
+      "K-bottom": {
+        "axis": "y",
+        "window_px": [
+          870,
+          478,
+          1150,
+          492
+        ],
+        "center_px": 483.995249,
+        "counts": {
+          "482": 2,
+          "483": 280,
+          "484": 280,
+          "485": 280
+        }
+      },
+      "O-left": {
+        "axis": "x",
+        "window_px": [
+          144,
+          1740,
+          158,
+          1870
+        ],
+        "center_px": 151.0,
+        "counts": {
+          "150": 130,
+          "151": 130,
+          "152": 130
+        }
+      },
+      "O-right": {
+        "axis": "x",
+        "window_px": [
+          1178,
+          1740,
+          1193,
+          1870
+        ],
+        "center_px": 1184.721311,
+        "counts": {
+          "1184": 130,
+          "1185": 130,
+          "1186": 45
+        }
+      },
+      "O-top": {
+        "axis": "y",
+        "window_px": [
+          180,
+          1704,
+          1150,
+          1719
+        ],
+        "center_px": 1711.008895,
+        "counts": {
+          "1710": 970,
+          "1711": 970,
+          "1712": 970,
+          "1713": 13
+        }
+      },
+      "O-bottom": {
+        "axis": "y",
+        "window_px": [
+          180,
+          2229,
+          1150,
+          2244
+        ],
+        "center_px": 2235.996569,
+        "counts": {
+          "2234": 5,
+          "2235": 970,
+          "2236": 970,
+          "2237": 970
+        }
+      },
+      "M-left": {
+        "axis": "x",
+        "window_px": [
+          127,
+          775,
+          142,
+          900
+        ],
+        "center_px": 134.5,
+        "counts": {
+          "134": 125,
+          "135": 125
+        }
+      },
+      "M-top": {
+        "axis": "y",
+        "window_px": [
+          155,
+          746,
+          490,
+          761
+        ],
+        "center_px": 753.007929,
+        "counts": {
+          "752": 335,
+          "753": 335,
+          "754": 335,
+          "755": 4
+        }
+      },
+      "N-left": {
+        "axis": "x",
+        "window_px": [
+          132,
+          1475,
+          146,
+          1600
+        ],
+        "center_px": 138.579545,
+        "counts": {
+          "138": 125,
+          "139": 125,
+          "140": 14
+        }
+      },
+      "N-top": {
+        "axis": "y",
+        "window_px": [
+          160,
+          1447,
+          480,
+          1463
+        ],
+        "center_px": 1454.346424,
+        "counts": {
+          "1453": 73,
+          "1454": 320,
+          "1455": 320
+        }
+      },
+      "J-left": {
+        "axis": "x",
+        "window_px": [
+          915,
+          560,
+          928,
+          680
+        ],
+        "center_px": 921.021978,
+        "counts": {
+          "920": 120,
+          "921": 120,
+          "922": 120,
+          "923": 4
+        }
+      },
+      "J-top": {
+        "axis": "y",
+        "window_px": [
+          945,
+          530,
+          1170,
+          545
+        ],
+        "center_px": 537.0,
+        "counts": {
+          "536": 225,
+          "537": 225,
+          "538": 225
+        }
+      },
+      "stair-left": {
+        "axis": "x",
+        "window_px": [
+          115,
+          980,
+          130,
+          1390
+        ],
+        "center_px": 122.213018,
+        "counts": {
+          "121": 194,
+          "122": 410,
+          "123": 410
+        }
+      },
+      "stair-top": {
+        "axis": "y",
+        "window_px": [
+          150,
+          938,
+          850,
+          953
+        ],
+        "center_px": 945.012305,
+        "counts": {
+          "944": 700,
+          "945": 700,
+          "946": 700,
+          "947": 13
+        }
+      }
+    },
+    "estimated_line_center_uncertainty_px": 1.0
+  },
+  "notes": [
+    "Independent second-floor measurements; no first-floor raster transform was copied.",
+    "Alignment is to the existing colored trace, not independently verified architectural boundaries.",
+    "JPEG line centers and source hand tracing remain uncertain; residuals are not survey accuracy.",
+    "No raster rotation, mirroring, resampling or regularization. Original-photo homography unresolved."
+  ]
+}

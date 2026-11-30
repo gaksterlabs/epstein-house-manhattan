@@ -1,6 +1,6 @@
 # Additional-floor continuation plan
 
-Baseline: project **2.1.0**, room pipeline/schema **1.0.0**, first-floor pilot reviewed by the owner on 2026-11-30. The owner's positive pilot review approves this release; it does not turn approximate architectural evidence into verified geometry. This document plans the next work. Other-floor extraction remains disabled in this release.
+Baseline: project **2.2.0**, room pipeline **1.1.0**, schema **1.0.0**. The owner approved the first-floor pilot on 2026-11-30 and [floor 2](room-floor2-report.md) for release on 2026-12-01. Shared preparation is complete. Floor 3 is next; floors 3–6 and cellar remain disabled until independently registered. Positive extraction review does not turn approximate architectural evidence into verified geometry.
 
 ## Sequence and source expectations
 
@@ -15,11 +15,11 @@ Process one floor at a time, in order **floor2 → floor3 → floor4 → floor5 
 | Floor 6 | HH, II | 9 / 5 | II has three components. Distinguish light court/open-to-below, terrace, stairs and elevator from solid occupied floor; HH sign EFTA00000348-000. |
 | Cellar | JJ, KK, LL, MM, NN, OO | 10 / 1 | JJ has three components, NN two. Deduplicate styling polygons. Resolve EFTA00001491 versus legacy EFTA00000771; PP photo grouping has no explicit SVG label. Do not merge drawings or invent a storey relationship. |
 
-## Shared preparation before floor 2
+## Shared preparation completed for floor 2
 
 1. Generalize the review API's correction/regeneration routes to any explicitly enabled floor. Keep unregistered floors blocked. Preserve the first-floor browser assertions and add a second-floor fixture.
 2. Make manifests and aggregate reports retain all processed floors when extracting a selected floor/room. Confirm existing first-floor artifacts, authored reviews and photo overrides survive another floor's extraction.
-3. Narrow correction-basis dependencies to the relevant floor, source bindings and applicable building-frame values. Currently the complete `floors.json` is hashed; adding another floor's registration would unnecessarily stale first-floor reviews. Migrate any authored correction basis explicitly with an audit record; never discard reviews or silently accept changed geometry.
+3. Narrow correction-basis dependencies to the relevant floor, source bindings and applicable building-frame values. The original whole-`floors.json` hash would unnecessarily stale first-floor reviews; floor-scoped checksums now avoid this. Migrate any authored correction basis explicitly with an audit record; never discard reviews or silently accept changed geometry.
 4. Reuse the source-label discovery, stable binding format, logical/physical entities and masks. Add synthetic cross-floor tests for separate scales/offsets, identical labels on different floors, repeated components, unresolved transforms and negative/unknown elevations.
 5. Confirm source asset hashes and catalogue availability. Continue using existing owner folder/filename associations and source page/URL pins; do not run bulk image recognition.
 

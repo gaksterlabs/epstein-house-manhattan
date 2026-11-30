@@ -21,6 +21,10 @@ For the first-floor pilot, `SVG→source = [1.2,0,0,1.2,-186,-310.08]`. The exis
 
 The origin reuses the legacy front building line / left property-line intersection. The provisional vertical zero is first-floor **main** finished floor, not the lowered entrance. No verified vertical survey or ceiling heights are available. Other floors retain independent null image/metric transforms; identical scan dimensions never imply registration. Cellar SVG and legacy basement model cite different sources and are not automatically reconciled.
 
+Floor 2 now has its own independently fitted axis-aligned SVG→trace registration in `floor2-registration.json`: `[1.199204814164443,0,0,1.2001315826557826,-185.82045467476314,-310.8840421031987]`. Control RMS is 0.3695 px; withheld checks have RMS 0.4254 px and maximum error 0.8074 px. These measure agreement with existing colored trace edges, not architectural survey accuracy. Source→floor-local composes the inverse of this fit with the existing estimated SVG/feet-grid metric adapter. Floor-local→building XY remains identity in that existing frame. Floor 2's Z elevation stays null; floors 3–6 and cellar retain unresolved registrations.
+
+Pipeline 1.1 uses canonical **floor-scoped-v2** review bases. Only that floor's frame, source files/bindings and building frame contribute; changing another floor's registration or operational enablement does not stale its reviews. Legacy whole-floors-file bases require explicit audited migration, retaining reviewer, status, geometry and history. See [migration instructions](../../docs/room-extraction.md#correction-basis-migration).
+
 ## Orientation and camera bearings
 
 `building.json` holds rear true bearing (initially approximate 030°). Add 90°, 180° and 270° for right/SE, bottom/SW street frontage and left/NW. No true-north georeferencing or latitude/longitude origin is claimed. With a building vector `(dx,dy)`, geographic bearing is `(rear_bearing + degrees(atan2(dx,dy))) mod 360`. Building camera yaw is clockwise from +Y/rear; its true bearing is derived using the same offset. Camera pitch and roll remain separate.

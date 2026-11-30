@@ -33,6 +33,10 @@ SUPPORT = [
     'house-plan/_spatial-reference/floor1-spaces.json', 'house-plan/_spatial-reference/coordinate-system.md',
     'house-plan/_room-corrections/floor1.json', 'house-plan/_room-evidence/features.json',
     'house-plan/_room-evidence/photograph-overrides.json',
+    'house-plan/_spatial-reference/floor2-spaces.json',
+    'house-plan/_spatial-reference/floor2-registration.json',
+    'house-plan/_room-corrections/floor2.json',
+    'docs/decisions/0005-floor-scoped-review-and-registration.md', 'docs/room-floor2-report.md',
 ]
 SUPPORT += [f'house-plan/_base-floorplans/{floor}_{suffix}'
             for floor in ['cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6']

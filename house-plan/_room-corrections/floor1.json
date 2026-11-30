@@ -1,4 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "corrections": {}
+  "corrections": {},
+  "basis_migrations": [
+    {
+      "floor": "floor1",
+      "from": "a84d7da22c0a7b639c81f4966ad2a705d1b32d9d773588b3e2a87eac18b21a31",
+      "to": "7c319313547d67093b88936cb1f76d7d42a23cb817fa3dd7156a8161bc1b5ead",
+      "scheme": "floor-scoped-v2",
+      "migrated_space_ids": []
+    }
+  ]
 }
