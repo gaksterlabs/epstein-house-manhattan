@@ -105,6 +105,8 @@ class PipelineTests(unittest.TestCase):
         shutil.copytree(PROJECT/'schemas',self.root/'schemas')
         shutil.copytree(PROJECT/'house-plan/_spatial-reference',self.root/'house-plan/_spatial-reference')
         shutil.copytree(PROJECT/'house-plan/_room-evidence',self.root/'house-plan/_room-evidence')
+        save_json(self.root/'house-plan/_room-evidence/collections.json',{'schema_version':'1.0.0',
+            'levels':[],'collections':[],'folder_bindings':[],'fallback_collection_id':None})
         floor=config(self.root)[1][1]
         floor.update(svg_to_source=[1,0,0,1,0,0],source_to_floor=None,floor_to_building=None,metric_status='unresolved',original_image=None)
         self.floor=floor
@@ -541,6 +543,26 @@ class PipelineTests(unittest.TestCase):
         self.run_extract();photo=read_json(self.root/'house-plan/_room-extracts/photographs.json')['photographs'][0]
         self.assertEqual(photo['associations'][0]['room_id'],'F1-BB');self.assertIsNone(photo['camera_room_id']);self.assertIsNone(photo['visible_room_ids'])
 
+    def test_owner_space_mapping_adds_photos_without_rebinding_source_geometry(self):
+        bindings={'schema_version':'1.0.0','levels':[],'fallback_collection_id':None,
+            'collections':[{'collection_id':'MEZZANINE','label':'Mezzanine','kind':'shared_space',
+                'level_ids':['F1'],'space_ids':['F1-UNLABELLED-001'],'parent_id':None,'geometry_px':None,'notes':[]}],
+            'folder_bindings':[{'folder':'house-plan/Stair-well-2nd-Mezzanine','collection_id':'MEZZANINE',
+                'scope':'physical_space','space_ids':['F1-UNLABELLED-001'],
+                'from_level':None,'to_level':None,'direction_hint':None}]}
+        save_json(self.root/'house-plan/_room-evidence/collections.json',bindings)
+        catalogue=read_json(self.root/'assets/efta-catalog.json')
+        catalogue['folders']['house-plan/Stair-well-2nd-Mezzanine']=['EFTA00001234-000.png']
+        save_json(self.root/'assets/efta-catalog.json',catalogue)
+        basis=source_basis(self.root,self.floor)
+        records=self.run_extract(); space=next(r for r in records if r['entity_id']=='F1-UNLABELLED-001')
+        self.assertEqual(space['photograph_ids'],['EFTA00001234-000'])
+        self.assertEqual(space['photograph_scope'],{'logical_room_id':None,'physical_space_id':'F1-UNLABELLED-001'})
+        self.assertEqual(space['photograph_collection_ids'],['MEZZANINE'])
+        self.assertEqual(basis,source_basis(self.root,self.floor))
+        self.assertIsNone(read_json(self.root/'house-plan/_room-extracts/photographs.json')['photographs'][-1]['camera_room_id'])
+        self.assertFalse(validate(self.root)['errors'])
+
     def test_sign_target_distinct_from_camera_and_visible_spaces(self):
         save_json(self.root/'assets/efta-catalog.json',{'folders':{'house-plan/2nd/J':['EFTA00000670-000.png']}})
         _,floors=config(self.root);photos=build_photos(self.root,inventory(self.root,floors))
@@ -558,11 +580,19 @@ class PipelineTests(unittest.TestCase):
 
     def test_review_http_and_cross_origin_rejection(self):
         records=self.run_extract();self.add_second_floor();extract(self.root,'floor2')
+        (self.root/'tools').mkdir(exist_ok=True)
+        shutil.copyfile(PROJECT/'tools/room-collections.js',self.root/'tools/room-collections.js')
+        shutil.copyfile(PROJECT/'tools/room-annotations.js',self.root/'tools/room-annotations.js')
         server=ThreadingHTTPServer(('127.0.0.1',0),handler(self.root,'test-token',0))
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         self.addCleanup(server.server_close);self.addCleanup(server.shutdown)
         origin=f'http://127.0.0.1:{server.server_port}'
-        with urlopen(origin+'/api/state') as response:self.assertEqual(json.load(response)['token'],'test-token')
+        with urlopen(origin+'/api/state') as response:
+            state=json.load(response);self.assertEqual(state['token'],'test-token')
+            self.assertIn('photo_collections',state)
+            self.assertEqual(state['editor']['cameras'],[])
+        with urlopen(origin+'/tools/room-collections.js') as response:
+            self.assertIn(b'function selectPhotoCollection',response.read())
         data=json.dumps({'floor':'floor1','space_id':'F1-A-01','basis_sha256':records[0]['basis_sha256'],'geometry_px':None,'review_status':'needs_correction','reviewer':'Owner','notes':'Test review'}).encode()
         req=Request(origin+'/api/correction',data=data,headers={'Content-Type':'application/json','X-Review-Token':'test-token','Origin':origin})
         with urlopen(req) as response:self.assertEqual(json.load(response)['saved']['review_status'],'needs_correction')
@@ -570,10 +600,35 @@ class PipelineTests(unittest.TestCase):
         second_body={'floor':'floor2','space_id':'F2-A-01','basis_sha256':second['basis_sha256'],'geometry_px':None,
                      'review_status':'needs_correction','reviewer':'Owner','notes':'Second-floor review'}
         headers={'Content-Type':'application/json','X-Review-Token':'test-token','Origin':origin}
+        with self.assertRaises(HTTPError) as test_only:
+            urlopen(Request(origin+'/api/test/shutdown',data=b'{}',headers=headers))
+        self.assertEqual(test_only.exception.code,404)
+        camera={'kind':'camera','annotation_id':'EFTA00000014-000','expected_revision':0,
+            'data':{'floor_key':'floor1','frame_sha256':sha(self.root/self.floor['trace_image']),
+                    'x_px':80,'y_px':80,'heading_deg':90}}
+        with urlopen(Request(origin+'/api/editor/save',data=json.dumps(camera).encode(),headers=headers)) as response:
+            self.assertEqual(json.load(response)['saved']['revision'],1)
+        with self.assertRaises(HTTPError) as conflict:
+            urlopen(Request(origin+'/api/editor/save',data=json.dumps(camera).encode(),headers=headers))
+        self.assertEqual(conflict.exception.code,409)
+        with urlopen(origin+'/api/editor/export') as response:
+            self.assertIn('attachment',response.headers['Content-Disposition'])
+            self.assertEqual(len(json.load(response)['history']),1)
+        with urlopen(origin+'/api/editor/history?kind=camera&id=EFTA00000014-000') as response:
+            self.assertEqual(len(json.load(response)['history']),1)
+        with urlopen(Request(origin+'/api/editor/backup',data=b'{}',headers=headers)) as response:
+            self.assertTrue((self.root/json.load(response)['backup']).is_file())
+        with self.assertRaises(HTTPError) as private:
+            urlopen(origin+'/house-plan/_REVIEW-DATA/latest-export.json')
+        self.assertEqual(private.exception.code,404)
+        with self.assertRaises(HTTPError) as cross_site:
+            urlopen(Request(origin+'/api/editor/save',data=json.dumps(camera).encode(),headers={**headers,'Origin':'https://example.com'}))
+        self.assertEqual(cross_site.exception.code,403)
         with urlopen(Request(origin+'/api/correction',data=json.dumps(second_body).encode(),headers=headers)) as response:
             self.assertEqual(json.load(response)['saved']['review_status'],'needs_correction')
         with urlopen(Request(origin+'/api/regenerate',data=b'{"floor":"floor2"}',headers=headers)) as response:
             self.assertEqual(json.load(response)['reports'][0]['floor'],'floor2')
+        with urlopen(origin+'/api/editor') as response:self.assertEqual(json.load(response)['cameras'][0]['revision'],1)
         with self.assertRaises(HTTPError) as rejected:
             urlopen(Request(origin+'/api/regenerate',data=b'{"floor":"floor3"}',headers=headers))
         self.assertEqual(rejected.exception.code,400)

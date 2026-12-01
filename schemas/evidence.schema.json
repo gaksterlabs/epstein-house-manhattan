@@ -5,6 +5,20 @@
   "$defs": {
     "review": {"enum": ["unreviewed", "needs_correction", "manually_reviewed", "verified"]},
     "confidence": {"enum": ["unknown", "possible", "probable", "confirmed", "conflicting_evidence"]},
+    "collection_membership": {
+      "type": "object",
+      "required": ["collection_id", "scope", "space_ids", "from_level", "to_level", "direction_hint", "source", "method", "rationale"],
+      "additionalProperties": false,
+      "properties": {
+        "collection_id": {"type": "string"},
+        "scope": {"enum": ["physical_space", "system", "connection", "building", "level", "floor", "unlocated"]},
+        "space_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "from_level": {"type": ["string", "null"]}, "to_level": {"type": ["string", "null"]},
+        "direction_hint": {"enum": ["up", "down", null]},
+        "source": {"type": "string"}, "method": {"enum": ["project_owner_confirmed", "unresolved"]},
+        "rationale": {"type": "string"}
+      }
+    },
     "photograph": {
       "type": "object", "required": ["image_id", "efta_document_id", "source_path", "sha256", "classifications", "associations", "sign_room_id", "camera_room_id", "visible_room_ids", "camera", "observations", "interpretations", "review_status"],
       "properties": {
@@ -12,6 +26,7 @@
         "source_path": {"type": "string"}, "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
         "source_page": {"type": ["integer", "null"], "minimum": 1}, "original_url": {"type": ["string", "null"]},
         "classifications": {"type": "array", "uniqueItems": true, "items": {"enum": ["room_identification_sign", "room_overview", "architectural_detail", "doorway", "window", "ceiling", "floor", "wall_surface", "permanent_fixture", "furniture", "mechanical_equipment", "inter_room_view", "corridor", "unclassified"]}},
+        "collection_memberships": {"type": "array", "items": {"$ref": "#/$defs/collection_membership"}},
         "associations": {"type": "array", "items": {"type": "object", "required": ["room_id", "method", "rationale", "source", "confidence", "review_status"], "properties": {"room_id": {"type": "string"}, "method": {"enum": ["direct_photographic", "project_owner_confirmed", "svg_derived", "floorplan_derived", "inferred_photographic", "unresolved"]}, "confidence": {"$ref": "#/$defs/confidence"}, "review_status": {"$ref": "#/$defs/review"}}}},
         "sign_room_id": {"type": ["string", "null"]}, "camera_room_id": {"type": ["string", "null"]},
         "visible_room_ids": {"type": ["array", "null"], "items": {"type": "string"}},

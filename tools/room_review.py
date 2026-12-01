@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import secrets
 import threading
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, parse_qs
+from review_annotations import AnnotationStore, AnnotationConflict
 
 from rooms import (OUTPUT, read_json, save_json, config, source_basis, load_spaces,
                    validate_correction, safe, extract, annotations)
@@ -41,22 +42,34 @@ def save_correction(root, body):
     return record
 
 
-def handler(root, token, port):
+def handler(root, token, port, annotations_db=None, test_shutdown=False):
     mutation_lock=threading.RLock()
+    annotation_store=AnnotationStore(root,annotations_db)
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kwargs):
             super().__init__(*args,directory=str(root),**kwargs)
 
-        def reply(self,status,value):
+        def reply(self,status,value,download=None):
             data=json.dumps(value,ensure_ascii=False,allow_nan=False).encode("utf-8")
             self.send_response(status);self.send_header("Content-Type","application/json; charset=utf-8")
             self.send_header("Content-Length",str(len(data)));self.send_header("Cache-Control","no-store")
+            if download:self.send_header('Content-Disposition',f'attachment; filename="{download}"')
             self.end_headers();self.wfile.write(data)
 
         def do_GET(self):
             if self.headers.get("Host")!=f"127.0.0.1:{self.server.server_port}":
                 return self.reply(403,{"error":"Use the displayed loopback URL"})
             path=unquote(urlsplit(self.path).path)
+            if path.startswith('/api/editor'):
+                try:
+                    if path=='/api/editor':return self.reply(200,annotation_store.snapshot())
+                    if path=='/api/editor/export':
+                        return self.reply(200,annotation_store.snapshot(history=True),'9E71-annotations.json')
+                    if path=='/api/editor/history':
+                        query=parse_qs(urlsplit(self.path).query)
+                        return self.reply(200,{'history':annotation_store.history(query.get('kind',[''])[0],query.get('id',[''])[0])})
+                    return self.reply(404,{'error':'Unknown annotation operation'})
+                except Exception as exc:return self.reply(409,{'error':str(exc)})
             if path=="/api/state":
                 try:
                     with mutation_lock:
@@ -67,13 +80,16 @@ def handler(root, token, port):
                             floors.append({**f,"entities":read_json(index)["entities"] if index.exists() else []})
                         return self.reply(200,{"token":token,"building":config(root)[0],"floors":floors,
                             "photographs":read_json(root/OUTPUT/"photographs.json")["photographs"],
-                            "annotations":annotations(root)})
+                            "photo_collections":read_json(root/OUTPUT/"collections.json"),
+                            "annotations":annotations(root),"editor":annotation_store.snapshot()})
                 except (OSError,ValueError) as exc:
                     return self.reply(409,{"error":f"Run rooms.py extract first: {exc}"})
             if path=="/":
                 self.path="/tools/room-review.html"
             elif path.startswith("/tools/"):
-                if path!="/tools/room-review.html":return self.reply(404,{"error":"Not served"})
+                if path not in {"/tools/room-review.html","/tools/room-collections.js","/tools/room-annotations.js"}:return self.reply(404,{"error":"Not served"})
+            elif path.casefold().startswith('/house-plan/_review-data/'):
+                return self.reply(404,{'error':'Use the annotation export control'})
             elif not path.startswith("/house-plan/") or Path(path).suffix.lower() not in {".png",".jpg",".svg",".json"}:
                 return self.reply(404,{"error":"Not served"})
             try:
@@ -92,6 +108,16 @@ def handler(root, token, port):
                 if not 0<length<=2_000_000:raise ValueError("Invalid request size")
                 body=json.loads(self.rfile.read(length))
                 route=urlsplit(self.path).path
+                if route=='/api/test/shutdown' and test_shutdown:
+                    self.reply(200,{'stopping':True})
+                    threading.Thread(target=self.server.shutdown,daemon=True).start()
+                    return
+                if route in {'/api/editor/save','/api/editor/delete','/api/editor/restore'}:
+                    with mutation_lock:
+                        return self.reply(200,annotation_store.write(body,route.rsplit('/',1)[-1]))
+                if route=='/api/editor/backup':
+                    with mutation_lock:
+                        return self.reply(200,{'backup':annotation_store.backup()})
                 if route=="/api/correction":
                     with mutation_lock:
                         return self.reply(200,{"saved":save_correction(root,body),"regeneration_required":True})
@@ -102,6 +128,8 @@ def handler(root, token, port):
                     with mutation_lock:
                         return self.reply(200,{"reports":extract(root,floor["key"],body.get("context_margin",32))})
                 return self.reply(404,{"error":"Unknown operation"})
+            except AnnotationConflict as exc:
+                return self.reply(409,{'error':str(exc),'conflict':True})
             except Exception as exc:
                 return self.reply(400,{"error":str(exc)})
 
@@ -110,8 +138,8 @@ def handler(root, token, port):
     return Handler
 
 
-def serve(root,port=8765):
+def serve(root,port=8765,annotations_db=None,test_shutdown=False):
     token=secrets.token_urlsafe(32)
-    with ThreadingHTTPServer(("127.0.0.1",port),handler(root,token,port)) as server:
+    with ThreadingHTTPServer(("127.0.0.1",port),handler(root,token,port,annotations_db,test_shutdown)) as server:
         print(f"Review: http://127.0.0.1:{server.server_port}/ (Ctrl+C to stop)",flush=True)
         server.serve_forever()

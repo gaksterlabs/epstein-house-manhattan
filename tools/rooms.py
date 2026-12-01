@@ -18,11 +18,13 @@ from shapely.ops import unary_union
 
 from room_geometry import (read_svg, transform, valid_geometry, bbox, raster_mask,
                            geometry_path, point, inverse, IDENTITY)
+from room_collections import (read_definitions, assign_memberships, validate_memberships,
+                              collection_catalogue, related_photographs)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "house-plan/_room-extracts"
 VERSION = "1.0.0"
-PIPELINE_VERSION = "1.2.1"
+PIPELINE_VERSION = "1.3.0"
 REVIEW = {"unreviewed", "automatically_extracted", "needs_correction", "manually_corrected", "verified"}
 FRAME_KEYS=("key","floor_id","svg","trace_image","svg_to_source","source_to_floor",
             "floor_to_building","metric_status","floor_elevation_m")
@@ -137,6 +139,7 @@ def inventory(root, floors):
 def build_photos(root, floor_inventory):
     """Import owner folder placements, without image recognition or forced camera-room labels."""
     catalogue = read_json(root/"assets/efta-catalog.json")
+    definitions = read_definitions(root, floor_inventory)
     folders = {"1st":"F1", "2nd":"F2", "3rd":"F3", "4th":"F4", "5th":"F5", "6th":"F6", "Cellar":"CELLAR"}
     known = {f["floor_id"]: set(f.get("labels", {})) for f in floor_inventory}
     signs = {"EFTA00000670-000":"F2-J", "EFTA00000348-000":"F6-HH",
@@ -221,6 +224,7 @@ def build_photos(root, floor_inventory):
                 record["associations"].append({"room_id":sign,"method":"direct_photographic",
                     "source":"User Addendum 02, 2026-11-30","rationale":"Owner reports a legible physical room identification sign in this original photograph.",
                     "confidence":"confirmed","review_status":"unreviewed","reported_by":"project_owner"})
+            record["collection_memberships"] = assign_memberships(record, definitions, floor_inventory)
             # Authored decisions overlay imported associations, never the reverse.
             if image_id in overrides:
                 override = overrides[image_id]
@@ -230,6 +234,7 @@ def build_photos(root, floor_inventory):
                 record.update(override)
                 record["manual_override"] = True
             photo_validator.validate(record)
+            validate_memberships(record, definitions)
             records.append(record)
             if len(records)%250==0:
                 print(json.dumps({"event":"photo_placements_imported","count":len(records)}),flush=True)
@@ -399,7 +404,7 @@ def metadata(root, entity, floor, building, dimensions, basis, photos, annotatio
     x0,y0,x1,y1=box
     context = [max(0,x0-margin),max(0,y0-margin),min(dimensions[0],x1+margin),min(dimensions[1],y1+margin)]
     parent = entity["logical_room_id"]
-    related = [p for p in photos["photographs"] if any(a["room_id"]==parent for a in p["associations"])] if parent else []
+    related = related_photographs(photos["photographs"], eid, parent)
     warnings = ["Source SVG is a hand trace, not verified architectural geometry.",
                 "Architectural features may cross the mask; inspect the context crop.",
                 "Original architectural photo registration unresolved; no aligned plan PNG generated.",
@@ -445,7 +450,11 @@ def metadata(root, entity, floor, building, dimensions, basis, photos, annotatio
         "rear_true_bearing_deg":building["rear_true_bearing_deg"] if floor["floor_to_building"] else None,
         "dimensions_m":None,"floor_elevation_m":floor["floor_elevation_m"],"ceiling_height_m":None,
         "walls":[],"architectural_features":feature_ids,"adjacent_rooms":[],"photograph_ids":[p["image_id"] for p in related],
-        "photograph_scope":{"logical_room_id":parent,"physical_space_id":None},
+        "photograph_scope":{"logical_room_id":parent,"physical_space_id":eid if any(
+            m["scope"]=="physical_space" and eid in m["space_ids"]
+            for p in related for m in p.get("collection_memberships",[])) else None},
+        "photograph_collection_ids":sorted({m["collection_id"] for p in related
+            for m in p.get("collection_memberships",[]) if eid in m["space_ids"]}),
         "identification":identities,"review_status":status,"confidence":"unknown",
         "review_records":[s["correction"] for s in entity["spaces"] if s["correction"]],
         "basis_sha256":basis,"context":{"bounding_box_px":context,"requested_margin_px":margin,
@@ -554,10 +563,13 @@ def extract(root, selected=None, margin=32):
         raise ValueError("Extraction gated pending floor-specific registration and review")
     inv=inventory(root,floors)
     photos=build_photos(root,inv)
+    collections=collection_catalogue(root,read_definitions(root,inv),photos["photographs"])
     annotation_data=annotations(root)
     save_json(root/OUTPUT/"photographs.json",photos)
+    save_json(root/OUTPUT/"collections.json",collections)
     manifest={"schema_version":VERSION,"pipeline_version":PIPELINE_VERSION,"floors":inv,
-              "photo_catalogue":"photographs.json","bulk_extraction_status":"paused_at_per_floor_review_gates",
+              "photo_catalogue":"photographs.json","collection_catalogue":"collections.json",
+              "bulk_extraction_status":"paused_at_per_floor_review_gates",
               "gated_floors":[f["key"] for f in floors if not f["extraction_enabled"]]}
     reports=[]
     for floor in floors:
@@ -579,7 +591,7 @@ def extract(root, selected=None, margin=32):
         state_path=root/OUTPUT/floor["key"]/"generation-state.json"
         previous=read_json(state_path) if state_path.exists() else {}
         current={}
-        code_basis=digest(json_bytes({name:sha(Path(__file__).parent/name) for name in ("rooms.py","room_geometry.py")}))
+        code_basis=digest(json_bytes({name:sha(Path(__file__).parent/name) for name in ("rooms.py","room_geometry.py","room_collections.py")}))
         for entity in items:
             r=metadata(root,entity,floor,building,dimensions,basis,photos,annotation_data,margin)
             entity_schema(root,r)
@@ -623,7 +635,8 @@ def extract(root, selected=None, margin=32):
     save_json(root/OUTPUT/"processing-report.json",{"schema_version":VERSION,"floors":all_reports,"photo_count":len(photos["photographs"]),
         "missing_photographs":[p["image_id"] for p in photos["photographs"] if p["missing_source"]],
         "unresolved_photo_floorplan_links":[p["image_id"] for p in photos["photographs"] if any(a.get("floorplan_link_status")=="unresolved" for a in p["associations"])],
-        "unassociated_photographs":[p["image_id"] for p in photos["photographs"] if not p["associations"]]} )
+        "unassociated_photographs":[p["image_id"] for p in photos["photographs"] if not p["associations"]],
+        "uncollected_photographs":[p["image_id"] for p in photos["photographs"] if not p["associations"] and not p.get("collection_memberships")]} )
     return reports
 
 
@@ -698,6 +711,8 @@ def main():
         scope.add_argument("--all",action="store_true");scope.add_argument("--floor");scope.add_argument("--room")
         if name=="extract":sub.add_argument("--context-margin",type=int,default=32)
     review=commands.add_parser("review");review.add_argument("--port",type=int,default=8765)
+    review.add_argument("--annotations-db",type=Path,help="Optional SQLite annotation file; defaults to house-plan/_review-data/annotations.sqlite3")
+    review.add_argument("--test-shutdown",action="store_true",help=argparse.SUPPRESS)
     commands.add_parser("annotations-validate")
     migration=commands.add_parser("migrate-correction-basis",help="Explicitly migrate legacy reviews before editing floors.json")
     migration.add_argument("--floor",required=True)
@@ -720,7 +735,7 @@ def main():
             migrate_correction_basis(root,args.floor,args.legacy_floors)
         else:
             from room_review import serve
-            serve(root,args.port)
+            serve(root,args.port,args.annotations_db,args.test_shutdown)
     except Exception as exc:
         print(json.dumps({"event":"error","type":type(exc).__name__,"message":str(exc)}),file=sys.stderr)
         return 1

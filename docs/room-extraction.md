@@ -48,6 +48,10 @@ The [sixth-floor catalogue](room-floor6-report.md) retains HH/II, all three II c
 
 ## Review workflow
 
+The [visual camera/furnishing editor](room-annotation-editor.md) adds persistent photo curation beside the reference plan. SQLite stores these owner annotations independently of source room corrections and generated extracts; [decision 0008](decisions/0008-sqlite-review-annotations.md) defines the coordinate, persistence and provenance contract.
+
+Unreleased pipeline **1.3.0** adds the [shared-space and connection catalogue](room-shared-spaces.md). It preserves room/evidence schema 1.0.0 with optional collection memberships and physical-space references, while keeping floor catch-alls and unplanned levels outside room geometry. Use **Photo collection** to browse Outside, Entryway, stair systems, inter-level connections, general floor references, Subcellar and Roof; **Source folder** retains the owner's original subgroups. [Decision 0007](decisions/0007-shared-photo-collections.md) documents the separation between connectivity and unresolved 3D geometry.
+
 Start the loopback server, then open [127.0.0.1:8765](http://127.0.0.1:8765/). The interface offers floor/room selection, source/overlays, zoom/pan, trace/boundary/mask/context previews, approximate orientation, coordinates, uncertainty and owner-associated photo galleries. Unprocessed floors expose their inventory and gallery, without pretending their image transforms are resolved. Contrast/grayscale/brightness/inversion are temporary CSS viewing aids; the unfiltered original remains linked separately.
 
 Use the [floor 2 direct link](http://127.0.0.1:8765/?floor=floor2), [floor 3 direct link](http://127.0.0.1:8765/?floor=floor3), [floor 4 direct link](http://127.0.0.1:8765/?floor=floor4), [floor 5 direct link](http://127.0.0.1:8765/?floor=floor5), [floor 6 direct link](http://127.0.0.1:8765/?floor=floor6) or [cellar direct link](http://127.0.0.1:8765/?floor=cellar) to open their reviews. Correction and regeneration routes support any explicitly registered, enabled floor; other floors remain blocked.

@@ -1,6 +1,6 @@
 # 9 East 71st Street model viewer
 
-Version **2.5.0** reconstructs the complete reference collection after cloning: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.6.0** reconstructs the complete reference collection after cloning: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
 ## Rebuild assets after cloning
 
@@ -103,6 +103,12 @@ No third-party Python or Node packages are required. The script refreshes naviga
 
 ## Room extraction and review
 
+The [visual annotation editor](docs/room-annotation-editor.md) lets you select a photograph, place/aim an outline camera cone anywhere on a registered plan, and draw named rectangle/polygon furnishing footprints with photo links. Saves go to `house-plan/_review-data/annotations.sqlite3` through the existing server, with revisions, conflict checks, JSON export and backups. These estimates stay separate from original room boundaries and photographic calibration. **Save & next photo** supports gradual F1-A/B curation without spreadsheet entry.
+
+**Place door** and **Place window** add resizable opening spans. Doors use dashed swing symbols with automatic arc sizing, rotation, In/Out and single-leaf Left/Right flips, plus an equal double-leaf option. These share object naming, photo evidence links, SQLite saving and history; annotation exports are schema **1.1.0**, with existing camera/furnishing records preserved.
+
+The unreleased [shared-space catalogue](docs/room-shared-spaces.md) adds **Photo collection** and **Source folder** controls for general floor references, Outside, Entryway, grand stairs/mezzanine, service stairs and the spiral staircase. It records 27 collections and 11 level-to-level connections, including Subcellar and Roof references without floorplans. Existing physical-space IDs are retained; connection membership does not locate the camera or supply walkable stair geometry. [Review the service stairs](http://127.0.0.1:8765/?floor=floor1&collection=SERVICE-STAIRS) or [spiral staircase](http://127.0.0.1:8765/?floor=floor3&collection=SPIRAL-STAIR) after regeneration/startup below.
+
 The first-floor pilot follows the [room framework and addenda](docs/specifications/README.md). It reuses SVG identifiers and boundaries, preserves the existing photograph organization, and keeps architectural uncertainty explicit. It produces **nine logical groups A–I and fifteen physical spaces**, including six unlabelled spaces. All seven floor catalogues are released, including floors 5-6 and cellar in version 2.5.0. All seven catalogue floors have independent image registration; uncertain metric alignment remains explicit.
 
 ```cmd
@@ -131,8 +137,9 @@ The [additional-floor continuation plan](docs/room-continuation-plan.md) sequenc
 **Cellar (release 2.5.0):** six logical groups JJ–OO and ten physical regions, with three JJ and two NN components. [Review cellar](http://127.0.0.1:8765/?floor=cellar) or read the [cellar report](docs/room-cellar-report.md). Metric/building alignment remains unresolved; PP photo associations do not create an SVG room.
 
 ```cmd
-.venv\Scripts\python -m unittest discover -s tests -p "test_rooms.py"
+.venv\Scripts\python -m unittest discover -s tests -p "test_room*.py"
 node tests\rooms-browser-smoke.cjs
+node tests\review-annotations-browser.cjs
 ```
 
 ## Viewer and asset validation

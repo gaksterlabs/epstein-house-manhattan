@@ -31,6 +31,7 @@
     "confidence": {"enum": ["unknown", "possible", "probable", "confirmed", "conflicting_evidence"]},
     "photograph_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
     "photograph_scope": {"type": "object", "required": ["logical_room_id", "physical_space_id"], "properties": {"logical_room_id": {"type": ["string", "null"]}, "physical_space_id": {"type": ["string", "null"]}}, "additionalProperties": false},
+    "photograph_collection_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
     "warnings": {"type": "array", "items": {"type": "string"}}
   },
   "$defs": {

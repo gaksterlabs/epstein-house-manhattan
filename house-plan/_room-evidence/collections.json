@@ -1,0 +1,756 @@
+{
+  "schema_version": "1.0.0",
+  "provenance": {
+    "method": "project_owner_confirmed",
+    "source": "Owner shared-space and stair mapping, this chat, 2026-12-01",
+    "independently_reviewed": false
+  },
+  "levels": [
+    {
+      "level_id": "SUBCELLAR",
+      "label": "Subcellar (no floorplan)",
+      "floorplan": null,
+      "geometry_px": null,
+      "elevation_m": null
+    },
+    {
+      "level_id": "ROOF",
+      "label": "Roof (no floorplan)",
+      "floorplan": null,
+      "geometry_px": null,
+      "elevation_m": null
+    }
+  ],
+  "collections": [
+    {
+      "collection_id": "F1-OTHER",
+      "label": "F1 · Other areas / location unresolved",
+      "kind": "floor_context",
+      "level_ids": [
+        "F1"
+      ],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Preserves general floor references and original corridor, elevator, utility, somewhere and unresolved-label subfolders.",
+        "This is a photo collection, not the geometric complement of room outlines, a room polygon or walkable floor coverage."
+      ]
+    },
+    {
+      "collection_id": "F2-OTHER",
+      "label": "F2 · Other areas / location unresolved",
+      "kind": "floor_context",
+      "level_ids": [
+        "F2"
+      ],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Preserves general floor references and original corridor, elevator, utility, somewhere and unresolved-label subfolders.",
+        "This is a photo collection, not the geometric complement of room outlines, a room polygon or walkable floor coverage."
+      ]
+    },
+    {
+      "collection_id": "F3-OTHER",
+      "label": "F3 · Other areas / location unresolved",
+      "kind": "floor_context",
+      "level_ids": [
+        "F3"
+      ],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Preserves general floor references and original corridor, elevator, utility, somewhere and unresolved-label subfolders.",
+        "This is a photo collection, not the geometric complement of room outlines, a room polygon or walkable floor coverage."
+      ]
+    },
+    {
+      "collection_id": "F4-OTHER",
+      "label": "F4 · Other areas / location unresolved",
+      "kind": "floor_context",
+      "level_ids": [
+        "F4"
+      ],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Preserves general floor references and original corridor, elevator, utility, somewhere and unresolved-label subfolders.",
+        "This is a photo collection, not the geometric complement of room outlines, a room polygon or walkable floor coverage."
+      ]
+    },
+    {
+      "collection_id": "F5-OTHER",
+      "label": "F5 · Other areas / location unresolved",
+      "kind": "floor_context",
+      "level_ids": [
+        "F5"
+      ],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Preserves general floor references and original corridor, elevator, utility, somewhere and unresolved-label subfolders.",
+        "This is a photo collection, not the geometric complement of room outlines, a room polygon or walkable floor coverage."
+      ]
+    },
+    {
+      "collection_id": "F6-OTHER",
+      "label": "F6 · Other areas / location unresolved",
+      "kind": "floor_context",
+      "level_ids": [
+        "F6"
+      ],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Preserves general floor references and original corridor, elevator, utility, somewhere and unresolved-label subfolders.",
+        "This is a photo collection, not the geometric complement of room outlines, a room polygon or walkable floor coverage."
+      ]
+    },
+    {
+      "collection_id": "CELLAR-OTHER",
+      "label": "CELLAR · Other areas / location unresolved",
+      "kind": "floor_context",
+      "level_ids": [
+        "CELLAR"
+      ],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Preserves general floor references and original corridor, elevator, utility, somewhere and unresolved-label subfolders.",
+        "This is a photo collection, not the geometric complement of room outlines, a room polygon or walkable floor coverage."
+      ]
+    },
+    {
+      "collection_id": "OUTSIDE",
+      "label": "Outside",
+      "kind": "shared_space",
+      "level_ids": [
+        "OUTSIDE"
+      ],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Exterior collection; camera positions, façade surfaces and alignment remain unresolved."
+      ]
+    },
+    {
+      "collection_id": "ENTRYWAY",
+      "label": "Entryway",
+      "kind": "shared_space",
+      "level_ids": [],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Owner entrance photo collection; level, footprint and connections are not assigned from folder placement alone."
+      ]
+    },
+    {
+      "collection_id": "GRAND-STAIR",
+      "label": "Grand stairwell",
+      "kind": "stair_system",
+      "level_ids": [
+        "F1",
+        "F2"
+      ],
+      "space_ids": [
+        "F1-D-01",
+        "F2-UNLABELLED-001"
+      ],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Owner identifies the first-floor stairwell and second-floor mezzanine. Source D group association is preserved."
+      ]
+    },
+    {
+      "collection_id": "GRAND-MEZZANINE",
+      "label": "Grand stairwell mezzanine",
+      "kind": "shared_space",
+      "level_ids": [
+        "F2"
+      ],
+      "space_ids": [
+        "F2-UNLABELLED-001"
+      ],
+      "parent_id": "GRAND-STAIR",
+      "geometry_px": null,
+      "notes": [
+        "Owner identifies this region as the grand-stair mezzanine; the outline does not establish solid floor coverage or landing elevation."
+      ]
+    },
+    {
+      "collection_id": "GRAND-F1-F2",
+      "label": "Grand stairwell · F1 ↔ F2 mezzanine",
+      "kind": "connection",
+      "level_ids": [
+        "F1",
+        "F2"
+      ],
+      "space_ids": [
+        "F1-D-01",
+        "F2-UNLABELLED-001"
+      ],
+      "parent_id": "GRAND-STAIR",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "F1",
+        "upper_level": "F2"
+      }
+    },
+    {
+      "collection_id": "SERVICE-STAIRS",
+      "label": "Service stairs · all levels",
+      "kind": "stair_system",
+      "level_ids": [
+        "SUBCELLAR",
+        "CELLAR",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "ROOF"
+      ],
+      "space_ids": [
+        "F1-UNLABELLED-003",
+        "F2-UNLABELLED-004",
+        "F3-UNLABELLED-016",
+        "F4-UNLABELLED-006",
+        "F5-UNLABELLED-005",
+        "F6-UNLABELLED-003"
+      ],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Owner maps the six existing upper-floor stair regions. Photos from both directions document the same inter-level connection.",
+        "Direction is the owner-supplied up/down folder context, not a solved camera bearing or ordered photo trajectory.",
+        "Cellar stair location is indicated below JJ, beside the elevator, in the attached red-box annotation. It is not registered to the trace.",
+        "Subcellar and Roof have no supplied floorplans; no footprint, elevation or stair mesh is inferred."
+      ],
+      "owner_annotation": {
+        "path": "house-plan/_room-evidence/owner-annotations/cellar-service-stairs.png",
+        "sha256": "ea80d9534cb1dcd10c428f7a0c6da23be25b4a66795c653cb278f2d466346415",
+        "dimensions_px": [
+          362,
+          357
+        ],
+        "region_px": [
+          170,
+          193,
+          316,
+          341
+        ],
+        "registration_status": "unresolved",
+        "annotation_to_trace": null
+      }
+    },
+    {
+      "collection_id": "SERVICE-SUBCELLAR-CELLAR",
+      "label": "Service stairs · SUBCELLAR ↔ CELLAR",
+      "kind": "connection",
+      "level_ids": [
+        "SUBCELLAR",
+        "CELLAR"
+      ],
+      "space_ids": [],
+      "parent_id": "SERVICE-STAIRS",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "SUBCELLAR",
+        "upper_level": "CELLAR"
+      }
+    },
+    {
+      "collection_id": "SERVICE-CELLAR-F1",
+      "label": "Service stairs · CELLAR ↔ F1",
+      "kind": "connection",
+      "level_ids": [
+        "CELLAR",
+        "F1"
+      ],
+      "space_ids": [
+        "F1-UNLABELLED-003"
+      ],
+      "parent_id": "SERVICE-STAIRS",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "CELLAR",
+        "upper_level": "F1"
+      }
+    },
+    {
+      "collection_id": "SERVICE-F1-F2",
+      "label": "Service stairs · F1 ↔ F2",
+      "kind": "connection",
+      "level_ids": [
+        "F1",
+        "F2"
+      ],
+      "space_ids": [
+        "F1-UNLABELLED-003",
+        "F2-UNLABELLED-004"
+      ],
+      "parent_id": "SERVICE-STAIRS",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "F1",
+        "upper_level": "F2"
+      }
+    },
+    {
+      "collection_id": "SERVICE-F2-F3",
+      "label": "Service stairs · F2 ↔ F3",
+      "kind": "connection",
+      "level_ids": [
+        "F2",
+        "F3"
+      ],
+      "space_ids": [
+        "F2-UNLABELLED-004",
+        "F3-UNLABELLED-016"
+      ],
+      "parent_id": "SERVICE-STAIRS",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "F2",
+        "upper_level": "F3"
+      }
+    },
+    {
+      "collection_id": "SERVICE-F3-F4",
+      "label": "Service stairs · F3 ↔ F4",
+      "kind": "connection",
+      "level_ids": [
+        "F3",
+        "F4"
+      ],
+      "space_ids": [
+        "F3-UNLABELLED-016",
+        "F4-UNLABELLED-006"
+      ],
+      "parent_id": "SERVICE-STAIRS",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "F3",
+        "upper_level": "F4"
+      }
+    },
+    {
+      "collection_id": "SERVICE-F4-F5",
+      "label": "Service stairs · F4 ↔ F5",
+      "kind": "connection",
+      "level_ids": [
+        "F4",
+        "F5"
+      ],
+      "space_ids": [
+        "F4-UNLABELLED-006",
+        "F5-UNLABELLED-005"
+      ],
+      "parent_id": "SERVICE-STAIRS",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "F4",
+        "upper_level": "F5"
+      }
+    },
+    {
+      "collection_id": "SERVICE-F5-F6",
+      "label": "Service stairs · F5 ↔ F6",
+      "kind": "connection",
+      "level_ids": [
+        "F5",
+        "F6"
+      ],
+      "space_ids": [
+        "F5-UNLABELLED-005",
+        "F6-UNLABELLED-003"
+      ],
+      "parent_id": "SERVICE-STAIRS",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "F5",
+        "upper_level": "F6"
+      }
+    },
+    {
+      "collection_id": "SERVICE-F6-ROOF",
+      "label": "Service stairs · F6 ↔ ROOF",
+      "kind": "connection",
+      "level_ids": [
+        "F6",
+        "ROOF"
+      ],
+      "space_ids": [
+        "F6-UNLABELLED-003"
+      ],
+      "parent_id": "SERVICE-STAIRS",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "F6",
+        "upper_level": "ROOF"
+      }
+    },
+    {
+      "collection_id": "SPIRAL-STAIR",
+      "label": "Ornate wooden spiral staircase · F2–F4",
+      "kind": "stair_system",
+      "level_ids": [
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "space_ids": [
+        "F2-UNLABELLED-002",
+        "F3-UNLABELLED-014",
+        "F4-UNLABELLED-004"
+      ],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Owner identifies the wooden staircase with blue carpet across these three source regions.",
+        "The whole Stairs-spiral folder documents the system. Individual photos are not assigned to a particular floor, flight or camera position.",
+        "Original SVG Back stair / landing descriptions are retained; this owner interpretation supplements them."
+      ]
+    },
+    {
+      "collection_id": "SPIRAL-F2-F3",
+      "label": "Spiral staircase · F2 ↔ F3",
+      "kind": "connection",
+      "level_ids": [
+        "F2",
+        "F3"
+      ],
+      "space_ids": [
+        "F2-UNLABELLED-002",
+        "F3-UNLABELLED-014"
+      ],
+      "parent_id": "SPIRAL-STAIR",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "F2",
+        "upper_level": "F3"
+      }
+    },
+    {
+      "collection_id": "SPIRAL-F3-F4",
+      "label": "Spiral staircase · F3 ↔ F4",
+      "kind": "connection",
+      "level_ids": [
+        "F3",
+        "F4"
+      ],
+      "space_ids": [
+        "F3-UNLABELLED-014",
+        "F4-UNLABELLED-004"
+      ],
+      "parent_id": "SPIRAL-STAIR",
+      "geometry_px": null,
+      "notes": [
+        "Owner-associated connection only; flights, intermediate landings, openings, heights and traversability remain unresolved."
+      ],
+      "connection": {
+        "lower_level": "F3",
+        "upper_level": "F4"
+      }
+    },
+    {
+      "collection_id": "SUBCELLAR-REFERENCES",
+      "label": "Subcellar · no floorplan",
+      "kind": "level_context",
+      "level_ids": [
+        "SUBCELLAR"
+      ],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Existing owner Subcellar photographs are retained. Floorplan, dimensions, alignment and elevation remain unresolved.",
+        "The service-stair connection to Cellar is a separate collection."
+      ]
+    },
+    {
+      "collection_id": "ROOF-REFERENCES",
+      "label": "Roof · no floorplan",
+      "kind": "level_context",
+      "level_ids": [
+        "ROOF"
+      ],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "No dedicated roof photo folder is currently catalogued. The F6-to-Roof service-stair folder is available separately.",
+        "No roof footprint, access opening, elevation or walkable geometry is inferred."
+      ]
+    },
+    {
+      "collection_id": "UNLOCATED-REFERENCES",
+      "label": "Other references · level unresolved",
+      "kind": "unlocated",
+      "level_ids": [],
+      "space_ids": [],
+      "parent_id": null,
+      "geometry_px": null,
+      "notes": [
+        "Preserves remaining photographs without an established floor, room or shared-space association."
+      ]
+    }
+  ],
+  "folder_bindings": [
+    {
+      "folder": "house-plan/Outside",
+      "collection_id": "OUTSIDE",
+      "scope": "building",
+      "space_ids": [],
+      "from_level": null,
+      "to_level": null,
+      "direction_hint": null
+    },
+    {
+      "folder": "house-plan/Entryway",
+      "collection_id": "ENTRYWAY",
+      "scope": "building",
+      "space_ids": [],
+      "from_level": null,
+      "to_level": null,
+      "direction_hint": null
+    },
+    {
+      "folder": "house-plan/Stair-well-(D)",
+      "collection_id": "GRAND-STAIR",
+      "scope": "physical_space",
+      "space_ids": [
+        "F1-D-01"
+      ],
+      "from_level": null,
+      "to_level": null,
+      "direction_hint": null
+    },
+    {
+      "folder": "house-plan/Stair-well-2nd-Mezzanine",
+      "collection_id": "GRAND-MEZZANINE",
+      "scope": "physical_space",
+      "space_ids": [
+        "F2-UNLABELLED-001"
+      ],
+      "from_level": null,
+      "to_level": null,
+      "direction_hint": null
+    },
+    {
+      "folder": "house-plan/Stairs-cellar-down-subcellar",
+      "collection_id": "SERVICE-SUBCELLAR-CELLAR",
+      "scope": "connection",
+      "space_ids": [],
+      "from_level": "CELLAR",
+      "to_level": "SUBCELLAR",
+      "direction_hint": "down"
+    },
+    {
+      "folder": "house-plan/Stairs-1st-down-cellar",
+      "collection_id": "SERVICE-CELLAR-F1",
+      "scope": "connection",
+      "space_ids": [
+        "F1-UNLABELLED-003"
+      ],
+      "from_level": "F1",
+      "to_level": "CELLAR",
+      "direction_hint": "down"
+    },
+    {
+      "folder": "house-plan/Stairs-1st-up-2nd",
+      "collection_id": "SERVICE-F1-F2",
+      "scope": "connection",
+      "space_ids": [
+        "F1-UNLABELLED-003",
+        "F2-UNLABELLED-004"
+      ],
+      "from_level": "F1",
+      "to_level": "F2",
+      "direction_hint": "up"
+    },
+    {
+      "folder": "house-plan/Stairs-2nd-down-1st",
+      "collection_id": "SERVICE-F1-F2",
+      "scope": "connection",
+      "space_ids": [
+        "F1-UNLABELLED-003",
+        "F2-UNLABELLED-004"
+      ],
+      "from_level": "F2",
+      "to_level": "F1",
+      "direction_hint": "down"
+    },
+    {
+      "folder": "house-plan/Stairs-2nd-up-3rd",
+      "collection_id": "SERVICE-F2-F3",
+      "scope": "connection",
+      "space_ids": [
+        "F2-UNLABELLED-004",
+        "F3-UNLABELLED-016"
+      ],
+      "from_level": "F2",
+      "to_level": "F3",
+      "direction_hint": "up"
+    },
+    {
+      "folder": "house-plan/Stairs-3rd-down-2nd",
+      "collection_id": "SERVICE-F2-F3",
+      "scope": "connection",
+      "space_ids": [
+        "F2-UNLABELLED-004",
+        "F3-UNLABELLED-016"
+      ],
+      "from_level": "F3",
+      "to_level": "F2",
+      "direction_hint": "down"
+    },
+    {
+      "folder": "house-plan/Stairs-3rd-up-4th",
+      "collection_id": "SERVICE-F3-F4",
+      "scope": "connection",
+      "space_ids": [
+        "F3-UNLABELLED-016",
+        "F4-UNLABELLED-006"
+      ],
+      "from_level": "F3",
+      "to_level": "F4",
+      "direction_hint": "up"
+    },
+    {
+      "folder": "house-plan/Stairs-4th-down-3rd",
+      "collection_id": "SERVICE-F3-F4",
+      "scope": "connection",
+      "space_ids": [
+        "F3-UNLABELLED-016",
+        "F4-UNLABELLED-006"
+      ],
+      "from_level": "F4",
+      "to_level": "F3",
+      "direction_hint": "down"
+    },
+    {
+      "folder": "house-plan/Stairs-4th-up-5th",
+      "collection_id": "SERVICE-F4-F5",
+      "scope": "connection",
+      "space_ids": [
+        "F4-UNLABELLED-006",
+        "F5-UNLABELLED-005"
+      ],
+      "from_level": "F4",
+      "to_level": "F5",
+      "direction_hint": "up"
+    },
+    {
+      "folder": "house-plan/Stairs-5th-down-4th",
+      "collection_id": "SERVICE-F4-F5",
+      "scope": "connection",
+      "space_ids": [
+        "F4-UNLABELLED-006",
+        "F5-UNLABELLED-005"
+      ],
+      "from_level": "F5",
+      "to_level": "F4",
+      "direction_hint": "down"
+    },
+    {
+      "folder": "house-plan/Stairs-5th-up-6th",
+      "collection_id": "SERVICE-F5-F6",
+      "scope": "connection",
+      "space_ids": [
+        "F5-UNLABELLED-005",
+        "F6-UNLABELLED-003"
+      ],
+      "from_level": "F5",
+      "to_level": "F6",
+      "direction_hint": "up"
+    },
+    {
+      "folder": "house-plan/Stairs-6th-down-5th",
+      "collection_id": "SERVICE-F5-F6",
+      "scope": "connection",
+      "space_ids": [
+        "F5-UNLABELLED-005",
+        "F6-UNLABELLED-003"
+      ],
+      "from_level": "F6",
+      "to_level": "F5",
+      "direction_hint": "down"
+    },
+    {
+      "folder": "house-plan/Stairs-6th-up-roof",
+      "collection_id": "SERVICE-F6-ROOF",
+      "scope": "connection",
+      "space_ids": [
+        "F6-UNLABELLED-003"
+      ],
+      "from_level": "F6",
+      "to_level": "ROOF",
+      "direction_hint": "up"
+    },
+    {
+      "folder": "house-plan/Stairs-spiral",
+      "collection_id": "SPIRAL-STAIR",
+      "scope": "system",
+      "space_ids": [
+        "F2-UNLABELLED-002",
+        "F3-UNLABELLED-014",
+        "F4-UNLABELLED-004"
+      ],
+      "from_level": null,
+      "to_level": null,
+      "direction_hint": null
+    },
+    {
+      "folder": "house-plan/Subcellar",
+      "collection_id": "SUBCELLAR-REFERENCES",
+      "scope": "level",
+      "space_ids": [],
+      "from_level": null,
+      "to_level": null,
+      "direction_hint": null
+    }
+  ],
+  "fallback_collection_id": "UNLOCATED-REFERENCES"
+}

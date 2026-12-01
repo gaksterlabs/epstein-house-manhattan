@@ -4,6 +4,22 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-01
+
+### Added
+
+- Window spans and dashed door-opening/swing symbols with endpoint or numeric width adjustment, rotation, independent swing/hinge flips and equal paired leaves. Annotation/export schema 1.1.0 adds these plan-object variants while preserving existing records and SQLite table schema 1.
+- Visual photograph curation with an enlarged photo beside the plan, movable outline camera cones, click-to-aim and keyboard rotation/nudging, independent camera levels and optional physical-space identification.
+- Editable rectangular/polygonal furnishing footprints with names, rotation, resizing and supporting photograph links, separate from original room boundaries.
+- Local SQLite annotation storage with committed-save feedback, revision/conflict checks, recoverable removal and historical restore, automatic JSON snapshots, daily AEST backups, manual backups and portable JSON downloads.
+- Pipeline 1.3.0 organizes general floor references, Outside, Entryway, grand stairwell/mezzanine, service stairs and the ornate spiral staircase into 27 owner-associated photo collections while preserving original filenames and folder subgroups.
+- Eleven shared-stair connections retain separate up/down folder context, with Subcellar and Roof reference levels and an explicitly unregistered owner annotation for the cellar service stairs.
+- Collection browsing, source-folder filtering, existing-space highlights and direct review links, with optional collection/scope metadata compatible with schema 1.0.0.
+
+### Fixed
+
+- Unlabelled-space galleries distinguish specifically mapped space/system/connection references from general floor context instead of displaying every room photograph on that floor as a fallback.
+
 ## [2.5.0] - 2026-12-01
 
 ### Added

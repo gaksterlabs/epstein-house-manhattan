@@ -4,6 +4,8 @@ Baseline: project **2.5.0**, room pipeline **1.2.1**, schema **1.0.0**. Floors 1
 
 ## Sequence and source expectations
 
+After the seven-floor catalogue, the unreleased [shared-space pass](room-shared-spaces.md) records floor-context photo collections and the owner's grand, service and spiral-stair mappings. Its 11 connections support later reconstruction planning; Subcellar/Roof plans, cellar stair registration and metric stair geometry remain unresolved. The owner is independently piloting photographic camera annotations for F1-A/B in Excel.
+
 Process one floor at a time, in order **floor2 → floor3 → floor4 → floor5 → floor6 → cellar**. Cellar comes last because its SVG and the older model cite different source drawings. Counts below are discovery baselines, not targets to enforce by inventing geometry.
 
 | Stage | SVG logical labels | Physical / unlabelled spaces | Particular review concerns |

@@ -253,6 +253,10 @@ class PipelineTests(unittest.TestCase):
                          'schemas/room.schema.json', 'requirements-rooms.txt',
                          'house-plan/_spatial-reference/floor1-spaces.json',
                          'docs/room-continuation-plan.md'} <= paths)
+        self.assertTrue({'tools/room_collections.py','tools/room-collections.js','schemas/collections.schema.json',
+                         'house-plan/_room-evidence/collections.json',
+                         'house-plan/_room-evidence/owner-annotations/cellar-service-stairs.png',
+                         'docs/room-shared-spaces.md','tests/test_room_collections.py'} <= paths)
         for floor in ['cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6']:
             for suffix in ['plan.svg', 'trace_check.jpg']:
                 self.assertIn(f'house-plan/_base-floorplans/{floor}_{suffix}', paths)
