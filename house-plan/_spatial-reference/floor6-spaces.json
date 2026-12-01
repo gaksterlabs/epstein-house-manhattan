@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0.0",
+  "svg_sha256": "02de6475f1bf7fe539abff246b2ba44518706427bb9472d195a6e87f00621caa",
+  "legacy_reconciliation": {
+    "source": "house-plan/9E71_all_floors_geometry.json",
+    "status": "estimated legacy XY frame reused; five-foot setback remains inferred",
+    "labelled_boundary_checks": [
+      {
+        "space_id": "F6-HH-01",
+        "source_label": "HH",
+        "legacy_space_index": 0,
+        "hausdorff_distance_ft": 0.0
+      },
+      {
+        "space_id": "F6-II-01",
+        "source_label": "II",
+        "legacy_space_index": 1,
+        "hausdorff_distance_ft": 1.4210854715202004e-14
+      },
+      {
+        "space_id": "F6-II-02",
+        "source_label": "II",
+        "legacy_space_index": 2,
+        "hausdorff_distance_ft": 1.5888218580782548e-14
+      },
+      {
+        "space_id": "F6-II-03",
+        "source_label": "II",
+        "legacy_space_index": 3,
+        "hausdorff_distance_ft": 1.2809491335957507e-14
+      }
+    ]
+  },
+  "spaces": [
+    {
+      "space_id": "F6-HH-01",
+      "source_index": 0,
+      "source_label": "HH",
+      "geometry_sha256": "e6496598852646b69a9f771baf1e588a344d7306bcf12ba7f5f2daa2392d5097",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "HH is a single source outline; the east-side notch is interpreted as a chimney in source notes, not independently verified as a fixture."
+      ]
+    },
+    {
+      "space_id": "F6-II-01",
+      "source_index": 1,
+      "source_label": "II",
+      "geometry_sha256": "a94aa5c7d044a29940fe5fbf6e0ce0041f2ccebc71361e4da7c79e12580c8622",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "Source handwriting transcribed as Laundry Room and NO WALL; function and partition configuration are unconfirmed. No wall is added or removed from this annotation.",
+        "II spans three disconnected source components. Physical suffixes are internal IDs, not EFTA identifiers; gaps remain transparent."
+      ]
+    },
+    {
+      "space_id": "F6-II-02",
+      "source_index": 2,
+      "source_label": "II",
+      "geometry_sha256": "7ec0d1961f5d8852c7a12154eaf4d04bc954c488ae44fc3364055575ad4e9f65",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "II spans three disconnected source components. Physical suffixes are internal IDs, not EFTA identifiers; gaps remain transparent."
+      ]
+    },
+    {
+      "space_id": "F6-II-03",
+      "source_index": 3,
+      "source_label": "II",
+      "geometry_sha256": "afb6c79ced29a0d7eb4436bf20656e4a7106e11df756324eeef762d790cbef64",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "II spans three disconnected source components. Physical suffixes are internal IDs, not EFTA identifiers; gaps remain transparent."
+      ]
+    },
+    {
+      "space_id": "F6-UNLABELLED-001",
+      "source_index": 4,
+      "source_label": null,
+      "geometry_sha256": "c9a3f1645f5a0b7ea23701cb3021c1e5a3a26da53c013c309f7d2ca095560dfa",
+      "spatial_classification": "elevator_shaft",
+      "source_description": "Elevator",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": []
+    },
+    {
+      "space_id": "F6-UNLABELLED-002",
+      "source_index": 5,
+      "source_label": null,
+      "geometry_sha256": "bfa03d70667141eba78e4ec66f541434340fd434b5a49155795ade3f407c4cd0",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Stairs",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Source stair outline does not establish solid floor coverage, openings or landing elevations."
+      ]
+    },
+    {
+      "space_id": "F6-UNLABELLED-003",
+      "source_index": 6,
+      "source_label": null,
+      "geometry_sha256": "19258638d1ca362d817d37537783c5706e17ce9dd50a7d3fd8f45204524c7a5b",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Stair",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Source stair outline does not establish solid floor coverage, openings or landing elevations."
+      ]
+    },
+    {
+      "space_id": "F6-UNLABELLED-004",
+      "source_index": 7,
+      "source_label": null,
+      "geometry_sha256": "262d7dcbb43fb5fb0dacd8a120323b4ce7e206623b6c7f6543aa5fa8fade02d1",
+      "spatial_classification": "open_to_below",
+      "source_description": "Light court (open to below)",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "SVG explicitly labels this region LIGHT COURT (OPEN TO BELOW). Retain it as an open-to-below source region, not occupied floor or a filled slab; void depth and geometry remain unverified."
+      ]
+    },
+    {
+      "space_id": "F6-UNLABELLED-005",
+      "source_index": 8,
+      "source_label": null,
+      "geometry_sha256": "9384acd7bd7a3314a1bef29fc9da7b3a52c07e4d6ad37ec37c642030f4798da0",
+      "spatial_classification": "exterior",
+      "source_description": "Terrace",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "SVG terrace is an exterior source region, not an interior room. Paving, parapet, mansard and five-foot setback are source interpretations; no surface material, roof geometry or verified elevation is assigned."
+      ]
+    }
+  ]
+}

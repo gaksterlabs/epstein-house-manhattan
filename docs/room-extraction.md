@@ -1,6 +1,6 @@
 # Room extraction and evidence catalogue
 
-Project release **2.4.0**, using pipeline **1.2.0** with unchanged metadata schema **1.0.0**. The first-floor pilot is retained and floor 2 has been approved for release. The independently registered floor-3 extraction has also been approved for release; floor 4 has been approved for release; floors 5–6 and cellar remain gated. [Discovery and revised plan](room-extraction-discovery.md), [decision 0004](decisions/0004-room-spatial-reference.md) and [decision 0005](decisions/0005-floor-scoped-review-and-registration.md) document architecture and source conflicts.
+Project release **2.5.0**, with pipeline **1.2.1** and unchanged metadata schema **1.0.0**. All seven floor catalogues are released, including floors 5-6 and cellar in 2.5.0, and have independently registered SVG/native-trace frames. Cellar metric/building alignment and the source-reference relationship remain unresolved. [Discovery](room-extraction-discovery.md), [decision 0004](decisions/0004-room-spatial-reference.md), [decision 0005](decisions/0005-floor-scoped-review-and-registration.md) and [decision 0006](decisions/0006-source-overlap-observations.md) document architecture and uncertainty.
 
 ## Install and run on Windows
 
@@ -12,6 +12,9 @@ uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
 .venv\Scripts\python tools\rooms.py extract --floor floor2
 .venv\Scripts\python tools\rooms.py extract --floor floor3
 .venv\Scripts\python tools\rooms.py extract --floor floor4
+.venv\Scripts\python tools\rooms.py extract --floor floor5
+.venv\Scripts\python tools\rooms.py extract --floor floor6
+.venv\Scripts\python tools\rooms.py extract --floor cellar
 .venv\Scripts\python tools\rooms.py extract --room F1-F
 .venv\Scripts\python tools\rooms.py extract --all
 .venv\Scripts\python tools\rooms.py validate --all
@@ -19,7 +22,7 @@ uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
 .venv\Scripts\python tools\rooms.py review --port 8765
 ```
 
-Without uv, use `.venv\Scripts\python -m pip install -r requirements-rooms.txt` in an environment containing pip. Processing needs no network after installation. `--root` precedes the subcommand when targeting an isolated checkout. `--context-margin 32` changes extraction context. `--all` processes enabled floors only and records the per-floor gates; explicitly requesting floor5 or another unenabled floor returns an error. Room selection reconciles the whole parent floor so physical components, logical unions, indexes and contact sheets cannot disagree; unchanged entity assets are skipped using fingerprints and file hashes. Selected-floor runs preserve other processed floors' outputs and retain all completed floors in the aggregate manifest/report. Structured events go to stdout; validation/errors return nonzero on failures.
+Without uv, use `.venv\Scripts\python -m pip install -r requirements-rooms.txt` in an environment containing pip. Processing needs no network after installation. `--root` precedes the subcommand when targeting an isolated checkout. `--context-margin 32` changes extraction context. `--all` processes enabled floors only and records the per-floor gates; explicitly requesting any disabled floor returns an error. Room selection reconciles the whole parent floor so physical components, logical unions, indexes and contact sheets cannot disagree; unchanged entity assets are skipped using fingerprints and file hashes. Selected-floor runs preserve other processed floors' outputs and retain all completed floors in the aggregate manifest/report. Structured events go to stdout; validation/errors return nonzero on failures.
 
 ## Inputs and outputs
 
@@ -39,11 +42,17 @@ The approved [third-floor catalogue](room-floor3-report.md) adds seven logical g
 
 The approved [fourth-floor catalogue](room-floor4-report.md) adds four logical groups W–Z and twelve physical spaces, with repeated X/Z components and six unlabelled outlines. The stair-hall extraction region contains an open-to-below annotation; its mask does not establish solid floor coverage. W's uncertain reading, handwritten function and inferred front setback remain traceable. Existing W-to-X filename evidence retains logical associations without a camera pose. The W/X-02 source overlap remains an explicit unresolved conflict: binding observations pin the exact source intersection; changed or unobserved intersections are still errors. See [decision 0006](decisions/0006-source-overlap-observations.md).
 
+The [fifth-floor catalogue](room-floor5-report.md) adds AA–GG and fourteen physical regions. FF has three disconnected components; five outlines have no alphabetical label. The central radiating circle remains unresolved between stair and skylight. The handwritten utility description and inferred six-foot mansard setback do not establish room function, roof geometry or solid floor coverage. BB sign evidence remains at logical-group level.
+
+The [sixth-floor catalogue](room-floor6-report.md) retains HH/II, all three II components, open-to-below court, exterior terrace and circulation. The [cellar catalogue](room-cellar-report.md) retains JJ–OO, ten physical regions and the unlabelled green zone. Cellar registration is native-image only: source-to-floor, building transform, Z, orientation and bearings remain null. PP folder associations stay unresolved against the SVG. Review/contact-sheet legends display unresolved building alignment; metric coordinates are never synthesized.
+
 ## Review workflow
 
 Start the loopback server, then open [127.0.0.1:8765](http://127.0.0.1:8765/). The interface offers floor/room selection, source/overlays, zoom/pan, trace/boundary/mask/context previews, approximate orientation, coordinates, uncertainty and owner-associated photo galleries. Unprocessed floors expose their inventory and gallery, without pretending their image transforms are resolved. Contrast/grayscale/brightness/inversion are temporary CSS viewing aids; the unfiltered original remains linked separately.
 
-Use the [floor 2 direct link](http://127.0.0.1:8765/?floor=floor2), [floor 3 direct link](http://127.0.0.1:8765/?floor=floor3) or [floor 4 direct link](http://127.0.0.1:8765/?floor=floor4) to open their reviews. Correction and regeneration routes support any explicitly registered, enabled floor; other floors remain blocked.
+Use the [floor 2 direct link](http://127.0.0.1:8765/?floor=floor2), [floor 3 direct link](http://127.0.0.1:8765/?floor=floor3), [floor 4 direct link](http://127.0.0.1:8765/?floor=floor4), [floor 5 direct link](http://127.0.0.1:8765/?floor=floor5), [floor 6 direct link](http://127.0.0.1:8765/?floor=floor6) or [cellar direct link](http://127.0.0.1:8765/?floor=cellar) to open their reviews. Correction and regeneration routes support any explicitly registered, enabled floor; other floors remain blocked.
+
+Click a blue plan region to select its **physical space** in the Room/space dropdown and refresh the highlight, preview and gallery. Dragging pans the plan without changing selection. Regions are also keyboard-focusable: Enter or Space selects the focused region. Keep Boundaries enabled to use these plan shortcuts.
 
 Choose a **physical space**, open the review panel, and drag existing vertices or edit Polygon/MultiPolygon GeoJSON to add/remove vertices, holes or components. Record reviewer, note and status, then save. Regenerate explicitly to refresh all dependent unions and artifacts. Logical unions are never independently edited. A changed boundary requested as verified is saved as manually corrected; verify it on a subsequent inspection. Source/configuration checksum mismatches reject stale corrections until explicitly reconciled. Earlier correction records are retained in history. Confidence remains independent of review status; reviewing a shape does not establish historical certainty.
 

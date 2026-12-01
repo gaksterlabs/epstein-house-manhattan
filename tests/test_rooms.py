@@ -231,6 +231,110 @@ class PipelineTests(unittest.TestCase):
         self.assertIsNone(photo['camera_room_id']);self.assertIsNone(photo['visible_room_ids'])
         self.assertFalse(validate(self.root)['errors'])
 
+    def test_fifth_floor_three_components_double_letters_and_unresolved_circular_figure(self):
+        self.run_extract()
+        prior={p:(sha(p),p.stat().st_mtime_ns) for p in (self.root/'house-plan/_room-extracts/floor1').rglob('*') if p.is_file()}
+        fifth=copy.deepcopy(self.floor)
+        fifth.update(key='floor5',floor_id='F5',svg='house-plan/_base-floorplans/floor5_plan.svg',
+            trace_image='house-plan/_base-floorplans/floor5_trace_check.jpg',floor_elevation_m=None)
+        svg='''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g id="spaces">
+        <path d="M5 5H20V20H5Z"/><path d="M35 5H50V20H35Z"/><path d="M65 5H80V20H65Z"/>
+        <path d="M5 40H25V60H5Z"/><path d="M35 40H75V80H35Z"/></g>
+        <ellipse cx="55" cy="60" rx="10" ry="10"/>
+        <g id="labels"><text class="zcode" x="10" y="10">FF</text><text class="zcode" x="40" y="10">FF</text>
+        <text class="zcode" x="70" y="10">FF</text><text class="zcode" x="10" y="50">BB</text></g></svg>'''
+        path=self.root/fifth['svg'];path.write_text(svg,encoding='utf8')
+        shutil.copyfile(self.root/self.floor['trace_image'],self.root/fifth['trace_image'])
+        bindings=[];counts={}
+        for s in read_svg(path)['spaces']:
+            label=s['source_label'];counts[label]=counts.get(label,0)+1
+            bindings.append({'space_id':f'F5-{label}-{counts[label]:02}' if label else 'F5-UNLABELLED-001',
+                'source_index':s['source_index'],'source_label':label,'geometry_sha256':digest(s['geometry'].wkb),
+                'spatial_classification':'unknown','classification_method':'existing_svg' if label is None else 'unresolved',
+                'source_description':'Stair or skylight unresolved' if label is None else None,'confidence':'unknown',
+                'notes':['Circular figure does not establish solid floor or void coverage.'] if label is None else []})
+        save_json(self.root/'house-plan/_spatial-reference/floor5-spaces.json',{'svg_sha256':sha(path),'spaces':bindings})
+        data=read_json(self.root/'house-plan/_spatial-reference/floors.json');data['floors'].append(fifth)
+        save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
+        photo=self.root/'house-plan/5th/BB/EFTA00000291-000.png';photo.parent.mkdir(parents=True)
+        shutil.copyfile(self.root/'house-plan/1st/A/EFTA00000014-000.png',photo)
+        catalogue=read_json(self.root/'assets/efta-catalog.json');catalogue['folders']['house-plan/5th/BB']=[photo.name]
+        save_json(self.root/'assets/efta-catalog.json',catalogue);extract(self.root,'floor5')
+        records=read_json(self.root/'house-plan/_room-extracts/floor5/rooms.json')['entities']
+        group=next(r for r in records if r['entity_id']=='F5-FF')
+        self.assertEqual(group['component_ids'],['F5-FF-01','F5-FF-02','F5-FF-03'])
+        self.assertEqual(len(group['geometry_px']['coordinates']),3)
+        box=group['bounding_box_px']
+        with Image.open(self.root/'house-plan/_room-extracts/floor5/F5-FF'/group['assets']['mask']) as mask:
+            for x in [27,57]:self.assertEqual(mask.getpixel((x-box[0],10-box[1])),0)
+        bb=next(r for r in records if r['entity_id']=='F5-BB-01')
+        self.assertEqual(bb['source_label'],'BB');self.assertEqual(bb['photograph_scope'],{'logical_room_id':'F5-BB','physical_space_id':None})
+        self.assertTrue(any(i.get('image_id')=='EFTA00000291-000' for i in bb['identification']))
+        unknown=next(r for r in records if r['entity_id']=='F5-UNLABELLED-001')
+        self.assertEqual(unknown['spatial_classification'],'unknown');self.assertIsNone(unknown['floor_elevation_m'])
+        self.assertIsNone(unknown['inferred_room_function']);self.assertIn('Circular figure does not establish solid floor or void coverage.',unknown['warnings'])
+        self.assertEqual(prior,{p:(sha(p),p.stat().st_mtime_ns) for p in prior})
+        self.assertFalse(validate(self.root)['errors'])
+
+    def test_sixth_floor_source_classes_preserve_void_terrace_and_three_components(self):
+        self.run_extract()
+        prior={p:(sha(p),p.stat().st_mtime_ns) for p in (self.root/'house-plan/_room-extracts/floor1').rglob('*') if p.is_file()}
+        sixth=next(copy.deepcopy(f) for f in config(PROJECT)[1] if f['key']=='floor6')
+        for key in ['svg','trace_image']:shutil.copyfile(PROJECT/sixth[key],self.root/sixth[key])
+        save_json(self.root/'house-plan/_room-corrections/floor6.json',{'schema_version':'1.0.0','corrections':{}})
+        data=read_json(self.root/'house-plan/_spatial-reference/floors.json');data['floors'].append(sixth)
+        save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
+        photo=self.root/'house-plan/6th/HH/EFTA00000348-000.png';photo.parent.mkdir(parents=True)
+        shutil.copyfile(self.root/'house-plan/1st/A/EFTA00000014-000.png',photo)
+        catalogue=read_json(self.root/'assets/efta-catalog.json');catalogue['folders']['house-plan/6th/HH']=[photo.name]
+        save_json(self.root/'assets/efta-catalog.json',catalogue);extract(self.root,'floor6')
+        records=read_json(self.root/'house-plan/_room-extracts/floor6/rooms.json')['entities'];self.assertEqual(len(records),11)
+        by_id={r['entity_id']:r for r in records};group=by_id['F6-II']
+        self.assertEqual(group['component_ids'],['F6-II-01','F6-II-02','F6-II-03'])
+        self.assertEqual(len(group['geometry_px']['coordinates']),3)
+        box=group['bounding_box_px']
+        with Image.open(self.root/'house-plan/_room-extracts/floor6/F6-II'/group['assets']['mask']) as mask:
+            for x,y,value in [(965,1700,0),(1100,1776,0),(500,1700,255),(1100,1700,255),(1100,1850,255)]:
+                self.assertEqual(mask.getpixel((x-box[0],y-box[1])),value)
+        self.assertEqual(by_id['F6-UNLABELLED-004']['spatial_classification'],'open_to_below')
+        self.assertEqual(by_id['F6-UNLABELLED-005']['spatial_classification'],'exterior')
+        self.assertTrue(any(i.get('image_id')=='EFTA00000348-000' for i in by_id['F6-HH']['identification']))
+        for r in records:
+            self.assertIsNone(r['floor_elevation_m']);self.assertIsNone(r['ceiling_height_m'])
+            self.assertNotEqual(r['spatial_classification'],'occupied_floor_area')
+        self.assertEqual(prior,{p:(sha(p),p.stat().st_mtime_ns) for p in prior})
+        self.assertFalse(validate(self.root)['errors'])
+
+    def test_cellar_keeps_metric_frame_null_and_unmapped_pp_association(self):
+        self.run_extract()
+        prior={p:(sha(p),p.stat().st_mtime_ns) for p in (self.root/'house-plan/_room-extracts/floor1').rglob('*') if p.is_file()}
+        cellar=next(copy.deepcopy(f) for f in config(PROJECT)[1] if f['key']=='cellar')
+        for key in ['svg','trace_image']:shutil.copyfile(PROJECT/cellar[key],self.root/cellar[key])
+        save_json(self.root/'house-plan/_room-corrections/cellar.json',{'schema_version':'1.0.0','corrections':{}})
+        data=read_json(self.root/'house-plan/_spatial-reference/floors.json');data['floors'].append(cellar)
+        save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
+        photo=self.root/'house-plan/Cellar/PP/EFTA00001234-000.png';photo.parent.mkdir(parents=True)
+        shutil.copyfile(self.root/'house-plan/1st/A/EFTA00000014-000.png',photo)
+        catalogue=read_json(self.root/'assets/efta-catalog.json');catalogue['folders']['house-plan/Cellar/PP']=[photo.name]
+        save_json(self.root/'assets/efta-catalog.json',catalogue);extract(self.root,'cellar')
+        records=read_json(self.root/'house-plan/_room-extracts/cellar/rooms.json')['entities'];self.assertEqual(len(records),16)
+        by_id={r['entity_id']:r for r in records}
+        self.assertEqual(len(by_id['CELLAR-JJ']['component_ids']),3);self.assertEqual(len(by_id['CELLAR-NN']['component_ids']),2)
+        self.assertNotIn('CELLAR-PP',by_id)
+        unknown=by_id['CELLAR-UNLABELLED-001'];self.assertIsNone(unknown['source_label']);self.assertIsNone(unknown['logical_room_id'])
+        for r in records:
+            self.assertEqual(r['source_image_dimensions_px'],[1400,2450])
+            self.assertEqual(r['source']['efta_document_id'],'EFTA00001491')
+            self.assertIsNone(r['transforms']['source_to_floor']);self.assertIsNone(r['transforms']['floor_to_building'])
+            self.assertEqual(r['transforms']['metric_status'],'unresolved');self.assertIsNone(r['floor_elevation_m'])
+            self.assertIsNone(r['orientation']);self.assertIsNone(r['rear_true_bearing_deg'])
+        imported=next(p for p in read_json(self.root/'house-plan/_room-extracts/photographs.json')['photographs'] if p['source_filename']==photo.name)
+        self.assertEqual(imported['associations'][0]['room_id'],'CELLAR-PP')
+        self.assertEqual(imported['associations'][0]['floorplan_link_status'],'unresolved')
+        self.assertIsNone(imported['camera_room_id'])
+        self.assertEqual(prior,{p:(sha(p),p.stat().st_mtime_ns) for p in prior})
+        self.assertFalse(validate(self.root)['errors'])
+
     def test_second_floor_preserves_first_floor_reviews_outputs_and_aggregate_reports(self):
         r=next(r for r in self.run_extract() if r['entity_id']=='F1-A-01')
         save_correction(self.root,{'floor':'floor1','space_id':r['entity_id'],'basis_sha256':r['basis_sha256'],

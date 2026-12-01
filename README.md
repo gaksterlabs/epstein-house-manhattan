@@ -1,6 +1,6 @@
 # 9 East 71st Street model viewer
 
-Version **2.4.0** reconstructs the complete reference collection after cloning: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.5.0** reconstructs the complete reference collection after cloning: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
 ## Rebuild assets after cloning
 
@@ -103,7 +103,7 @@ No third-party Python or Node packages are required. The script refreshes naviga
 
 ## Room extraction and review
 
-The first-floor pilot follows the [room framework and addenda](docs/specifications/README.md). It reuses SVG identifiers and boundaries, preserves the existing photograph organization, and keeps architectural uncertainty explicit. It produces **nine logical groups A–I and fifteen physical spaces**, including six unlabelled spaces. The approved floor-2/floor-3 catalogues and approved floor-4 catalogue are available below; floors 5–6 and cellar remain gated pending independent registration and review.
+The first-floor pilot follows the [room framework and addenda](docs/specifications/README.md). It reuses SVG identifiers and boundaries, preserves the existing photograph organization, and keeps architectural uncertainty explicit. It produces **nine logical groups A–I and fifteen physical spaces**, including six unlabelled spaces. All seven floor catalogues are released, including floors 5-6 and cellar in version 2.5.0. All seven catalogue floors have independent image registration; uncertain metric alignment remains explicit.
 
 ```cmd
 uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
@@ -122,7 +122,13 @@ The [additional-floor continuation plan](docs/room-continuation-plan.md) sequenc
 
 **Floor 3 (approved for release 2.3.0):** seven logical groups P–V and 25 physical spaces, including two components each for P/R and sixteen unlabelled outlines. [Review floor 3](http://127.0.0.1:8765/?floor=floor3), run `.venv\Scripts\python tools\rooms.py extract --floor floor3`, or read the [third-floor report](docs/room-floor3-report.md). Photograph associations remain at logical-group level.
 
-**Floor 4 (approved for release 2.4.0):** four logical groups W–Z and twelve physical spaces, including two components each for X/Z and six unlabelled outlines. [Review floor 4](http://127.0.0.1:8765/?floor=floor4), run `.venv\Scripts\python tools\rooms.py extract --floor floor4`, or read the [fourth-floor report](docs/room-floor4-report.md). The stair-hall open-to-below annotation, inferred setback, W/X-02 source overlap and uncertain W reading remain explicit review concerns. Floors 5–6 and cellar remain gated.
+**Floor 4 (approved for release 2.4.0):** four logical groups W–Z and twelve physical spaces, including two components each for X/Z and six unlabelled outlines. [Review floor 4](http://127.0.0.1:8765/?floor=floor4), run `.venv\Scripts\python tools\rooms.py extract --floor floor4`, or read the [fourth-floor report](docs/room-floor4-report.md). The stair-hall open-to-below annotation, inferred setback, W/X-02 source overlap and uncertain W reading remain explicit review concerns.
+
+**Floor 5 (release 2.5.0):** seven logical groups AA–GG and fourteen physical regions, including three FF components and five unlabelled outlines. [Review floor 5](http://127.0.0.1:8765/?floor=floor5), run `.venv\Scripts\python tools\rooms.py extract --floor floor5`, or read the [fifth-floor report](docs/room-floor5-report.md). The circular stair/skylight figure, handwritten labels and six-foot mansard setback remain uncertain.
+
+**Floor 6 (release 2.5.0):** two logical groups HH/II and nine physical regions, retaining II’s three components, the open-to-below court and exterior terrace. [Review floor 6](http://127.0.0.1:8765/?floor=floor6) or read the [sixth-floor report](docs/room-floor6-report.md).
+
+**Cellar (release 2.5.0):** six logical groups JJ–OO and ten physical regions, with three JJ and two NN components. [Review cellar](http://127.0.0.1:8765/?floor=cellar) or read the [cellar report](docs/room-cellar-report.md). Metric/building alignment remains unresolved; PP photo associations do not create an SVG room.
 
 ```cmd
 .venv\Scripts\python -m unittest discover -s tests -p "test_rooms.py"

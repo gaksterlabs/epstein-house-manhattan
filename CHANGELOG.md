@@ -4,6 +4,20 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-01
+
+### Added
+
+- Fifth-floor review catalogue for AA–GG and fourteen physical regions, preserving all three FF components, five unlabelled outlines, BB identification-sign evidence, independent registration and unresolved stair/skylight and mansard interpretations.
+- Sixth-floor HH/II catalogue with nine physical regions, all three II components and separate open-to-below court, exterior terrace, stairs and elevator.
+- Cellar catalogue for JJ–OO and ten physical regions, independent native-image registration, preserved PP associations and explicitly unresolved source-reference, metric and vertical alignment.
+- Reproducible checkout support and Python/browser regression coverage for all seven independently image-registered floor catalogues.
+
+### Fixed
+
+- Clicking a blue plan region now selects its physical space in the dropdown and refreshes its preview/gallery; pan gestures and vertex editing retain their separate behavior. Regions also support keyboard selection and show a pointer cursor.
+- Pipeline 1.2.1 leaves orientation/bearing metadata null and labels review/contact-sheet alignment unresolved when a source has no building transform.
+
 ## [2.4.0] - 2026-12-01
 
 ### Added

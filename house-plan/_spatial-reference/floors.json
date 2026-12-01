@@ -6,17 +6,352 @@
       "floor_id": "CELLAR",
       "svg": "house-plan/_base-floorplans/cellar_plan.svg",
       "trace_image": "house-plan/_base-floorplans/cellar_trace_check.jpg",
-      "original_image": null,
+      "original_image": "house-plan/Cellar/EFTA00001491-000.png",
       "efta_document_id": "EFTA00001491",
-      "extraction_enabled": false,
-      "svg_to_source": null,
+      "extraction_enabled": true,
+      "svg_to_source": [
+        1.3605159212780666,
+        0,
+        0,
+        1.3597389622990157,
+        -263.1210582899039,
+        -416.2798952777505
+      ],
       "source_to_floor": null,
       "floor_to_building": null,
       "metric_status": "unresolved",
       "floor_elevation_m": null,
       "source_notes": [
-        "Base SVG cites EFTA00001491; legacy basement geometry cites EFTA00000771. Relationship unresolved."
-      ]
+        "Cellar SVG cites EFTA00001491; the legacy basement model cites EFTA00000771. Relationship remains unresolved; legacy geometry/scale is not substituted.",
+        "SVG states no verified dimensions or scale. Metric XY, building alignment and vertical position remain unresolved.",
+        "Street end/orientation is inferred in the SVG; image registration does not verify building orientation or inter-floor alignment.",
+        "Existing perspective-corrected trace has no known original-photo transformation; no aligned original-plan crop is generated.",
+        "Green zone identifier is untranscribed. Existing PP photograph associations have no corresponding SVG designation and remain unresolved."
+      ],
+      "registration": {
+        "method": "Independent axis-aligned fit of intersections of selected straight trace-overlay segments",
+        "status": "provisional",
+        "reference": "house-plan/_spatial-reference/cellar-registration.json",
+        "control_points": [
+          {
+            "landmark": "JJ-03 top-left",
+            "svg": [
+              1110.5882352941178,
+              734.2823529411764
+            ],
+            "source_px": [
+              1247.5,
+              582.5
+            ]
+          },
+          {
+            "landmark": "JJ-03 top-right",
+            "svg": [
+              1192.9411764705883,
+              734.2823529411764
+            ],
+            "source_px": [
+              1360.5,
+              582.5
+            ]
+          },
+          {
+            "landmark": "JJ-03 bottom-left",
+            "svg": [
+              1110.5882352941178,
+              825.4588235294118
+            ],
+            "source_px": [
+              1247.5,
+              705.5
+            ]
+          },
+          {
+            "landmark": "JJ-03 bottom-right",
+            "svg": [
+              1192.9411764705883,
+              825.4588235294118
+            ],
+            "source_px": [
+              1360.5,
+              705.5
+            ]
+          },
+          {
+            "landmark": "OO top-left",
+            "svg": [
+              854.7058823529412,
+              1348.9882352941177
+            ],
+            "source_px": [
+              899.5,
+              1418.5
+            ]
+          },
+          {
+            "landmark": "OO bottom-left",
+            "svg": [
+              854.7058823529412,
+              1559.2823529411764
+            ],
+            "source_px": [
+              899.5,
+              1703.5
+            ]
+          },
+          {
+            "landmark": "NN-02 top-left",
+            "svg": [
+              857.6470588235295,
+              1598.9882352941177
+            ],
+            "source_px": [
+              903.5,
+              1758.5
+            ]
+          },
+          {
+            "landmark": "NN-02 bottom-left",
+            "svg": [
+              857.6470588235295,
+              1991.6352941176472
+            ],
+            "source_px": [
+              903.5,
+              2291.5
+            ]
+          },
+          {
+            "landmark": "Unlabelled top-left",
+            "svg": [
+              251.76470588235293,
+              1737.2235294117647
+            ],
+            "source_px": [
+              79.5,
+              1946.5
+            ]
+          },
+          {
+            "landmark": "Unlabelled bottom-left",
+            "svg": [
+              251.76470588235293,
+              1953.4
+            ],
+            "source_px": [
+              79.5,
+              2239.5
+            ]
+          },
+          {
+            "landmark": "LL top-left",
+            "svg": [
+              241.47058823529412,
+              859.2823529411764
+            ],
+            "source_px": [
+              65.5,
+              752.64853
+            ]
+          },
+          {
+            "landmark": "LL bottom-left",
+            "svg": [
+              241.47058823529412,
+              1081.3411764705882
+            ],
+            "source_px": [
+              65.5,
+              1053.5
+            ]
+          }
+        ],
+        "check_points": [
+          {
+            "landmark": "KK top-left",
+            "svg": [
+              235.58823529411765,
+              357.81176470588235
+            ],
+            "source_px": [
+              57.452845,
+              70.5
+            ]
+          },
+          {
+            "landmark": "KK top-right",
+            "svg": [
+              540.0,
+              357.81176470588235
+            ],
+            "source_px": [
+              472.502852,
+              70.5
+            ]
+          },
+          {
+            "landmark": "KK bottom-left",
+            "svg": [
+              238.52941176470588,
+              816.635294117647
+            ],
+            "source_px": [
+              61.547155,
+              693.5
+            ]
+          },
+          {
+            "landmark": "JJ-01 top-left",
+            "svg": [
+              594.4117647058824,
+              366.63529411764705
+            ],
+            "source_px": [
+              545.448966,
+              82.46558
+            ]
+          },
+          {
+            "landmark": "JJ-01 notch",
+            "svg": [
+              985.5882352941178,
+              825.4588235294118
+            ],
+            "source_px": [
+              1078.5,
+              705.5
+            ]
+          },
+          {
+            "landmark": "JJ-02 bottom-left",
+            "svg": [
+              998.8235294117649,
+              891.6352941176472
+            ],
+            "source_px": [
+              1095.5,
+              795.5
+            ]
+          },
+          {
+            "landmark": "LL top-right",
+            "svg": [
+              673.8235294117648,
+              860.7529411764706
+            ],
+            "source_px": [
+              654.644669,
+              754.274381
+            ]
+          },
+          {
+            "landmark": "MM top-left",
+            "svg": [
+              251.76470588235293,
+              1118.1058823529413
+            ],
+            "source_px": [
+              79.445777,
+              1104.5
+            ]
+          },
+          {
+            "landmark": "MM bottom-right",
+            "svg": [
+              662.0588235294117,
+              1693.105882352941
+            ],
+            "source_px": [
+              638.455133,
+              1885.5
+            ]
+          },
+          {
+            "landmark": "NN-01 top-left",
+            "svg": [
+              962.0588235294117,
+              1268.1058823529413
+            ],
+            "source_px": [
+              1045.5,
+              1308.5
+            ]
+          },
+          {
+            "landmark": "OO bottom-right",
+            "svg": [
+              1038.5294117647059,
+              1559.2823529411764
+            ],
+            "source_px": [
+              1150.648208,
+              1703.5
+            ]
+          },
+          {
+            "landmark": "NN-02 bottom-right",
+            "svg": [
+              1178.235294117647,
+              1991.6352941176472
+            ],
+            "source_px": [
+              1340.397369,
+              2291.5
+            ]
+          },
+          {
+            "landmark": "Unlabelled bottom-right",
+            "svg": [
+              665.0,
+              1953.4
+            ],
+            "source_px": [
+              642.495438,
+              2239.5
+            ]
+          }
+        ],
+        "svg_to_source": [
+          1.3605159212780666,
+          0,
+          0,
+          1.3597389622990157,
+          -263.1210582899039,
+          -416.2798952777505
+        ],
+        "residual_errors_px": [
+          0.49462259000439607,
+          0.6982478954121835,
+          0.7204306876560417,
+          0.8728797125729545,
+          0.5535826585641273,
+          0.48927517718663766,
+          0.6145648733881908,
+          0.3926076993402141,
+          0.6161580683301434,
+          0.3464057313951739,
+          0.5374606012549035,
+          0.570057397026924
+        ],
+        "rms_error_px": 0.591910239260999,
+        "check_residual_errors_px": [
+          0.25473653971112287,
+          0.9776326517545102,
+          0.6474134107186309,
+          0.25659210911025687,
+          0.9502281728154086,
+          0.6784841047644212,
+          1.0298136570761862,
+          0.4492846108769563,
+          0.926449724030418,
+          0.5593509678217569,
+          0.9411163793157409,
+          0.6047940989135805,
+          0.9351620534716781
+        ],
+        "check_rms_error_px": 0.7559239703368478,
+        "check_max_error_px": 1.0298136570761862
+      }
     },
     {
       "key": "floor1",
@@ -909,13 +1244,362 @@
       "trace_image": "house-plan/_base-floorplans/floor5_trace_check.jpg",
       "original_image": "house-plan/5th/EFTA00000776-000.png",
       "efta_document_id": "EFTA00000776",
-      "extraction_enabled": false,
-      "svg_to_source": null,
-      "source_to_floor": null,
-      "floor_to_building": null,
-      "metric_status": "unresolved",
+      "extraction_enabled": true,
+      "svg_to_source": [
+        1.2000272022890484,
+        0,
+        0,
+        1.1998371830226324,
+        -185.97680329690286,
+        -310.0968540427334
+      ],
+      "source_to_floor": [
+        0.0126997121156335,
+        0.0,
+        0.0,
+        -0.012701723380173432,
+        -0.9147481379435347,
+        29.260051538887186
+      ],
+      "floor_to_building": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "metric_status": "estimated",
       "floor_elevation_m": null,
-      "source_notes": []
+      "source_notes": [
+        "Floor-5 mansard setback of about 6 ft and dormer relationship are source interpretations; raster registration does not verify inter-floor alignment or roof geometry.",
+        "Floor-5 elevation remains unresolved; legacy model storey elevations are not adopted as measured geometry.",
+        "Central circular radiating figure is unresolved between stair and skylight; extraction regions do not establish occupied floor or void coverage."
+      ],
+      "registration": {
+        "method": "Independent axis-aligned least-squares fit of existing trace-overlay line centers",
+        "status": "provisional",
+        "reference": "house-plan/_spatial-reference/floor5-registration.json",
+        "control_points": [
+          {
+            "landmark": "CC traced top-left corner",
+            "svg": [
+              595,
+              812.4
+            ],
+            "source_px": [
+              528.079692,
+              664.5
+            ]
+          },
+          {
+            "landmark": "CC traced bottom-left corner",
+            "svg": [
+              595,
+              974.4
+            ],
+            "source_px": [
+              528.079692,
+              858.846154
+            ]
+          },
+          {
+            "landmark": "CC traced top-right corner",
+            "svg": [
+              805,
+              812.4
+            ],
+            "source_px": [
+              780.002387,
+              664.5
+            ]
+          },
+          {
+            "landmark": "CC traced bottom-right corner",
+            "svg": [
+              805,
+              974.4
+            ],
+            "source_px": [
+              780.002387,
+              858.846154
+            ]
+          },
+          {
+            "landmark": "FF1 traced top-left corner",
+            "svg": [
+              345,
+              1768.4
+            ],
+            "source_px": [
+              228.027668,
+              1812.039841
+            ]
+          },
+          {
+            "landmark": "FF1 traced bottom-left corner",
+            "svg": [
+              345,
+              2032.4
+            ],
+            "source_px": [
+              228.027668,
+              2128.171454
+            ]
+          },
+          {
+            "landmark": "FF1 traced top-right corner",
+            "svg": [
+              755,
+              1768.4
+            ],
+            "source_px": [
+              720.0,
+              1812.039841
+            ]
+          },
+          {
+            "landmark": "FF1 traced bottom-right corner",
+            "svg": [
+              755,
+              2032.4
+            ],
+            "source_px": [
+              720.0,
+              2128.171454
+            ]
+          },
+          {
+            "landmark": "stair traced top-left corner",
+            "svg": [
+              1035,
+              918.4
+            ],
+            "source_px": [
+              1056.157556,
+              792.0
+            ]
+          },
+          {
+            "landmark": "stair traced bottom-left corner",
+            "svg": [
+              1035,
+              1058.4
+            ],
+            "source_px": [
+              1056.157556,
+              959.909814
+            ]
+          },
+          {
+            "landmark": "stair traced top-right corner",
+            "svg": [
+              1175,
+              918.4
+            ],
+            "source_px": [
+              1224.0,
+              792.0
+            ]
+          },
+          {
+            "landmark": "stair traced bottom-right corner",
+            "svg": [
+              1175,
+              1058.4
+            ],
+            "source_px": [
+              1224.0,
+              959.909814
+            ]
+          }
+        ],
+        "check_points": [
+          {
+            "landmark": "DD rear notch",
+            "svg": [
+              311,
+              350.4
+            ],
+            "source_px": [
+              187.0,
+              110.394366
+            ]
+          },
+          {
+            "landmark": "DD bottom-left",
+            "svg": [
+              257,
+              962.4
+            ],
+            "source_px": [
+              122.31068,
+              844.19859
+            ]
+          },
+          {
+            "landmark": "AA shoulder",
+            "svg": [
+              575,
+              374.4
+            ],
+            "source_px": [
+              504.50548,
+              139.0
+            ]
+          },
+          {
+            "landmark": "AA rear notch",
+            "svg": [
+              621,
+              350.4
+            ],
+            "source_px": [
+              559.0,
+              111.345606
+            ]
+          },
+          {
+            "landmark": "BB bottom-right",
+            "svg": [
+              1131,
+              806.4
+            ],
+            "source_px": [
+              1170.991597,
+              656.793103
+            ]
+          },
+          {
+            "landmark": "EE bottom-right",
+            "svg": [
+              1185,
+              1312.4
+            ],
+            "source_px": [
+              1236.158798,
+              1264.168289
+            ]
+          },
+          {
+            "landmark": "FF-02 top-left",
+            "svg": [
+              345,
+              1488.4
+            ],
+            "source_px": [
+              228.410749,
+              1476.302521
+            ]
+          },
+          {
+            "landmark": "FF-03 top-right",
+            "svg": [
+              765,
+              1492.4
+            ],
+            "source_px": [
+              732.019417,
+              1480.064039
+            ]
+          },
+          {
+            "landmark": "GG top-left",
+            "svg": [
+              529,
+              1492.4
+            ],
+            "source_px": [
+              448.746309,
+              1481.548983
+            ]
+          },
+          {
+            "landmark": "Elevator top-left",
+            "svg": [
+              1017,
+              1462.4
+            ],
+            "source_px": [
+              1034.261062,
+              1444.336032
+            ]
+          },
+          {
+            "landmark": "Unlabelled 002 top-left",
+            "svg": [
+              811,
+              1458.4
+            ],
+            "source_px": [
+              787.003697,
+              1440.0
+            ]
+          },
+          {
+            "landmark": "Utility outline top-left",
+            "svg": [
+              815,
+              1672.4
+            ],
+            "source_px": [
+              792.788991,
+              1696.298791
+            ]
+          },
+          {
+            "landmark": "Central outline top-left",
+            "svg": [
+              247,
+              1028.4
+            ],
+            "source_px": [
+              110.5,
+              924.0
+            ]
+          }
+        ],
+        "svg_to_source": [
+          1.2000272022890484,
+          0,
+          0,
+          1.1998371830226324,
+          -185.97680329690286,
+          -310.0968540427334
+        ],
+        "residual_errors_px": [
+          0.1561655762805401,
+          0.1828418721628605,
+          0.15680156513403928,
+          0.1833853697258072,
+          0.344655611254127,
+          0.28082572044276877,
+          0.3473845829061989,
+          0.2841683362624308,
+          0.19739175868376738,
+          0.1451867968182234,
+          0.1752899835320516,
+          0.11332377464915451
+        ],
+        "rms_error_px": 0.22706929890990735,
+        "check_residual_errors_px": [
+          0.24150720889587843,
+          0.44423759020290593,
+          0.48237378636815514,
+          1.0473995371715439,
+          0.7090724350906524,
+          0.41427864846624346,
+          0.6771490570951861,
+          0.4767534461621957,
+          1.0129460513634527,
+          0.28232813415724367,
+          0.35074678361235845,
+          0.7732701160917281,
+          0.19717116612735452
+        ],
+        "check_rms_error_px": 0.608355511269115,
+        "check_max_error_px": 1.0473995371715439
+      }
     },
     {
       "key": "floor6",
@@ -924,13 +1608,338 @@
       "trace_image": "house-plan/_base-floorplans/floor6_trace_check.jpg",
       "original_image": "house-plan/6th/EFTA00000777-000.png",
       "efta_document_id": "EFTA00000777",
-      "extraction_enabled": false,
-      "svg_to_source": null,
-      "source_to_floor": null,
-      "floor_to_building": null,
-      "metric_status": "unresolved",
+      "extraction_enabled": true,
+      "svg_to_source": [
+        1.1995236595391874,
+        0,
+        0,
+        1.2000755054411625,
+        -185.8564950480311,
+        -310.13871508000193
+      ],
+      "source_to_floor": [
+        0.012705043271805614,
+        0.0,
+        0.0,
+        -0.012699200951024817,
+        -0.9152851880686392,
+        29.260302134506425
+      ],
+      "floor_to_building": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "metric_status": "estimated",
       "floor_elevation_m": null,
-      "source_notes": []
+      "source_notes": [
+        "Floor-6 front setback of about 5 ft, parapet and mansard relationship are source interpretations; raster registration does not verify inter-floor alignment or roof geometry.",
+        "Light court is open to below and terrace is exterior; extraction regions do not establish occupied floor or slab coverage.",
+        "Floor-6 elevation remains unresolved; legacy model storey elevations are not adopted as measured geometry."
+      ],
+      "registration": {
+        "method": "Independent axis-aligned least-squares fit of existing trace-overlay line centers",
+        "status": "provisional",
+        "reference": "house-plan/_spatial-reference/floor6-registration.json",
+        "control_points": [
+          {
+            "landmark": "II1 traced top-left corner",
+            "svg": [
+              275,
+              1508.4
+            ],
+            "source_px": [
+              144.01732,
+              1500.360227
+            ]
+          },
+          {
+            "landmark": "II1 traced bottom-left corner",
+            "svg": [
+              275,
+              1868.4
+            ],
+            "source_px": [
+              144.01732,
+              1931.9594
+            ]
+          },
+          {
+            "landmark": "II1 traced top-right corner",
+            "svg": [
+              949,
+              1508.4
+            ],
+            "source_px": [
+              951.980375,
+              1500.360227
+            ]
+          },
+          {
+            "landmark": "II1 traced bottom-right corner",
+            "svg": [
+              949,
+              1868.4
+            ],
+            "source_px": [
+              951.980375,
+              1931.9594
+            ]
+          },
+          {
+            "landmark": "court traced top-left corner",
+            "svg": [
+              245,
+              1028.4
+            ],
+            "source_px": [
+              108.0,
+              924.0
+            ]
+          },
+          {
+            "landmark": "court traced bottom-left corner",
+            "svg": [
+              245,
+              1448.4
+            ],
+            "source_px": [
+              108.0,
+              1427.99778
+            ]
+          },
+          {
+            "landmark": "court traced top-right corner",
+            "svg": [
+              795,
+              1028.4
+            ],
+            "source_px": [
+              768.0,
+              924.0
+            ]
+          },
+          {
+            "landmark": "court traced bottom-right corner",
+            "svg": [
+              795,
+              1448.4
+            ],
+            "source_px": [
+              768.0,
+              1427.99778
+            ]
+          },
+          {
+            "landmark": "stair traced top-left corner",
+            "svg": [
+              1045,
+              858.4
+            ],
+            "source_px": [
+              1068.0,
+              720.094225
+            ]
+          },
+          {
+            "landmark": "stair traced bottom-left corner",
+            "svg": [
+              1045,
+              1058.4
+            ],
+            "source_px": [
+              1068.0,
+              959.822785
+            ]
+          },
+          {
+            "landmark": "stair traced top-right corner",
+            "svg": [
+              1187,
+              858.4
+            ],
+            "source_px": [
+              1237.921708,
+              720.094225
+            ]
+          },
+          {
+            "landmark": "stair traced bottom-right corner",
+            "svg": [
+              1187,
+              1058.4
+            ],
+            "source_px": [
+              1237.921708,
+              959.822785
+            ]
+          }
+        ],
+        "check_points": [
+          {
+            "landmark": "HH top-left",
+            "svg": [
+              245,
+              358.4
+            ],
+            "source_px": [
+              108.0,
+              120.322594
+            ]
+          },
+          {
+            "landmark": "HH top-right",
+            "svg": [
+              1179,
+              358.4
+            ],
+            "source_px": [
+              1228.0,
+              120.322594
+            ]
+          },
+          {
+            "landmark": "HH notch top",
+            "svg": [
+              1125,
+              508.4
+            ],
+            "source_px": [
+              1164.0,
+              300.0
+            ]
+          },
+          {
+            "landmark": "HH notch bottom",
+            "svg": [
+              1125,
+              628.4
+            ],
+            "source_px": [
+              1164.0,
+              444.022727
+            ]
+          },
+          {
+            "landmark": "HH inner corner",
+            "svg": [
+              785,
+              774.4
+            ],
+            "source_px": [
+              756.0,
+              618.996656
+            ]
+          },
+          {
+            "landmark": "II-02 top-left",
+            "svg": [
+              971,
+              1628.4
+            ],
+            "source_px": [
+              978.972603,
+              1644.0
+            ]
+          },
+          {
+            "landmark": "II-03 bottom-right",
+            "svg": [
+              1165,
+              1862.4
+            ],
+            "source_px": [
+              1212.086957,
+              1924.0
+            ]
+          },
+          {
+            "landmark": "Elevator top-left",
+            "svg": [
+              1017,
+              1462.4
+            ],
+            "source_px": [
+              1034.2,
+              1444.006711
+            ]
+          },
+          {
+            "landmark": "Stairs top-left",
+            "svg": [
+              945,
+              1098.4
+            ],
+            "source_px": [
+              948.149111,
+              1008.021672
+            ]
+          },
+          {
+            "landmark": "Terrace top-left",
+            "svg": [
+              267,
+              1894.4
+            ],
+            "source_px": [
+              134.5,
+              1963.045161
+            ]
+          },
+          {
+            "landmark": "Terrace bottom-right",
+            "svg": [
+              1171,
+              2066.4
+            ],
+            "source_px": [
+              1219.0,
+              2168.5
+            ]
+          }
+        ],
+        "svg_to_source": [
+          1.1995236595391874,
+          0,
+          0,
+          1.2000755054411625,
+          -185.8564950480311,
+          -310.13871508000193
+        ],
+        "residual_errors_px": [
+          0.3050875711613836,
+          0.12305327883479669,
+          0.5951982754085826,
+          0.525665930419875,
+          0.03281533109329299,
+          0.05927260993851448,
+          0.23594669674600124,
+          0.24105443376862065,
+          0.3650671848556464,
+          0.4060496088781411,
+          0.10461847921329918,
+          0.20626987565945787
+        ],
+        "rms_error_px": 0.31738737990522264,
+        "check_residual_errors_px": [
+          0.3552603528785385,
+          0.5209019688059042,
+          0.392904287625466,
+          0.39384790261048497,
+          0.30715498752519205,
+          0.11189991935243694,
+          1.012990583068998,
+          0.856665334042937,
+          0.4557549066772121,
+          0.2533775601977895,
+          1.2163345755078931
+        ],
+        "check_rms_error_px": 0.6270647672693755,
+        "check_max_error_px": 1.2163345755078931
+      }
     }
   ]
 }

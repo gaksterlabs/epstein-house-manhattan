@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "svg_sha256": "d761b6330510923b7cba443f96fc36f8e27fa7bf2a7b0e72af66d1c22bae48af",
+  "legacy_reconciliation": {
+    "source": "house-plan/9E71_all_floors_geometry.json",
+    "status": "unresolved source conflict; legacy basement geometry not used for boundaries, metric scale or storey alignment",
+    "preferred_source": "EFTA00001491",
+    "legacy_source": "EFTA00000771"
+  },
+  "spaces": [
+    {
+      "space_id": "CELLAR-KK-01",
+      "source_index": 0,
+      "source_label": "KK",
+      "geometry_sha256": "95df942c8d4d12883251fa9c59cadb118dd9fb11f24d00e0fecd33b171894d3c",
+      "spatial_classification": "unknown",
+      "source_description": "Servants dining room (source printed description)",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Printed descriptions are source observations, not confirmed present-day or historical functions. Metric scale and relationship to the older basement model remain unresolved."
+      ]
+    },
+    {
+      "space_id": "CELLAR-JJ-01",
+      "source_index": 1,
+      "source_label": "JJ",
+      "geometry_sha256": "b6ffd5e1331a663ddc671cd85b3f820e430639e8b374ae1512a1d18005eed43b",
+      "spatial_classification": "unknown",
+      "source_description": "Kitchen / cold and serving rooms (source printed descriptions)",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Printed descriptions are source observations, not confirmed present-day or historical functions. Metric scale and relationship to the older basement model remain unresolved.",
+        "Repeated designation spans separate source components; internal suffixes do not invent new EFTA room labels or connect intervening regions."
+      ]
+    },
+    {
+      "space_id": "CELLAR-JJ-02",
+      "source_index": 2,
+      "source_label": "JJ",
+      "geometry_sha256": "0ee8f35eded3e86c042f519474c45a397b9db80a964092684b734b1d214bbe97",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "Printed descriptions are source observations, not confirmed present-day or historical functions. Metric scale and relationship to the older basement model remain unresolved.",
+        "Repeated designation spans separate source components; internal suffixes do not invent new EFTA room labels or connect intervening regions."
+      ]
+    },
+    {
+      "space_id": "CELLAR-JJ-03",
+      "source_index": 3,
+      "source_label": "JJ",
+      "geometry_sha256": "2b481854ae0d7f816720419055362fa69f092a6e06b018146673930bfdb5fb3a",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "Printed descriptions are source observations, not confirmed present-day or historical functions. Metric scale and relationship to the older basement model remain unresolved.",
+        "Repeated designation spans separate source components; internal suffixes do not invent new EFTA room labels or connect intervening regions."
+      ]
+    },
+    {
+      "space_id": "CELLAR-LL-01",
+      "source_index": 4,
+      "source_label": "LL",
+      "geometry_sha256": "a0ae3587e4b8e82cb5948731fdb15c4f42512d849cce26a78a6e5e8394eb34f2",
+      "spatial_classification": "unknown",
+      "source_description": "Kitchen stores / preserve and pot closets (source printed descriptions)",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Printed descriptions are source observations, not confirmed present-day or historical functions. Metric scale and relationship to the older basement model remain unresolved."
+      ]
+    },
+    {
+      "space_id": "CELLAR-MM-01",
+      "source_index": 5,
+      "source_label": "MM",
+      "geometry_sha256": "a854202f5f645bff505c45d2c468710f968eae8c9d204bb927f0d14c9d223dec",
+      "spatial_classification": "unknown",
+      "source_description": "Store / trunk rooms / servants room (source printed descriptions)",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Printed descriptions are source observations, not confirmed present-day or historical functions. Metric scale and relationship to the older basement model remain unresolved."
+      ]
+    },
+    {
+      "space_id": "CELLAR-UNLABELLED-001",
+      "source_index": 6,
+      "source_label": null,
+      "geometry_sha256": "cb7387d2bc2aa0744f87e800e399272f9185fcd20c48f07538165d5bca4fe3dd",
+      "spatial_classification": "unknown",
+      "source_description": "Receiving and shipping room; green zone code not transcribed",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Printed descriptions are source observations, not confirmed present-day or historical functions. Metric scale and relationship to the older basement model remain unresolved.",
+        "Green zone code is explicitly not transcribed in the SVG. Do not assign PP or another alphabetical label from a photograph folder or from reading this low-resolution marker."
+      ]
+    },
+    {
+      "space_id": "CELLAR-NN-01",
+      "source_index": 7,
+      "source_label": "NN",
+      "geometry_sha256": "21a6f8e0a90016271ec00c1610f5e8bcb9241f1011a923321fd3703f621708eb",
+      "spatial_classification": "unknown",
+      "source_description": "Closet / room (source description)",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Printed descriptions are source observations, not confirmed present-day or historical functions. Metric scale and relationship to the older basement model remain unresolved.",
+        "Repeated designation spans separate source components; internal suffixes do not invent new EFTA room labels or connect intervening regions."
+      ]
+    },
+    {
+      "space_id": "CELLAR-OO-01",
+      "source_index": 8,
+      "source_label": "OO",
+      "geometry_sha256": "0c265b03d07aaf1fe211189353fc20ea5208a2a8955834d59ea2d190487210fc",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "Printed descriptions are source observations, not confirmed present-day or historical functions. Metric scale and relationship to the older basement model remain unresolved."
+      ]
+    },
+    {
+      "space_id": "CELLAR-NN-02",
+      "source_index": 9,
+      "source_label": "NN",
+      "geometry_sha256": "f632a966abf4dce93988112fa0eae51afe148d6224eb0beeba83488a7a0c37b8",
+      "spatial_classification": "unknown",
+      "source_description": "Servants sitting room (source printed description)",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Printed descriptions are source observations, not confirmed present-day or historical functions. Metric scale and relationship to the older basement model remain unresolved.",
+        "Repeated designation spans separate source components; internal suffixes do not invent new EFTA room labels or connect intervening regions."
+      ]
+    }
+  ]
+}

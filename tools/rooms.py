@@ -22,7 +22,7 @@ from room_geometry import (read_svg, transform, valid_geometry, bbox, raster_mas
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "house-plan/_room-extracts"
 VERSION = "1.0.0"
-PIPELINE_VERSION = "1.2.0"
+PIPELINE_VERSION = "1.2.1"
 REVIEW = {"unreviewed", "automatically_extracted", "needs_correction", "manually_corrected", "verified"}
 FRAME_KEYS=("key","floor_id","svg","trace_image","svg_to_source","source_to_floor",
             "floor_to_building","metric_status","floor_elevation_m")
@@ -441,7 +441,8 @@ def metadata(root, entity, floor, building, dimensions, basis, photos, annotatio
             "svg_to_source":floor["svg_to_source"],"source_to_svg":inverse(floor["svg_to_source"]),
             "source_to_floor":floor["source_to_floor"],"floor_to_building":floor["floor_to_building"],
             "metric_status":floor["metric_status"]},
-        "orientation":building["orientation"],"rear_true_bearing_deg":building["rear_true_bearing_deg"],
+        "orientation":building["orientation"] if floor["floor_to_building"] else None,
+        "rear_true_bearing_deg":building["rear_true_bearing_deg"] if floor["floor_to_building"] else None,
         "dimensions_m":None,"floor_elevation_m":floor["floor_elevation_m"],"ceiling_height_m":None,
         "walls":[],"architectural_features":feature_ids,"adjacent_rooms":[],"photograph_ids":[p["image_id"] for p in related],
         "photograph_scope":{"logical_room_id":parent,"physical_space_id":None},
@@ -462,7 +463,9 @@ def contact_sheet(root, floor, records, physical=False):
     draw=ImageDraw.Draw(im)
     draw.text((16,12),f'{floor["floor_id"]} | {"physical spaces" if physical else "logical room groups"}',fill="#162b38")
     rear=config(root)[0]["rear_true_bearing_deg"]
-    draw.text((16,34),f"Top NE (approx. {rear:05.1f} deg) | Street SW at bottom | Hand-traced / awaiting review",fill="#354957")
+    caption=(f"Top NE (approx. {rear:05.1f} deg) | Street SW at bottom | Hand-traced / awaiting review"
+             if floor["floor_to_building"] else "Source orientation retained | Building alignment/bearings unresolved | Awaiting review")
+    draw.text((16,34),caption,fill="#354957")
     for n,r in enumerate(rows):
         x,y=(n%cols)*tilew,(n//cols)*tileh+70
         draw.rectangle((x+7,y+7,x+tilew-7,y+tileh-7),fill="white")

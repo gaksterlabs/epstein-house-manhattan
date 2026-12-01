@@ -1,0 +1,234 @@
+{
+  "schema_version": "1.0.0",
+  "svg_sha256": "cdd7944ea6bac4dad5b6dab186b991c9608449f906769cba4a7583c7923b4f0e",
+  "legacy_reconciliation": {
+    "source": "house-plan/9E71_all_floors_geometry.json",
+    "status": "estimated legacy XY frame reused; six-foot mansard setback remains inferred",
+    "labelled_boundary_checks": [
+      {
+        "space_id": "F5-DD-01",
+        "source_label": "DD",
+        "legacy_space_index": 0,
+        "hausdorff_distance_ft": 3.552713678800501e-15
+      },
+      {
+        "space_id": "F5-AA-01",
+        "source_label": "AA",
+        "legacy_space_index": 1,
+        "hausdorff_distance_ft": 1.5888218580782548e-14
+      },
+      {
+        "space_id": "F5-BB-01",
+        "source_label": "BB",
+        "legacy_space_index": 2,
+        "hausdorff_distance_ft": 7.105427357601002e-15
+      },
+      {
+        "space_id": "F5-CC-01",
+        "source_label": "CC",
+        "legacy_space_index": 3,
+        "hausdorff_distance_ft": 0.0
+      },
+      {
+        "space_id": "F5-EE-01",
+        "source_label": "EE",
+        "legacy_space_index": 4,
+        "hausdorff_distance_ft": 1.0048591735576161e-14
+      },
+      {
+        "space_id": "F5-FF-01",
+        "source_label": "FF",
+        "legacy_space_index": 8,
+        "hausdorff_distance_ft": 1.4210854715202004e-14
+      },
+      {
+        "space_id": "F5-FF-02",
+        "source_label": "FF",
+        "legacy_space_index": 9,
+        "hausdorff_distance_ft": 1.4210854715202004e-14
+      },
+      {
+        "space_id": "F5-GG-01",
+        "source_label": "GG",
+        "legacy_space_index": 10,
+        "hausdorff_distance_ft": 1.4210854715202004e-14
+      },
+      {
+        "space_id": "F5-FF-03",
+        "source_label": "FF",
+        "legacy_space_index": 11,
+        "hausdorff_distance_ft": 1.4210854715202004e-14
+      }
+    ]
+  },
+  "spaces": [
+    {
+      "space_id": "F5-DD-01",
+      "source_index": 0,
+      "source_label": "DD",
+      "geometry_sha256": "fdc209464fddea4c4d69685eb0fa78a8fdfe7da3625c929a2397533c721539cd",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F5-AA-01",
+      "source_index": 1,
+      "source_label": "AA",
+      "geometry_sha256": "01b29149e7b1f634621c890daf4dc56b1697dfc26994276e216db0f9435ca3ec",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F5-BB-01",
+      "source_index": 2,
+      "source_label": "BB",
+      "geometry_sha256": "c85e2ea01ce823b2d66a0b01932cb006a25649cd24f6776e4c0a2895ecaca914",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "Legacy notes three BB marks, one room and two smaller rooms at its south end. The authoritative SVG supplies one BB outline; no additional subdivision or sign-to-camera assignment is inferred."
+      ]
+    },
+    {
+      "space_id": "F5-CC-01",
+      "source_index": 3,
+      "source_label": "CC",
+      "geometry_sha256": "419b8a379684675701e1ac4112ef3e0b1cb14a8933387befa009e1b9bc72b807",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F5-EE-01",
+      "source_index": 4,
+      "source_label": "EE",
+      "geometry_sha256": "968c78c742f0f16f1904af9e135c4f7da051e2ea08324b797c48eb2c9ce2bab7",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F5-UNLABELLED-001",
+      "source_index": 5,
+      "source_label": null,
+      "geometry_sha256": "c9a3f1645f5a0b7ea23701cb3021c1e5a3a26da53c013c309f7d2ca095560dfa",
+      "spatial_classification": "elevator_shaft",
+      "source_description": "Elevator",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": []
+    },
+    {
+      "space_id": "F5-UNLABELLED-002",
+      "source_index": 6,
+      "source_label": null,
+      "geometry_sha256": "ca26a3682926e9e844c9eb95cf2a5d79c251cab160583a48c9e5865588c04178",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F5-UNLABELLED-003",
+      "source_index": 7,
+      "source_label": null,
+      "geometry_sha256": "bd43f91e72de19dbb4dd551b641080dac430149f7aa2f4f2034d63870d531b49",
+      "spatial_classification": "unknown",
+      "source_description": "Utility Room (source handwriting)",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Utility Room is an agent handwritten label transcribed by the SVG; room function and historical names remain unconfirmed."
+      ]
+    },
+    {
+      "space_id": "F5-FF-01",
+      "source_index": 8,
+      "source_label": "FF",
+      "geometry_sha256": "9c117ad7c22c2bb613738c8d4ac09a56dc739e20b3ada26e062c5891ea1d0126",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "FF has three disconnected source outlines; physical suffixes are internal IDs. Handwritten to-be-lined notes are source annotations, not confirmed appearance or a texture assignment."
+      ]
+    },
+    {
+      "space_id": "F5-FF-02",
+      "source_index": 9,
+      "source_label": "FF",
+      "geometry_sha256": "64697d0c43ccac8a40cfaf4be130e7641d287ba502214b665c10c308a0593ef2",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "FF has three disconnected source outlines; physical suffixes are internal IDs. Handwritten to-be-lined notes are source annotations, not confirmed appearance or a texture assignment."
+      ]
+    },
+    {
+      "space_id": "F5-GG-01",
+      "source_index": 10,
+      "source_label": "GG",
+      "geometry_sha256": "81f77f9f57453b5bba77ae35cbedb462dc3670144ecc1a9e342cb6b3d70f68c9",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": []
+    },
+    {
+      "space_id": "F5-FF-03",
+      "source_index": 11,
+      "source_label": "FF",
+      "geometry_sha256": "5af02c11e029541b6a2dea9d89c4f8fe96f18dd04b005428b9a235673ee78b37",
+      "spatial_classification": "unknown",
+      "source_description": null,
+      "classification_method": "unresolved",
+      "confidence": "unknown",
+      "notes": [
+        "FF has three disconnected source outlines; physical suffixes are internal IDs. Handwritten to-be-lined notes are source annotations, not confirmed appearance or a texture assignment."
+      ]
+    },
+    {
+      "space_id": "F5-UNLABELLED-004",
+      "source_index": 12,
+      "source_label": null,
+      "geometry_sha256": "ea9c1622cc02d18fa44deae3836d96faf86a911ee42bdc1478a3a7371e317220",
+      "spatial_classification": "unknown",
+      "source_description": "Central radiating figure; stair or skylight unresolved",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "SVG circle cx=545, cy=1238.4, rx=130, ry=130 has radiating lines. Source notes cannot distinguish stair from skylight. Preserve the whole extraction outline with unknown floor/void coverage; do not infer a floor slab, stair geometry or a skylight opening."
+      ]
+    },
+    {
+      "space_id": "F5-UNLABELLED-005",
+      "source_index": 13,
+      "source_label": null,
+      "geometry_sha256": "d628a38581c5eaf3c1a17ea3c8e83c7a4e278eb365f6f80a45895a07a650d81f",
+      "spatial_classification": "vertical_circulation",
+      "source_description": "Stair",
+      "classification_method": "existing_svg",
+      "confidence": "possible",
+      "notes": [
+        "Stair outline does not establish solid floor coverage, openings or landing elevations."
+      ]
+    }
+  ]
+}

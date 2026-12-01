@@ -1,0 +1,942 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "F5",
+  "method": "Independent axis-aligned least-squares fit of existing trace-overlay line centers",
+  "status": "provisional",
+  "sources": {
+    "svg": "house-plan/_base-floorplans/floor5_plan.svg",
+    "trace_image": "house-plan/_base-floorplans/floor5_trace_check.jpg",
+    "svg_sha256": "cdd7944ea6bac4dad5b6dab186b991c9608449f906769cba4a7583c7923b4f0e",
+    "trace_sha256": "9904b6b7bbdcafdb309dd6436725efb18e31620ba347fb5ba343cb358f754abd"
+  },
+  "native_trace_dimensions_px": [
+    1344,
+    2400
+  ],
+  "control_points": [
+    {
+      "landmark": "CC traced top-left corner",
+      "svg": [
+        595,
+        812.4
+      ],
+      "source_px": [
+        528.079692,
+        664.5
+      ]
+    },
+    {
+      "landmark": "CC traced bottom-left corner",
+      "svg": [
+        595,
+        974.4
+      ],
+      "source_px": [
+        528.079692,
+        858.846154
+      ]
+    },
+    {
+      "landmark": "CC traced top-right corner",
+      "svg": [
+        805,
+        812.4
+      ],
+      "source_px": [
+        780.002387,
+        664.5
+      ]
+    },
+    {
+      "landmark": "CC traced bottom-right corner",
+      "svg": [
+        805,
+        974.4
+      ],
+      "source_px": [
+        780.002387,
+        858.846154
+      ]
+    },
+    {
+      "landmark": "FF1 traced top-left corner",
+      "svg": [
+        345,
+        1768.4
+      ],
+      "source_px": [
+        228.027668,
+        1812.039841
+      ]
+    },
+    {
+      "landmark": "FF1 traced bottom-left corner",
+      "svg": [
+        345,
+        2032.4
+      ],
+      "source_px": [
+        228.027668,
+        2128.171454
+      ]
+    },
+    {
+      "landmark": "FF1 traced top-right corner",
+      "svg": [
+        755,
+        1768.4
+      ],
+      "source_px": [
+        720.0,
+        1812.039841
+      ]
+    },
+    {
+      "landmark": "FF1 traced bottom-right corner",
+      "svg": [
+        755,
+        2032.4
+      ],
+      "source_px": [
+        720.0,
+        2128.171454
+      ]
+    },
+    {
+      "landmark": "stair traced top-left corner",
+      "svg": [
+        1035,
+        918.4
+      ],
+      "source_px": [
+        1056.157556,
+        792.0
+      ]
+    },
+    {
+      "landmark": "stair traced bottom-left corner",
+      "svg": [
+        1035,
+        1058.4
+      ],
+      "source_px": [
+        1056.157556,
+        959.909814
+      ]
+    },
+    {
+      "landmark": "stair traced top-right corner",
+      "svg": [
+        1175,
+        918.4
+      ],
+      "source_px": [
+        1224.0,
+        792.0
+      ]
+    },
+    {
+      "landmark": "stair traced bottom-right corner",
+      "svg": [
+        1175,
+        1058.4
+      ],
+      "source_px": [
+        1224.0,
+        959.909814
+      ]
+    }
+  ],
+  "check_points": [
+    {
+      "landmark": "DD rear notch",
+      "svg": [
+        311,
+        350.4
+      ],
+      "source_px": [
+        187.0,
+        110.394366
+      ]
+    },
+    {
+      "landmark": "DD bottom-left",
+      "svg": [
+        257,
+        962.4
+      ],
+      "source_px": [
+        122.31068,
+        844.19859
+      ]
+    },
+    {
+      "landmark": "AA shoulder",
+      "svg": [
+        575,
+        374.4
+      ],
+      "source_px": [
+        504.50548,
+        139.0
+      ]
+    },
+    {
+      "landmark": "AA rear notch",
+      "svg": [
+        621,
+        350.4
+      ],
+      "source_px": [
+        559.0,
+        111.345606
+      ]
+    },
+    {
+      "landmark": "BB bottom-right",
+      "svg": [
+        1131,
+        806.4
+      ],
+      "source_px": [
+        1170.991597,
+        656.793103
+      ]
+    },
+    {
+      "landmark": "EE bottom-right",
+      "svg": [
+        1185,
+        1312.4
+      ],
+      "source_px": [
+        1236.158798,
+        1264.168289
+      ]
+    },
+    {
+      "landmark": "FF-02 top-left",
+      "svg": [
+        345,
+        1488.4
+      ],
+      "source_px": [
+        228.410749,
+        1476.302521
+      ]
+    },
+    {
+      "landmark": "FF-03 top-right",
+      "svg": [
+        765,
+        1492.4
+      ],
+      "source_px": [
+        732.019417,
+        1480.064039
+      ]
+    },
+    {
+      "landmark": "GG top-left",
+      "svg": [
+        529,
+        1492.4
+      ],
+      "source_px": [
+        448.746309,
+        1481.548983
+      ]
+    },
+    {
+      "landmark": "Elevator top-left",
+      "svg": [
+        1017,
+        1462.4
+      ],
+      "source_px": [
+        1034.261062,
+        1444.336032
+      ]
+    },
+    {
+      "landmark": "Unlabelled 002 top-left",
+      "svg": [
+        811,
+        1458.4
+      ],
+      "source_px": [
+        787.003697,
+        1440.0
+      ]
+    },
+    {
+      "landmark": "Utility outline top-left",
+      "svg": [
+        815,
+        1672.4
+      ],
+      "source_px": [
+        792.788991,
+        1696.298791
+      ]
+    },
+    {
+      "landmark": "Central outline top-left",
+      "svg": [
+        247,
+        1028.4
+      ],
+      "source_px": [
+        110.5,
+        924.0
+      ]
+    }
+  ],
+  "svg_to_source": [
+    1.2000272022890484,
+    0,
+    0,
+    1.1998371830226324,
+    -185.97680329690286,
+    -310.0968540427334
+  ],
+  "residual_errors_px": [
+    0.1561655762805401,
+    0.1828418721628605,
+    0.15680156513403928,
+    0.1833853697258072,
+    0.344655611254127,
+    0.28082572044276877,
+    0.3473845829061989,
+    0.2841683362624308,
+    0.19739175868376738,
+    0.1451867968182234,
+    0.1752899835320516,
+    0.11332377464915451
+  ],
+  "rms_error_px": 0.22706929890990735,
+  "check_residual_errors_px": [
+    0.24150720889587843,
+    0.44423759020290593,
+    0.48237378636815514,
+    1.0473995371715439,
+    0.7090724350906524,
+    0.41427864846624346,
+    0.6771490570951861,
+    0.4767534461621957,
+    1.0129460513634527,
+    0.28232813415724367,
+    0.35074678361235845,
+    0.7732701160917281,
+    0.19717116612735452
+  ],
+  "check_rms_error_px": 0.608355511269115,
+  "check_max_error_px": 1.0473995371715439,
+  "measurement": {
+    "method": "Mean coordinate of selected cyan overlay pixels within authored narrow line windows",
+    "threshold": "B>130, G>80, R<100, B>R+70, G>R+45 (8-bit RGB)",
+    "line_measurements": {
+      "CC-left": {
+        "axis": "x",
+        "window_px": [
+          521,
+          690,
+          535,
+          830
+        ],
+        "center_px": 528.079692,
+        "counts": {
+          "527": 109,
+          "528": 140,
+          "529": 140
+        }
+      },
+      "CC-right": {
+        "axis": "x",
+        "window_px": [
+          773,
+          690,
+          787,
+          830
+        ],
+        "center_px": 780.002387,
+        "counts": {
+          "779": 139,
+          "780": 140,
+          "781": 140
+        }
+      },
+      "CC-top": {
+        "axis": "y",
+        "window_px": [
+          550,
+          657,
+          755,
+          672
+        ],
+        "center_px": 664.5,
+        "counts": {
+          "664": 205,
+          "665": 205
+        }
+      },
+      "CC-bottom": {
+        "axis": "y",
+        "window_px": [
+          550,
+          852,
+          755,
+          866
+        ],
+        "center_px": 858.846154,
+        "counts": {
+          "858": 205,
+          "859": 205,
+          "860": 123
+        }
+      },
+      "FF1-left": {
+        "axis": "x",
+        "window_px": [
+          221,
+          1840,
+          235,
+          2100
+        ],
+        "center_px": 228.027668,
+        "counts": {
+          "227": 239,
+          "228": 260,
+          "229": 260
+        }
+      },
+      "FF1-right": {
+        "axis": "x",
+        "window_px": [
+          713,
+          1840,
+          727,
+          2100
+        ],
+        "center_px": 720.0,
+        "counts": {
+          "719": 260,
+          "720": 260,
+          "721": 260
+        }
+      },
+      "FF1-top": {
+        "axis": "y",
+        "window_px": [
+          255,
+          1805,
+          690,
+          1819
+        ],
+        "center_px": 1812.039841,
+        "counts": {
+          "1811": 385,
+          "1812": 435,
+          "1813": 435
+        }
+      },
+      "FF1-bottom": {
+        "axis": "y",
+        "window_px": [
+          255,
+          2122,
+          690,
+          2136
+        ],
+        "center_px": 2128.171454,
+        "counts": {
+          "2127": 244,
+          "2128": 435,
+          "2129": 435
+        }
+      },
+      "stair-left": {
+        "axis": "x",
+        "window_px": [
+          1049,
+          815,
+          1063,
+          935
+        ],
+        "center_px": 1056.157556,
+        "counts": {
+          "1055": 71,
+          "1056": 120,
+          "1057": 120
+        }
+      },
+      "stair-right": {
+        "axis": "x",
+        "window_px": [
+          1217,
+          815,
+          1231,
+          935
+        ],
+        "center_px": 1224.0,
+        "counts": {
+          "1223": 120,
+          "1224": 120,
+          "1225": 120
+        }
+      },
+      "stair-top": {
+        "axis": "y",
+        "window_px": [
+          1080,
+          785,
+          1200,
+          799
+        ],
+        "center_px": 792.0,
+        "counts": {
+          "791": 120,
+          "792": 120,
+          "793": 120
+        }
+      },
+      "stair-bottom": {
+        "axis": "y",
+        "window_px": [
+          1080,
+          953,
+          1200,
+          967
+        ],
+        "center_px": 959.909814,
+        "counts": {
+          "958": 17,
+          "959": 120,
+          "960": 120,
+          "961": 120
+        }
+      },
+      "DD-notch-left": {
+        "axis": "x",
+        "window_px": [
+          184,
+          114,
+          191,
+          132
+        ],
+        "center_px": 187.0,
+        "counts": {
+          "186": 18,
+          "187": 18,
+          "188": 18
+        }
+      },
+      "DD-top": {
+        "axis": "y",
+        "window_px": [
+          210,
+          104,
+          375,
+          116
+        ],
+        "center_px": 110.394366,
+        "counts": {
+          "109": 25,
+          "110": 165,
+          "111": 165
+        }
+      },
+      "DD-low-left": {
+        "axis": "x",
+        "window_px": [
+          116,
+          730,
+          129,
+          820
+        ],
+        "center_px": 122.31068,
+        "counts": {
+          "121": 26,
+          "122": 90,
+          "123": 90
+        }
+      },
+      "DD-bottom": {
+        "axis": "y",
+        "window_px": [
+          140,
+          838,
+          480,
+          851
+        ],
+        "center_px": 844.19859,
+        "counts": {
+          "843": 171,
+          "844": 340,
+          "845": 340
+        }
+      },
+      "AA-left": {
+        "axis": "x",
+        "window_px": [
+          500,
+          170,
+          509,
+          610
+        ],
+        "center_px": 504.50548,
+        "counts": {
+          "503": 374,
+          "504": 440,
+          "505": 440,
+          "506": 218,
+          "507": 34,
+          "508": 45
+        }
+      },
+      "AA-shoulder": {
+        "axis": "y",
+        "window_px": [
+          515,
+          134,
+          550,
+          145
+        ],
+        "center_px": 139.0,
+        "counts": {
+          "138": 35,
+          "139": 35,
+          "140": 35
+        }
+      },
+      "AA-notch-left": {
+        "axis": "x",
+        "window_px": [
+          556,
+          114,
+          564,
+          134
+        ],
+        "center_px": 559.0,
+        "counts": {
+          "558": 20,
+          "559": 20,
+          "560": 20
+        }
+      },
+      "AA-top": {
+        "axis": "y",
+        "window_px": [
+          585,
+          104,
+          755,
+          117
+        ],
+        "center_px": 111.345606,
+        "counts": {
+          "109": 158,
+          "110": 170,
+          "111": 170,
+          "112": 136,
+          "113": 72,
+          "114": 68,
+          "115": 47,
+          "116": 21
+        }
+      },
+      "BB-right": {
+        "axis": "x",
+        "window_px": [
+          1168,
+          175,
+          1175,
+          615
+        ],
+        "center_px": 1170.991597,
+        "counts": {
+          "1170": 440,
+          "1171": 440,
+          "1172": 429
+        }
+      },
+      "BB-bottom": {
+        "axis": "y",
+        "window_px": [
+          930,
+          654,
+          1140,
+          663
+        ],
+        "center_px": 656.793103,
+        "counts": {
+          "656": 210,
+          "657": 210,
+          "658": 102
+        }
+      },
+      "EE-right": {
+        "axis": "x",
+        "window_px": [
+          1229,
+          1050,
+          1243,
+          1230
+        ],
+        "center_px": 1236.158798,
+        "counts": {
+          "1235": 106,
+          "1236": 180,
+          "1237": 180
+        }
+      },
+      "EE-bottom": {
+        "axis": "y",
+        "window_px": [
+          930,
+          1257,
+          1210,
+          1271
+        ],
+        "center_px": 1264.168289,
+        "counts": {
+          "1263": 159,
+          "1264": 280,
+          "1265": 280
+        }
+      },
+      "FF2-left": {
+        "axis": "x",
+        "window_px": [
+          221,
+          1505,
+          235,
+          1750
+        ],
+        "center_px": 228.410749,
+        "counts": {
+          "227": 31,
+          "228": 245,
+          "229": 245
+        }
+      },
+      "FF2-top": {
+        "axis": "y",
+        "window_px": [
+          250,
+          1469,
+          405,
+          1483
+        ],
+        "center_px": 1476.302521,
+        "counts": {
+          "1475": 47,
+          "1476": 155,
+          "1477": 155
+        }
+      },
+      "FF3-right": {
+        "axis": "x",
+        "window_px": [
+          725,
+          1510,
+          739,
+          1720
+        ],
+        "center_px": 732.019417,
+        "counts": {
+          "731": 198,
+          "732": 210,
+          "733": 210
+        }
+      },
+      "FF3-top": {
+        "axis": "y",
+        "window_px": [
+          645,
+          1473,
+          715,
+          1487
+        ],
+        "center_px": 1480.064039,
+        "counts": {
+          "1479": 61,
+          "1480": 70,
+          "1481": 70,
+          "1482": 2
+        }
+      },
+      "GG-left": {
+        "axis": "x",
+        "window_px": [
+          445,
+          1510,
+          453,
+          1730
+        ],
+        "center_px": 448.746309,
+        "counts": {
+          "447": 141,
+          "448": 220,
+          "449": 220,
+          "450": 71,
+          "451": 37,
+          "452": 56
+        }
+      },
+      "GG-top": {
+        "axis": "y",
+        "window_px": [
+          470,
+          1473,
+          565,
+          1487
+        ],
+        "center_px": 1481.548983,
+        "counts": {
+          "1479": 89,
+          "1480": 95,
+          "1481": 95,
+          "1482": 95,
+          "1483": 85,
+          "1484": 39,
+          "1485": 27,
+          "1486": 16
+        }
+      },
+      "elevator-left": {
+        "axis": "x",
+        "window_px": [
+          1027,
+          1470,
+          1041,
+          1565
+        ],
+        "center_px": 1034.261062,
+        "counts": {
+          "1033": 36,
+          "1034": 95,
+          "1035": 95
+        }
+      },
+      "elevator-top": {
+        "axis": "y",
+        "window_px": [
+          1055,
+          1438,
+          1165,
+          1452
+        ],
+        "center_px": 1444.336032,
+        "counts": {
+          "1443": 27,
+          "1444": 110,
+          "1445": 110
+        }
+      },
+      "UN2-left": {
+        "axis": "x",
+        "window_px": [
+          780,
+          1470,
+          794,
+          1650
+        ],
+        "center_px": 787.003697,
+        "counts": {
+          "786": 180,
+          "787": 180,
+          "788": 180,
+          "789": 1
+        }
+      },
+      "UN2-top": {
+        "axis": "y",
+        "window_px": [
+          810,
+          1433,
+          960,
+          1447
+        ],
+        "center_px": 1440.0,
+        "counts": {
+          "1439": 150,
+          "1440": 150,
+          "1441": 150
+        }
+      },
+      "utility-left": {
+        "axis": "x",
+        "window_px": [
+          785,
+          1730,
+          799,
+          2100
+        ],
+        "center_px": 792.788991,
+        "counts": {
+          "791": 356,
+          "792": 370,
+          "793": 370,
+          "794": 270,
+          "795": 69,
+          "796": 32,
+          "797": 39,
+          "798": 20
+        }
+      },
+      "utility-top": {
+        "axis": "y",
+        "window_px": [
+          820,
+          1693,
+          1165,
+          1700
+        ],
+        "center_px": 1696.298791,
+        "counts": {
+          "1695": 322,
+          "1696": 345,
+          "1697": 345,
+          "1698": 115,
+          "1699": 31
+        }
+      },
+      "hall-left": {
+        "axis": "x",
+        "window_px": [
+          103,
+          950,
+          117,
+          1400
+        ],
+        "center_px": 110.5,
+        "counts": {
+          "110": 450,
+          "111": 450
+        }
+      },
+      "hall-top": {
+        "axis": "y",
+        "window_px": [
+          140,
+          917,
+          755,
+          932
+        ],
+        "center_px": 924.0,
+        "counts": {
+          "923": 615,
+          "924": 615,
+          "925": 615
+        }
+      }
+    }
+  },
+  "notes": [
+    "Twelve controls span CC, FF-01 and the stair outline; thirteen held-out checks cover the rear notch/shoulder edges, remaining FF components and other labelled/unlabelled outlines.",
+    "No earlier raster transform was copied. Approximately one-pixel line-center uncertainty and greater architectural hand-tracing uncertainty remain.",
+    "The circular radiating figure may be a stair or skylight; the source does not resolve its function or solid/void coverage.",
+    "Mansard setback of about six feet is inferred in the source SVG/legacy notes, not verified by raster registration.",
+    "Original-photo registration, floor elevation and ceiling heights remain unresolved. No image is rotated or resampled."
+  ]
+}

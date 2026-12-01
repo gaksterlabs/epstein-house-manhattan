@@ -1,0 +1,809 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "F6",
+  "method": "Independent axis-aligned least-squares fit of existing trace-overlay line centers",
+  "status": "provisional",
+  "sources": {
+    "svg": "house-plan/_base-floorplans/floor6_plan.svg",
+    "trace_image": "house-plan/_base-floorplans/floor6_trace_check.jpg",
+    "svg_sha256": "02de6475f1bf7fe539abff246b2ba44518706427bb9472d195a6e87f00621caa",
+    "trace_sha256": "5d0a7ad30468ed6ac4d9db18b161197f30fd1cf287ff7c469c753e821fa6ad37"
+  },
+  "native_trace_dimensions_px": [
+    1344,
+    2400
+  ],
+  "control_points": [
+    {
+      "landmark": "II1 traced top-left corner",
+      "svg": [
+        275,
+        1508.4
+      ],
+      "source_px": [
+        144.01732,
+        1500.360227
+      ]
+    },
+    {
+      "landmark": "II1 traced bottom-left corner",
+      "svg": [
+        275,
+        1868.4
+      ],
+      "source_px": [
+        144.01732,
+        1931.9594
+      ]
+    },
+    {
+      "landmark": "II1 traced top-right corner",
+      "svg": [
+        949,
+        1508.4
+      ],
+      "source_px": [
+        951.980375,
+        1500.360227
+      ]
+    },
+    {
+      "landmark": "II1 traced bottom-right corner",
+      "svg": [
+        949,
+        1868.4
+      ],
+      "source_px": [
+        951.980375,
+        1931.9594
+      ]
+    },
+    {
+      "landmark": "court traced top-left corner",
+      "svg": [
+        245,
+        1028.4
+      ],
+      "source_px": [
+        108.0,
+        924.0
+      ]
+    },
+    {
+      "landmark": "court traced bottom-left corner",
+      "svg": [
+        245,
+        1448.4
+      ],
+      "source_px": [
+        108.0,
+        1427.99778
+      ]
+    },
+    {
+      "landmark": "court traced top-right corner",
+      "svg": [
+        795,
+        1028.4
+      ],
+      "source_px": [
+        768.0,
+        924.0
+      ]
+    },
+    {
+      "landmark": "court traced bottom-right corner",
+      "svg": [
+        795,
+        1448.4
+      ],
+      "source_px": [
+        768.0,
+        1427.99778
+      ]
+    },
+    {
+      "landmark": "stair traced top-left corner",
+      "svg": [
+        1045,
+        858.4
+      ],
+      "source_px": [
+        1068.0,
+        720.094225
+      ]
+    },
+    {
+      "landmark": "stair traced bottom-left corner",
+      "svg": [
+        1045,
+        1058.4
+      ],
+      "source_px": [
+        1068.0,
+        959.822785
+      ]
+    },
+    {
+      "landmark": "stair traced top-right corner",
+      "svg": [
+        1187,
+        858.4
+      ],
+      "source_px": [
+        1237.921708,
+        720.094225
+      ]
+    },
+    {
+      "landmark": "stair traced bottom-right corner",
+      "svg": [
+        1187,
+        1058.4
+      ],
+      "source_px": [
+        1237.921708,
+        959.822785
+      ]
+    }
+  ],
+  "check_points": [
+    {
+      "landmark": "HH top-left",
+      "svg": [
+        245,
+        358.4
+      ],
+      "source_px": [
+        108.0,
+        120.322594
+      ]
+    },
+    {
+      "landmark": "HH top-right",
+      "svg": [
+        1179,
+        358.4
+      ],
+      "source_px": [
+        1228.0,
+        120.322594
+      ]
+    },
+    {
+      "landmark": "HH notch top",
+      "svg": [
+        1125,
+        508.4
+      ],
+      "source_px": [
+        1164.0,
+        300.0
+      ]
+    },
+    {
+      "landmark": "HH notch bottom",
+      "svg": [
+        1125,
+        628.4
+      ],
+      "source_px": [
+        1164.0,
+        444.022727
+      ]
+    },
+    {
+      "landmark": "HH inner corner",
+      "svg": [
+        785,
+        774.4
+      ],
+      "source_px": [
+        756.0,
+        618.996656
+      ]
+    },
+    {
+      "landmark": "II-02 top-left",
+      "svg": [
+        971,
+        1628.4
+      ],
+      "source_px": [
+        978.972603,
+        1644.0
+      ]
+    },
+    {
+      "landmark": "II-03 bottom-right",
+      "svg": [
+        1165,
+        1862.4
+      ],
+      "source_px": [
+        1212.086957,
+        1924.0
+      ]
+    },
+    {
+      "landmark": "Elevator top-left",
+      "svg": [
+        1017,
+        1462.4
+      ],
+      "source_px": [
+        1034.2,
+        1444.006711
+      ]
+    },
+    {
+      "landmark": "Stairs top-left",
+      "svg": [
+        945,
+        1098.4
+      ],
+      "source_px": [
+        948.149111,
+        1008.021672
+      ]
+    },
+    {
+      "landmark": "Terrace top-left",
+      "svg": [
+        267,
+        1894.4
+      ],
+      "source_px": [
+        134.5,
+        1963.045161
+      ]
+    },
+    {
+      "landmark": "Terrace bottom-right",
+      "svg": [
+        1171,
+        2066.4
+      ],
+      "source_px": [
+        1219.0,
+        2168.5
+      ]
+    }
+  ],
+  "svg_to_source": [
+    1.1995236595391874,
+    0,
+    0,
+    1.2000755054411625,
+    -185.8564950480311,
+    -310.13871508000193
+  ],
+  "residual_errors_px": [
+    0.3050875711613836,
+    0.12305327883479669,
+    0.5951982754085826,
+    0.525665930419875,
+    0.03281533109329299,
+    0.05927260993851448,
+    0.23594669674600124,
+    0.24105443376862065,
+    0.3650671848556464,
+    0.4060496088781411,
+    0.10461847921329918,
+    0.20626987565945787
+  ],
+  "rms_error_px": 0.31738737990522264,
+  "check_residual_errors_px": [
+    0.3552603528785385,
+    0.5209019688059042,
+    0.392904287625466,
+    0.39384790261048497,
+    0.30715498752519205,
+    0.11189991935243694,
+    1.012990583068998,
+    0.856665334042937,
+    0.4557549066772121,
+    0.2533775601977895,
+    1.2163345755078931
+  ],
+  "check_rms_error_px": 0.6270647672693755,
+  "check_max_error_px": 1.2163345755078931,
+  "measurement": {
+    "method": "Mean coordinate of selected cyan overlay pixels within authored narrow line windows",
+    "threshold": "B>130, G>80, R<100, B>R+70, G>R+45 (8-bit RGB)",
+    "line_measurements": {
+      "II1-left": {
+        "axis": "x",
+        "window_px": [
+          137,
+          1530,
+          151,
+          1900
+        ],
+        "center_px": 144.01732,
+        "counts": {
+          "143": 355,
+          "144": 370,
+          "145": 370,
+          "146": 2
+        }
+      },
+      "II1-right": {
+        "axis": "x",
+        "window_px": [
+          946,
+          1530,
+          960,
+          1900
+        ],
+        "center_px": 951.980375,
+        "counts": {
+          "950": 11,
+          "951": 370,
+          "952": 370,
+          "953": 370
+        }
+      },
+      "II1-top": {
+        "axis": "y",
+        "window_px": [
+          175,
+          1493,
+          920,
+          1507
+        ],
+        "center_px": 1500.360227,
+        "counts": {
+          "1499": 217,
+          "1500": 745,
+          "1501": 745,
+          "1502": 53
+        }
+      },
+      "II1-bottom": {
+        "axis": "y",
+        "window_px": [
+          175,
+          1925,
+          920,
+          1940
+        ],
+        "center_px": 1931.9594,
+        "counts": {
+          "1930": 61,
+          "1931": 715,
+          "1932": 745,
+          "1933": 745
+        }
+      },
+      "court-left": {
+        "axis": "x",
+        "window_px": [
+          101,
+          950,
+          115,
+          1400
+        ],
+        "center_px": 108.0,
+        "counts": {
+          "107": 450,
+          "108": 450,
+          "109": 450
+        }
+      },
+      "court-right": {
+        "axis": "x",
+        "window_px": [
+          761,
+          950,
+          775,
+          1400
+        ],
+        "center_px": 768.0,
+        "counts": {
+          "767": 450,
+          "768": 450,
+          "769": 450
+        }
+      },
+      "court-top": {
+        "axis": "y",
+        "window_px": [
+          140,
+          917,
+          740,
+          931
+        ],
+        "center_px": 924.0,
+        "counts": {
+          "923": 600,
+          "924": 600,
+          "925": 600
+        }
+      },
+      "court-bottom": {
+        "axis": "y",
+        "window_px": [
+          140,
+          1421,
+          740,
+          1435
+        ],
+        "center_px": 1427.99778,
+        "counts": {
+          "1426": 2,
+          "1427": 600,
+          "1428": 600,
+          "1429": 600
+        }
+      },
+      "stair-left": {
+        "axis": "x",
+        "window_px": [
+          1061,
+          750,
+          1075,
+          930
+        ],
+        "center_px": 1068.0,
+        "counts": {
+          "1067": 180,
+          "1068": 180,
+          "1069": 180
+        }
+      },
+      "stair-right": {
+        "axis": "x",
+        "window_px": [
+          1231,
+          750,
+          1245,
+          930
+        ],
+        "center_px": 1237.921708,
+        "counts": {
+          "1236": 22,
+          "1237": 180,
+          "1238": 180,
+          "1239": 180
+        }
+      },
+      "stair-top": {
+        "axis": "y",
+        "window_px": [
+          1090,
+          713,
+          1210,
+          727
+        ],
+        "center_px": 720.094225,
+        "counts": {
+          "719": 89,
+          "720": 120,
+          "721": 120
+        }
+      },
+      "stair-bottom": {
+        "axis": "y",
+        "window_px": [
+          1090,
+          953,
+          1210,
+          967
+        ],
+        "center_px": 959.822785,
+        "counts": {
+          "958": 35,
+          "959": 120,
+          "960": 120,
+          "961": 120
+        }
+      },
+      "HH-left": {
+        "axis": "x",
+        "window_px": [
+          101,
+          155,
+          115,
+          790
+        ],
+        "center_px": 108.0,
+        "counts": {
+          "107": 635,
+          "108": 635,
+          "109": 635
+        }
+      },
+      "HH-right": {
+        "axis": "x",
+        "window_px": [
+          1222,
+          155,
+          1236,
+          270
+        ],
+        "center_px": 1228.0,
+        "counts": {
+          "1227": 115,
+          "1228": 115,
+          "1229": 115
+        }
+      },
+      "HH-top": {
+        "axis": "y",
+        "window_px": [
+          150,
+          113,
+          1190,
+          127
+        ],
+        "center_px": 120.322594,
+        "counts": {
+          "119": 279,
+          "120": 1040,
+          "121": 1040
+        }
+      },
+      "HH-notch-x": {
+        "axis": "x",
+        "window_px": [
+          1158,
+          325,
+          1171,
+          420
+        ],
+        "center_px": 1164.0,
+        "counts": {
+          "1163": 95,
+          "1164": 95,
+          "1165": 95
+        }
+      },
+      "HH-notch-top": {
+        "axis": "y",
+        "window_px": [
+          1180,
+          293,
+          1210,
+          307
+        ],
+        "center_px": 300.0,
+        "counts": {
+          "299": 30,
+          "300": 30,
+          "301": 30
+        }
+      },
+      "HH-notch-bottom": {
+        "axis": "y",
+        "window_px": [
+          1180,
+          437,
+          1210,
+          451
+        ],
+        "center_px": 444.022727,
+        "counts": {
+          "443": 28,
+          "444": 30,
+          "445": 30
+        }
+      },
+      "HH-inner-x": {
+        "axis": "x",
+        "window_px": [
+          749,
+          650,
+          763,
+          815
+        ],
+        "center_px": 756.0,
+        "counts": {
+          "755": 165,
+          "756": 165,
+          "757": 165
+        }
+      },
+      "HH-inner-y": {
+        "axis": "y",
+        "window_px": [
+          790,
+          613,
+          1190,
+          626
+        ],
+        "center_px": 618.996656,
+        "counts": {
+          "618": 400,
+          "619": 400,
+          "620": 396
+        }
+      },
+      "II2-left": {
+        "axis": "x",
+        "window_px": [
+          972,
+          1665,
+          986,
+          1740
+        ],
+        "center_px": 978.972603,
+        "counts": {
+          "978": 75,
+          "979": 75,
+          "980": 69
+        }
+      },
+      "II2-top": {
+        "axis": "y",
+        "window_px": [
+          1000,
+          1637,
+          1185,
+          1651
+        ],
+        "center_px": 1644.0,
+        "counts": {
+          "1643": 185,
+          "1644": 185,
+          "1645": 185
+        }
+      },
+      "II3-right": {
+        "axis": "x",
+        "window_px": [
+          1205,
+          1800,
+          1219,
+          1900
+        ],
+        "center_px": 1212.086957,
+        "counts": {
+          "1211": 76,
+          "1212": 100,
+          "1213": 100
+        }
+      },
+      "II3-bottom": {
+        "axis": "y",
+        "window_px": [
+          1000,
+          1918,
+          1185,
+          1932
+        ],
+        "center_px": 1924.0,
+        "counts": {
+          "1923": 185,
+          "1924": 185,
+          "1925": 185
+        }
+      },
+      "elevator-left": {
+        "axis": "x",
+        "window_px": [
+          1028,
+          1470,
+          1041,
+          1560
+        ],
+        "center_px": 1034.2,
+        "counts": {
+          "1033": 45,
+          "1034": 90,
+          "1035": 90
+        }
+      },
+      "elevator-top": {
+        "axis": "y",
+        "window_px": [
+          1060,
+          1438,
+          1160,
+          1452
+        ],
+        "center_px": 1444.006711,
+        "counts": {
+          "1443": 98,
+          "1444": 100,
+          "1445": 100
+        }
+      },
+      "stairs-left": {
+        "axis": "x",
+        "window_px": [
+          941,
+          1040,
+          955,
+          1320
+        ],
+        "center_px": 948.149111,
+        "counts": {
+          "947": 171,
+          "948": 280,
+          "949": 280
+        }
+      },
+      "stairs-top": {
+        "axis": "y",
+        "window_px": [
+          980,
+          1001,
+          1200,
+          1015
+        ],
+        "center_px": 1008.021672,
+        "counts": {
+          "1007": 206,
+          "1008": 220,
+          "1009": 220
+        }
+      },
+      "terrace-left": {
+        "axis": "x",
+        "window_px": [
+          128,
+          1990,
+          141,
+          2140
+        ],
+        "center_px": 134.5,
+        "counts": {
+          "134": 150,
+          "135": 150
+        }
+      },
+      "terrace-right": {
+        "axis": "x",
+        "window_px": [
+          1212,
+          1990,
+          1226,
+          2140
+        ],
+        "center_px": 1219.0,
+        "counts": {
+          "1218": 150,
+          "1219": 150,
+          "1220": 150
+        }
+      },
+      "terrace-top": {
+        "axis": "y",
+        "window_px": [
+          170,
+          1957,
+          1180,
+          1970
+        ],
+        "center_px": 1963.045161,
+        "counts": {
+          "1962": 1010,
+          "1963": 1010,
+          "1964": 1010,
+          "1965": 70
+        }
+      },
+      "terrace-bottom": {
+        "axis": "y",
+        "window_px": [
+          170,
+          2163,
+          1180,
+          2177
+        ],
+        "center_px": 2168.5,
+        "counts": {
+          "2168": 1010,
+          "2169": 1010
+        }
+      }
+    }
+  },
+  "notes": [
+    "Twelve controls span II-01, light court and stair outline; eleven held-out checks span HH including its notch, both remaining II components, elevator, stairs and terrace.",
+    "No previous floor raster transform was copied. Residuals measure existing colored trace alignment, not surveyed architectural accuracy; line-center uncertainty is approximately one pixel.",
+    "Open-to-below light court and terrace remain distinct from occupied floor. Source interpretations of parapet, mansard and approximately five-foot setback remain unverified.",
+    "Original pixels and orientation are unchanged. Original-photo registration, Z elevation, dimensions and ceiling heights remain unresolved."
+  ]
+}
