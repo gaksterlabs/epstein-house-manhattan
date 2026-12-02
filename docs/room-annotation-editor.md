@@ -1,6 +1,6 @@
 # Visual camera and furnishing editor
 
-The room review page now supports owner estimates directly on a reference plan. Annotation/export schema **1.1.0** uses a local SQLite database through the existing Python server. This supplements the unreleased shared-space catalogue without changing original room IDs, source boundaries or photographs. Existing camera and furnishing records retain their data and revisions; the SQLite table schema remains version 1.
+The room review page now supports owner estimates directly on a reference plan. Annotation/export schema **1.3.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. Existing camera and furnishing records retain their data and revisions; the SQLite table schema remains version 1.
 
 ## Start
 
@@ -14,10 +14,14 @@ Stop an older review process on that port before starting the updated server, or
 
 ## Photograph curation
 
+The header keeps floor, room and photo collection selection together; the architectural-review notice shares the slim status strip. Above the plan, compact icon buttons provide fit/zoom, camera placement/aim, door/window placement, rectangle/polygon drawing, polygon completion and pan/room selection. Hover for action names; the selected tool is highlighted and exposed to assistive technology. **Viewing aid**, visibility and opacity controls remain above the canvas. Controls wrap on smaller screens, and the canvas height adapts to the window.
+
+Above 900 px viewport width, the photograph/annotation panel shares the floor-context panel's top and bottom edges. All surplus height goes into the reference-photo area; annotation controls keep their natural size. Opening notes/history uses some of that photo space. The full image fits at 100% zoom with its aspect ratio preserved; larger zoom levels scroll inside the photo area. If controls need more space than the matched panel allows, the panel can scroll. Smaller screens keep the normal stacked panels and a 300 px photo area.
+
 1. Select a room or photo collection, then click a photograph or its **Place camera** button in the gallery. The enlarged original appears beside the floor context. Its initial zoom fits the whole image; use the photo zoom control or **Open original** for detail.
 2. Click **Place camera** above the plan, then click where you believe the photographer stood. Any plan location is allowed, independently of the selected room outline. The cone has no fill.
 3. Click toward a landmark to aim, or focus the plan and rotate with the keyboard. The marker's origin can be dragged. The cone's opening and display length are independently adjustable; opening is explicitly an illustrative field-of-view estimate.
-4. Click **Save annotation**, or **Save & next photo** to continue through the gallery queue captured when you selected the photo. Changing the plan or room keeps that queue; selecting a new photo from a different gallery starts its queue. **Next photo / skip** changes selection while retaining any unsaved draft. Saved placements are marked in the gallery.
+4. Click **Save annotation**, or **Save & next photo** to continue through the gallery queue captured when you selected the photo. Changing the plan or room keeps that queue; selecting a new photo from a different gallery starts its queue. **Previous photo** and **Next photo / skip**, beside **Open original**, move through that same queue while retaining unsaved drafts without saving them. Previous is disabled at the first photo; Next is disabled at the last. Saved placements are marked in the gallery.
 
 The selected photo remains open when you change the reference level. Use this for photographs taken from a corridor, another room or an inter-floor vantage point. Changing the plan does not move an existing marker; **Place camera** explicitly places/replaces it on that plan. **View placement level** returns to the saved/draft level. A photo can be linked in the URL with `?floor=floor1&photo=EFTA00000014-000`.
 
@@ -31,10 +35,34 @@ The optional **Camera space** field is a manual identification. Its default rema
 | Shift + W / A / S / D | Nudge by 10 native pixels |
 | Enter | Finish a polygon; otherwise save the active annotation, advancing to the next photo for cameras |
 | Escape | Cancel the current drawing/gesture |
+| Delete | Remove the selected saved annotation on the displayed floor; recover it through saved history |
 | Undo edit | Restore an unsaved edit; saved history is separate |
 | Pan / select room | Temporarily pass clicks through annotations to the existing plan controls |
 
-Keyboard shortcuts operate only while the plan has focus. They do not intercept typing in names or notes. **Other cameras** shows additional saved/draft markers on the current plan; **Objects** toggles furnishing footprints. Existing objects and camera origins can be selected directly. The original zoom, pan, boundary selection and physical-space correction controls remain available; close the annotation editor to return to room details.
+Movement, rotation, Enter, Escape and Delete use plan focus. Toolbar shortcuts also work from buttons in the floor-context or annotation-editor panels, or from the page background. They do not intercept typing in names/notes, selectors, sliders or other input fields. **Other cameras** shows additional saved/draft markers on the current plan; **Plan objects** toggles object annotations. Existing objects and camera origins can be selected directly. The original zoom, pan, boundary selection and physical-space correction controls remain available; close the annotation editor to return to room details.
+
+Hover over a toolbar button to see its key, or press **?** / click the **Keyboard shortcuts** toolbar button for the reference. Escape closes that reference; its modal blocks toolbar actions behind it. Disabled buttons stay disabled when their shortcut is pressed. Holding a tool shortcut does not repeatedly activate it, and pressing the active polygon tool's key again retains its unfinished corners. Toolbar shortcuts pause during pointer gestures.
+
+| Toolbar key | Action |
+|---|---|
+| C / G | Place camera / aim camera |
+| 1 / 2 / 3 | Door / window / wall |
+| 4 / 5 / 6 / 7 | Toilet / sink / bidet / stairs |
+| 8 / 9 | Rectangle / polygon |
+| V | Pan / select room |
+| F | Fit the plan |
+| + or = / − | Zoom in / out |
+| B / H / O | Toggle boundaries / other cameras / plan objects |
+| [ / ] | Previous / next photo without saving drafts |
+| Ctrl+S | Save the active annotation |
+| Ctrl+Shift+S | Save all outstanding annotation drafts |
+| Ctrl+Enter | Save and next photo |
+| Ctrl+Z | Undo an unsaved annotation edit |
+| ? | Open shortcut reference |
+
+Cmd substitutes for Ctrl on macOS. Ordinary browser/system modifier combinations are not treated as annotation movement. Existing Shift+W/A/S/D and Shift+arrow fine controls retain their behavior. Save-and-next requires a placed camera; fixture/object saves use Ctrl+S.
+
+**Delete** uses the same recoverable removal as **Remove saved annotation** for cameras and all plan objects, including walls, bathroom fixtures and stairs. It leaves unsaved objects alone and is inactive while drawing, dragging, panning or viewing a different floor from the selected annotation. Holding Delete or using it with modifier keys does not trigger removal.
 
 ## Furnishings
 
@@ -43,6 +71,31 @@ Use **Draw rectangle** and drag opposite corners, or **Draw polygon** and click 
 Click an object or select it from **Object on this plan**. Drag its body to move it, use arrow keys to rotate, and drag corner handles to resize. Rectangle resizing preserves its right angles even after rotation; polygon vertices move independently. A footprint can cross existing room outlines. It never edits source room geometry or establishes a walkable surface.
 
 When a photograph is selected during drawing, it becomes supporting evidence for the object. **Link selected photo** and **Unlink selected photo** adjust that set; save the object to commit the links. Object identity persists across renaming and movement. These footprints represent a working layout. Record alternative arrangements/time interpretations in notes instead of assuming furnishings stayed in the same location across every photograph.
+
+## Toilet, sink, bidet and stairs symbols
+
+Each has a dedicated toolbar icon with a hover label: **Draw toilet**, **Draw sink**, **Draw bidet** and **Draw stairs**. Choose the tool and drag opposite footprint corners. A matching symbol appears during the drag. The editor shows the classification separately from names such as `Toilet_01`, `Sink_01`, `Bidet_01` and `Stairs_01`.
+
+| Tool | Plan symbol |
+|---|---|
+| Toilet | Rectangular cistern and an elongated bowl/seat |
+| Sink | Rounded rectangular basin, tap and drain |
+| Bidet | Rounded bowl, tap and drain, without a toilet cistern |
+| Stairs | Rectangular flight with illustrative treads and an arrow pointing up the flight |
+
+Drag the symbol body to move it. With the plan focused, left/right arrows rotate it (Shift for fine rotation), and W/A/S/D nudges it. Corner handles resize the whole symbol while retaining right angles after rotation. The symbol scales with its footprint; no separate image or SVG file needs to be managed. **Plan objects** toggles these symbols with the other objects.
+
+Photo links, notes/confidence, save, undo, Delete and saved-history restoration use the existing controls. The same classification and geometry appear after a server restart and in JSON exports. Save existing edits and restart an older review server before refreshing to use these new types; the running Python process must load the updated validator.
+
+Stair treads are illustrative, and rotating the symbol sets its indicated ascending direction. It does not record measured tread/riser counts, elevations or a connection to another floor. Fixture shapes represent estimated footprints, without supplying plumbing, heights or 3D meshes. See [decision 0011](decisions/0011-plan-fixture-symbols.md).
+
+## Walls
+
+Choose **Draw wall rectangle** (the brick-wall icon), then drag opposite corners of the internal wall footprint. The new annotation is classified as **Wall**, named `Wall_01`, `Wall_02`, etc., and drawn with a dark grey outline and translucent medium grey fill. The editor shows its type separately from its editable name.
+
+Drag the wall body to move it, drag corner handles to resize it, and use left/right arrows to rotate it while the plan has focus. Resizing preserves right angles after rotation. Walls render beneath other plan objects so doors and windows remain visible and selectable, even when a wall was drawn later. **Plan objects** toggles walls with the other objects. Save, photo links, notes/confidence, Delete and saved history work as for furnishings.
+
+These rectangles record estimated internal structure in native plan pixels. They do not modify extracted room boundaries or automatically cut openings or create 3D walls. See the [wall annotation decision](decisions/0010-wall-annotations.md).
 
 ## Doors and windows
 
@@ -61,6 +114,10 @@ Doors and windows use **Save annotation**, confidence/notes, supporting-photo li
 These are native-pixel location markers. The printed feet/inches in the supplied example are not used as scale, and no wall cut-out, opening height or 3D navigation geometry is inferred.
 
 ## Persistence, history and backups
+
+**Save all annotations**, beside the unsaved-draft count above the plan, saves outstanding camera and object drafts across photos, rooms and reference floors, including drafts kept after closing the editor. **Ctrl+Shift+S** (Cmd+Shift+S on macOS) runs the same action from the review workspace. Finish or cancel an unfinished drawing first. The button shows the pending count and is disabled while another save is running or no edits remain.
+
+Each draft retains its existing revision/conflict check. A failed draft is listed by name and floor, remains unsaved, and does not stop independent saves. Correct its issue and retry; for conflicts, select that annotation and use **Reload saved annotations** before saving again. A batch captures the pending values when started: later edits and newly created annotations remain drafts for another save. It preserves the current photograph/object selection. The completion message distinguishes committed annotations from remaining unsaved drafts and reports backup/export warnings separately.
 
 Default save file:
 
@@ -89,7 +146,7 @@ Backups and automatic JSON exports are created alongside that file. Keep the liv
 The snapshot has `schema_version`, `database`, `cameras`, `furnishings` and, for exports, `history`. Every record contains `kind`, `annotation_id`, `revision`, `deleted`, `updated_at` and `data`.
 
 - Camera data: `image_id`, source photo checksum, reference `frame`, `x_px`, `y_px`, `heading_deg`, estimated `fov_deg`, visual `cone_length_px`, nullable `camera_space_id`, confidence, notes and annotator.
-- Plan-object data in the legacy `furnishings` array: stable `feature_id`, label, `shape_type`, ordered `points_px`, supporting `photo_ids` and their checksums, reference `frame`, confidence, notes and annotator. Rectangle/polygon footprints retain unclosed boundary vertices. Door/window spans instead have exactly two ordered endpoints; doors add `hinge_side`, `swing_side` and `door_leaves`. Consumers must branch on `shape_type` when reading schema 1.1.0.
+- Plan-object data in the legacy `furnishings` array: stable `feature_id`, label, `shape_type`, ordered `points_px`, supporting `photo_ids` and their checksums, reference `frame`, confidence, notes and annotator. Rectangle/polygon footprints retain unclosed boundary vertices. `wall`, `toilet`, `sink`, `bidet` and `stairs` are distinct classifications with four rectangle vertices and perpendicular corners, including rotated rectangles. Door/window spans instead have exactly two ordered endpoints; doors add `hinge_side`, `swing_side` and `door_leaves`. Consumers must branch on `shape_type` when reading schema 1.3.0; the additional variants do not rewrite existing records. Fixture/stair symbol paths are derived from the saved rectangle at display time.
 - Frame: reference floor key/ID, trace path/SHA256/dimensions, `native_trace_pixels` coordinate convention and heading clockwise from plan top. X increases right; Y increases down. Finite coordinates may extend outside the crop for exterior estimates. They are not metres or building Z.
 
 Existing evidence JSON is not silently overwritten by this editor. Exports provide an explicit input for later camera calibration, surface/texture work and 3D/VR reconstruction. See [decision 0008](decisions/0008-sqlite-review-annotations.md) and the [door/window extension](decisions/0009-door-window-annotations.md).
@@ -100,9 +157,12 @@ Existing evidence JSON is not silently overwritten by this editor. Exports provi
 .venv\Scripts\python -m unittest discover -s tests -p "test_*.py"
 node tests\rooms-browser-smoke.cjs
 node tests\review-annotations-browser.cjs
+node --test tests\save-all-annotations.test.cjs
 node --test tests\walkthrough.test.cjs tests\index.test.cjs
 ```
 
 The annotation browser test uses a temporary database, exercises native pointer/keyboard input, and restarts the server to verify durability. It never saves synthetic markers or furnishings into the owner's live project database.
 
 Verification on 2026-12-01 passed **91 Python tests**, **12 Node index/walkthrough tests**, the seven-floor/shared-collection Chromium smoke test and the annotation-editor Chromium workflow. The latter covers placement outside a source room, native keyboard/focus behavior, outline cones, cross-level placement, furnishing rotation/resizing, polygons and photo links, save-and-next, undo/history, failed/conflicting requests, backups/export, server restart and compact layout. Door/window checks additionally cover native drag placement, constrained endpoint resizing, numeric width changes with matching arc radii, keyboard/button rotation, independent hinge/swing flips, paired leaves, saved history and persistence across restart. Existing camera/footprint payloads and revisions remain unchanged when openings are saved. All **608 baseline source/spatial/correction and rendered-image files** retained their checksums. Tests use disposable databases and clean up their isolated browser profiles; the full Python suite also passed with project-local temporary storage.
+
+Release 2.7.0 checks on 2026-12-02 passed 116 Python tests, 21 Node tests and the annotation, seven-floor/shared-space and Room A reconstruction Chromium workflows. Save-all coverage includes hidden/cross-floor drafts, partial failure and keyboard retry, persistence after server restart, edits made during requests and new drafts created during a batch. Tests use isolated databases and never save synthetic annotations into the owner's live database.

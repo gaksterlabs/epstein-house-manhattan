@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0.0",
+  "room_id": "F1-A",
+  "floor_key": "floor1",
+  "legacy_level_key": "1",
+  "selection_note": "Stable IDs selected after inspection of Room A plan and representative photographs; spatial containment alone is not room membership.",
+  "object_ids": [
+    "OBJ-0722D28A1E43",
+    "OBJ-21493BEBE3F2",
+    "OBJ-215C8FD704ED",
+    "OBJ-266497E0FBC6",
+    "OBJ-2C0D54B618CD",
+    "OBJ-3811D54E167D",
+    "OBJ-3BD9FE0446EF",
+    "OBJ-3E21D714A317",
+    "OBJ-4146BDC5C15A",
+    "OBJ-44B607383C9D",
+    "OBJ-4543D2C17C8F",
+    "OBJ-52091A1BE3AD",
+    "OBJ-553A6DECE93F",
+    "OBJ-5BFAE7884500",
+    "OBJ-60EF440E2083",
+    "OBJ-639CA96D5299",
+    "OBJ-76A22C95A37E",
+    "OBJ-77681794A663",
+    "OBJ-779BF0850EC2",
+    "OBJ-8354D438BBE4",
+    "OBJ-836298FCEE75",
+    "OBJ-87C3B9DE30C5",
+    "OBJ-9EC4C06A2CC8",
+    "OBJ-AE35E601EB85",
+    "OBJ-AF19AB500D12",
+    "OBJ-B7B94555F68D",
+    "OBJ-B83B32394089",
+    "OBJ-BD2EB4D4590F",
+    "OBJ-BE1A7BFB9F1B",
+    "OBJ-C10707BAC2DE",
+    "OBJ-C673E84AD9EB",
+    "OBJ-CBFC50DEC4AD",
+    "OBJ-CE0A281EAC7A",
+    "OBJ-CF81FC807006",
+    "OBJ-D3C0154B4553",
+    "OBJ-D8897A5389F6",
+    "OBJ-DD7649B6B249",
+    "OBJ-DFF7385EAD5D",
+    "OBJ-E36192E84F00",
+    "OBJ-E4A305F6C68B",
+    "OBJ-FD1FF50BAFC9"
+  ],
+  "hosts": [
+    {
+      "id": "office-partition",
+      "label": "Office partition",
+      "source_ids": [
+        "OBJ-639CA96D5299"
+      ],
+      "axis": "vertical"
+    },
+    {
+      "id": "cross-partition",
+      "label": "Office and bathroom partition",
+      "source_ids": [
+        "OBJ-266497E0FBC6",
+        "OBJ-4543D2C17C8F"
+      ],
+      "axis": "horizontal"
+    },
+    {
+      "id": "service-partition",
+      "label": "Bathroom and storage partition",
+      "source_ids": [
+        "OBJ-AF19AB500D12",
+        "OBJ-CF81FC807006",
+        "OBJ-4146BDC5C15A"
+      ],
+      "axis": "vertical"
+    },
+    {
+      "id": "shower-partition",
+      "label": "Shower and storage partition",
+      "source_ids": [
+        "OBJ-AE35E601EB85"
+      ],
+      "axis": "horizontal"
+    }
+  ],
+  "opening_bindings": {
+    "OBJ-3E21D714A317": "perimeter-0",
+    "OBJ-553A6DECE93F": "cross-partition",
+    "OBJ-2C0D54B618CD": "service-partition",
+    "OBJ-779BF0850EC2": "service-partition",
+    "OBJ-21493BEBE3F2": "closet-front",
+    "OBJ-52091A1BE3AD": "closet-front",
+    "OBJ-FD1FF50BAFC9": "perimeter-3"
+  },
+  "closet_id": "OBJ-836298FCEE75",
+  "objects": {
+    "OBJ-0722D28A1E43": {
+      "placement": "floor",
+      "style": "cabinet",
+      "bottom_m": 0,
+      "height_m": 1.05,
+      "major": true
+    },
+    "OBJ-215C8FD704ED": {
+      "placement": "floor",
+      "style": "box",
+      "bottom_m": 0,
+      "height_m": 0.65,
+      "major": false
+    },
+    "OBJ-3811D54E167D": {
+      "placement": "floor",
+      "style": "box",
+      "bottom_m": 0,
+      "height_m": 0.4,
+      "major": false
+    },
+    "OBJ-3BD9FE0446EF": {
+      "placement": "floor",
+      "style": "chair",
+      "bottom_m": 0,
+      "height_m": 1.05,
+      "major": true
+    },
+    "OBJ-77681794A663": {
+      "placement": "floor",
+      "style": "chair",
+      "bottom_m": 0,
+      "height_m": 1.05,
+      "major": true
+    },
+    "OBJ-44B607383C9D": {
+      "placement": "wall",
+      "style": "plaque",
+      "bottom_m": 1.45,
+      "height_m": 0.15,
+      "major": false
+    },
+    "OBJ-5BFAE7884500": {
+      "placement": "floor",
+      "style": "box",
+      "bottom_m": 0,
+      "height_m": 0.4,
+      "major": false
+    },
+    "OBJ-60EF440E2083": {
+      "placement": "floor",
+      "style": "desk",
+      "bottom_m": 0,
+      "height_m": 0.75,
+      "major": true
+    },
+    "OBJ-76A22C95A37E": {
+      "placement": "wall",
+      "style": "shelf",
+      "bottom_m": 0.8,
+      "height_m": 1.1,
+      "major": false
+    },
+    "OBJ-8354D438BBE4": {
+      "placement": "floor",
+      "style": "toilet",
+      "bottom_m": 0,
+      "height_m": 0.8,
+      "major": true
+    },
+    "OBJ-87C3B9DE30C5": {
+      "placement": "wall",
+      "style": "sink",
+      "bottom_m": 0,
+      "height_m": 0.85,
+      "major": true
+    },
+    "OBJ-9EC4C06A2CC8": {
+      "placement": "wall",
+      "style": "curtain",
+      "bottom_m": 0.1,
+      "height_m": 2.45,
+      "major": true
+    },
+    "OBJ-B7B94555F68D": {
+      "placement": "floor",
+      "style": "cabinet",
+      "bottom_m": 0,
+      "height_m": 1.35,
+      "major": true
+    },
+    "OBJ-B83B32394089": {
+      "placement": "floor",
+      "style": "shower",
+      "bottom_m": 0,
+      "height_m": 2.15,
+      "major": true
+    },
+    "OBJ-BD2EB4D4590F": {
+      "placement": "wall",
+      "style": "shelf",
+      "bottom_m": 0.45,
+      "height_m": 1.65,
+      "major": true
+    },
+    "OBJ-BE1A7BFB9F1B": {
+      "placement": "wall",
+      "style": "mirror",
+      "bottom_m": 1,
+      "height_m": 1.05,
+      "major": true
+    },
+    "OBJ-C10707BAC2DE": {
+      "placement": "floor",
+      "style": "box",
+      "bottom_m": 0,
+      "height_m": 0.3,
+      "major": false
+    },
+    "OBJ-C673E84AD9EB": {
+      "placement": "ceiling",
+      "style": "hatch",
+      "bottom_m": 2.86,
+      "height_m": 0.025,
+      "major": false
+    },
+    "OBJ-CBFC50DEC4AD": {
+      "placement": "floor",
+      "style": "chair",
+      "bottom_m": 0,
+      "height_m": 1,
+      "major": true
+    },
+    "OBJ-CE0A281EAC7A": {
+      "placement": "floor",
+      "style": "desk",
+      "bottom_m": 0,
+      "height_m": 0.9,
+      "major": true
+    },
+    "OBJ-D3C0154B4553": {
+      "placement": "wall",
+      "style": "cabinet",
+      "bottom_m": 0.9,
+      "height_m": 0.75,
+      "major": true
+    },
+    "OBJ-D8897A5389F6": {
+      "placement": "floor",
+      "style": "monitors",
+      "bottom_m": 0.85,
+      "height_m": 1.25,
+      "major": true
+    },
+    "OBJ-DD7649B6B249": {
+      "placement": "wall",
+      "style": "shelf",
+      "bottom_m": 0.45,
+      "height_m": 1.65,
+      "major": true
+    },
+    "OBJ-DFF7385EAD5D": {
+      "placement": "floor",
+      "style": "panel",
+      "bottom_m": 0,
+      "height_m": 1.35,
+      "major": false
+    },
+    "OBJ-E36192E84F00": {
+      "placement": "wall",
+      "style": "painting",
+      "bottom_m": 0.7,
+      "height_m": 1.3,
+      "major": true
+    },
+    "OBJ-E4A305F6C68B": {
+      "placement": "floor",
+      "style": "desk",
+      "bottom_m": 0,
+      "height_m": 0.75,
+      "major": true
+    }
+  },
+  "display_estimates": {
+    "wall_height_m": 2.9,
+    "perimeter_thickness_m": 0.22,
+    "closet_height_m": 2.4,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.1,
+    "window_sill_m": 0.8,
+    "window_head_m": 2.3,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "door_pose_deg": 75,
+    "binding_tolerance_m": 0.22
+  },
+  "landmarks": [
+    {
+      "label": "Rear west corner",
+      "source_px": [
+        808.8,
+        1680
+      ],
+      "legacy_xy_ft": [
+        30.7,
+        26
+      ]
+    },
+    {
+      "label": "Rear east corner",
+      "source_px": [
+        1207.2,
+        1680
+      ],
+      "legacy_xy_ft": [
+        47.3,
+        26
+      ]
+    },
+    {
+      "label": "Street east corner",
+      "source_px": [
+        1207.2,
+        2232
+      ],
+      "legacy_xy_ft": [
+        47.3,
+        3
+      ]
+    },
+    {
+      "label": "Front west inset",
+      "source_px": [
+        808.8,
+        2184
+      ],
+      "legacy_xy_ft": [
+        30.7,
+        5
+      ]
+    }
+  ],
+  "notes": [
+    "Vertical dimensions and object roles are reconstruction display assumptions, not additional owner measurements.",
+    "Joined wall stubs are interpreted as continuous partitions with explicitly bound openings.",
+    "Perimeter walls follow the existing A outline with estimated thickness; this is not an independent survey.",
+    "Door leaves use an illustrative 75 degree pose; saved swing/hinge choices are retained.",
+    "The window opening is shortened by 12 cm and 23 cm at its adjacent wall junctions for this preview; the saved marker is unchanged."
+  ],
+  "opening_trims_m": {
+    "OBJ-FD1FF50BAFC9": [
+      0.12,
+      0.23
+    ]
+  }
+}

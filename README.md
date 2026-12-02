@@ -1,6 +1,6 @@
 # 9 East 71st Street model viewer
 
-Version **2.6.0** reconstructs the complete reference collection after cloning: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.7.0** reconstructs the complete reference collection after cloning: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
 ## Rebuild assets after cloning
 
@@ -103,11 +103,29 @@ No third-party Python or Node packages are required. The script refreshes naviga
 
 ## Room extraction and review
 
+**Save all annotations** beside the unsaved-draft count commits pending camera/object edits across photos, rooms and floors. Use **Ctrl+Shift+S** (Cmd+Shift+S on macOS); failures remain drafts and are listed for correction.
+
+The [Room A reconstruction trial](docs/room-reconstruction-pilot.md) turns saved annotations into a local 3D study with six door openings, a window, major fixtures/furnishings and selectable estimated photograph viewpoints. Run `.venv\Scripts\python tools\reconstruct_room.py`, then open `.asset-work\room-a-reconstruction\index.html`. Its plan-alignment view compares the existing model and saved annotations with the source trace. Builds read a consistent snapshot without writing to the live database, so an optional door pass across the first floor can continue independently. See the [plan](docs/room-reconstruction-plan.md) and [data contract](docs/specifications/room-reconstruction.md) for scope and estimates.
+
+New [architectural floor and ceiling findings](docs/vertical-dimensions.md) record drawing elevations, exact derived storey heights and room-specific ceiling examples from the two additional PDFs. The source readings and checksums are saved separately from active model settings; plan annotation can continue while the vertical datum and room mappings are reconciled.
+
 The [visual annotation editor](docs/room-annotation-editor.md) lets you select a photograph, place/aim an outline camera cone anywhere on a registered plan, and draw named rectangle/polygon furnishing footprints with photo links. Saves go to `house-plan/_review-data/annotations.sqlite3` through the existing server, with revisions, conflict checks, JSON export and backups. These estimates stay separate from original room boundaries and photographic calibration. **Save & next photo** supports gradual F1-A/B curation without spreadsheet entry.
 
-**Place door** and **Place window** add resizable opening spans. Doors use dashed swing symbols with automatic arc sizing, rotation, In/Out and single-leaf Left/Right flips, plus an equal double-leaf option. These share object naming, photo evidence links, SQLite saving and history; annotation exports are schema **1.1.0**, with existing camera/furnishing records preserved.
+**Place door** and **Place window** add resizable opening spans. Doors use dashed swing symbols with automatic arc sizing, rotation, In/Out and single-leaf Left/Right flips, plus an equal double-leaf option. **Draw wall rectangle** adds internal wall annotations with dark grey outlines and translucent medium grey fill. Walls can be moved, resized and rotated, and appear beneath door/window symbols. These share object naming, photo evidence links, SQLite saving and history; annotation exports are schema **1.3.0**, with existing camera/furnishing records preserved.
 
-The unreleased [shared-space catalogue](docs/room-shared-spaces.md) adds **Photo collection** and **Source folder** controls for general floor references, Outside, Entryway, grand stairs/mezzanine, service stairs and the spiral staircase. It records 27 collections and 11 level-to-level connections, including Subcellar and Roof references without floorplans. Existing physical-space IDs are retained; connection membership does not locate the camera or supply walkable stair geometry. [Review the service stairs](http://127.0.0.1:8765/?floor=floor1&collection=SERVICE-STAIRS) or [spiral staircase](http://127.0.0.1:8765/?floor=floor3&collection=SPIRAL-STAIR) after regeneration/startup below.
+Dedicated **Toilet**, **Sink**, **Bidet** and **Stairs** toolbar buttons draw distinct plan symbols. Drag opposite corners to set their footprint, then move, resize or rotate them using the existing controls. Stairs show illustrative treads and an arrow pointing up the flight; the arrow rotates with the symbol. Save current edits and restart the review server after upgrading to enable these new saved annotation types, then refresh the page.
+
+The compact floor toolbar uses icon buttons with hover labels and an active-tool highlight. **Viewing aid** sits above the plan with the drawing controls, and the floor-context canvas grows with the window height for more annotation space.
+
+On desktop, the photograph/annotation panel matches the floor-context panel height, with spare height given to the reference photo. Images retain their aspect ratio; photo zoom scrolls inside the image area. Smaller screens keep the stacked layout.
+
+Toolbar shortcuts include **C/G** for camera placement/aim, **1–9** for the shape tools in toolbar order, **V** for pan, **F** for fit, **+/−** for zoom, **[ / ]** for previous/next photo, **Ctrl+S** for save, **Ctrl+Enter** for save-and-next and **Ctrl+Z** for undo (Cmd on macOS). Tooltips show each key; the **?** button opens the full reference. They work in the review workspace and stay inactive in text fields, selectors and sliders.
+
+Select a saved annotation on the plan and press **Delete** to remove it. The plan must have keyboard focus; typing in fields remains unaffected. Removed annotations can be restored through saved history.
+
+Use **Previous photo** and **Next photo / skip** beside the enlarged reference to browse the current photo queue. Both preserve unsaved drafts; Previous is disabled at the first photo.
+
+The [shared-space catalogue](docs/room-shared-spaces.md) adds **Photo collection** and **Source folder** controls for general floor references, Outside, Entryway, grand stairs/mezzanine, service stairs and the spiral staircase. It records 27 collections and 11 level-to-level connections, including Subcellar and Roof references without floorplans. Existing physical-space IDs are retained; connection membership does not locate the camera or supply walkable stair geometry. [Review the service stairs](http://127.0.0.1:8765/?floor=floor1&collection=SERVICE-STAIRS) or [spiral staircase](http://127.0.0.1:8765/?floor=floor3&collection=SPIRAL-STAIR) after regeneration/startup below.
 
 The first-floor pilot follows the [room framework and addenda](docs/specifications/README.md). It reuses SVG identifiers and boundaries, preserves the existing photograph organization, and keeps architectural uncertainty explicit. It produces **nine logical groups A–I and fifteen physical spaces**, including six unlabelled spaces. All seven floor catalogues are released, including floors 5-6 and cellar in version 2.5.0. All seven catalogue floors have independent image registration; uncertain metric alignment remains explicit.
 
@@ -140,6 +158,7 @@ The [additional-floor continuation plan](docs/room-continuation-plan.md) sequenc
 .venv\Scripts\python -m unittest discover -s tests -p "test_room*.py"
 node tests\rooms-browser-smoke.cjs
 node tests\review-annotations-browser.cjs
+node --test tests\save-all-annotations.test.cjs
 ```
 
 ## Viewer and asset validation

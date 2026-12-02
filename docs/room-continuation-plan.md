@@ -4,7 +4,7 @@ Baseline: project **2.5.0**, room pipeline **1.2.1**, schema **1.0.0**. Floors 1
 
 ## Sequence and source expectations
 
-After the seven-floor catalogue, the unreleased [shared-space pass](room-shared-spaces.md) records floor-context photo collections and the owner's grand, service and spiral-stair mappings. Its 11 connections support later reconstruction planning; Subcellar/Roof plans, cellar stair registration and metric stair geometry remain unresolved. The owner is independently piloting photographic camera annotations for F1-A/B in Excel.
+After the seven-floor catalogue, the [shared-space pass](room-shared-spaces.md) records floor-context photo collections and the owner's grand, service and spiral-stair mappings. Its 11 connections support later reconstruction planning; Subcellar/Roof plans, cellar stair registration and metric stair geometry remain unresolved. The owner has nearly completed Room A curation in the SQLite-backed visual editor. The [next-phase reconstruction plan](room-reconstruction-plan.md) now prioritises a Room A 3D trial, with an optional independent door pass across the first floor; the earlier Excel pilot is no longer the active workflow.
 
 Process one floor at a time, in order **floor2 → floor3 → floor4 → floor5 → floor6 → cellar**. Cellar comes last because its SVG and the older model cite different source drawings. Counts below are discovery baselines, not targets to enforce by inventing geometry.
 
@@ -40,4 +40,4 @@ These are focused additions to the current pipeline, not a new coordinate model.
 
 A floor is ready for review when every supported labelled/unlabelled source entity is represented, repeats have collision-free physical IDs under unchanged logical designations, all generated assets preserve native source coordinates, validation has no unexplained errors, and previously reviewed floors/corrections are unchanged. Architectural unknowns may remain; they must be visible and traceable. No inferred doors, windows, room functions, camera poses, void infill or texture details are introduced to satisfy a count or make a plan look complete.
 
-Following all floors, perform a separate building-wide alignment and source-conflict review before photographic camera estimation or texture reconstruction. Future owner scans/annotations remain independently ingestible evidence throughout.
+Following all floor extractions, building-wide alignment and source conflicts still require a separate review before a unified calibrated reconstruction. The next-phase plan permits a bounded first-floor trial using its existing estimated adapter and explicitly approximate camera placements. Future owner scans/annotations remain independently ingestible evidence throughout.

@@ -4,6 +4,8 @@ Source authority follows [the versioned framework and addenda](../../docs/specif
 
 ## Frames and transforms
 
+The local Room A reconstruction trial consumes these adapters without changing them. Its [coordinate and snapshot contract](../../docs/specifications/room-reconstruction.md#coordinate-adapter) specifies metre-to-foot conversion, viewer root/elevation offsets, transformed camera headings and the distinction between adapter consistency and survey accuracy.
+
 | Frame | Origin, axes and units | Transform storage |
 | --- | --- | --- |
 | Source image | Native top-left, X right, Y down, pixels | Every record preserves original dimensions |
@@ -19,7 +21,7 @@ An affine `[a,b,c,d,e,f]` means `x' = a*x+c*y+e`, `y' = b*x+d*y+f`, or row-major
 
 For the first-floor pilot, `SVG→source = [1.2,0,0,1.2,-186,-310.08]`. The existing feet grid maps to source as `x=72+24*x_ft`, `y=2304−24*y_ft`. Source→floor-local is `[0.0127,0,0,-0.0127,-0.9144,29.2608]`. This is an **estimated** registration to the trace-check image, supported by visible traced edges to approximately one pixel. That approximate alignment error is not a fitted RMS residual. The configuration records the inferred anchors and method. Original architectural photograph registration is unresolved.
 
-The origin reuses the legacy front building line / left property-line intersection. The provisional vertical zero is first-floor **main** finished floor, not the lowered entrance. No verified vertical survey or ceiling heights are available. Unregistered floors retain independent null image/metric transforms; identical scan dimensions never imply registration. Cellar SVG and legacy basement model cite different sources and are not automatically reconciled.
+The origin reuses the legacy front building line / left property-line intersection. The provisional vertical zero is first-floor **main** finished floor, not the lowered entrance. No verified as-built vertical survey is available. [Drawing-based floor and local ceiling elevations](../../docs/vertical-dimensions.md) are now recorded in [vertical-dimensions.json](../_room-evidence/vertical-dimensions.json); their sidewalk datum and room mappings must be reconciled before adoption. Active elevations below retain their existing estimated/unresolved status. Unregistered floors retain independent null image/metric transforms; identical scan dimensions never imply registration. Cellar SVG and legacy basement model cite different sources and are not automatically reconciled.
 
 Floor 2 now has its own independently fitted axis-aligned SVG→trace registration in `floor2-registration.json`: `[1.199204814164443,0,0,1.2001315826557826,-185.82045467476314,-310.8840421031987]`. Control RMS is 0.3695 px; withheld checks have RMS 0.4254 px and maximum error 0.8074 px. These measure agreement with existing colored trace edges, not architectural survey accuracy. Source→floor-local composes the inverse of this fit with the existing estimated SVG/feet-grid metric adapter. Floor-local→building XY remains identity in that existing frame. Floor 2's Z elevation stays null; floor 3 is covered by the independent registration below.
 

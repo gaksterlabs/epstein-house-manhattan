@@ -145,7 +145,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.store.write(self.opening(hinge_side='right',swing_side='out',door_leaves=2))
         self.store.write(self.opening('window'))
         restored=AnnotationStore(self.root).snapshot()
-        self.assertEqual(restored['schema_version'],'1.1.0')
+        self.assertEqual(restored['schema_version'],'1.3.0')
         door=next(r for r in restored['furnishings'] if r['data']['shape_type']=='door')['data']
         self.assertEqual((door['hinge_side'],door['swing_side'],door['door_leaves']),('right','out',2))
         self.assertEqual(door['photo_ids'],['EFTA00000001-000'])
@@ -176,5 +176,69 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['furnishings'][0],old)
         with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],1)
 
+    def test_wall_roundtrip_export_history_and_existing_records(self):
+        self.store.write(self.camera());self.store.write(self.object())
+        before=self.store.snapshot()
+        wall=self.object(shape_type='wall',label='Wall_01')
+        wall['annotation_id']='OBJ-333333333333'
+        self.store.write(wall)
+        after=AnnotationStore(self.root).snapshot()
+        saved=next(r for r in after['furnishings'] if r['annotation_id']==wall['annotation_id'])
+        self.assertEqual(saved['data']['shape_type'],'wall')
+        self.assertEqual(saved['data']['photo_ids'],['EFTA00000001-000'])
+        self.assertEqual(before['cameras'],after['cameras'])
+        self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id']!=wall['annotation_id']])
+        exported=json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
+        self.assertEqual(exported['schema_version'],'1.3.0')
+        self.assertEqual(next(r for r in exported['furnishings'] if r['annotation_id']==wall['annotation_id']),saved)
+        wall['expected_revision']=1
+        wall['data']['points_px']=[[10,10],[50,50],[40,60],[0,20]]
+        self.store.write(wall)
+        self.store.write({**wall,'expected_revision':2},'delete')
+        restored=self.store.write({**wall,'expected_revision':3,'target_revision':1},'restore')['saved']
+        self.assertEqual(restored['data'],saved['data'])
+        self.assertFalse(restored['deleted']);self.assertEqual(restored['revision'],4)
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],1)
+
+    def test_wall_requires_a_valid_rectangle(self):
+        for points in [[[0,0],[20,0],[20,20]],[[0,0],[40,0],[30,20],[0,20]],
+                       [[0,0],[20,20],[0,20],[20,0]],[[0,0],[0,0],[0,0],[0,0]]]:
+            with self.subTest(points=points):
+                with self.assertRaises(ValueError):self.store.write(self.object(shape_type='wall',points_px=points))
+        self.assertEqual(self.store.snapshot()['furnishings'],[])
+
+
+    def test_plan_symbols_preserve_type_evidence_history_and_existing_records(self):
+        self.store.write(self.camera());self.store.write(self.object());self.store.write(self.opening())
+        before=self.store.snapshot()
+        for index,shape in enumerate(['toilet','sink','bidet','stairs'],4):
+            with self.subTest(shape=shape):
+                body=self.object(shape_type=shape,label=shape.title()+'_01')
+                body['annotation_id']=f'OBJ-{index:012X}'
+                saved=self.store.write(body)['saved']
+                body['expected_revision']=1;body['data']['points_px']=[[10,10],[50,50],[40,60],[0,20]]
+                self.store.write(body)
+                self.store.write({**body,'expected_revision':2},'delete')
+                restored=self.store.write({**body,'expected_revision':3,'target_revision':1},'restore')['saved']
+                self.assertEqual(restored['data'],saved['data'])
+                self.assertEqual(restored['data']['shape_type'],shape)
+                self.assertEqual(restored['data']['photo_ids'],['EFTA00000001-000'])
+                self.assertFalse(restored['deleted']);self.assertEqual(restored['revision'],4)
+        after=AnnotationStore(self.root).snapshot(history=True)
+        self.assertEqual(before['cameras'],after['cameras'])
+        old_ids={r['annotation_id'] for r in before['furnishings']}
+        self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id'] in old_ids])
+        exported=json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
+        self.assertEqual(exported,after)
+        self.assertEqual(exported['schema_version'],'1.3.0')
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],1)
+
+    def test_plan_symbols_require_rectangular_footprints(self):
+        for shape in ['toilet','sink','bidet','stairs']:
+            for points in [[[0,0],[20,0],[20,20]],[[0,0],[40,0],[30,20],[0,20]],
+                           [[0,0],[0,0],[0,0],[0,0]],[[0,0],[float('nan'),0],[20,20],[0,20]]]:
+                with self.subTest(shape=shape,points=points):
+                    with self.assertRaises(ValueError):self.store.write(self.object(shape_type=shape,points_px=points))
+        self.assertEqual(self.store.snapshot()['furnishings'],[])
 
 if __name__=='__main__':unittest.main()

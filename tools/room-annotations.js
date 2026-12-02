@@ -1,12 +1,36 @@
 'use strict';
 const annotationEditor = {
   initialized: false, records: new Map(), drafts: new Map(), saving: new Set(),
+  savingAll: false, saveAllStatus: '', saveAllErrors: [],
   photoId: null, objectId: null, activeKind: null, mode: 'select', gesture: null,
   polygon: [], hover: null, visiblePhotos: [], photoQueue: [], lastFloor: null
 };
 const annotationKey = (kind, id) => kind + ':' + id;
 const cloneAnnotation = value => value == null ? null : structuredClone(value);
 const annotationSignature = value => JSON.stringify(value);
+const PLAN_SYMBOLS = {toilet: 'Toilet', sink: 'Sink', bidet: 'Bidet', stairs: 'Stairs'};
+const RECTANGLE_TYPES = new Set(['rectangle', 'wall', ...Object.keys(PLAN_SYMBOLS)]);
+const DRAW_TOOLS = {'draw-door': 'door', 'draw-window': 'window', 'draw-wall': 'wall', 'draw-rectangle': 'rectangle', 'draw-polygon': 'polygon', 'draw-toilet': 'toilet', 'draw-sink': 'sink', 'draw-bidet': 'bidet', 'draw-stairs': 'stairs'};
+const TOOLBAR_SHORTCUTS = [
+  {key: 'c', label: 'C', id: 'camera-place'}, {key: 'g', label: 'G', id: 'camera-aim'},
+  {key: '1', label: '1', id: 'draw-door'}, {key: '2', label: '2', id: 'draw-window'},
+  {key: '3', label: '3', id: 'draw-wall'}, {key: '4', label: '4', id: 'draw-toilet'},
+  {key: '5', label: '5', id: 'draw-sink'}, {key: '6', label: '6', id: 'draw-bidet'},
+  {key: '7', label: '7', id: 'draw-stairs'}, {key: '8', label: '8', id: 'draw-rectangle'},
+  {key: '9', label: '9', id: 'draw-polygon'}, {key: 'v', label: 'V', id: 'editor-pan'},
+  {key: 'f', label: 'F', id: 'fit'},
+  {key: '=', aliases: ['+'], label: '+ / =', aria: '= plus', id: 'zoom-in'},
+  {key: '-', label: '−', id: 'zoom-out'},
+  {key: 'b', label: 'B', id: 'boundaries', name: 'Toggle boundaries'},
+  {key: 'h', label: 'H', id: 'show-cameras', name: 'Toggle other cameras'},
+  {key: 'o', label: 'O', id: 'show-furnishings', name: 'Toggle plan objects'},
+  {key: '[', label: '[', id: 'annotation-previous'}, {key: ']', label: ']', id: 'annotation-next'},
+  {key: 'mod+s', label: 'Ctrl / Cmd + S', aria: 'Control+s Meta+s', id: 'annotation-save'},
+  {key: 'mod+shift+s', label: 'Ctrl / Cmd + Shift + S', aria: 'Control+Shift+s Meta+Shift+s', id: 'annotation-save-all'},
+  {key: 'mod+enter', label: 'Ctrl / Cmd + Enter', aria: 'Control+Enter Meta+Enter', id: 'annotation-save-next'},
+  {key: 'mod+z', label: 'Ctrl / Cmd + Z', aria: 'Control+z Meta+z', id: 'annotation-undo'},
+  {key: '?', label: '?', id: 'show-shortcuts'}
+];
 
 function annotationDraft(kind, id) {
   const key = annotationKey(kind, id);
@@ -83,6 +107,33 @@ function drawOpeningSymbol(data, group, unit, selected = false) {
     label.textContent = index === 0 ? 'A' : 'B';
   }
 }
+function drawPlanSymbol(data, group, selected = false) {
+  const [a, b, , d] = data.points_px;
+  // Draw in a 100 × 100 local frame; the saved rectangle supplies size and rotation.
+  annotationSvg('polygon', {points: data.points_px.map(p => p.join(',')).join(' '), fill: 'transparent', stroke: selected ? '#9a4e00' : 'none', 'stroke-width': 1, 'stroke-dasharray': '4 3', 'vector-effect': 'non-scaling-stroke', class: 'symbol-hit'}, group);
+  const symbol = annotationSvg('g', {class: 'plan-symbol', 'data-symbol-type': data.shape_type, transform: `matrix(${(b[0]-a[0])/100} ${(b[1]-a[1])/100} ${(d[0]-a[0])/100} ${(d[1]-a[1])/100} ${a[0]} ${a[1]})`}, group);
+  annotationSvg('title', {}, symbol).textContent = PLAN_SYMBOLS[data.shape_type];
+  const stroke = selected ? '#9a4e00' : '#284b57', fill = '#edf4f499';
+  const path = (d, filled = false) => annotationSvg('path', {d, fill: filled ? fill : 'none', stroke, 'stroke-width': 1.8, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, symbol);
+  if (data.shape_type === 'toilet') {
+    path('M15 3H85V28H15Z', true);
+    path('M25 28H75V65C75 107 25 107 25 65Z', true);
+    path('M34 39H66V66C66 94 34 94 34 66Z');
+    path('M62 15H75');
+  } else if (data.shape_type === 'sink') {
+    path('M18 5H82Q95 5 95 18V82Q95 95 82 95H18Q5 95 5 82V18Q5 5 18 5Z', true);
+    path('M25 27H75Q82 27 82 36V68Q82 80 70 80H30Q18 80 18 68V36Q18 27 25 27Z');
+    path('M50 11V37M39 16H61M47 58H53M50 55V61');
+  } else if (data.shape_type === 'bidet') {
+    path('M28 5H72Q86 5 86 24V62C86 108 14 108 14 62V24Q14 5 28 5Z', true);
+    path('M31 34H69Q76 34 76 46V64C76 96 24 96 24 64V46Q24 34 31 34Z');
+    path('M50 12V37M37 20H43M57 20H63M47 64H53M50 61V67');
+  } else if (data.shape_type === 'stairs') {
+    path('M8 5H92V95H8Z', true);
+    for (let y = 15; y < 95; y += 10) path(`M8 ${y}H92`);
+    path('M50 87V16M39 29L50 16L61 29');
+  }
+}
 function rotatedObjectPoints(points, angle) {
   const center = points.reduce((a, p) => [a[0] + p[0] / points.length, a[1] + p[1] / points.length], [0, 0]);
   const rad = angle * Math.PI / 180;
@@ -95,16 +146,18 @@ function renderAnnotationOverlays() {
   const unit = matrix ? 1 / Math.hypot(matrix.a, matrix.b) : 1;
   const radius = 6 * unit;
   if ($('show-furnishings').checked) {
-    for (const draft of editableObjects()) {
+    // Draw walls first so openings remain visible and selectable above them.
+    for (const draft of editableObjects().sort((a, b) => Number(b.data.shape_type === 'wall') - Number(a.data.shape_type === 'wall'))) {
       const d = draft.data, selected = e.activeKind === 'furnishing' && e.objectId === draft.id;
       const group = annotationSvg('g', {'data-object-id': draft.id, 'data-shape-type': d.shape_type, class: 'furnishing-mark' + (selected ? ' active-mark' : '')}, layer);
       if (isOpening(d)) drawOpeningSymbol(d, group, unit, selected);
-      else annotationSvg('polygon', {points: d.points_px.map(p => p.join(',')).join(' '), fill: '#aa82ff22', stroke: '#8152c7', 'stroke-width': selected ? 3 : 2, 'vector-effect': 'non-scaling-stroke'}, group);
+      else if (PLAN_SYMBOLS[d.shape_type]) drawPlanSymbol(d, group, selected);
+      else annotationSvg('polygon', {points: d.points_px.map(p => p.join(',')).join(' '), fill: d.shape_type === 'wall' ? '#80808066' : '#aa82ff22', stroke: d.shape_type === 'wall' ? '#3f3f3f' : '#8152c7', 'stroke-width': selected ? 3 : 2, 'vector-effect': 'non-scaling-stroke'}, group);
       const center = d.points_px.reduce((a, p) => [a[0] + p[0] / d.points_px.length, a[1] + p[1] / d.points_px.length], [0, 0]);
       const opening = isOpening(d) ? openingGeometry(d) : null;
       const label = annotationSvg('text', {x: center[0] - (opening ? opening.n[0] * 30 * unit : 0), y: center[1] - (opening ? opening.n[1] * 30 * unit : 0), 'font-size': 13 * unit, fill: '#23163d', stroke: '#ffffff', 'stroke-width': 1.5 * unit, 'paint-order': 'stroke', 'text-anchor': 'middle', 'pointer-events': 'none'}, group);
       label.textContent = d.label;
-      if (selected && e.mode !== 'pan') d.points_px.forEach((p, index) => annotationSvg('circle', {cx: p[0], cy: p[1], r: radius, fill: '#ffffff', stroke: '#8152c7', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'data-vertex': index, 'data-object-id': draft.id}, group));
+      if (selected && e.mode !== 'pan') d.points_px.forEach((p, index) => annotationSvg('circle', {cx: p[0], cy: p[1], r: radius, fill: '#ffffff', stroke: d.shape_type === 'wall' ? '#3f3f3f' : '#8152c7', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'data-vertex': index, 'data-object-id': draft.id}, group));
     }
   }
   const cameraIds = new Set([...e.records.values()].filter(r => r.kind === 'camera').map(r => r.annotation_id));
@@ -126,7 +179,11 @@ function renderAnnotationOverlays() {
       const a = e.gesture.start, b = e.hover || a;
       points = [[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y], [a.x, a.y]];
     } else if (e.hover) points = [...points, [e.hover.x, e.hover.y]];
-    annotationSvg('polyline', {points: points.map(p => p.join(',')).join(' '), fill: 'none', stroke: '#8152c7', 'stroke-dasharray': '6 4', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none'}, layer);
+    const wall = e.gesture?.shapeType === 'wall';
+    if (PLAN_SYMBOLS[e.gesture?.shapeType]) {
+      const preview = annotationSvg('g', {opacity: .7, 'pointer-events': 'none', class: 'symbol-preview'}, layer);
+      drawPlanSymbol({shape_type: e.gesture.shapeType, points_px: points.slice(0, 4)}, preview);
+    } else annotationSvg('polyline', {points: points.map(p => p.join(',')).join(' '), fill: wall ? '#80808066' : 'none', stroke: wall ? '#3f3f3f' : '#8152c7', 'stroke-dasharray': '6 4', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none'}, layer);
   }
   if (e.gesture?.type === 'opening' && e.hover) {
     const group = annotationSvg('g', {class: 'opening-preview', 'pointer-events': 'none', opacity: .7}, layer);
@@ -141,6 +198,9 @@ function syncAnnotationUI() {
   const opened = !!(e.photoId || e.objectId || e.mode.startsWith('draw'));
   document.body.dataset.annotationEditor = opened ? 'open' : 'closed';
   document.body.dataset.annotationMode = e.mode;
+  for (const [id, mode] of [['camera-place', 'place_camera'], ['camera-aim', 'aim_camera'], ...Object.entries(DRAW_TOOLS).map(([id, type]) => [id, 'draw_' + type]), ['editor-pan', 'pan']]) {
+    $(id).setAttribute('aria-pressed', String(e.mode === mode));
+  }
   $('annotation-editor').hidden = !opened;
   $('selected-photo-wrap').hidden = !e.photoId;
   $('camera-controls').hidden = e.activeKind !== 'camera';
@@ -148,16 +208,21 @@ function syncAnnotationUI() {
   $('camera-place').disabled = !e.photoId;
   $('camera-aim').disabled = !(e.photoId && annotationDraft('camera', e.photoId).data?.floor_key === floor.key);
   $('finish-object').disabled = e.polygon.length < 3;
-  $('annotation-save').disabled = !draft || !d || e.saving.has(annotationKey(draft.kind, draft.id));
-  $('annotation-save-next').disabled = !d || e.activeKind !== 'camera';
+  const activeSaving = draft && e.saving.has(annotationKey(draft.kind, draft.id));
+  $('annotation-save').disabled = !draft || !d || activeSaving || e.savingAll;
+  $('annotation-save-next').disabled = !d || e.activeKind !== 'camera' || activeSaving || e.savingAll;
   $('annotation-undo').disabled = !draft?.undo.length;
-  $('annotation-remove').disabled = !draft?.revision || !draft.baseline;
+  $('annotation-remove').disabled = !draft?.revision || !draft.baseline || activeSaving || e.savingAll;
+  $('annotation-reload').disabled = e.savingAll || e.saving.size > 0;
+  $('annotation-restore').disabled = e.savingAll || e.saving.size > 0;
   $('annotation-next').disabled = !e.photoId || e.photoQueue.indexOf(e.photoId) >= e.photoQueue.length - 1;
+  $('annotation-previous').disabled = e.photoQueue.indexOf(e.photoId) <= 0;
   $('annotation-queue').textContent = e.photoId ? `Photo ${e.photoQueue.indexOf(e.photoId) + 1} of ${e.photoQueue.length} · queue retained while changing the plan` : '';
   $('annotation-link-photo').disabled = !d || !e.photoId;
   $('annotation-unlink-photo').disabled = !d?.photo_ids?.includes(e.photoId);
   const dirty = [...e.drafts.values()].filter(annotationDirty).length;
   $('annotation-drafts').textContent = dirty ? `${dirty} unsaved ${dirty === 1 ? 'draft' : 'drafts'}` : 'No unsaved edits';
+  syncSaveAllAnnotationsUI();
   if (draft) {
     const outdated = d && !freshAnnotation(d);
     $('annotation-status').textContent = outdated ? 'Reference image changed. Re-place/redraw against the current plan before saving.' :
@@ -178,6 +243,7 @@ function syncAnnotationUI() {
     select.value = d?.camera_space_id || '';
   }
   if (e.activeKind === 'furnishing') {
+    $('object-type').textContent = 'Type: ' + ({...PLAN_SYMBOLS, wall: 'Wall', rectangle: 'Furnishing rectangle', polygon: 'Furnishing polygon', door: 'Door', window: 'Window'}[d?.shape_type] || 'Not placed');
     if (document.activeElement !== $('object-name')) $('object-name').value = d?.label || '';
     $('object-photo-links').textContent = d?.photo_ids?.length ? 'Supporting photographs: ' + d.photo_ids.join('; ') : 'No supporting photographs linked yet.';
   }
@@ -197,11 +263,13 @@ function syncAnnotationUI() {
   $('camera-space').disabled = e.activeKind !== 'camera' || !d;
   $('annotation-help').textContent = e.mode === 'place_camera' ? 'Click the camera position anywhere on the plan. This is independent of the photograph’s room folder.' :
     e.mode === 'aim_camera' ? 'Click a landmark to aim, or use left/right arrows to rotate (Shift = fine). W/A/S/D nudges the camera.' :
+    PLAN_SYMBOLS[e.mode.slice(5)] && e.mode.startsWith('draw_') ? `Drag opposite corners of the ${PLAN_SYMBOLS[e.mode.slice(5)].toLowerCase()} footprint. Resize with corner handles; use left/right arrows to rotate.` :
     e.mode === 'draw_rectangle' ? 'Drag opposite corners of a furnishing footprint.' :
+    e.mode === 'draw_wall' ? 'Drag opposite corners of a wall rectangle. Resize with corner handles; use left/right arrows to rotate.' :
     e.mode === 'draw_door' ? 'Drag along the closed door opening from A to B. Resize, rotate and flip its swing after placement.' :
     e.mode === 'draw_window' ? 'Drag from A to B along the window opening. Endpoints resize the span.' :
     e.mode === 'draw_polygon' ? 'Click footprint corners; Enter or Finish polygon closes it. Escape cancels.' :
-    e.activeKind ? 'Focus the plan: ←/→ rotate 5° (Shift: 1°), W/A/S/D move 2 px (Shift: 10 px). Enter saves; Escape cancels the current gesture. Drag points to adjust.' : 'Choose a photograph to place its camera, or draw a furnishing footprint.';
+    e.activeKind ? 'Focus the plan: ←/→ rotate 5° (Shift: 1°), W/A/S/D move 2 px (Shift: 10 px). Enter saves; Delete removes saved annotation; Escape cancels the current gesture. Drag points to adjust.' : 'Choose a photograph to place its camera, or draw a furnishing footprint.';
   for (const figure of $('gallery').querySelectorAll('figure[data-image-id]')) {
     const p = annotationDraft('camera', figure.dataset.imageId), button = figure.querySelector('.annotate-photo');
     figure.classList.toggle('selected-photo', e.photoId === p.id);
@@ -277,7 +345,7 @@ function selectEditorObject(id) {
 }
 function newEditorObject(points, shapeType) {
   const e = annotationEditor, names = new Set(editableObjects().map(d => d.data.label.toLowerCase()));
-  const prefix = shapeType === 'door' ? 'Door' : shapeType === 'window' ? 'Window' : 'Sofa';
+  const prefix = PLAN_SYMBOLS[shapeType] || ({door: 'Door', window: 'Window', wall: 'Wall'}[shapeType]) || 'Sofa';
   let index = 1; while (names.has((prefix + '_' + String(index).padStart(2, '0')).toLowerCase())) index++;
   const id = 'OBJ-' + crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase();
   const draft = annotationDraft('furnishing', id); rememberAnnotation(draft);
@@ -291,39 +359,99 @@ function newEditorObject(points, shapeType) {
 function finishEditorPolygon() {
   if (annotationEditor.polygon.length >= 3) newEditorObject(cloneAnnotation(annotationEditor.polygon), 'polygon');
 }
+function previousEditorPhoto() {
+  const e = annotationEditor, index = e.photoQueue.indexOf(e.photoId);
+  if (index > 0) selectEditorPhoto(e.photoQueue[index - 1], false, true);
+}
 function nextEditorPhoto() {
   const e = annotationEditor, index = e.photoQueue.indexOf(e.photoId);
   const id = e.photoQueue[index < 0 ? 0 : index + 1];
   if (id) selectEditorPhoto(id, false, true); else $('annotation-status').textContent = 'Saved · end of the current photo queue.';
 }
 async function saveEditorAnnotation(next = false) {
+  if (annotationEditor.savingAll) return false;
   const draft = activeAnnotation();
   if (!draft?.data) { $('annotation-status').textContent = 'Place the camera or draw an object first.'; return; }
   const key = annotationKey(draft.kind, draft.id);
   if (annotationEditor.saving.has(key)) return;
-  const data = cloneAnnotation(draft.data), signature = annotationSignature(data);
-  data.frame_sha256 = data.frame?.trace_sha256 || data.frame_sha256;
-  annotationEditor.saving.add(key); syncAnnotationUI(); $('annotation-status').textContent = 'Saving to project database…';
+  $('annotation-status').textContent = 'Saving to project database…';
   let succeeded = false;
   try {
-    const result = await post('/api/editor/save', {kind: draft.kind, annotation_id: draft.id, expected_revision: draft.revision, data});
-    annotationEditor.records.set(key, result.saved); draft.revision = result.saved.revision;
-    if (annotationSignature(draft.data) === signature) { draft.data = cloneAnnotation(result.saved.data); draft.undo = []; }
-    draft.baseline = cloneAnnotation(result.saved.data); succeeded = true;
+    const result = await commitEditorDraft(draft); succeeded = true;
     syncAnnotationUI();
     if (result.warnings.length) $('annotation-status').textContent += ' · ' + result.warnings.join(' ');
     if (next && annotationEditor.photoId === draft.id && !annotationDirty(draft)) nextEditorPhoto();
   } catch (error) { $('annotation-status').textContent = 'Not saved: ' + error.message; }
-  finally { annotationEditor.saving.delete(key); $('annotation-save').disabled = !activeAnnotation()?.data; }
+  finally {
+    const status = $('annotation-status').textContent;
+    syncAnnotationUI(); $('annotation-status').textContent = status;
+  }
   return succeeded;
 }
+
+async function commitEditorDraft(draft, queued = null) {
+  const e = annotationEditor, key = annotationKey(draft.kind, draft.id);
+  if (e.saving.has(key)) throw Error('This annotation is already being saved.');
+  const data = cloneAnnotation(queued ? queued.data : draft.data);
+  const signature = annotationSignature(data), revision = queued ? queued.revision : draft.revision;
+  if (data) data.frame_sha256 = data.frame?.trace_sha256 || data.frame_sha256;
+  e.saving.add(key); syncAnnotationUI();
+  try {
+    const result = await post(data ? '/api/editor/save' : '/api/editor/delete', {
+      kind: draft.kind, annotation_id: draft.id, expected_revision: revision, ...(data ? {data} : {})
+    });
+    e.records.set(key, result.saved); draft.revision = result.saved.revision;
+    const savedData = result.saved.deleted ? null : result.saved.data;
+    if (annotationSignature(draft.data) === signature) { draft.data = cloneAnnotation(savedData); draft.undo = []; }
+    draft.baseline = cloneAnnotation(savedData);
+    return result;
+  } finally { e.saving.delete(key); syncAnnotationUI(); }
+}
+
+async function saveAllEditorAnnotations() {
+  const e = annotationEditor;
+  if (e.savingAll || e.saving.size || e.gesture || e.polygon.length) return;
+  // Capture the whole queue now. Edits/new annotations made during saving remain drafts.
+  const queue = [...e.drafts.values()].filter(annotationDirty).map(draft => ({
+    draft, data: cloneAnnotation(draft.data), revision: draft.revision,
+    label: draft.kind === 'camera' ? draft.id : draft.data?.label || draft.baseline?.label || draft.id,
+    floor: draft.data?.floor_key || draft.baseline?.floor_key || ''
+  }));
+  if (!queue.length) return;
+  e.savingAll = true; e.saveAllErrors = [];
+  let saved = 0;
+  try {
+    for (const [index, item] of queue.entries()) {
+      e.saveAllStatus = `Saving annotation ${index + 1} of ${queue.length}…`; syncAnnotationUI();
+      try {
+        const result = await commitEditorDraft(item.draft, item); saved++;
+        for (const warning of result.warnings || []) e.saveAllErrors.push(`${item.label} (${item.floor}): saved, ${warning}`);
+      } catch (error) { e.saveAllErrors.push(`${item.label} (${item.floor}): not saved — ${error.message}`); }
+    }
+  } finally {
+    e.savingAll = false;
+    const remaining = [...e.drafts.values()].filter(annotationDirty).length;
+    e.saveAllStatus = `Saved ${saved} of ${queue.length} annotations. ${remaining ? remaining + ' unsaved ' + (remaining === 1 ? 'draft remains' : 'drafts remain') + '.' : 'All drafts saved.'}`;
+    syncAnnotationUI();
+  }
+  return {saved, total: queue.length};
+}
 async function removeEditorAnnotation() {
+  if (annotationEditor.savingAll) return;
   const draft = activeAnnotation(); if (!draft?.revision || !draft.baseline) return;
+  const key = annotationKey(draft.kind, draft.id);
+  if (annotationEditor.saving.has(key)) return;
+  annotationEditor.saving.add(key); syncAnnotationUI(); $('annotation-status').textContent = 'Removing from project database…';
+  let failure;
   try {
     const result = await post('/api/editor/delete', {kind: draft.kind, annotation_id: draft.id, expected_revision: draft.revision});
     rememberAnnotation(draft); draft.data = null; draft.baseline = null; draft.revision = result.saved.revision;
-    annotationEditor.records.set(annotationKey(draft.kind, draft.id), result.saved); syncAnnotationUI();
-  } catch (error) { $('annotation-status').textContent = 'Not removed: ' + error.message; }
+    annotationEditor.records.set(key, result.saved);
+  } catch (error) { failure = 'Not removed: ' + error.message; }
+  finally {
+    annotationEditor.saving.delete(key); syncAnnotationUI();
+    if (failure) $('annotation-status').textContent = failure;
+  }
 }
 async function loadEditorHistory() {
   const draft = activeAnnotation(); if (!draft) return;
@@ -340,6 +468,7 @@ async function loadEditorHistory() {
   } catch (error) { $('annotation-status').textContent = error.message; }
 }
 async function restoreEditorHistory() {
+  if (annotationEditor.savingAll || annotationEditor.saving.size) return;
   const draft = activeAnnotation(), revision = Number($('annotation-history').value);
   if (!draft || !revision) return;
   if (annotationDirty(draft)) { $('annotation-status').textContent = 'Save or undo your draft before restoring a saved revision.'; return; }
@@ -356,6 +485,7 @@ function annotationPointerDown(event) {
   if (event.button !== 0 || !e.initialized) return;
   if ($('floor-image').dataset.loadedFloor !== floor.key) return;
   const point = svgPoint(event), camera = event.target.closest('[data-camera-id]'), object = event.target.closest('[data-object-id]');
+  const drawingType = e.mode.startsWith('draw_') ? e.mode.slice(5) : null;
   let handled = true;
   if (e.mode === 'place_camera' && e.photoId) {
     const draft = annotationDraft('camera', e.photoId); rememberAnnotation(draft);
@@ -367,8 +497,8 @@ function annotationPointerDown(event) {
     const draft = activeAnnotation(); rememberAnnotation(draft);
     draft.data.heading_deg = (Math.atan2(point.x - draft.data.x_px, -(point.y - draft.data.y_px)) * 180 / Math.PI + 360) % 360;
     e.mode = 'camera'; e.gesture = {type: 'aimed', pointerId: event.pointerId};
-  } else if (e.mode === 'draw_rectangle') {
-    e.gesture = {type: 'rectangle', pointerId: event.pointerId, start: point}; e.hover = point;
+  } else if (RECTANGLE_TYPES.has(drawingType)) {
+    e.gesture = {type: 'rectangle', shapeType: drawingType, pointerId: event.pointerId, start: point}; e.hover = point;
   } else if (e.mode === 'draw_door' || e.mode === 'draw_window') {
     e.gesture = {type: 'opening', shapeType: e.mode === 'draw_door' ? 'door' : 'window', pointerId: event.pointerId, start: point}; e.hover = point;
   } else if (e.mode === 'draw_polygon') {
@@ -407,7 +537,7 @@ function annotationPointerMove(event) {
       const length = i === 0 ? Math.min(-2, distance) : Math.max(2, distance);
       d.points_px = original.map((q, index) => index === i ? [fixed[0] + geometry.u[0] * length, fixed[1] + geometry.u[1] * length] : [...q]);
     }
-    else if (d.shape_type === 'rectangle') {
+    else if (RECTANGLE_TYPES.has(d.shape_type)) {
       const i = gesture.vertex, opposite = original[(i + 2) % 4], a = original[i], b = original[(i + 1) % 4], c = original[(i + 3) % 4];
       const unit = q => { const len = Math.hypot(q[0] - a[0], q[1] - a[1]); return [(q[0] - a[0]) / len, (q[1] - a[1]) / len]; };
       const u = unit(b), v = unit(c), delta = [p.x - opposite[0], p.y - opposite[1]];
@@ -428,7 +558,7 @@ function annotationPointerUp(event, cancel = false) {
   if (cancel && gesture.draft) gesture.draft.data = cloneAnnotation(gesture.original);
   if (!cancel && gesture.type === 'rectangle') {
     const a = gesture.start, b = svgPoint(event);
-    if (Math.abs(a.x - b.x) >= 2 && Math.abs(a.y - b.y) >= 2) newEditorObject([[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y]], 'rectangle');
+    if (Math.abs(a.x - b.x) >= 2 && Math.abs(a.y - b.y) >= 2) newEditorObject([[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y]], gesture.shapeType);
   }
   if (!cancel && gesture.type === 'opening') {
     const a = gesture.start, b = svgPoint(event);
@@ -437,8 +567,65 @@ function annotationPointerUp(event, cancel = false) {
   if ($('plan').hasPointerCapture(event.pointerId)) $('plan').releasePointerCapture(event.pointerId);
   syncAnnotationUI();
 }
+function syncSaveAllAnnotationsUI() {
+  const e = annotationEditor, button = $('annotation-save-all');
+  if (!button) return;
+  const dirty = [...e.drafts.values()].filter(annotationDirty).length;
+  button.disabled = !dirty || e.savingAll || e.saving.size > 0 || !!e.gesture || e.polygon.length > 0;
+  button.textContent = e.savingAll ? 'Saving all…' : `Save all annotations${dirty ? ' (' + dirty + ')' : ''}`;
+  $('annotation-save-all-status').textContent = e.saveAllStatus || '';
+  const failures = $('annotation-save-all-errors'); failures.replaceChildren();
+  for (const message of e.saveAllErrors || []) { const item = document.createElement('li'); item.textContent = message; failures.append(item); }
+  failures.hidden = !(e.saveAllErrors?.length);
+  if (e.savingAll) for (const id of ['annotation-save','annotation-save-next','annotation-remove','annotation-reload','annotation-restore']) if ($(id)) $(id).disabled = true;
+}
+function toolbarKeyDown(event) {
+  const target = event.target, e = annotationEditor;
+  if (event.defaultPrevented || event.isComposing || event.altKey || !e.initialized || $('shortcut-dialog').open) return;
+  if (!(target instanceof Element) || target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return;
+  if (!target.closest('#plan-panel,#annotation-editor') && target !== document.body) return;
+  const modified = event.ctrlKey || event.metaKey;
+  const key = (modified ? 'mod+' + (event.shiftKey ? 'shift+' : '') : '') + event.key.toLowerCase();
+  const shortcut = TOOLBAR_SHORTCUTS.find(s => s.key === key || s.aliases?.includes(key));
+  if (!shortcut || e.gesture) return;
+  event.preventDefault(); event.stopImmediatePropagation();
+  if (event.repeat) return;
+  const control = $(shortcut.id);
+  if (control.disabled || !control.getClientRects().length) return;
+  // Pressing the active tool's key again must not clear unfinished polygon corners.
+  if (control.getAttribute('aria-pressed') !== 'true') control.click();
+  if (shortcut.id !== 'show-shortcuts') $('plan').focus({preventScroll: true});
+}
+function initializeToolbarShortcuts() {
+  const list = $('shortcut-list');
+  const addRow = (keys, name) => {
+    const row = document.createElement('tr'), keyCell = document.createElement('td'), nameCell = document.createElement('td');
+    const key = document.createElement('kbd'); key.textContent = keys; keyCell.append(key); nameCell.textContent = name;
+    row.append(keyCell, nameCell); list.append(row);
+  };
+  for (const shortcut of TOOLBAR_SHORTCUTS) {
+    const control = $(shortcut.id), name = shortcut.name || control.getAttribute('aria-label') || control.textContent.trim();
+    control.title = `${name} (${shortcut.label})`;
+    control.setAttribute('aria-keyshortcuts', shortcut.aria || shortcut.key);
+    addRow(shortcut.label, name);
+  }
+  for (const [id, keys] of [['finish-object', 'Enter'], ['annotation-remove', 'Delete']]) {
+    $(id).title = ($(id).getAttribute('aria-label') || $(id).textContent.trim()) + ` (${keys} · plan focus)`;
+    $(id).setAttribute('aria-keyshortcuts', keys);
+  }
+  addRow('Enter', 'Finish polygon; otherwise save (and next photo for cameras)');
+  addRow('Delete', 'Remove the selected saved annotation on this floor');
+  addRow('Esc', 'Cancel the current drawing or gesture');
+  addRow('← / →', 'Rotate 5°; Shift: 1°');
+  addRow('W / A / S / D', 'Move 2 px; Shift: 10 px');
+  $('show-shortcuts').onclick = () => $('shortcut-dialog').showModal();
+  $('close-shortcuts').onclick = () => $('shortcut-dialog').close();
+  document.addEventListener('keydown', toolbarKeyDown, true);
+}
 function annotationKeyDown(event) {
+  if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
   const e = annotationEditor, draft = activeAnnotation();
+  if (e.savingAll && ['enter', 'delete'].includes(event.key.toLowerCase())) return;
   if (event.key === 'Escape' && (e.gesture || e.polygon.length || e.mode.startsWith('draw') || e.mode === 'place_camera' || e.mode === 'aim_camera')) {
     event.preventDefault(); event.stopImmediatePropagation();
     if (e.gesture?.draft) e.gesture.draft.data = cloneAnnotation(e.gesture.original);
@@ -448,6 +635,12 @@ function annotationKeyDown(event) {
   if (e.mode.startsWith('draw')) return;
   if (!draft?.data || draft.data.floor_key !== floor.key || e.mode === 'pan') return;
   const key = event.key.toLowerCase();
+  if (key === 'delete') {
+    if (event.target !== $('plan') || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || e.gesture) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (!event.repeat) void removeEditorAnnotation();
+    return;
+  }
   if (!['arrowleft', 'arrowright', 'w', 'a', 's', 'd', 'enter'].includes(key)) return;
   event.preventDefault(); event.stopImmediatePropagation();
   if (key === 'enter') { void saveEditorAnnotation(draft.kind === 'camera'); return; }
@@ -477,6 +670,7 @@ function initializeAnnotationEditor(saved) {
   $('annotation-storage').textContent = saved.database;
   if (e.initialized) { syncAnnotationUI(); return; }
   e.initialized = true;
+  initializeToolbarShortcuts();
   $('plan').addEventListener('pointerdown', annotationPointerDown, true);
   $('plan').addEventListener('pointermove', annotationPointerMove, true);
   $('plan').addEventListener('pointerup', event => annotationPointerUp(event), true);
@@ -485,7 +679,7 @@ function initializeAnnotationEditor(saved) {
   $('camera-place').onclick = () => { e.mode = 'place_camera'; e.activeKind = 'camera'; e.polygon = []; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
   $('camera-aim').onclick = () => { e.activeKind = 'camera'; e.mode = 'aim_camera'; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
   $('editor-pan').onclick = () => { e.mode = 'pan'; e.polygon = []; syncAnnotationUI(); };
-  for (const [id, mode] of [['draw-rectangle', 'draw_rectangle'], ['draw-polygon', 'draw_polygon'], ['draw-door', 'draw_door'], ['draw-window', 'draw_window']]) $(id).onclick = () => { e.mode = mode; e.polygon = []; $('show-furnishings').checked = true; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
+  for (const [id, type] of Object.entries(DRAW_TOOLS)) $(id).onclick = () => { e.mode = 'draw_' + type; e.polygon = []; $('show-furnishings').checked = true; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
   $('opening-width').onchange = () => {
     const draft = activeAnnotation(); if (!draft || !isOpening(draft.data)) return;
     const width = Number($('opening-width').value), geometry = openingGeometry(draft.data);
@@ -503,11 +697,14 @@ function initializeAnnotationEditor(saved) {
   $('finish-object').onclick = finishEditorPolygon;
   $('show-cameras').onchange = renderAnnotationOverlays; $('show-furnishings').onchange = renderAnnotationOverlays;
   $('annotation-save').onclick = () => saveEditorAnnotation(); $('annotation-save-next').onclick = () => saveEditorAnnotation(true);
+  $('annotation-save-all').onclick = saveAllEditorAnnotations;
   $('annotation-next').onclick = nextEditorPhoto;
+  $('annotation-previous').onclick = previousEditorPhoto;
   $('annotation-undo').onclick = () => { const d = activeAnnotation(); if (d?.undo.length) { d.data = d.undo.pop(); syncAnnotationUI(); } };
   $('annotation-remove').onclick = removeEditorAnnotation;
   $('annotation-history-load').onclick = loadEditorHistory; $('annotation-restore').onclick = restoreEditorHistory;
   $('annotation-reload').onclick = async () => {
+    if (e.savingAll || e.saving.size) return;
     try { const response = await fetch('/api/editor'); const data = await response.json(); if (!response.ok) throw Error(data.error);
       const d = activeAnnotation(); if (d) { const fresh = [...data.cameras, ...data.furnishings].find(r => r.kind === d.kind && r.annotation_id === d.id); d.revision = fresh?.revision || 0; d.baseline = fresh && !fresh.deleted ? cloneAnnotation(fresh.data) : null; }
       initializeAnnotationEditor(data); $('annotation-status').textContent += ' · Saved state reloaded; differing draft retained. Inspect before saving.';

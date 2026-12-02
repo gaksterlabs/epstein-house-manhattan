@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_id": "9E71-VERTICAL-20261202",
+  "recorded_on": "2026-12-02",
+  "review_method": "manual visual reading of rendered PDF pages; OCR checked against the visible annotations",
+  "status": "source_readings_recorded_not_applied_to_active_model",
+  "as_built_status": "unverified renovation drawing evidence",
+  "sources": [
+    {
+      "source_id": "sections",
+      "path": "house-plan/_Other-floorplans/EFTA00258225.pdf",
+      "sha256": "668ca820014229dc81ba978a14467574270508554b35607c3aa28b730d42998a",
+      "size_bytes": 18172842,
+      "page_count": 26,
+      "locators": [
+        {
+          "pdf_page": 4,
+          "stamped_page_id": "EFTA00258228",
+          "description": "Longitudinal section fragment with ground, second and third finished floors, structural slab tops and ceiling levels."
+        },
+        {
+          "pdf_page": 5,
+          "stamped_page_id": "EFTA00258229",
+          "drawing_sheet": "A-203",
+          "description": "Longitudinal section with third through sixth finished-floor levels and structural slab tops."
+        }
+      ]
+    },
+    {
+      "source_id": "interiors",
+      "path": "house-plan/_Other-floorplans/EFTA00258277.pdf",
+      "sha256": "58c016f993d34fac50189a5e0a7f5f6afe3461342b16ad1cab0928471cc2c9ad",
+      "size_bytes": 9816481,
+      "page_count": 31,
+      "locators": [
+        {
+          "pdf_page": 8,
+          "stamped_page_id": "EFTA00258284",
+          "drawing_sheet": "A-275",
+          "description": "Ground floor vestibule interior elevations; ceiling EL 18 ft and floor EL 5 ft."
+        },
+        {
+          "pdf_page": 9,
+          "stamped_page_id": "EFTA00258285",
+          "description": "Another ground floor vestibule elevation also showing ceiling EL 18 ft and floor EL 5 ft."
+        }
+      ]
+    }
+  ],
+  "drawing_datum": {
+    "description": "Sidewalk EL 0 ft 0 in on the reviewed section; do not equate to the current legacy model origin.",
+    "source_id": "sections",
+    "pdf_page": 4,
+    "reference_points": [
+      {
+        "label": "Sidewalk",
+        "elevation_inches": 0,
+        "elevation_m": 0
+      },
+      {
+        "label": "Lowered entrance finish",
+        "elevation_inches": 4,
+        "elevation_m": 0.1016
+      },
+      {
+        "label": "Ground floor main finish",
+        "elevation_inches": 60,
+        "elevation_m": 1.524
+      }
+    ]
+  },
+  "finished_floor_levels": [
+    {
+      "level_id": "ground",
+      "drawing_label": "Ground floor main finish",
+      "candidate_project_floor_key": "floor1",
+      "mapping_status": "pending_vertical_adapter_review",
+      "finished_floor": {
+        "label_imperial": "5 ft 0 in",
+        "elevation_inches": 60.0,
+        "elevation_m": 1.524
+      },
+      "top_structural_slab": {
+        "elevation_inches": 56.0,
+        "elevation_m": 1.4224
+      },
+      "source_id": "sections",
+      "pdf_page": 4,
+      "stamped_page_id": "EFTA00258228"
+    },
+    {
+      "level_id": "second",
+      "drawing_label": "Second floor",
+      "candidate_project_floor_key": "floor2",
+      "mapping_status": "pending_vertical_adapter_review",
+      "finished_floor": {
+        "label_imperial": "21 ft 11 5/8 in",
+        "elevation_inches": 263.625,
+        "elevation_m": 6.696075
+      },
+      "top_structural_slab": {
+        "elevation_inches": 259.625,
+        "elevation_m": 6.594475
+      },
+      "source_id": "sections",
+      "pdf_page": 4,
+      "stamped_page_id": "EFTA00258228"
+    },
+    {
+      "level_id": "third",
+      "drawing_label": "Third floor",
+      "candidate_project_floor_key": "floor3",
+      "mapping_status": "pending_vertical_adapter_review",
+      "finished_floor": {
+        "label_imperial": "40 ft 11 3/4 in",
+        "elevation_inches": 491.75,
+        "elevation_m": 12.49045
+      },
+      "top_structural_slab": {
+        "elevation_inches": 487.75,
+        "elevation_m": 12.38885
+      },
+      "source_id": "sections",
+      "pdf_page": 4,
+      "stamped_page_id": "EFTA00258228"
+    },
+    {
+      "level_id": "fourth",
+      "drawing_label": "Fourth floor",
+      "candidate_project_floor_key": "floor4",
+      "mapping_status": "pending_vertical_adapter_review",
+      "finished_floor": {
+        "label_imperial": "57 ft 11 1/2 in",
+        "elevation_inches": 695.5,
+        "elevation_m": 17.6657
+      },
+      "top_structural_slab": {
+        "elevation_inches": 691.5,
+        "elevation_m": 17.5641
+      },
+      "source_id": "sections",
+      "pdf_page": 5,
+      "stamped_page_id": "EFTA00258229"
+    },
+    {
+      "level_id": "fifth",
+      "drawing_label": "Fifth floor",
+      "candidate_project_floor_key": "floor5",
+      "mapping_status": "pending_vertical_adapter_review",
+      "finished_floor": {
+        "label_imperial": "70 ft 7 in",
+        "elevation_inches": 847.0,
+        "elevation_m": 21.5138
+      },
+      "top_structural_slab": {
+        "elevation_inches": 843.0,
+        "elevation_m": 21.4122
+      },
+      "source_id": "sections",
+      "pdf_page": 5,
+      "stamped_page_id": "EFTA00258229"
+    },
+    {
+      "level_id": "sixth",
+      "drawing_label": "Sixth floor",
+      "candidate_project_floor_key": "floor6",
+      "mapping_status": "pending_vertical_adapter_review",
+      "finished_floor": {
+        "label_imperial": "82 ft 1 1/8 in",
+        "elevation_inches": 985.125,
+        "elevation_m": 25.022175
+      },
+      "top_structural_slab": {
+        "elevation_inches": 981.125,
+        "elevation_m": 24.920575
+      },
+      "source_id": "sections",
+      "pdf_page": 5,
+      "stamped_page_id": "EFTA00258229"
+    }
+  ],
+  "derived_floor_to_floor_heights": [
+    {
+      "from_level": "ground",
+      "to_level": "second",
+      "derivation": "upper finished-floor elevation minus lower finished-floor elevation",
+      "height_inches": 203.625,
+      "height_m": 5.172075,
+      "label_imperial": "16 ft 11 5/8 in",
+      "source_id": "sections",
+      "pdf_pages": [
+        4
+      ]
+    },
+    {
+      "from_level": "second",
+      "to_level": "third",
+      "derivation": "upper finished-floor elevation minus lower finished-floor elevation",
+      "height_inches": 228.125,
+      "height_m": 5.794375,
+      "label_imperial": "19 ft 0 1/8 in",
+      "source_id": "sections",
+      "pdf_pages": [
+        4
+      ]
+    },
+    {
+      "from_level": "third",
+      "to_level": "fourth",
+      "derivation": "upper finished-floor elevation minus lower finished-floor elevation",
+      "height_inches": 203.75,
+      "height_m": 5.17525,
+      "label_imperial": "16 ft 11 3/4 in",
+      "source_id": "sections",
+      "pdf_pages": [
+        4,
+        5
+      ]
+    },
+    {
+      "from_level": "fourth",
+      "to_level": "fifth",
+      "derivation": "upper finished-floor elevation minus lower finished-floor elevation",
+      "height_inches": 151.5,
+      "height_m": 3.8481,
+      "label_imperial": "12 ft 7 1/2 in",
+      "source_id": "sections",
+      "pdf_pages": [
+        5
+      ]
+    },
+    {
+      "from_level": "fifth",
+      "to_level": "sixth",
+      "derivation": "upper finished-floor elevation minus lower finished-floor elevation",
+      "height_inches": 138.125,
+      "height_m": 3.508375,
+      "label_imperial": "11 ft 6 1/8 in",
+      "source_id": "sections",
+      "pdf_pages": [
+        5
+      ]
+    }
+  ],
+  "candidate_building_elevations": {
+    "status": "calculation_only_not_active_configuration",
+    "condition": "Ground floor main finish must be confirmed to map to project floor1; subtract its drawing elevation before applying to the building-local frame.",
+    "formula": "(finished_floor_elevation_inches - 60) * 0.0254",
+    "values": [
+      {
+        "candidate_project_floor_key": "floor1",
+        "elevation_m": 0.0
+      },
+      {
+        "candidate_project_floor_key": "floor2",
+        "elevation_m": 5.172075
+      },
+      {
+        "candidate_project_floor_key": "floor3",
+        "elevation_m": 10.96645
+      },
+      {
+        "candidate_project_floor_key": "floor4",
+        "elevation_m": 16.1417
+      },
+      {
+        "candidate_project_floor_key": "floor5",
+        "elevation_m": 19.9898
+      },
+      {
+        "candidate_project_floor_key": "floor6",
+        "elevation_m": 23.498175
+      }
+    ]
+  },
+  "room_ceiling_evidence": [
+    {
+      "room_label": "Entry Hall",
+      "source_id": "sections",
+      "pdf_page": 4,
+      "stamped_page_id": "EFTA00258228",
+      "finished_floor_elevation_inches": 60,
+      "ceiling_underside_elevation_inches": 237,
+      "ceiling_underside_label_imperial": "19 ft 9 in",
+      "derived_clear_height_inches": 177,
+      "derived_clear_height_m": 4.4958,
+      "derived_clear_height_label_imperial": "14 ft 9 in",
+      "project_room_mapping_status": "unresolved; not assigned to F1-A"
+    },
+    {
+      "room_label": "Ground floor vestibule",
+      "source_id": "interiors",
+      "pdf_pages": [
+        8,
+        9
+      ],
+      "stamped_page_ids": [
+        "EFTA00258284",
+        "EFTA00258285"
+      ],
+      "finished_floor_elevation_inches": 60,
+      "ceiling_underside_elevation_inches": 216,
+      "ceiling_underside_label_imperial": "18 ft 0 in",
+      "derived_clear_height_inches": 156,
+      "derived_clear_height_m": 3.9624,
+      "derived_clear_height_label_imperial": "13 ft 0 in",
+      "project_room_mapping_status": "unresolved; not assigned to F1-A"
+    }
+  ],
+  "interpretation_notes": [
+    "All page numbers are one-based PDF positions; stamped EFTA page identifiers are recorded separately.",
+    "The sixth-floor finished-floor label reads 82 ft 1 1/8 in. The current viewer used an uncertain 81 ft 1 1/8 in reading.",
+    "A four-inch difference between finished floor and top of structural slab is a finish buildup, not the complete slab/ceiling zone thickness.",
+    "Floor-to-floor heights and room clear ceiling heights are different quantities.",
+    "Individual opening and trim details require matching the drawing room/type to the photographed condition; no universal window or door height is inferred.",
+    "The records do not change floor transforms, legacy viewer elevations, Room A display assumptions or live camera/door annotations.",
+    "Cellar/subcellar section sheets exist elsewhere in the first PDF, but their elevations are not transcribed into this evidence record."
+  ],
+  "pending_adoption": [
+    "Confirm drawing floor names against project floors and photographed layouts.",
+    "Reconcile sidewalk, lowered entrance, main finished floor and legacy model datums before changing any Z value.",
+    "Record room-specific ceiling and opening dimensions only after their room/detail mapping is supported.",
+    "Adopt a versioned vertical adapter with explicit provenance and preserve earlier snapshots/annotations."
+  ]
+}

@@ -6,4 +6,4 @@ Versioned user requirements, received 2026-11-30:
 2. [Addendum 01 — Source Authority, Architectural Uncertainty and Room Identification](addendum-01.md); takes precedence where it conflicts with the framework.
 3. [Addendum 02 — Photographic Room Identification Evidence](addendum-02.md).
 
-Implementation scope is the first-floor pilot with explicit review pause before bulk extraction. See [discovery findings and revised implementation plan](../room-extraction-discovery.md).
+The original extraction pilot expanded to seven floor catalogues. The [Room reconstruction input and preview contract](room-reconstruction.md), version 1.0.0, now defines the local Room A study built from owner annotations. See the [pilot report](../room-reconstruction-pilot.md) and the original [discovery findings](../room-extraction-discovery.md).

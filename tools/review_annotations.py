@@ -16,6 +16,7 @@ from shapely.geometry import Polygon
 DEFAULT_DATABASE = 'house-plan/_review-data/annotations.sqlite3'
 CONFIDENCE = {'unknown', 'possible', 'probable', 'confirmed'}
 REVIEW_TIMEZONE = timezone(timedelta(hours=10), 'AEST')  # Australia/Brisbane; no daylight saving.
+RECTANGLE_TYPES = {'rectangle', 'wall', 'toilet', 'sink', 'bidet', 'stairs'}
 
 
 class AnnotationConflict(ValueError):
@@ -138,7 +139,7 @@ class AnnotationStore:
         if not label:
             raise ValueError('Give the plan object a name')
         shape_type = payload.get('shape_type', 'polygon')
-        if shape_type not in {'rectangle', 'polygon', 'door', 'window'}:
+        if shape_type not in RECTANGLE_TYPES | {'polygon', 'door', 'window'}:
             raise ValueError('Invalid plan-object type')
         opening = shape_type in {'door', 'window'}
         points = payload.get('points_px')
@@ -156,9 +157,9 @@ class AnnotationStore:
             polygon = Polygon(checked)
             if not polygon.is_valid or polygon.area < 1:
                 raise ValueError('Footprint must have a non-intersecting boundary and positive area')
-        if shape_type == 'rectangle' and len(checked) != 4:
+        if shape_type in RECTANGLE_TYPES and len(checked) != 4:
             raise ValueError('Invalid footprint type')
-        if shape_type == 'rectangle':
+        if shape_type in RECTANGLE_TYPES:
             for i, a in enumerate(checked):
                 b, c = checked[(i+1)%4], checked[(i-1)%4]
                 u, v = (b[0]-a[0],b[1]-a[1]), (c[0]-a[0],c[1]-a[1])
@@ -198,7 +199,7 @@ class AnnotationStore:
             location = self.path.relative_to(self.root).as_posix()
         except ValueError:
             location = str(self.path)
-        result = {'schema_version': '1.1.0', 'database': location,
+        result = {'schema_version': '1.3.0', 'database': location,
                   'cameras': [self.record(r) for r in rows if r['kind'] == 'camera'],
                   'furnishings': [self.record(r) for r in rows if r['kind'] == 'furnishing']}
         if history:

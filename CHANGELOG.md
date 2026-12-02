@@ -4,6 +4,28 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-02
+
+### Added
+
+- Save all outstanding camera/object annotations across photos, rooms and floors, with a pending count, Ctrl/Cmd+Shift+S shortcut, per-draft conflict/failure reporting, retained newer edits and recoverable deletion for drafts undone during an earlier save.
+- Versioned floor/ceiling evidence from EFTA00258225 and EFTA00258277, with PDF page and stamped-page references, source checksums, six finished-floor/structural-slab levels, five exact derived storey heights and two room ceiling examples. Recorded the sixth-floor 82 ft 1 1/8 in reading and pending datum/room mapping; active model settings and live annotations remain unchanged.
+- Local Room A reconstruction study built from read-only, reproducible annotation snapshots, with trace/model alignment, six door openings, a window, representative fixtures/furnishings, object evidence links and selectable estimated photograph viewpoints. Explicit wall bindings, endpoint trims, vertical display assumptions and placement warnings preserve source annotations while the first-floor door pass continues independently. Added reconstruction specification, pilot report, tests and source-staging entries; generated photographic previews/snapshots remain local.
+- Keyboard shortcuts for all plan drawing tools, camera placement/aim, pan/fit/zoom, visibility toggles, photo navigation, save, save-and-next and undo. Tooltips show the keys, and a compact `?` toolbar button opens the shortcut reference. Text fields and selectors retain their normal keyboard behavior.
+- Dedicated Toilet, Sink, Bidet and Stairs drawing tools with distinct scalable plan symbols, rectangle-preserving resize, rotation, photo links and saved history. Annotation/export schema 1.3.0 adds the four variants while preserving existing records and SQLite schema 1.
+- Previous photo navigation beside Next photo / skip, retaining the current photo queue and unsaved drafts, with the button disabled at the first photo.
+- Rectangular Wall annotations with dark grey outlines and translucent medium grey fill, editable position/size/rotation, photo links and saved history. Walls render beneath door/window symbols; annotation/export schema 1.2.0 preserves existing records and SQLite schema 1.
+- Delete-key removal of the selected saved plan annotation while the canvas has focus, using recoverable saved history and leaving text editing, unsaved drawings and annotations on other floors unaffected.
+
+### Changed
+
+- Match the desktop photograph/annotation panel to the floor-context panel height and allocate surplus space to the reference photo. Photos keep their aspect ratio, zoom remains contained, and small screens retain the stacked layout.
+- Compact the room review header and floor controls, with accessible icon actions, active-tool highlighting and Viewing aid above the plan. The floor-context canvas now grows with the window height to provide more annotation space.
+
+### Fixed
+
+- Ctrl/Alt/Meta combinations no longer nudge or rotate annotations as if their unmodified movement keys had been pressed.
+
 ## [2.6.0] - 2026-12-01
 
 ### Added
