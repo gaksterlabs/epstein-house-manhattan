@@ -16,7 +16,7 @@ from shapely.geometry import Polygon
 DEFAULT_DATABASE = 'house-plan/_review-data/annotations.sqlite3'
 CONFIDENCE = {'unknown', 'possible', 'probable', 'confirmed'}
 REVIEW_TIMEZONE = timezone(timedelta(hours=10), 'AEST')  # Australia/Brisbane; no daylight saving.
-RECTANGLE_TYPES = {'rectangle', 'wall', 'toilet', 'sink', 'bidet', 'stairs'}
+RECTANGLE_TYPES = {'rectangle', 'wall', 'open_space', 'toilet', 'sink', 'bidet', 'stairs'}
 
 
 class AnnotationConflict(ValueError):
@@ -199,7 +199,7 @@ class AnnotationStore:
             location = self.path.relative_to(self.root).as_posix()
         except ValueError:
             location = str(self.path)
-        result = {'schema_version': '1.3.0', 'database': location,
+        result = {'schema_version': '1.4.0', 'database': location,
                   'cameras': [self.record(r) for r in rows if r['kind'] == 'camera'],
                   'furnishings': [self.record(r) for r in rows if r['kind'] == 'furnishing']}
         if history:

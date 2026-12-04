@@ -1,3 +1,4 @@
 # Preserve exact bytes for checksum-pinned assets and reproducible checkouts.
 * -text
 *.pdf binary
+/house.zip filter=lfs diff=lfs merge=lfs -text

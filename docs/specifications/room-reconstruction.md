@@ -4,7 +4,7 @@ Version 1.0.0. Implemented 2026-12-02 for the Room A local trial.
 
 ## Sources and storage
 
-`tools/reconstruct_room.py` reads the owner annotation database using SQLite `mode=ro`, `query_only=ON` and a single read transaction. It reads records and their revision history without instantiating the writable editor store, creating a database, saving annotations or triggering backups. SQLite database schema 1 and annotation export schema 1.3.0 are supported; unknown versions fail explicitly.
+`tools/reconstruct_room.py` reads the owner annotation database using SQLite `mode=ro`, `query_only=ON` and a single read transaction. It reads records and their revision history without instantiating the writable editor store, creating a database, saving annotations or triggering backups. SQLite database schema 1 and annotation export schemas 1.3.0 and 1.4.0 are supported; unknown versions fail explicitly. Schema 1.4.0 adds rectangular `open_space` passage/clear-area annotations. These remain selectable plan evidence and never generate solid objects or implicit wall cuts, even if a solid display role is configured for their ID.
 
 The reconstruction input bundle uses schema 1.0.0. It contains the annotation snapshot, explicit reconstruction configuration, selected photo catalogue entries, associated room photo IDs, room geometry, floor/building adapters, legacy level geometry and source checksums. Deleted records remain in the snapshot but are excluded from reconstruction. Object IDs come from the authored selection; photo association selects cameras independently of whether their positions lie inside A. Cameras placed on a different reference level are reported rather than interpreted using the first-floor adapter.
 

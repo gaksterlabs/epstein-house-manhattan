@@ -1,6 +1,6 @@
 # Visual camera and furnishing editor
 
-The room review page now supports owner estimates directly on a reference plan. Annotation/export schema **1.3.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. Existing camera and furnishing records retain their data and revisions; the SQLite table schema remains version 1.
+The room review page now supports owner estimates directly on a reference plan. Annotation/export schema **1.4.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. Existing camera and furnishing records retain their data and revisions; the SQLite table schema remains version 1.
 
 ## Start
 
@@ -25,12 +25,15 @@ Above 900 px viewport width, the photograph/annotation panel shares the floor-co
 
 The selected photo remains open when you change the reference level. Use this for photographs taken from a corridor, another room or an inter-floor vantage point. Changing the plan does not move an existing marker; **Place camera** explicitly places/replaces it on that plan. **View placement level** returns to the saved/draft level. A photo can be linked in the URL with `?floor=floor1&photo=EFTA00000014-000`.
 
+The photo queue count sits beside the photo navigation buttons. **Save annotation**, **Save & next photo**, **Undo edit** and **Remove saved annotation** are directly below that row, above the camera/object fields. Both rows wrap on smaller screens; save controls also remain available when drawing without a selected photo.
+
 The optional **Camera space** field is a manual identification. Its default remains unresolved even when the point overlaps a room polygon. Source folder, camera-containing space and visible rooms are distinct. A point does not assign a metric camera height or solve photographic focal length/perspective. Reference levels without plans, such as Subcellar and Roof, remain unplaced.
 
 | Plan control | Action |
 |---|---|
 | Left / right arrow | Rotate the active camera or furnishing by 5° |
-| Shift + left / right | Rotate by 1° |
+| Shift + left / right | Camera: narrow/widen the view cone by 5° (15°–150°); plan objects: rotate by 1° |
+| Shift + up / down | Camera: lengthen/shorten the display cone by 20 native pixels (20–1,000 px) |
 | W / A / S / D | Nudge by 2 native pixels |
 | Shift + W / A / S / D | Nudge by 10 native pixels |
 | Enter | Finish a polygon; otherwise save the active annotation, advancing to the next photo for cameras |
@@ -49,26 +52,35 @@ Hover over a toolbar button to see its key, or press **?** / click the **Keyboar
 | 1 / 2 / 3 | Door / window / wall |
 | 4 / 5 / 6 / 7 | Toilet / sink / bidet / stairs |
 | 8 / 9 | Rectangle / polygon |
+| 0 | Open-space rectangle |
 | V | Pan / select room |
 | F | Fit the plan |
 | + or = / − | Zoom in / out |
 | B / H / O | Toggle boundaries / other cameras / plan objects |
+| T | Toggle floor coverings |
 | [ / ] | Previous / next photo without saving drafts |
 | Ctrl+S | Save the active annotation |
 | Ctrl+Shift+S | Save all outstanding annotation drafts |
 | Ctrl+Enter | Save and next photo |
 | Ctrl+Z | Undo an unsaved annotation edit |
+| Ctrl+D | Duplicate the selected plan object |
 | ? | Open shortcut reference |
 
-Cmd substitutes for Ctrl on macOS. Ordinary browser/system modifier combinations are not treated as annotation movement. Existing Shift+W/A/S/D and Shift+arrow fine controls retain their behavior. Save-and-next requires a placed camera; fixture/object saves use Ctrl+S.
+Cmd substitutes for Ctrl on macOS. Ordinary browser/system modifier combinations are not treated as annotation movement. Shift+W/A/S/D retains its larger nudge, and plan objects retain Shift+left/right fine rotation. For placed cameras, Shift+left/right adjusts cone width instead of fine rotation, while Shift+up/down adjusts display length. These camera changes use the slider limits, update the cone and controls together, and support undo and saving. They require plan focus and pause during pointer gestures; typing fields retain normal keyboard behavior. Save-and-next requires a placed camera; fixture/object saves use Ctrl+S.
 
 **Delete** uses the same recoverable removal as **Remove saved annotation** for cameras and all plan objects, including walls, bathroom fixtures and stairs. It leaves unsaved objects alone and is inactive while drawing, dragging, panning or viewing a different floor from the selected annotation. Holding Delete or using it with modifier keys does not trigger removal.
 
 ## Furnishings
 
-Use **Draw rectangle** and drag opposite corners, or **Draw polygon** and click corners followed by **Finish polygon** or Enter. A new object receives a stable internal ID and a suggested `Sofa_01`-style display name. Rename it, for example to `Table_01`, and save. Names must be distinct on a floor, ignoring case.
+The independent [Floor Coverings layer](floor-coverings.md) accepts pasted/uploaded/dropped samples for existing physical rooms. Its tiled SVG images render below all annotation objects and handles and do not receive pointer events. Layer visibility and opacity leave object editing available. Floor-covering assets/configuration save separately from this editor's SQLite annotations; see the linked guide for source provenance, room controls, storage and sharing.
+
+Use **Draw rectangle** and drag opposite corners, or **Draw polygon** and click corners followed by **Finish polygon** or Enter. A new object receives a stable internal ID and a suggested `Sofa_01`-style display name. After placing a rectangle, **Object name** receives keyboard focus with the full suggested name selected, so you can start typing its replacement immediately. Rename it, for example to `Table_01`, and save. Names must be distinct on a floor, ignoring case.
 
 Click an object or select it from **Object on this plan**. Drag its body to move it, use arrow keys to rotate, and drag corner handles to resize. Rectangle resizing preserves its right angles even after rotation; polygon vertices move independently. A footprint can cross existing room outlines. It never edits source room geometry or establishes a walkable surface.
+
+Use the dedicated **Object notes** field for observations about the selected furnishing, wall, opening or fixture. The caption names the object receiving the notes. Click **Save annotation** or **Save all annotations** to commit them. Each object's notes are independent of the displayed photograph and other objects; no selected or linked photograph is required. Switching selections retains unsaved drafts. Undo, saved history, backups and JSON export include object notes. When a photo/camera is selected instead, its separate **Photo notes** field appears under **Photo notes and confidence**. Existing saved notes appear in the appropriate field without a data migration.
+
+Click **Duplicate object**, beside Object name, or press **Ctrl+D** (Cmd+D on macOS) with the plan focused. This works for saved objects and unsaved drafts: rectangles, polygons, walls, open spaces, doors, windows and all fixture/stair symbols. The copy preserves size, rotation, type, door settings, photo links, confidence, notes and annotator. It gets a new internal ID and an available numbered name based on the original name (for example, `Desk_01` → `Desk_02`), and is offset 20 plan pixels right and down. The copy becomes selected with plan focus, ready to move or duplicate again. Save it separately, or use **Undo edit** to discard the new copy before further edits. The original stays unchanged. Duplication is unavailable for cameras, removed objects, other floors, stale reference images, unfinished drawings and while saving; typing fields retain their normal shortcuts.
 
 When a photograph is selected during drawing, it becomes supporting evidence for the object. **Link selected photo** and **Unlink selected photo** adjust that set; save the object to commit the links. Object identity persists across renaming and movement. These footprints represent a working layout. Record alternative arrangements/time interpretations in notes instead of assuming furnishings stayed in the same location across every photograph.
 
@@ -88,6 +100,14 @@ Drag the symbol body to move it. With the plan focused, left/right arrows rotate
 Photo links, notes/confidence, save, undo, Delete and saved-history restoration use the existing controls. The same classification and geometry appear after a server restart and in JSON exports. Save existing edits and restart an older review server before refreshing to use these new types; the running Python process must load the updated validator.
 
 Stair treads are illustrative, and rotating the symbol sets its indicated ascending direction. It does not record measured tread/riser counts, elevations or a connection to another floor. Fixture shapes represent estimated footprints, without supplying plumbing, heights or 3D meshes. See [decision 0011](decisions/0011-plan-fixture-symbols.md).
+
+## Open spaces and passages
+
+Choose **Draw open space** (the dashed rectangle with passage arrows), or press **0** with plan focus. Drag opposite corners over a passage, opening or clear area that looks solid on the source plan. The marker has a pale white fill and dashed teal outline, with a suggested name such as `OpenSpace_01`. The fill softens the underlying plan so the passage reads as open; its dashed border identifies an authored annotation. Walls render underneath it, while door/window symbols and furnishings stay above it.
+
+After placement, **Object name** receives focus with the suggested name selected. Type a replacement, then save. The selected photograph is linked automatically; use the existing photo-link controls to add or remove supporting evidence. Move, rotate, resize and duplicate it as for a furnishing rectangle. Corner resizing preserves right angles after rotation. Save, undo, recoverable deletion and history use the same controls as other objects.
+
+This is a distinct `open_space` object type in annotation/export schema 1.4.0, with four ordered rectangle vertices. Existing saved objects and SQLite schema 1 are preserved. Save existing work, restart the review server to load the expanded validator, then refresh the page before saving this type. Reconstruction accepts older 1.3.0 snapshots and new 1.4.0 snapshots; open-space markers remain plan evidence rather than solid furnishings or automatic 3D wall cuts. See [decision 0013](decisions/0013-open-space-annotations.md).
 
 ## Walls
 
@@ -146,7 +166,7 @@ Backups and automatic JSON exports are created alongside that file. Keep the liv
 The snapshot has `schema_version`, `database`, `cameras`, `furnishings` and, for exports, `history`. Every record contains `kind`, `annotation_id`, `revision`, `deleted`, `updated_at` and `data`.
 
 - Camera data: `image_id`, source photo checksum, reference `frame`, `x_px`, `y_px`, `heading_deg`, estimated `fov_deg`, visual `cone_length_px`, nullable `camera_space_id`, confidence, notes and annotator.
-- Plan-object data in the legacy `furnishings` array: stable `feature_id`, label, `shape_type`, ordered `points_px`, supporting `photo_ids` and their checksums, reference `frame`, confidence, notes and annotator. Rectangle/polygon footprints retain unclosed boundary vertices. `wall`, `toilet`, `sink`, `bidet` and `stairs` are distinct classifications with four rectangle vertices and perpendicular corners, including rotated rectangles. Door/window spans instead have exactly two ordered endpoints; doors add `hinge_side`, `swing_side` and `door_leaves`. Consumers must branch on `shape_type` when reading schema 1.3.0; the additional variants do not rewrite existing records. Fixture/stair symbol paths are derived from the saved rectangle at display time.
+- Plan-object data in the legacy `furnishings` array: stable `feature_id`, label, `shape_type`, ordered `points_px`, supporting `photo_ids` and their checksums, reference `frame`, confidence, notes and annotator. Rectangle/polygon footprints retain unclosed boundary vertices. `wall`, `open_space`, `toilet`, `sink`, `bidet` and `stairs` are distinct classifications with four rectangle vertices and perpendicular corners, including rotated rectangles. Door/window spans instead have exactly two ordered endpoints; doors add `hinge_side`, `swing_side` and `door_leaves`. Consumers must branch on `shape_type` when reading schema 1.4.0; the additional variants do not rewrite existing records. Fixture/stair symbol paths are derived from the saved rectangle at display time.
 - Frame: reference floor key/ID, trace path/SHA256/dimensions, `native_trace_pixels` coordinate convention and heading clockwise from plan top. X increases right; Y increases down. Finite coordinates may extend outside the crop for exterior estimates. They are not metres or building Z.
 
 Existing evidence JSON is not silently overwritten by this editor. Exports provide an explicit input for later camera calibration, surface/texture work and 3D/VR reconstruction. See [decision 0008](decisions/0008-sqlite-review-annotations.md) and the [door/window extension](decisions/0009-door-window-annotations.md).
@@ -158,6 +178,7 @@ Existing evidence JSON is not silently overwritten by this editor. Exports provi
 node tests\rooms-browser-smoke.cjs
 node tests\review-annotations-browser.cjs
 node --test tests\save-all-annotations.test.cjs
+node --test tests\duplicate-object.test.cjs
 node --test tests\walkthrough.test.cjs tests\index.test.cjs
 ```
 

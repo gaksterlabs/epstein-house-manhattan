@@ -20,7 +20,7 @@ from room_geometry import compose, inverse, point, transform
 ROOT = Path(__file__).resolve().parents[1]
 FT = 0.3048
 ROOT_OFFSET = [-25, 0, 46]
-TYPES = {'rectangle', 'polygon', 'wall', 'door', 'window', 'toilet', 'sink', 'bidet', 'stairs'}
+TYPES = {'rectangle', 'polygon', 'wall', 'open_space', 'door', 'window', 'toilet', 'sink', 'bidet', 'stairs'}
 
 
 def json_bytes(value):
@@ -55,7 +55,7 @@ def read_annotations(database):
                     'deleted': bool(r['deleted']), 'updated_at': r['updated_at'], 'data': json.loads(r['payload'])}
         rows = db.execute('SELECT * FROM annotations ORDER BY kind,annotation_id').fetchall()
         history = [{**record(r), 'operation': r['operation']} for r in db.execute('SELECT * FROM revisions ORDER BY event_id')]
-        return {'schema_version': '1.3.0', 'cameras': [record(r) for r in rows if r['kind'] == 'camera'],
+        return {'schema_version': '1.4.0', 'cameras': [record(r) for r in rows if r['kind'] == 'camera'],
                 'furnishings': [record(r) for r in rows if r['kind'] == 'furnishing'], 'history': history}
 
 
@@ -97,7 +97,7 @@ def finite(values):
 
 
 def validate(bundle, root):
-    if bundle['schema_version'] != '1.0.0' or bundle['annotations']['schema_version'] != '1.3.0':
+    if bundle['schema_version'] != '1.0.0' or bundle['annotations']['schema_version'] not in ('1.3.0', '1.4.0'):
         raise ValueError('Unsupported reconstruction or annotation snapshot schema')
     config, floor = bundle['config'], bundle['floor']
     warnings, checked = [], {}
@@ -382,7 +382,7 @@ def build_scene(bundle, root):
     scene_objects = []
     for r in records:
         d, aid = r['data'], r['annotation_id']
-        if d['shape_type'] in ('wall', 'door', 'window'):
+        if d['shape_type'] in ('wall', 'door', 'window', 'open_space'):
             continue
         role = config['objects'].get(aid)
         if aid == config['closet_id']:

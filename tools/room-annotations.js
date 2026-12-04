@@ -9,8 +9,8 @@ const annotationKey = (kind, id) => kind + ':' + id;
 const cloneAnnotation = value => value == null ? null : structuredClone(value);
 const annotationSignature = value => JSON.stringify(value);
 const PLAN_SYMBOLS = {toilet: 'Toilet', sink: 'Sink', bidet: 'Bidet', stairs: 'Stairs'};
-const RECTANGLE_TYPES = new Set(['rectangle', 'wall', ...Object.keys(PLAN_SYMBOLS)]);
-const DRAW_TOOLS = {'draw-door': 'door', 'draw-window': 'window', 'draw-wall': 'wall', 'draw-rectangle': 'rectangle', 'draw-polygon': 'polygon', 'draw-toilet': 'toilet', 'draw-sink': 'sink', 'draw-bidet': 'bidet', 'draw-stairs': 'stairs'};
+const RECTANGLE_TYPES = new Set(['rectangle', 'wall', 'open_space', ...Object.keys(PLAN_SYMBOLS)]);
+const DRAW_TOOLS = {'draw-door': 'door', 'draw-window': 'window', 'draw-wall': 'wall', 'draw-open-space': 'open_space', 'draw-rectangle': 'rectangle', 'draw-polygon': 'polygon', 'draw-toilet': 'toilet', 'draw-sink': 'sink', 'draw-bidet': 'bidet', 'draw-stairs': 'stairs'};
 const TOOLBAR_SHORTCUTS = [
   {key: 'c', label: 'C', id: 'camera-place'}, {key: 'g', label: 'G', id: 'camera-aim'},
   {key: '1', label: '1', id: 'draw-door'}, {key: '2', label: '2', id: 'draw-window'},
@@ -18,17 +18,20 @@ const TOOLBAR_SHORTCUTS = [
   {key: '5', label: '5', id: 'draw-sink'}, {key: '6', label: '6', id: 'draw-bidet'},
   {key: '7', label: '7', id: 'draw-stairs'}, {key: '8', label: '8', id: 'draw-rectangle'},
   {key: '9', label: '9', id: 'draw-polygon'}, {key: 'v', label: 'V', id: 'editor-pan'},
+  {key: '0', label: '0', id: 'draw-open-space'},
   {key: 'f', label: 'F', id: 'fit'},
   {key: '=', aliases: ['+'], label: '+ / =', aria: '= plus', id: 'zoom-in'},
   {key: '-', label: '−', id: 'zoom-out'},
   {key: 'b', label: 'B', id: 'boundaries', name: 'Toggle boundaries'},
   {key: 'h', label: 'H', id: 'show-cameras', name: 'Toggle other cameras'},
   {key: 'o', label: 'O', id: 'show-furnishings', name: 'Toggle plan objects'},
+  {key: 't', label: 'T', id: 'show-floor-coverings', name: 'Toggle floor coverings'},
   {key: '[', label: '[', id: 'annotation-previous'}, {key: ']', label: ']', id: 'annotation-next'},
   {key: 'mod+s', label: 'Ctrl / Cmd + S', aria: 'Control+s Meta+s', id: 'annotation-save'},
   {key: 'mod+shift+s', label: 'Ctrl / Cmd + Shift + S', aria: 'Control+Shift+s Meta+Shift+s', id: 'annotation-save-all'},
   {key: 'mod+enter', label: 'Ctrl / Cmd + Enter', aria: 'Control+Enter Meta+Enter', id: 'annotation-save-next'},
   {key: 'mod+z', label: 'Ctrl / Cmd + Z', aria: 'Control+z Meta+z', id: 'annotation-undo'},
+  {key: 'mod+d', label: 'Ctrl / Cmd + D', aria: 'Control+d Meta+d', id: 'object-duplicate'},
   {key: '?', label: '?', id: 'show-shortcuts'}
 ];
 
@@ -139,6 +142,11 @@ function rotatedObjectPoints(points, angle) {
   const rad = angle * Math.PI / 180;
   return points.map(p => { const x = p[0] - center[0], y = p[1] - center[1]; return [center[0] + x * Math.cos(rad) - y * Math.sin(rad), center[1] + x * Math.sin(rad) + y * Math.cos(rad)]; });
 }
+function objectFootprintStyle(type) {
+  if (type === 'wall') return {fill: '#80808066', stroke: '#3f3f3f', 'stroke-dasharray': 'none'};
+  if (type === 'open_space') return {fill: '#ffffffd9', stroke: '#007f86', 'stroke-dasharray': '6 4'};
+  return {fill: '#aa82ff22', stroke: '#8152c7', 'stroke-dasharray': 'none'};
+}
 function renderAnnotationOverlays() {
   if (!annotationEditor.initialized || !floor || !box) return;
   const layer = $('annotation-layer'); layer.replaceChildren();
@@ -146,18 +154,20 @@ function renderAnnotationOverlays() {
   const unit = matrix ? 1 / Math.hypot(matrix.a, matrix.b) : 1;
   const radius = 6 * unit;
   if ($('show-furnishings').checked) {
-    // Draw walls first so openings remain visible and selectable above them.
-    for (const draft of editableObjects().sort((a, b) => Number(b.data.shape_type === 'wall') - Number(a.data.shape_type === 'wall'))) {
+    // Open spaces overlay walls; door/window symbols and furnishings stay above both.
+    const order = {wall: 0, open_space: 1};
+    for (const draft of editableObjects().sort((a, b) => (order[a.data.shape_type] ?? 2) - (order[b.data.shape_type] ?? 2))) {
       const d = draft.data, selected = e.activeKind === 'furnishing' && e.objectId === draft.id;
+      const style = objectFootprintStyle(d.shape_type);
       const group = annotationSvg('g', {'data-object-id': draft.id, 'data-shape-type': d.shape_type, class: 'furnishing-mark' + (selected ? ' active-mark' : '')}, layer);
       if (isOpening(d)) drawOpeningSymbol(d, group, unit, selected);
       else if (PLAN_SYMBOLS[d.shape_type]) drawPlanSymbol(d, group, selected);
-      else annotationSvg('polygon', {points: d.points_px.map(p => p.join(',')).join(' '), fill: d.shape_type === 'wall' ? '#80808066' : '#aa82ff22', stroke: d.shape_type === 'wall' ? '#3f3f3f' : '#8152c7', 'stroke-width': selected ? 3 : 2, 'vector-effect': 'non-scaling-stroke'}, group);
+      else annotationSvg('polygon', {points: d.points_px.map(p => p.join(',')).join(' '), ...style, 'stroke-width': selected ? 3 : 2, 'vector-effect': 'non-scaling-stroke'}, group);
       const center = d.points_px.reduce((a, p) => [a[0] + p[0] / d.points_px.length, a[1] + p[1] / d.points_px.length], [0, 0]);
       const opening = isOpening(d) ? openingGeometry(d) : null;
       const label = annotationSvg('text', {x: center[0] - (opening ? opening.n[0] * 30 * unit : 0), y: center[1] - (opening ? opening.n[1] * 30 * unit : 0), 'font-size': 13 * unit, fill: '#23163d', stroke: '#ffffff', 'stroke-width': 1.5 * unit, 'paint-order': 'stroke', 'text-anchor': 'middle', 'pointer-events': 'none'}, group);
       label.textContent = d.label;
-      if (selected && e.mode !== 'pan') d.points_px.forEach((p, index) => annotationSvg('circle', {cx: p[0], cy: p[1], r: radius, fill: '#ffffff', stroke: d.shape_type === 'wall' ? '#3f3f3f' : '#8152c7', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'data-vertex': index, 'data-object-id': draft.id}, group));
+      if (selected && e.mode !== 'pan') d.points_px.forEach((p, index) => annotationSvg('circle', {cx: p[0], cy: p[1], r: radius, fill: '#ffffff', stroke: style.stroke, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'data-vertex': index, 'data-object-id': draft.id}, group));
     }
   }
   const cameraIds = new Set([...e.records.values()].filter(r => r.kind === 'camera').map(r => r.annotation_id));
@@ -180,10 +190,11 @@ function renderAnnotationOverlays() {
       points = [[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y], [a.x, a.y]];
     } else if (e.hover) points = [...points, [e.hover.x, e.hover.y]];
     const wall = e.gesture?.shapeType === 'wall';
+    const openSpace = e.gesture?.shapeType === 'open_space', style = objectFootprintStyle(e.gesture?.shapeType);
     if (PLAN_SYMBOLS[e.gesture?.shapeType]) {
       const preview = annotationSvg('g', {opacity: .7, 'pointer-events': 'none', class: 'symbol-preview'}, layer);
       drawPlanSymbol({shape_type: e.gesture.shapeType, points_px: points.slice(0, 4)}, preview);
-    } else annotationSvg('polyline', {points: points.map(p => p.join(',')).join(' '), fill: wall ? '#80808066' : 'none', stroke: wall ? '#3f3f3f' : '#8152c7', 'stroke-dasharray': '6 4', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none'}, layer);
+    } else annotationSvg('polyline', {points: points.map(p => p.join(',')).join(' '), fill: wall || openSpace ? style.fill : 'none', stroke: style.stroke, 'stroke-dasharray': '6 4', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none'}, layer);
   }
   if (e.gesture?.type === 'opening' && e.hover) {
     const group = annotationSvg('g', {class: 'opening-preview', 'pointer-events': 'none', opacity: .7}, layer);
@@ -205,6 +216,19 @@ function syncAnnotationUI() {
   $('selected-photo-wrap').hidden = !e.photoId;
   $('camera-controls').hidden = e.activeKind !== 'camera';
   $('object-controls').hidden = e.activeKind !== 'furnishing';
+  const objectSelected = e.activeKind === 'furnishing';
+  $('object-notes-field').hidden = !objectSelected;
+  $('object-notes-context').hidden = !objectSelected;
+  $('object-notes-context').textContent = d && objectSelected ? `Notes for ${d.label || 'unnamed object'} · saved with this object, independently of the selected photo.` : 'Select or draw an object to add its notes.';
+  $('photo-notes-field').hidden = objectSelected;
+  $('annotation-details-title').textContent = objectSelected ? 'Object confidence and attribution' : 'Photo notes and confidence';
+  for (const [id, kind] of [['object-notes', 'furnishing'], ['annotation-notes', 'camera']]) {
+    const field = $(id), selected = draft?.kind === kind && !!d;
+    const key = selected ? annotationKey(kind, draft.id) : '';
+    field.disabled = !selected;
+    if (document.activeElement !== field || field.dataset.annotationKey !== key) field.value = selected ? d.notes || '' : '';
+    field.dataset.annotationKey = key;
+  }
   $('camera-place').disabled = !e.photoId;
   $('camera-aim').disabled = !(e.photoId && annotationDraft('camera', e.photoId).data?.floor_key === floor.key);
   $('finish-object').disabled = e.polygon.length < 3;
@@ -212,6 +236,7 @@ function syncAnnotationUI() {
   $('annotation-save').disabled = !draft || !d || activeSaving || e.savingAll;
   $('annotation-save-next').disabled = !d || e.activeKind !== 'camera' || activeSaving || e.savingAll;
   $('annotation-undo').disabled = !draft?.undo.length;
+  $('object-duplicate').disabled = !canDuplicateEditorObject(draft);
   $('annotation-remove').disabled = !draft?.revision || !draft.baseline || activeSaving || e.savingAll;
   $('annotation-reload').disabled = e.savingAll || e.saving.size > 0;
   $('annotation-restore').disabled = e.savingAll || e.saving.size > 0;
@@ -228,7 +253,6 @@ function syncAnnotationUI() {
     $('annotation-status').textContent = outdated ? 'Reference image changed. Re-place/redraw against the current plan before saving.' :
       annotationDirty(draft) ? 'Unsaved changes' : draft.revision ? `Saved · revision ${draft.revision}${d ? '' : ' · removed (history retained)'}` : 'No saved placement yet';
     $('annotation-confidence').value = d?.confidence || 'possible';
-    if (document.activeElement !== $('annotation-notes')) $('annotation-notes').value = d?.notes || '';
     if (document.activeElement !== $('annotation-author')) $('annotation-author').value = d?.annotator || '';
   } else $('annotation-status').textContent = 'Select a photograph or draw an object.';
   if (e.activeKind === 'camera') {
@@ -243,7 +267,7 @@ function syncAnnotationUI() {
     select.value = d?.camera_space_id || '';
   }
   if (e.activeKind === 'furnishing') {
-    $('object-type').textContent = 'Type: ' + ({...PLAN_SYMBOLS, wall: 'Wall', rectangle: 'Furnishing rectangle', polygon: 'Furnishing polygon', door: 'Door', window: 'Window'}[d?.shape_type] || 'Not placed');
+    $('object-type').textContent = 'Type: ' + ({...PLAN_SYMBOLS, wall: 'Wall', open_space: 'Open space', rectangle: 'Furnishing rectangle', polygon: 'Furnishing polygon', door: 'Door', window: 'Window'}[d?.shape_type] || 'Not placed');
     if (document.activeElement !== $('object-name')) $('object-name').value = d?.label || '';
     $('object-photo-links').textContent = d?.photo_ids?.length ? 'Supporting photographs: ' + d.photo_ids.join('; ') : 'No supporting photographs linked yet.';
   }
@@ -262,14 +286,15 @@ function syncAnnotationUI() {
   objects.value = e.activeKind === 'furnishing' ? selected || '' : '';
   $('camera-space').disabled = e.activeKind !== 'camera' || !d;
   $('annotation-help').textContent = e.mode === 'place_camera' ? 'Click the camera position anywhere on the plan. This is independent of the photograph’s room folder.' :
-    e.mode === 'aim_camera' ? 'Click a landmark to aim, or use left/right arrows to rotate (Shift = fine). W/A/S/D nudges the camera.' :
+    e.mode === 'aim_camera' ? 'Click a landmark to aim, or use left/right arrows to rotate. Shift+left/right adjusts the view cone; Shift+up/down adjusts display length. W/A/S/D nudges the camera.' :
     PLAN_SYMBOLS[e.mode.slice(5)] && e.mode.startsWith('draw_') ? `Drag opposite corners of the ${PLAN_SYMBOLS[e.mode.slice(5)].toLowerCase()} footprint. Resize with corner handles; use left/right arrows to rotate.` :
     e.mode === 'draw_rectangle' ? 'Drag opposite corners of a furnishing footprint.' :
     e.mode === 'draw_wall' ? 'Drag opposite corners of a wall rectangle. Resize with corner handles; use left/right arrows to rotate.' :
+    e.mode === 'draw_open_space' ? 'Drag opposite corners of an open passage or clear space. The pale dashed rectangle marks an opening over the source plan; link supporting photos and save.' :
     e.mode === 'draw_door' ? 'Drag along the closed door opening from A to B. Resize, rotate and flip its swing after placement.' :
     e.mode === 'draw_window' ? 'Drag from A to B along the window opening. Endpoints resize the span.' :
     e.mode === 'draw_polygon' ? 'Click footprint corners; Enter or Finish polygon closes it. Escape cancels.' :
-    e.activeKind ? 'Focus the plan: ←/→ rotate 5° (Shift: 1°), W/A/S/D move 2 px (Shift: 10 px). Enter saves; Delete removes saved annotation; Escape cancels the current gesture. Drag points to adjust.' : 'Choose a photograph to place its camera, or draw a furnishing footprint.';
+    e.activeKind ? 'Focus the plan: ←/→ rotate 5°. ' + (e.activeKind === 'camera' ? 'Shift+←/→ adjusts the view cone; Shift+↑/↓ adjusts display length. ' : 'Shift+←/→ rotates 1°. ') + 'W/A/S/D move 2 px (Shift: 10 px). Enter saves; Delete removes saved annotation; Escape cancels the current gesture. Drag points to adjust.' : 'Choose a photograph to place its camera, or draw a furnishing footprint.';
   for (const figure of $('gallery').querySelectorAll('figure[data-image-id]')) {
     const p = annotationDraft('camera', figure.dataset.imageId), button = figure.querySelector('.annotate-photo');
     figure.classList.toggle('selected-photo', e.photoId === p.id);
@@ -343,18 +368,43 @@ function selectEditorObject(id) {
   $('annotation-history').replaceChildren(new Option('Choose saved revision', ''));
   syncAnnotationUI();
 }
+function nextObjectName(prefix) {
+  const names = new Set(editableObjects().map(d => d.data.label.toLowerCase()));
+  let index = 1, label;
+  do {
+    const suffix = '_' + String(index++).padStart(2, '0');
+    label = prefix.slice(0, 100 - suffix.length) + suffix;
+  } while (names.has(label.toLowerCase()));
+  return label;
+}
 function newEditorObject(points, shapeType) {
-  const e = annotationEditor, names = new Set(editableObjects().map(d => d.data.label.toLowerCase()));
-  const prefix = PLAN_SYMBOLS[shapeType] || ({door: 'Door', window: 'Window', wall: 'Wall'}[shapeType]) || 'Sofa';
-  let index = 1; while (names.has((prefix + '_' + String(index).padStart(2, '0')).toLowerCase())) index++;
+  const e = annotationEditor;
+  const prefix = PLAN_SYMBOLS[shapeType] || ({door: 'Door', window: 'Window', wall: 'Wall', open_space: 'OpenSpace'}[shapeType]) || 'Sofa';
   const id = 'OBJ-' + crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase();
   const draft = annotationDraft('furnishing', id); rememberAnnotation(draft);
-  draft.data = {...annotationFrame(), label: prefix + '_' + String(index).padStart(2, '0'), points_px: points,
+  draft.data = {...annotationFrame(), label: nextObjectName(prefix), points_px: points,
     shape_type: shapeType, photo_ids: e.photoId ? [e.photoId] : [], confidence: 'possible', notes: '', annotator: ''};
   if (shapeType === 'door') Object.assign(draft.data, {hinge_side: 'left', swing_side: 'in', door_leaves: 1});
   $('show-furnishings').checked = true;
   e.objectId = id; e.activeKind = 'furnishing'; e.mode = 'object'; e.polygon = []; e.hover = null;
   syncAnnotationUI();
+}
+function canDuplicateEditorObject(draft = activeAnnotation()) {
+  const e = annotationEditor;
+  return e.initialized && draft?.kind === 'furnishing' && !!draft.data && draft.data.floor_key === floor.key &&
+    freshAnnotation(draft.data) && e.mode === 'object' && !e.gesture && !e.polygon.length && !e.savingAll && !e.saving.size;
+}
+function duplicateEditorObject() {
+  const source = activeAnnotation();
+  if (!canDuplicateEditorObject(source)) return;
+  const data = cloneAnnotation(source.data);
+  const label = nextObjectName(data.label.trim().replace(/_\d+$/, '') || 'Object');
+  const id = 'OBJ-' + crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase();
+  const draft = annotationDraft('furnishing', id); rememberAnnotation(draft);
+  draft.data = {...data, feature_id: id, label, points_px: data.points_px.map(([x, y]) => [x + 20, y + 20])};
+  annotationEditor.hover = null;
+  selectEditorObject(id);
+  $('plan').focus({preventScroll: true});
 }
 function finishEditorPolygon() {
   if (annotationEditor.polygon.length >= 3) newEditorObject(cloneAnnotation(annotationEditor.polygon), 'polygon');
@@ -558,7 +608,13 @@ function annotationPointerUp(event, cancel = false) {
   if (cancel && gesture.draft) gesture.draft.data = cloneAnnotation(gesture.original);
   if (!cancel && gesture.type === 'rectangle') {
     const a = gesture.start, b = svgPoint(event);
-    if (Math.abs(a.x - b.x) >= 2 && Math.abs(a.y - b.y) >= 2) newEditorObject([[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y]], gesture.shapeType);
+    if (Math.abs(a.x - b.x) >= 2 && Math.abs(a.y - b.y) >= 2) {
+      newEditorObject([[a.x, a.y], [b.x, a.y], [b.x, b.y], [a.x, b.y]], gesture.shapeType);
+      if (gesture.shapeType === 'rectangle' || gesture.shapeType === 'open_space') {
+        $('object-name').focus({preventScroll: true});
+        $('object-name').select();
+      }
+    }
   }
   if (!cancel && gesture.type === 'opening') {
     const a = gesture.start, b = svgPoint(event);
@@ -588,6 +644,9 @@ function toolbarKeyDown(event) {
   const key = (modified ? 'mod+' + (event.shiftKey ? 'shift+' : '') : '') + event.key.toLowerCase();
   const shortcut = TOOLBAR_SHORTCUTS.find(s => s.key === key || s.aliases?.includes(key));
   if (!shortcut || e.gesture) return;
+  if (typeof floorCoverings !== 'undefined' && floorCoverings.mode && (modified || floorCoverings.gesture)) {
+    event.preventDefault(); event.stopImmediatePropagation(); return;
+  }
   event.preventDefault(); event.stopImmediatePropagation();
   if (event.repeat) return;
   const control = $(shortcut.id);
@@ -616,7 +675,9 @@ function initializeToolbarShortcuts() {
   addRow('Enter', 'Finish polygon; otherwise save (and next photo for cameras)');
   addRow('Delete', 'Remove the selected saved annotation on this floor');
   addRow('Esc', 'Cancel the current drawing or gesture');
-  addRow('← / →', 'Rotate 5°; Shift: 1°');
+  addRow('← / →', 'Rotate 5°; Shift: 1° for plan objects');
+  addRow('Shift + ← / →', 'Camera: narrow / widen view cone by 5°');
+  addRow('Shift + ↑ / ↓', 'Camera: lengthen / shorten display cone by 20 px');
   addRow('W / A / S / D', 'Move 2 px; Shift: 10 px');
   $('show-shortcuts').onclick = () => $('shortcut-dialog').showModal();
   $('close-shortcuts').onclick = () => $('shortcut-dialog').close();
@@ -640,6 +701,17 @@ function annotationKeyDown(event) {
     event.preventDefault(); event.stopImmediatePropagation();
     if (!event.repeat) void removeEditorAnnotation();
     return;
+  }
+  if (draft.kind === 'camera' && event.shiftKey && ['arrowleft', 'arrowright', 'arrowup', 'arrowdown'].includes(key)) {
+    if (e.gesture) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+    const length = key === 'arrowup' || key === 'arrowdown';
+    const control = $(length ? 'camera-length' : 'camera-fov'), property = length ? 'cone_length_px' : 'fov_deg';
+    const direction = key === 'arrowup' || key === 'arrowright' ? 1 : -1;
+    const value = Math.max(Number(control.min), Math.min(Number(control.max), draft.data[property] + direction * Number(control.step)));
+    if (value === draft.data[property]) return;
+    rememberAnnotation(draft); draft.data[property] = value; e.mode = 'camera';
+    syncAnnotationUI(); return;
   }
   if (!['arrowleft', 'arrowright', 'w', 'a', 's', 'd', 'enter'].includes(key)) return;
   event.preventDefault(); event.stopImmediatePropagation();
@@ -701,6 +773,7 @@ function initializeAnnotationEditor(saved) {
   $('annotation-next').onclick = nextEditorPhoto;
   $('annotation-previous').onclick = previousEditorPhoto;
   $('annotation-undo').onclick = () => { const d = activeAnnotation(); if (d?.undo.length) { d.data = d.undo.pop(); syncAnnotationUI(); } };
+  $('object-duplicate').onclick = duplicateEditorObject;
   $('annotation-remove').onclick = removeEditorAnnotation;
   $('annotation-history-load').onclick = loadEditorHistory; $('annotation-restore').onclick = restoreEditorHistory;
   $('annotation-reload').onclick = async () => {
@@ -715,9 +788,9 @@ function initializeAnnotationEditor(saved) {
   $('object-list').onchange = () => selectEditorObject($('object-list').value);
   $('object-name').oninput = () => { const d = activeAnnotation(); if (d?.kind === 'furnishing' && d.data) { d.data.label = $('object-name').value; syncAnnotationUI(); } };
   $('object-name').onfocus = () => { const d = activeAnnotation(); if (d?.data) rememberAnnotation(d); };
-  for (const [id, property] of [['annotation-notes', 'notes'], ['annotation-author', 'annotator']]) {
-    $(id).onfocus = () => { const d = activeAnnotation(); if (d?.data) rememberAnnotation(d); };
-    $(id).oninput = () => { const d = activeAnnotation(); if (d?.data) { d.data[property] = $(id).value; syncAnnotationUI(); } };
+  for (const [id, property, kind] of [['annotation-notes', 'notes', 'camera'], ['object-notes', 'notes', 'furnishing'], ['annotation-author', 'annotator']]) {
+    $(id).onfocus = () => { const d = activeAnnotation(); if (d?.data && (!kind || d.kind === kind)) rememberAnnotation(d); };
+    $(id).oninput = () => { const d = activeAnnotation(); if (d?.data && (!kind || d.kind === kind)) { d.data[property] = $(id).value; syncAnnotationUI(); } };
   }
   $('annotation-confidence').onchange = () => { const d = activeAnnotation(); if (d?.data) { rememberAnnotation(d); d.data.confidence = $('annotation-confidence').value; syncAnnotationUI(); } };
   for (const [id, property] of [['camera-fov', 'fov_deg'], ['camera-length', 'cone_length_px']]) $(id).onchange = () => { const d = activeAnnotation(); if (d?.kind === 'camera' && d.data) { rememberAnnotation(d); d.data[property] = Number($(id).value); syncAnnotationUI(); } };

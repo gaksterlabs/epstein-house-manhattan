@@ -3,13 +3,25 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import secrets
+import socket
 import threading
 from urllib.parse import urlsplit, unquote, parse_qs
 from review_annotations import AnnotationStore, AnnotationConflict
+from floor_coverings import FloorCoveringStore, MAX_IMAGE_BYTES
 
 from rooms import (OUTPUT, read_json, save_json, config, source_basis, load_spaces,
                    validate_correction, safe, extract, annotations)
 from room_geometry import mapping, valid_geometry
+
+
+class ReviewHTTPServer(ThreadingHTTPServer):
+    # Windows SO_REUSEADDR permits competing listeners, mixing old/new handlers.
+    allow_reuse_address=False
+
+    def server_bind(self):
+        if hasattr(socket,'SO_EXCLUSIVEADDRUSE'):
+            self.socket.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
+        super().server_bind()
 
 
 def save_correction(root, body):
@@ -42,12 +54,18 @@ def save_correction(root, body):
     return record
 
 
-def handler(root, token, port, annotations_db=None, test_shutdown=False):
+def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_coverings_dir=None):
     mutation_lock=threading.RLock()
     annotation_store=AnnotationStore(root,annotations_db)
+    covering_store=FloorCoveringStore(root,floor_coverings_dir)
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kwargs):
             super().__init__(*args,directory=str(root),**kwargs)
+
+        def end_headers(self):
+            if urlsplit(self.path).path=='/' or urlsplit(self.path).path.startswith('/tools/'):
+                self.send_header('Cache-Control','no-store')
+            super().end_headers()
 
         def reply(self,status,value,download=None):
             data=json.dumps(value,ensure_ascii=False,allow_nan=False).encode("utf-8")
@@ -60,6 +78,21 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False):
             if self.headers.get("Host")!=f"127.0.0.1:{self.server.server_port}":
                 return self.reply(403,{"error":"Use the displayed loopback URL"})
             path=unquote(urlsplit(self.path).path)
+            if path.startswith('/api/floor-coverings'):
+                try:
+                    if path=='/api/floor-coverings':
+                        with mutation_lock:return self.reply(200,covering_store.snapshot())
+                    prefix='/api/floor-coverings/assets/'
+                    if path.startswith(prefix):
+                        asset=covering_store.asset_path(path[len(prefix):])
+                        data=asset.read_bytes()
+                        media={'.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'}[asset.suffix]
+                        self.send_response(200);self.send_header('Content-Type',media)
+                        self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','public, max-age=31536000, immutable')
+                        self.end_headers();self.wfile.write(data)
+                        return
+                    return self.reply(404,{'error':'Unknown floor-covering operation'})
+                except (OSError,ValueError) as exc:return self.reply(400,{'error':str(exc)})
             if path.startswith('/api/editor'):
                 try:
                     if path=='/api/editor':return self.reply(200,annotation_store.snapshot())
@@ -81,13 +114,14 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False):
                         return self.reply(200,{"token":token,"building":config(root)[0],"floors":floors,
                             "photographs":read_json(root/OUTPUT/"photographs.json")["photographs"],
                             "photo_collections":read_json(root/OUTPUT/"collections.json"),
-                            "annotations":annotations(root),"editor":annotation_store.snapshot()})
+                            "annotations":annotations(root),"editor":annotation_store.snapshot(),
+                            "floor_coverings":covering_store.snapshot(),"floor_covering_areas":True})
                 except (OSError,ValueError) as exc:
                     return self.reply(409,{"error":f"Run rooms.py extract first: {exc}"})
             if path=="/":
                 self.path="/tools/room-review.html"
             elif path.startswith("/tools/"):
-                if path not in {"/tools/room-review.html","/tools/room-collections.js","/tools/room-annotations.js"}:return self.reply(404,{"error":"Not served"})
+                if path not in {"/tools/room-review.html","/tools/room-collections.js","/tools/room-annotations.js","/tools/floor-coverings.js"}:return self.reply(404,{"error":"Not served"})
             elif path.casefold().startswith('/house-plan/_review-data/'):
                 return self.reply(404,{'error':'Use the annotation export control'})
             elif not path.startswith("/house-plan/") or Path(path).suffix.lower() not in {".png",".jpg",".svg",".json"}:
@@ -105,9 +139,14 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False):
                 return self.reply(403,{"error":"Open the loopback review page and retry"})
             try:
                 length=int(self.headers.get("Content-Length","0"))
-                if not 0<length<=2_000_000:raise ValueError("Invalid request size")
-                body=json.loads(self.rfile.read(length))
                 route=urlsplit(self.path).path
+                limit=MAX_IMAGE_BYTES*4//3+4096 if route=='/api/floor-coverings/import' else 2_000_000
+                if not 0<length<=limit:raise ValueError("Invalid request size")
+                body=json.loads(self.rfile.read(length))
+                if route in {'/api/floor-coverings/import','/api/floor-coverings/save','/api/floor-coverings/remove'}:
+                    with mutation_lock:
+                        result=covering_store.import_image(body) if route.endswith('/import') else covering_store.write(body,route.rsplit('/',1)[-1])
+                        return self.reply(200,result)
                 if route=='/api/test/shutdown' and test_shutdown:
                     self.reply(200,{'stopping':True})
                     threading.Thread(target=self.server.shutdown,daemon=True).start()
@@ -138,8 +177,8 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False):
     return Handler
 
 
-def serve(root,port=8765,annotations_db=None,test_shutdown=False):
+def serve(root,port=8765,annotations_db=None,test_shutdown=False,floor_coverings_dir=None):
     token=secrets.token_urlsafe(32)
-    with ThreadingHTTPServer(("127.0.0.1",port),handler(root,token,port,annotations_db,test_shutdown)) as server:
+    with ReviewHTTPServer(("127.0.0.1",port),handler(root,token,port,annotations_db,test_shutdown,floor_coverings_dir)) as server:
         print(f"Review: http://127.0.0.1:{server.server_port}/ (Ctrl+C to stop)",flush=True)
         server.serve_forever()

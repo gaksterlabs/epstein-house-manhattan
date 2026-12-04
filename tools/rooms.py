@@ -712,6 +712,7 @@ def main():
         if name=="extract":sub.add_argument("--context-margin",type=int,default=32)
     review=commands.add_parser("review");review.add_argument("--port",type=int,default=8765)
     review.add_argument("--annotations-db",type=Path,help="Optional SQLite annotation file; defaults to house-plan/_review-data/annotations.sqlite3")
+    review.add_argument("--floor-coverings-dir",type=Path,help="Optional isolated floor-covering directory; defaults to house-plan/_floor-coverings")
     review.add_argument("--test-shutdown",action="store_true",help=argparse.SUPPRESS)
     commands.add_parser("annotations-validate")
     migration=commands.add_parser("migrate-correction-basis",help="Explicitly migrate legacy reviews before editing floors.json")
@@ -735,7 +736,7 @@ def main():
             migrate_correction_basis(root,args.floor,args.legacy_floors)
         else:
             from room_review import serve
-            serve(root,args.port,args.annotations_db,args.test_shutdown)
+            serve(root,args.port,args.annotations_db,args.test_shutdown,args.floor_coverings_dir)
     except Exception as exc:
         print(json.dumps({"event":"error","type":type(exc).__name__,"message":str(exc)}),file=sys.stderr)
         return 1

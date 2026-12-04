@@ -4,6 +4,30 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-04
+
+### Added
+
+- Rectangular flooring areas within existing physical rooms, for tiled bathroom/toilet sections and other material changes. Draw/select/name, move, corner-resize or numerically size each area; paste/upload/drop/reuse a separate image with independent texture controls and provenance. Areas clip to their parent room above the base covering and below annotations, with explicit editing mode, keyboard movement/removal and revision-checked persistence. Floor-covering schema 1.1.0 reads 1.0.0 inputs and preserves source geometry, room IDs, base coverings and shared assets.
+
+- Independent Floor Coverings reference layer in room review, with native clipboard paste, upload/drop, previews, replacement/removal and shared texture reuse; repeating SVG fills clipped to existing physical rooms beneath editable annotations; per-room scale/rotation/offset/opacity, reset, global visibility/opacity and T shortcut. Portable schema 1.1.0 stores original deduplicated image assets, stable room/floor associations, source frames and optional EFTA provenance separately from existing annotation data, with atomic autosaves, revision conflicts, retained drafts and restart persistence. Added usage/specification/architecture documentation and isolated Python/Chromium coverage.
+
+- Open-space rectangles for photo-supported passages and clear areas, with pale fill and dashed teal outlines, shortcut 0, immediate naming, rectangle-preserving resize, rotation, duplication, photo links and saved history. Annotation/export schema 1.4.0 adds `open_space` with unchanged SQLite schema 1 and existing records preserved; reconstruction accepts 1.3.0/1.4.0 snapshots and keeps these markers out of solid geometry.
+- Duplicate the selected plan object with a button or Ctrl/Cmd+D, retaining geometry, rotation, type, photo links and notes in a separate unsaved copy with a unique name and a small position offset.
+- Owner authoring/research additions: Visio floor references and images, room-by-room Word documents, floor schematics, historical photographs/PDFs, the photo-curation workbook and the original `house.zip` archive (Git LFS). Existing filenames and supplied bytes are preserved, including two empty research-PDF placeholders.
+- Version-controlled review snapshots containing 155 camera records, 353 object records (including 12 removed objects), and all 616 history revisions, with a consistent SQLite database, readable JSON export and non-overwriting restore instructions. Saved floor-covering assignments, rectangular areas and 20 original image samples are included.
+
+### Changed
+
+- Show a dedicated Object notes field with the selected object's name, separate from Photo notes. Notes save with each object through the existing revision/history, undo and export workflow, including without a selected photo.
+- Move annotation save, save-and-next, undo and remove controls directly below photo navigation, and place the photo queue count beside navigation buttons with wrapping on smaller screens.
+- With a placed camera selected and the plan focused, Shift+Up/Down lengthens/shortens its display cone by 20 pixels and Shift+Left/Right narrows/widens its view cone by 5°, within the slider limits. Camera Shift+Left/Right replaces fine rotation; plain Left/Right still rotates by 5°, and plan objects retain Shift fine rotation.
+- Focus Object name and select the entire suggested name after placing a furnishing rectangle, so typing immediately renames the new object.
+
+### Fixed
+
+- Prevent competing room-review servers from sharing a Windows port and mixing old/new API handlers. Editor HTML/scripts bypass browser caching, and a version mismatch now explains how to restart instead of failing with an undefined floor-covering function.
+
 ## [2.7.0] - 2026-12-02
 
 ### Added

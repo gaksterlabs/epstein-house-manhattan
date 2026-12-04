@@ -173,6 +173,7 @@
     data.room_px.forEach(p=>svg('path',{d:polygonPath(p),fill:'none',stroke:'#3376ab','stroke-width':2,'stroke-dasharray':'6 4'},host));
     data.annotation_objects.forEach(o=>{
       const p=o.points_px,attributes={fill:'none',stroke:o.type==='door'||o.type==='window'?'#b46632':'#28665a','stroke-width':1.5,'data-feature-id':o.id,tabindex:0,role:'button','aria-label':named(o.label)};
+      if(o.type==='open_space')Object.assign(attributes,{stroke:'#007f86','stroke-dasharray':'6 4'});
       const e=p.length===2?svg('path',{...attributes,d:'M'+p.map(p=>p.join(',')).join('L')},host):svg('polygon',{...attributes,points:p.map(p=>p.join(',')).join(' ')},host);
       const title=svg('title',{},e);title.textContent=named(o.label);
       e.addEventListener('click',()=>selectFeature(o.id));e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();selectFeature(o.id);}});

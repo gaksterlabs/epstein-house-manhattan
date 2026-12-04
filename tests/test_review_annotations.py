@@ -145,7 +145,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.store.write(self.opening(hinge_side='right',swing_side='out',door_leaves=2))
         self.store.write(self.opening('window'))
         restored=AnnotationStore(self.root).snapshot()
-        self.assertEqual(restored['schema_version'],'1.3.0')
+        self.assertEqual(restored['schema_version'],'1.4.0')
         door=next(r for r in restored['furnishings'] if r['data']['shape_type']=='door')['data']
         self.assertEqual((door['hinge_side'],door['swing_side'],door['door_leaves']),('right','out',2))
         self.assertEqual(door['photo_ids'],['EFTA00000001-000'])
@@ -189,7 +189,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['cameras'],after['cameras'])
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id']!=wall['annotation_id']])
         exported=json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
-        self.assertEqual(exported['schema_version'],'1.3.0')
+        self.assertEqual(exported['schema_version'],'1.4.0')
         self.assertEqual(next(r for r in exported['furnishings'] if r['annotation_id']==wall['annotation_id']),saved)
         wall['expected_revision']=1
         wall['data']['points_px']=[[10,10],[50,50],[40,60],[0,20]]
@@ -230,15 +230,35 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id'] in old_ids])
         exported=json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
         self.assertEqual(exported,after)
-        self.assertEqual(exported['schema_version'],'1.3.0')
+        self.assertEqual(exported['schema_version'],'1.4.0')
         with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],1)
 
     def test_plan_symbols_require_rectangular_footprints(self):
-        for shape in ['toilet','sink','bidet','stairs']:
+        for shape in ['toilet','sink','bidet','stairs','open_space']:
             for points in [[[0,0],[20,0],[20,20]],[[0,0],[40,0],[30,20],[0,20]],
                            [[0,0],[0,0],[0,0],[0,0]],[[0,0],[float('nan'),0],[20,20],[0,20]]]:
                 with self.subTest(shape=shape,points=points):
                     with self.assertRaises(ValueError):self.store.write(self.object(shape_type=shape,points_px=points))
         self.assertEqual(self.store.snapshot()['furnishings'],[])
+
+    def test_open_space_roundtrip_export_history_preserves_existing_records(self):
+        self.store.write(self.camera());self.store.write(self.object());self.store.write(self.opening())
+        before=self.store.snapshot()
+        body=self.object(shape_type='open_space',label='OpenSpace_01',notes='Photo shows a clear passage')
+        body['annotation_id']='OBJ-444444444444'
+        saved=self.store.write(body)['saved']
+        self.assertEqual(saved['data']['shape_type'],'open_space')
+        self.assertEqual(saved['data']['photo_ids'],['EFTA00000001-000'])
+        body['expected_revision']=1;body['data']['points_px']=[[10,10],[50,50],[40,60],[0,20]]
+        self.store.write(body)
+        self.store.write({**body,'expected_revision':2},'delete')
+        restored=self.store.write({**body,'expected_revision':3,'target_revision':1},'restore')['saved']
+        self.assertEqual(restored['data'],saved['data']);self.assertEqual(restored['revision'],4)
+        after=AnnotationStore(self.root).snapshot(history=True)
+        self.assertEqual(after['schema_version'],'1.4.0')
+        self.assertEqual(before['cameras'],after['cameras'])
+        self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id']!=body['annotation_id']])
+        self.assertEqual(json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8')),after)
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],1)
 
 if __name__=='__main__':unittest.main()

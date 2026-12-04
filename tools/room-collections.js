@@ -32,6 +32,7 @@ function selectPhotoCollection(id) {
   $('collection').value = id;
   $('room').value = '';
   entity = null;
+  syncCoveringControls();
   geometry = null;
   $('vertices').replaceChildren();
   $('edit').checked = false;

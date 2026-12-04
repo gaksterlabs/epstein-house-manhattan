@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable floor covering references 1.1.0 (reads 1.0.0)",
+  "type": "object",
+  "required": ["schema_version", "assets", "assignments"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"enum": ["1.0.0", "1.1.0"]},
+    "assets": {"type": "object", "propertyNames": {"pattern": "^[a-f0-9]{64}$"}, "additionalProperties": {"$ref": "#/$defs/asset"}},
+    "assignments": {"type": "object", "additionalProperties": {"$ref": "#/$defs/assignment"}},
+    "areas": {"type": "object", "propertyNames": {"pattern": "^AREA-[A-F0-9]{32}$"}, "additionalProperties": {"allOf": [{"$ref": "#/$defs/assignment"}, {"required": ["area_id", "label", "rect_px", "deleted"]}]}}
+  },
+  "$defs": {
+    "asset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sha256", "path", "width_px", "height_px", "media_type"],
+      "properties": {
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "path": {"type": "string", "pattern": "^house-plan/_floor-coverings/images/[a-f0-9]{64}\\.(png|jpg|webp)$"},
+        "width_px": {"type": "integer", "minimum": 1}, "height_px": {"type": "integer", "minimum": 1},
+        "media_type": {"enum": ["image/png", "image/jpeg", "image/webp"]}
+      }
+    },
+    "settings": {
+      "type": "object", "additionalProperties": false,
+      "required": ["tile_scale", "rotation_deg", "opacity", "offset_x_px", "offset_y_px"],
+      "properties": {
+        "tile_scale": {"type": "number", "minimum": 0.02, "maximum": 20},
+        "rotation_deg": {"type": "number", "minimum": -360, "maximum": 360},
+        "opacity": {"type": "number", "minimum": 0, "maximum": 1},
+        "offset_x_px": {"type": "number", "minimum": -100000, "maximum": 100000},
+        "offset_y_px": {"type": "number", "minimum": -100000, "maximum": 100000}
+      }
+    },
+    "assignment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["floor_key", "space_id", "frame", "asset_id", "settings", "provenance", "method", "revision"],
+      "properties": {
+        "floor_key": {"type": "string"}, "space_id": {"type": "string"},
+        "area_id": {"type": "string", "pattern": "^AREA-[A-F0-9]{32}$"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 100},
+        "deleted": {"type": "boolean"},
+        "rect_px": {
+          "type": "object", "additionalProperties": false, "required": ["x", "y", "width", "height"],
+          "properties": {
+            "x": {"type": "number", "minimum": -100000, "maximum": 100000},
+            "y": {"type": "number", "minimum": -100000, "maximum": 100000},
+            "width": {"type": "number", "minimum": 2, "maximum": 100000},
+            "height": {"type": "number", "minimum": 2, "maximum": 100000}
+          }
+        },
+        "revision": {"type": "integer", "minimum": 1},
+        "method": {"const": "approximate_source_image_reference"},
+        "asset_id": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[a-f0-9]{64}$"}]},
+        "settings": {"$ref": "#/$defs/settings"},
+        "frame": {
+          "type": "object", "additionalProperties": false,
+          "required": ["trace_image", "trace_sha256", "dimensions_px", "coordinate_frame"],
+          "properties": {
+            "trace_image": {"type": "string"}, "trace_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "coordinate_frame": {"const": "native_trace_pixels"},
+            "dimensions_px": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}}
+          }
+        },
+        "provenance": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "efta_id": {"type": "string", "maxLength": 200}, "source_filename": {"type": "string", "maxLength": 500},
+            "notes": {"type": "string", "maxLength": 4000}, "confidence": {"enum": ["confirmed", "probable", "speculative"]}
+          }
+        }
+      }
+    }
+  }
+}

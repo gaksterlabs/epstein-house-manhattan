@@ -166,6 +166,21 @@ class SnapshotTests(unittest.TestCase):
             b=copy.deepcopy(self.bundle);mutate(b)
             with self.assertRaises(ValueError):validate(b,self.root)
 
+    def test_older_annotation_snapshot_remains_supported(self):
+        older=copy.deepcopy(self.bundle);older['annotations']['schema_version']='1.3.0'
+        self.assertEqual(build_scene(older,self.root)[0],build_scene(self.bundle,self.root)[0])
+
+    def test_open_space_stays_plan_evidence_even_with_a_solid_display_role(self):
+        b=copy.deepcopy(self.bundle)
+        b['annotations']['furnishings'][0]['data'].update(shape_type='open_space',label='Clear passage')
+        before=json_bytes(b)
+        scene,report=build_scene(b,self.root)
+        self.assertEqual(scene['objects'],[])
+        self.assertEqual(scene['openings'],[])
+        self.assertEqual(scene['annotation_objects'][0]['type'],'open_space')
+        self.assertEqual(scene['walls'],build_scene(self.bundle,self.root)[0]['walls'])
+        self.assertEqual(before,json_bytes(b))
+
     def test_deleted_selected_records_remain_deleted(self):
         b=copy.deepcopy(self.bundle);b['annotations']['furnishings'][0]['deleted']=True
         objs,cameras,available,warnings,checks=validate(b,self.root)

@@ -1,0 +1,22 @@
+# Room floor covering reference layer
+
+- Specification version: 1.1.0
+- Request received: 2026-12-04
+- Data schema: [floor-coverings.schema.json](../../schemas/floor-coverings.schema.json), 1.1.0 (reads 1.0.0)
+- Usage and limits: [Floor covering references](../floor-coverings.md)
+
+## Requirements
+
+1. Assign a still screenshot/image to an existing physical room through native Ctrl+V, upload or drag/drop. Preview, replace, remove and reuse project images. Preserve text input and existing editing operations.
+2. Repeat the supplied image within existing room geometry, supporting irregular polygons, holes and disconnected components. Keep patterns anchored in native floor coordinates through zoom and pan. Render below all existing object, boundary, label, annotation and handle overlays, with no mouse hit targets.
+3. Add an independent Floor Coverings visibility control and global 0%–100% opacity. T may toggle the layer under the editor's established shortcut rules. Hiding it must retain assignments and leave existing rectangles editable.
+4. Provide immediate per-room tile scale, rotation, opacity and X/Y offset changes, rendering reset, replacement and removal.
+5. Persist original image bytes as project-managed, relative-path assets; deduplicate identical supplied bytes and associate assignments with stable floor/physical-space IDs. Keep portable versioned configuration separate from generated outputs and private annotation storage. Existing projects must load without a migration.
+6. Accept optional EFTA document/image ID, source filename, notes and Confirmed/Probable/Speculative identification confidence. Treat every sample as an approximate source-image reference, not independently verified architectural evidence.
+7. Keep assets and associations independent of the 2D SVG implementation for future reconstruction use. Do not implement new 3D behavior.
+8. Do not change, reposition, replace or regenerate source blueprints, room geometry/IDs, existing rectangles or annotations.
+9. Allow rectangular flooring areas within a physical room for sections with different materials. Each area has independent image/settings/provenance, can be drawn, selected, moved, corner-resized and removed, and is clipped to its parent room above the base covering. Preserve stable parent IDs and original geometry. Area editing must be explicit and leave existing annotation operations available outside that mode.
+
+## Acceptance and verification
+
+The primary path is Windows Snipping Tool → select physical room → Ctrl+V → repeating clipped texture. Native browser tests verify that path, independent layer/room opacity, transformations, existing object editing, source provenance and server-restart durability. Rasterized SVG checks cover repetition, irregular clipping, holes and disconnected components. Disposable-project Python tests verify original-byte preservation, reuse, stable IDs/frames, backward-compatible empty state, settings validation, stale revision rejection, isolated storage and unchanged source bytes. User documentation and ADR 0014 record persistence, evidence limitations and sharing conventions.
