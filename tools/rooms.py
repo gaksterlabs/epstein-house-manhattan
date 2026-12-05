@@ -324,12 +324,18 @@ def load_spaces(root, floor, correction_data=None):
             raise ValueError(f"Duplicate stable space ID: {eid}")
         ids.add(eid)
         g = valid_geometry(transform(space["geometry"],floor["svg_to_source"]),dimensions)
+        records.append({**binding, "geometry":g,"source_geometry":space,"correction":None})
+    from room_boundaries import apply_boundaries
+    records = apply_boundaries(root, floor, records, dimensions)
+    ids = {s['space_id'] for s in records}
+    for record in records:
+        eid = record['space_id']
         correction = corrections.get(eid)
         if correction:
             validate_correction(correction, basis, dimensions)
             if correction.get("geometry_px") is not None:
-                g = valid_geometry(correction["geometry_px"],dimensions)
-        records.append({**binding, "geometry":g,"source_geometry":space,"correction":correction})
+                record['geometry'] = valid_geometry(correction["geometry_px"],dimensions)
+        record['correction'] = correction
     if set(corrections)-ids:
         raise ValueError("Corrections reference missing space IDs")
     return records, basis, list(dimensions)
@@ -355,7 +361,7 @@ def geometry_svg(entity, floor, box):
              f'<title>{escape(entity["entity_id"])} boundary; source orientation retained</title>',
              f'<g transform="translate({-box[0]} {-box[1]})" fill="none" stroke="#007e92" stroke-width="1">']
     for s in entity["spaces"]:
-        if s["correction"] and s["correction"].get("geometry_px") is not None:
+        if s.get('authored_boundary') or (s["correction"] and s["correction"].get("geometry_px") is not None):
             parts.append(f'<path d={quoteattr(geometry_path(s["geometry"]))} fill-rule="evenodd"/>')
         else:
             source = s["source_geometry"]; element=source["element"]
@@ -372,14 +378,14 @@ def entities(spaces, floor_id):
     groups = {}
     physical = []
     for s in spaces:
-        label = s["source_label"]
+        label = s.get("room_label", s["source_label"])
         parent = f"{floor_id}-{label}" if label else None
         physical.append({"entity_id":s["space_id"],"entity_type":"physical_space","logical_room_id":parent,
-                         "source_label":label,"spaces":[s],"geometry":s["geometry"]})
+                         "source_label":s["source_label"],"spaces":[s],"geometry":s["geometry"]})
         if parent:
             groups.setdefault(parent,[]).append(s)
     logical = [{"entity_id":key,"entity_type":"logical_room","logical_room_id":key,
-                "source_label":members[0]["source_label"],"spaces":members,
+                "source_label":key.removeprefix(floor_id+'-'),"spaces":members,
                 "geometry":valid_geometry(unary_union([s["geometry"] for s in members]))}
                for key,members in sorted(groups.items())]
     return logical+physical
@@ -417,10 +423,15 @@ def metadata(root, entity, floor, building, dimensions, basis, photos, annotatio
         warnings.append("Floor elevation unresolved; no building Z position has been inferred.")
     if floor["key"]=="floor1" and entity["source_label"] == "B":
         warnings.append("Round room B and its claimed window bay are approximate in the source trace.")
-    statuses = [s["correction"]["review_status"] if s["correction"] else "automatically_extracted" for s in entity["spaces"]]
+    statuses = [s["correction"]["review_status"] if s["correction"] else
+                'manually_corrected' if s.get('authored_boundary') else 'automatically_extracted' for s in entity["spaces"]]
     status = statuses[0] if len(set(statuses))==1 else "needs_correction"
-    identities = [{"method":"svg_derived" if parent else "unresolved", "source":floor["svg"],
+    identities = [{"method":"svg_derived" if any(s['source_label'] for s in entity['spaces']) else "unresolved", "source":floor["svg"],
                    "notes":"Source identifier read from SVG labels; internal component suffix is not an EFTA label."}]
+    authored_boundaries = [{"space_id":s['space_id'], **s['authored_boundary']} for s in entity['spaces'] if s.get('authored_boundary')]
+    room_assignments = [{"space_id":s['space_id'], **s['room_assignment']} for s in entity['spaces'] if s.get('room_assignment')]
+    for assignment in room_assignments:
+        identities.append({'method':'floorplan_derived', 'source':assignment['evidence'], **assignment})
     for p in related:
         for a in p["associations"]:
             if a["room_id"]==parent and a["method"]=="direct_photographic":
@@ -430,7 +441,7 @@ def metadata(root, entity, floor, building, dimensions, basis, photos, annotatio
     if original and not original_exists:
         warnings.append("Missing original architectural source photo")
     feature_ids = [f["feature_id"] for f in annotation_data["features"] if set(f["space_ids"]) & {s["space_id"] for s in entity["spaces"]} or parent in f.get("room_ids",[])]
-    return {"schema_version":VERSION,"entity_id":eid,"room_id":parent,"entity_type":entity["entity_type"],
+    record = {"schema_version":VERSION,"entity_id":eid,"room_id":parent,"entity_type":entity["entity_type"],
         "floor_id":floor["floor_id"],"source_label":entity["source_label"],"logical_room_id":parent,
         "component_ids":[s["space_id"] for s in entity["spaces"]],"room_name":None,"historical_room_name":None,
         "inferred_room_function":None,"alternative_names":[],"spatial_classification":entity["spaces"][0]["spatial_classification"] if len(entity["spaces"])==1 else "unknown",
@@ -460,9 +471,17 @@ def metadata(root, entity, floor, building, dimensions, basis, photos, annotatio
         "basis_sha256":basis,"context":{"bounding_box_px":context,"requested_margin_px":margin,
             "crop_to_source":[1,0,0,1,context[0],context[1]],"source":"trace_image"},
         "assets":{kind:f"{eid}_{kind}.{('svg' if kind=='geometry' else 'png')}" for kind in ["trace","geometry","mask","context"]},
-        "provenance":[{"method":"existing_svg","source":floor["svg"],"source_indices":[s["source_index"] for s in entity["spaces"]],
+        "provenance":[{"method":"existing_svg","source":floor["svg"],"source_indices":[s["source_index"] for s in entity["spaces"] if s['source_index'] is not None],
             "curve_flattening_tolerance_px":0.2,"mask_rasterization":"Pillow polygon scan conversion at native resolution; binary; no source resampling"}],
         "warnings":warnings,"notes":["Feature absence is not established by an empty annotation list."]}
+    if authored_boundaries:
+        record['authored_boundaries'] = authored_boundaries
+        record['provenance'] = [p for p in record['provenance'] if p['source_indices']]
+        record['provenance'].append({'method':'owner_drawn_boundary', 'source':f"house-plan/_room-boundaries/{floor['key']}.json"})
+        record['warnings'].append('Includes owner-drawn geometry; inspect its cited evidence before verification.')
+    if room_assignments:
+        record['room_assignments'] = room_assignments
+    return record
 
 
 def contact_sheet(root, floor, records, physical=False):
@@ -662,6 +681,11 @@ def validate(root, selected=None):
                 count+=1;entity_schema(root,r)
                 g=valid_geometry(r["geometry_px"],dimensions)
                 current=expected_entities.get(r["entity_id"])
+                if current and r.get('logical_room_id') != current['logical_room_id']:
+                    errors.append(f"{r['entity_id']}: room assignment changed; regenerate outputs")
+                expected_assignments=[{'space_id':s['space_id'], **s['room_assignment']} for s in current['spaces'] if s.get('room_assignment')] if current else []
+                if json_bytes(r.get('room_assignments',[])) != json_bytes(expected_assignments):
+                    errors.append(f"{r['entity_id']}: authored assignment changed; regenerate outputs")
                 if current and not g.equals_exact(current["geometry"],1e-8):
                     errors.append(f"{r['entity_id']}: correction/source geometry changed; regenerate outputs")
                 expected_reviews=[s["correction"] for s in current["spaces"] if s["correction"]] if current else []

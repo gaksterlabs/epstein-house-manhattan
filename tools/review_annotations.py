@@ -124,8 +124,8 @@ class AnnotationStore:
                 raise AnnotationConflict('Photograph source changed. Inspect the current image and re-place its camera before saving.')
             space_id = payload.get('camera_space_id') or None
             if space_id:
-                spaces = json.loads((self.root / f'house-plan/_spatial-reference/{floor_key}-spaces.json').read_text(encoding='utf-8'))['spaces']
-                if space_id not in {s['space_id'] for s in spaces}:
+                from room_boundaries import physical_space_ids
+                if space_id not in physical_space_ids(self.root, floor_key):
                     raise ValueError('Camera space must belong to the selected reference level')
             return {**common, 'image_id': annotation_id, 'photo_sha256': photo['sha256'],
                     'x_px': number(payload.get('x_px'), 'camera X'), 'y_px': number(payload.get('y_px'), 'camera Y'),

@@ -52,7 +52,7 @@ class FloorCoveringTests(unittest.TestCase):
         value.update(updates); return value
 
     def test_legacy_project_is_empty_and_read_does_not_create_or_change_files(self):
-        self.assertEqual(self.store.snapshot(), {'schema_version': '1.1.0', 'assets': {}, 'assignments': {}, 'areas': {}})
+        self.assertEqual(self.store.snapshot(), {'schema_version': '1.2.0', 'assets': {}, 'assignments': {}, 'areas': {}})
         self.assertFalse(self.store.path.exists())
         for path, original in self.originals.items(): self.assertEqual(path.read_bytes(), original)
 
@@ -95,7 +95,7 @@ class FloorCoveringTests(unittest.TestCase):
                    dict(frame_sha256='0' * 64), dict(asset_id='no-such-asset'), dict(expected_revision=True),
                    dict(provenance={'confidence': 'verified'})]
         invalid += [dict(settings={name: value}) for name, value in [('tile_scale', 0), ('opacity', 1.1),
-                    ('offset_x_px', float('nan')), ('rotation_deg', True)]]
+                    ('offset_x_px', float('nan')), ('rotation_deg', True), ('image_fit', 'cover'), ('image_fit', None), ('image_fit', [])]]
         for updates in invalid:
             with self.subTest(updates=updates), self.assertRaises(ValueError): self.store.write({**self.body(asset_id), **updates})
             self.assertEqual(self.store.path.read_bytes(), before)
@@ -151,9 +151,36 @@ class FloorCoveringTests(unittest.TestCase):
         area = self.body(asset, area_id='AREA-'+'C'*32, label='Tile patch', rect_px={'x':10,'y':20,'width':30,'height':40})
         self.store.write(area)
         current=self.store.snapshot()
-        self.assertEqual(current['schema_version'],'1.1.0')
+        self.assertEqual(current['schema_version'],'1.2.0')
         self.assertEqual(current['assignments'],legacy['assignments'])
         self.assertEqual(current['assets'],legacy['assets'])
+
+    def test_new_coverings_default_to_stretch_and_legacy_settings_keep_tile(self):
+        asset = self.upload()['asset_id']
+        body = self.body(asset); del body['settings']['image_fit']
+        self.assertEqual(self.store.write(body)['saved']['settings']['image_fit'], 'stretch')
+        legacy = self.store.snapshot(); legacy['schema_version'] = '1.1.0'
+        del legacy['assignments']['floor1/F1-A-01']['settings']['image_fit']
+        self.store.path.write_text(json.dumps(legacy)); before = self.store.path.read_bytes()
+        self.assertEqual(FloorCoveringStore(self.root).snapshot(), legacy)
+        self.assertEqual(self.store.path.read_bytes(), before)
+        body['expected_revision'] = 1
+        saved = self.store.write(body)['saved']
+        self.assertEqual(saved['settings']['image_fit'], 'tile', 'legacy saves preserve tiling when fit is omitted')
+        body['expected_revision'] = saved['revision']; body['settings']['image_fit'] = 'stretch'
+        self.store.write(body)
+        area = self.body(asset, area_id='AREA-'+'D'*32, label='Stretch sample',
+                         rect_px={'x':10,'y':20,'width':80,'height':30})
+        del area['settings']['image_fit']; self.store.write(area)
+        restart = FloorCoveringStore(self.root).snapshot()
+        self.assertEqual(restart['schema_version'], '1.2.0')
+        self.assertEqual(restart['assignments']['floor1/F1-A-01']['settings']['image_fit'], 'stretch')
+        self.assertEqual(restart['areas'][area['area_id']]['settings']['image_fit'], 'stretch')
+        body['expected_revision'] = restart['assignments']['floor1/F1-A-01']['revision']
+        del body['settings']['image_fit']
+        self.assertEqual(self.store.write(body)['saved']['settings']['image_fit'], 'stretch', 'omitting fit preserves a saved stretch choice')
+        validate(restart, json.loads((PROJECT/'schemas/floor-coverings.schema.json').read_text()))
+        for path, original in self.originals.items(): self.assertEqual(path.read_bytes(), original)
 
     def test_unknown_schema_and_corrupt_asset_are_never_overwritten(self):
         asset = self.upload(); path = self.root / asset['asset']['path']; path.write_bytes(b'corrupt')

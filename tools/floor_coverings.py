@@ -16,9 +16,9 @@ from review_annotations import AnnotationConflict
 
 
 DIRECTORY = 'house-plan/_floor-coverings'
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 MAX_IMAGE_BYTES = 16 * 1024 * 1024
-DEFAULT_SETTINGS = {'tile_scale': 1, 'rotation_deg': 0, 'opacity': 1, 'offset_x_px': 0, 'offset_y_px': 0}
+DEFAULT_SETTINGS = {'image_fit': 'stretch', 'tile_scale': 1, 'rotation_deg': 0, 'opacity': 1, 'offset_x_px': 0, 'offset_y_px': 0}
 FORMATS = {'PNG': ('png', 'image/png'), 'JPEG': ('jpg', 'image/jpeg'), 'WEBP': ('webp', 'image/webp')}
 
 
@@ -47,7 +47,7 @@ class FloorCoveringStore:
         if not self.path.exists():
             return {'schema_version': VERSION, 'assets': {}, 'assignments': {}, 'areas': {}}
         data = json.loads(self.path.read_text(encoding='utf-8'))
-        if data.get('schema_version') not in {'1.0.0', VERSION} or not isinstance(data.get('assets'), dict) or not isinstance(data.get('assignments'), dict) or not isinstance(data.get('areas', {}), dict):
+        if data.get('schema_version') not in {'1.0.0', '1.1.0', VERSION} or not isinstance(data.get('assets'), dict) or not isinstance(data.get('assignments'), dict) or not isinstance(data.get('areas', {}), dict):
             raise ValueError('Unsupported floor-covering data; existing files were not changed')
         return data
 
@@ -102,8 +102,8 @@ class FloorCoveringStore:
         floor = next((f for f in floors if f['key'] == floor_key), None)
         if not floor or not floor.get('svg_to_source'):
             raise ValueError('Choose a registered floor')
-        spaces = json.loads((self.root / f'house-plan/_spatial-reference/{floor_key}-spaces.json').read_text(encoding='utf-8'))['spaces']
-        if not any(s['space_id'] == space_id for s in spaces):
+        from room_boundaries import physical_space_ids
+        if space_id not in physical_space_ids(self.root, floor_key):
             raise ValueError('Choose an existing physical space on this floor')
         trace = (self.root / floor['trace_image']).resolve()
         if not trace.is_relative_to(self.root):
@@ -142,6 +142,10 @@ class FloorCoveringStore:
             supplied = body.get('settings', {})
             if not isinstance(supplied, dict):
                 raise ValueError('Invalid texture settings')
+            image_fit = supplied.get('image_fit', previous.get('settings', {}).get('image_fit', 'tile') if previous else DEFAULT_SETTINGS['image_fit'])
+            if not isinstance(image_fit, str) or image_fit not in {'tile', 'stretch'}:
+                raise ValueError('Invalid image_fit')
+            settings['image_fit'] = image_fit
             limits = {'tile_scale': (.02, 20), 'rotation_deg': (-360, 360), 'opacity': (0, 1),
                       'offset_x_px': (-100000, 100000), 'offset_y_px': (-100000, 100000)}
             for name, (low, high) in limits.items():

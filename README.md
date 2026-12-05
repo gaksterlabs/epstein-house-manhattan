@@ -1,8 +1,8 @@
 # 9 East 71st Street model viewer
 
-Version **2.8.0** adds room floor coverings and rectangular flooring areas, improves annotation editing, and preserves the owner's saved review work and additional authoring/research files. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.9.0** adds room labels, authored base boundaries and room assignments, plan orientation reminders, stretched floor-covering images and a Windows review-server launcher. It also preserves updated floor coverings and additional furniture research. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
-The owner's `house.zip` archive uses Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve it. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.8.0 review snapshot](house-plan/_review-snapshots/README.md) includes the saved cameras/objects and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
+The owner's `house.zip` archive and the large furniture-discovery EFTA batch ZIP use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve it. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.8.0 review snapshot](house-plan/_review-snapshots/README.md) includes the saved cameras/objects and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
 
 ## Rebuild assets after cloning
 
@@ -105,17 +105,23 @@ No third-party Python or Node packages are required. The script refreshes naviga
 
 ## Room extraction and review
 
+**Floor context** keeps a reminder that **East 71st Street is at the bottom of every floorplan**. The displayed base plan includes a north arrow and approximate building bearings: rear/top NE 030°, right SE 120°, front/bottom SW 210° and left NW 300°. Labels pan and zoom with the plan; **Fit plan** includes them. Bearings follow the project orientation settings; source-alignment caveats remain visible where unresolved.
+
 **Floor Coverings** adds visual landmarks to existing rooms: select a room, capture a floor sample with **Win+Shift+S**, focus the plan and paste with **Ctrl+V**. Expand **Floor covering** below the plan for upload/drop, preview/replacement, image reuse, tile scale, rotation, offsets, opacity and optional source provenance. The layer checkbox or **T** toggles coverings independently of annotations. Original images and portable assignments save automatically under `house-plan/_floor-coverings/`; existing source plans and room geometry stay unchanged. Restart the review server to load the feature. See [usage, storage and tests](docs/floor-coverings.md).
+
+**Image fit** now offers **Stretch** (the default for new coverings and Reset rendering) or **Tile**. Stretch fits one image across the selected room's bounding rectangle or flooring area's rectangle, clipping it to the room, including holes. It can change the image's proportions. Each covering saves its own choice; tile scale is retained but inactive in Stretch. Schema 1.2.0 reads existing 1.0.0/1.1.0 files; legacy saved coverings without a fit choice retain tiling. Restart the server and refresh the page after updating.
 
 For a tiled section within a larger room, click **Draw flooring area**, drag a rectangle and paste/upload its sample. **Covering target** switches between the whole room and its named areas. **Edit flooring areas** enables dragging and corner resizing; Escape finishes. Each area keeps its own texture/provenance and is clipped to its unchanged parent room. **Delete flooring area** leaves the base covering intact. Schema 1.1.0 reads existing 1.0.0 covering data without a migration command.
 
-**Save all annotations** beside the unsaved-draft count commits pending camera/object edits across photos, rooms and floors. Use **Ctrl+Shift+S** (Cmd+Shift+S on macOS); failures remain drafts and are listed for correction.
+**Save all annotations** immediately after **Remove saved annotation**, or beside the unsaved-draft count, commits pending camera/object edits across photos, rooms and floors. Both buttons show the pending count. **Ctrl+Shift+S** (Cmd+Shift+S on macOS) also triggers it where supported by the browser; failures remain drafts and are listed for correction.
 
 The [Room A reconstruction trial](docs/room-reconstruction-pilot.md) turns saved annotations into a local 3D study with six door openings, a window, major fixtures/furnishings and selectable estimated photograph viewpoints. Run `.venv\Scripts\python tools\reconstruct_room.py`, then open `.asset-work\room-a-reconstruction\index.html`. Its plan-alignment view compares the existing model and saved annotations with the source trace. Builds read a consistent snapshot without writing to the live database, so an optional door pass across the first floor can continue independently. See the [plan](docs/room-reconstruction-plan.md) and [data contract](docs/specifications/room-reconstruction.md) for scope and estimates.
 
 New [architectural floor and ceiling findings](docs/vertical-dimensions.md) record drawing elevations, exact derived storey heights and room-specific ceiling examples from the two additional PDFs. The source readings and checksums are saved separately from active model settings; plan annotation can continue while the vertical datum and room mappings are reconciled.
 
 The [visual annotation editor](docs/room-annotation-editor.md) lets you select a photograph, place/aim an outline camera cone anywhere on a registered plan, and draw named rectangle/polygon furnishing footprints with photo links. Saves go to `house-plan/_review-data/annotations.sqlite3` through the existing server, with revisions, conflict checks, JSON export and backups. These estimates stay separate from original room boundaries and photographic calibration. **Save & next photo** supports gradual F1-A/B curation without spreadsheet entry. Save, undo and remove controls sit directly below photo navigation, with the photo count beside the navigation buttons; the rows wrap on smaller screens.
+
+**Base boundaries and room assignments**, above the review plan, lets you draw a missed physical area or assign an existing unlabelled space to a group such as F3-U. Existing IDs, camera/object annotations and covering assignments are retained. Separate authored files record evidence, revisions and previous assignments; saving regenerates the selected floor. See [the workflow and preservation notes](docs/base-boundaries.md).
 
 With a placed camera selected and the plan focused, use **Left/Right** to rotate, **Shift+Up/Down** to lengthen/shorten its display cone, and **Shift+Left/Right** to narrow/widen its view cone. Changes remain drafts until saved.
 
@@ -151,6 +157,8 @@ uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
 .venv\Scripts\python tools\rooms.py validate --all
 .venv\Scripts\python tools\rooms.py review
 ```
+
+On Windows, after setup, double-click **start-server.cmd** in the project folder to start the review server. Keep its window open while using the editor; press **Ctrl+C** to stop it. The launcher uses the project's existing Python environment and works from any current directory. Server options can also be passed from a terminal, for example `start-server.cmd --port 8766`.
 
 Open [the local review page](http://127.0.0.1:8765/) after starting the server. Generated references live under `house-plan/_room-extracts/floor1/`: `contact-sheet.png`, `spaces-contact-sheet.png`, `validation-overlay.png`, `reconstruction.png`, room directories and processing reports. Generated outputs are ignored by Git; authored spatial configuration, evidence annotations and corrections are kept separately. No existing source asset is changed.
 

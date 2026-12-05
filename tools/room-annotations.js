@@ -624,11 +624,13 @@ function annotationPointerUp(event, cancel = false) {
   syncAnnotationUI();
 }
 function syncSaveAllAnnotationsUI() {
-  const e = annotationEditor, button = $('annotation-save-all');
-  if (!button) return;
+  const e = annotationEditor;
   const dirty = [...e.drafts.values()].filter(annotationDirty).length;
-  button.disabled = !dirty || e.savingAll || e.saving.size > 0 || !!e.gesture || e.polygon.length > 0;
-  button.textContent = e.savingAll ? 'Saving all…' : `Save all annotations${dirty ? ' (' + dirty + ')' : ''}`;
+  for (const id of ['annotation-save-all', 'annotation-save-all-editor']) {
+    const button = $(id); if (!button) continue;
+    button.disabled = !dirty || e.savingAll || e.saving.size > 0 || !!e.gesture || e.polygon.length > 0;
+    button.textContent = e.savingAll ? 'Saving all…' : `Save all annotations${dirty ? ' (' + dirty + ')' : ''}`;
+  }
   $('annotation-save-all-status').textContent = e.saveAllStatus || '';
   const failures = $('annotation-save-all-errors'); failures.replaceChildren();
   for (const message of e.saveAllErrors || []) { const item = document.createElement('li'); item.textContent = message; failures.append(item); }
@@ -769,7 +771,7 @@ function initializeAnnotationEditor(saved) {
   $('finish-object').onclick = finishEditorPolygon;
   $('show-cameras').onchange = renderAnnotationOverlays; $('show-furnishings').onchange = renderAnnotationOverlays;
   $('annotation-save').onclick = () => saveEditorAnnotation(); $('annotation-save-next').onclick = () => saveEditorAnnotation(true);
-  $('annotation-save-all').onclick = saveAllEditorAnnotations;
+  for (const id of ['annotation-save-all', 'annotation-save-all-editor']) $(id).onclick = saveAllEditorAnnotations;
   $('annotation-next').onclick = nextEditorPhoto;
   $('annotation-previous').onclick = previousEditorPhoto;
   $('annotation-undo').onclick = () => { const d = activeAnnotation(); if (d?.undo.length) { d.data = d.undo.pop(); syncAnnotationUI(); } };

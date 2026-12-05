@@ -16,7 +16,7 @@ If the page reports a server/page version mismatch, stop every older review serv
 
 1. Select a floor and room in **Room / space**, or use **Pan / select room** (V) and click its boundary.
 2. Capture a representative flooring section from an original EFTA photograph with Windows Snipping Tool (**Win+Shift+S**).
-3. Focus the plan and press **Ctrl+V**. The image repeats inside that physical space and saves automatically.
+3. Focus the plan and press **Ctrl+V**. A new covering stretches the image across that physical space and saves automatically. Choose **Image fit → Tile** for a repeating sample.
 
 Expand **Floor covering** below the plan for a sample preview, **Upload image…**, replacement, removal, or the **Physical space** selector. Drop an image on the plan or the marked drop area. Still PNG, JPEG and WebP images up to 16 MiB are supported. Text fields retain normal paste behavior; unfinished drawing/dragging gestures do not receive an image assignment. Clipboard image paste uses the browser's normal paste event, without a separate clipboard permission request.
 
@@ -46,15 +46,18 @@ Each assigned room has:
 
 | Control | Meaning |
 | --- | --- |
+| Image fit | Stretch (default for new coverings) fits one image to the room's bounding rectangle or the selected area's rectangle, changing proportions as needed; Tile repeats the sample |
 | Tile scale | Original image size multiplied by 0.02–20 in native plan pixels; lower values repeat more often |
 | Rotation | −360° to 360°, clockwise in the plan's image coordinate system |
 | Room opacity | 0%–100%, multiplied by layer opacity |
 | X / Y offset | Pattern translation in native plan pixels, X right and Y down |
-| Reset rendering | Scale 1, rotation/offsets 0, room opacity 100%; keeps the image and provenance |
+| Reset rendering | Stretch mode, scale 1, rotation/offsets 0, room opacity 100%; keeps the image and provenance |
 | Replace image… | Assigns another original image, retaining the room's rendering settings and provenance for review |
 | Remove image | Clears the room assignment, retaining original assets for reuse |
 
-SVG patterns use floor-plan coordinates and fill the existing physical-space paths, including polygon holes and disconnected components. Zoom and pan do not change pattern placement. Samples sit above the blueprint and below all room boundaries, object rectangles, annotations, labels and editing handles. They receive no mouse events.
+Tile mode uses SVG patterns in floor-plan coordinates. Stretch uses one image across the full bounds of all room components, or the selected area's own rectangle, clipped to the original room path including holes. Areas are additionally clipped to their rectangle. Tile scale is disabled in Stretch and restored when you switch back to Tile. Rotation turns the stretched image around its centre; X/Y offsets move it within the fixed clipping boundary. Rotation/offsets can leave parts of the room uncovered. At zero rotation/offsets the image fills its bounds without repeating, independently of its original aspect ratio.
+
+Zoom and pan do not change placement in either mode. Samples sit above the blueprint and below all room boundaries, object rectangles, annotations, labels and editing handles. They receive no mouse events.
 
 Changes appear immediately. Saves run after a short pause; **Saved** means the server committed the JSON file. **Save / retry** retries a failed draft. Drafts survive room/floor selection changes, and closing the page warns while work remains unsaved. A conflict retains the draft and reports the other tab's update. **Reload room** deliberately discards only the selected room's unsaved covering draft and loads its saved assignment. Use one review server for a checkout; browser tabs share its serialized writes and revision checks.
 
@@ -71,7 +74,7 @@ house-plan/_floor-coverings/images/<sha256>.png|jpg|webp
 
 The directory is created on the first import. It is outside generated extracts and the local annotation database. Its files are eligible for Git; share the JSON and referenced original images together. Image filenames are based on SHA-256 of the supplied bytes, so byte-identical imports share an asset. Original supplied bytes and image metadata are preserved; no perspective correction, cropping, recompression or seamless texture generation is applied. The browser/Windows may itself encode clipboard images before supplying them. Removal/replacement retains assets, so it cannot break another room's reference. Unreferenced images can be reviewed manually before deletion.
 
-The [schema](../schemas/floor-coverings.schema.json), version 1.1.0, associates each assignment with stable floor/physical-space IDs, a reusable asset ID, rendering settings, provenance, revision and original trace checksum/dimensions. Its `areas` map adds stable `AREA-` IDs, parent room/floor keys, a name and an independent `rect_px` rectangle. Deletion keeps a revisioned tombstone to reject stale tabs. Schema 1.0.0 files load without rewriting; the next save/import adds the optional areas map and updates the version while preserving base assignments and assets. All stored asset paths are project-relative. The format contains no SVG DOM references or 3D implementation. A changed trace checksum hides an old covering rather than silently applying it to a different coordinate frame. Refresh the page and review the saved source frame, then explicitly replace/reuse an image to start a reviewed assignment in the current frame. Existing annotation database schemas and room/blueprint files are unchanged. Projects without covering data load with an empty layer and need no migration command.
+The [schema](../schemas/floor-coverings.schema.json), version 1.2.0, associates each assignment with stable floor/physical-space IDs, a reusable asset ID, rendering settings, provenance, revision and original trace checksum/dimensions. The optional `settings.image_fit` is `tile` (default when absent) or `stretch`. Its `areas` map adds stable `AREA-` IDs, parent room/floor keys, a name and an independent `rect_px` rectangle. Deletion keeps a revisioned tombstone to reject stale tabs. Schema 1.0.0/1.1.0 files load without rewriting; the next save/import adds the optional areas map and updates the version while preserving other assignments and assets. All stored asset paths are project-relative. The format contains no SVG DOM references or 3D implementation. A changed trace checksum hides an old covering rather than silently applying it to a different coordinate frame. Refresh the page and review the saved source frame, then explicitly replace/reuse an image to start a reviewed assignment in the current frame. Existing annotation database schemas and room/blueprint files are unchanged. Projects without covering data load with an empty layer and need no migration command.
 
 The repository's publication staging allowlist includes implementation, tests, schema and documentation, but intentionally does not automatically include newly supplied evidence imagery or assignments. Review those separately before adding them to a shared checkout. Floor-covering JSON and images are not part of the annotation SQLite backup/export; back up the covering directory alongside the project.
 
@@ -83,4 +86,4 @@ node tests\floor-coverings-browser.cjs
 node tests\review-annotations-browser.cjs
 ```
 
-The new browser harness uses isolated assets/configuration and a disposable annotation database, including across server restart. It tests native clipboard input, upload/drop/reuse, polygon clipping and holes, repetition, zoom/pan, annotation editing, conflicts, failed/in-flight saves and narrow layouts. Its previews are written under `.asset-work/browser-previews/floor-coverings-*.png`. For an isolated manual session, `review --floor-coverings-dir "path\to\test-coverings"` redirects only covering storage; normal sessions use the project directory above.
+The browser harness uses isolated assets/configuration and a disposable annotation database, including across server restart. It tests native clipboard input, upload/drop/reuse, polygon clipping and holes, repetition, single-image stretching for rooms/areas, fit persistence/reset, zoom/pan, annotation editing, conflicts, failed/in-flight saves and narrow layouts. Its previews are written under `.asset-work/browser-previews/floor-coverings-*.png`. For an isolated manual session, `review --floor-coverings-dir "path\to\test-coverings"` redirects only covering storage; normal sessions use the project directory above.

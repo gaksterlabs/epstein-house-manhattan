@@ -32,6 +32,10 @@ def read_definitions(root, floors):
         if binding.exists():
             for s in json.loads(binding.read_text(encoding='utf-8'))['spaces']:
                 spaces[s['space_id']] = floor['floor_id']
+            additions=root/f"house-plan/_room-boundaries/{floor['key']}.json"
+            if additions.exists():
+                from room_boundaries import physical_space_ids
+                spaces.update({eid:floor['floor_id'] for eid in physical_space_ids(root,floor['key'])})
     for collection in data['collections']:
         cid = collection['collection_id']
         if not set(collection['level_ids']) <= level_ids:

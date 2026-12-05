@@ -135,6 +135,68 @@ class PipelineTests(unittest.TestCase):
     def run_extract(self):
         extract(self.root,'floor1');return read_json(self.root/'house-plan/_room-extracts/floor1/rooms.json')['entities']
 
+    def test_additive_boundaries_preserve_ids_corrections_cameras_and_coverings(self):
+        from room_boundaries import save_boundary, physical_space_ids
+        from review_annotations import AnnotationStore
+        from floor_coverings import FloorCoveringStore
+        before=self.run_extract(); basis=source_basis(self.root,self.floor)
+        store=AnnotationStore(self.root)
+        camera=store.write({'kind':'camera','annotation_id':'EFTA00000014-000','expected_revision':0,
+            'data':{'floor_key':'floor1','frame_sha256':sha(self.root/self.floor['trace_image']),
+                'x_px':55,'y_px':55,'heading_deg':15,'camera_space_id':'F1-UNLABELLED-001',
+                'notes':'Preserve me','confidence':'possible','annotator':'Owner'}},'save')
+        # Even unrelated pre-existing records/assets must stay byte-identical.
+        covering=self.root/'house-plan/_floor-coverings/floor-coverings.json'
+        save_json(covering,{'sentinel':'existing covering data'})
+        corrections=self.root/'house-plan/_room-corrections/floor1.json'
+        save_correction(self.root,{'floor':'floor1','space_id':'F1-A-01','basis_sha256':basis,
+            'geometry_px':None,'review_status':'verified','reviewer':'Owner','notes':'Existing review'})
+        protected={p:p.read_bytes() for p in [covering,corrections,store.path,*self.before]}
+        body={'floor':'floor1','basis_sha256':basis,'expected_revision':0,'operation':'assign',
+            'space_id':'F1-UNLABELLED-001','room_label':'A','reviewer':'Owner','notes':'New plan shows A',
+            'evidence':'alternate plan, PDF page 5'}
+        save_boundary(self.root,body)
+        after=self.run_extract(); by_id={r['entity_id']:r for r in after}
+        self.assertEqual({r['entity_id'] for r in before},set(by_id))
+        assigned=by_id['F1-UNLABELLED-001']
+        self.assertEqual(assigned['logical_room_id'],'F1-A'); self.assertIsNone(assigned['source_label'])
+        self.assertEqual(assigned['geometry_px'],next(r['geometry_px'] for r in before if r['entity_id']==assigned['entity_id']))
+        self.assertIn('F1-UNLABELLED-001',by_id['F1-A']['component_ids'])
+        self.assertEqual(store.snapshot()['cameras'][0]['data']['camera_space_id'],'F1-UNLABELLED-001')
+        added=save_boundary(self.root,{**body,'operation':'add','expected_revision':1,
+            'geometry_px':mapping(Polygon([(72,72),(92,72),(92,92),(72,92)]))})
+        self.assertEqual(added['space_id'],'F1-ADDED-01')
+        self.assertIn('F1-ADDED-01',physical_space_ids(self.root,'floor1'))
+        new=next(r for r in self.run_extract() if r['entity_id']==added['space_id'])
+        self.assertEqual(new['logical_room_id'],'F1-A');self.assertIsNone(new['source_label'])
+        self.assertTrue(new['authored_boundaries']);self.assertEqual(validate(self.root,'floor1')['errors'],[])
+        # New regions are valid camera and covering targets without changing the image frame.
+        FloorCoveringStore(self.root, self.root/'coverings-test').room_frame('floor1','F1-ADDED-01',sha(self.root/self.floor['trace_image']))
+        self.assertEqual(protected,{p:p.read_bytes() for p in protected})
+        save_boundary(self.root,{**body,'room_label':None,'expected_revision':2})
+        self.assertIsNone(next(r for r in self.run_extract() if r['entity_id']=='F1-UNLABELLED-001')['logical_room_id'])
+        history=read_json(self.root/'house-plan/_room-boundaries/floor1.json')['history']
+        self.assertEqual(history[-1]['previous_assignment']['room_label'],'A')
+        self.assertEqual(source_basis(self.root,self.floor),basis)
+
+    def test_authored_boundaries_reject_overlap_stale_edits_and_changed_source(self):
+        from room_boundaries import save_boundary, boundary_snapshot
+        from review_annotations import AnnotationConflict
+        body={'floor':'floor1','basis_sha256':source_basis(self.root,self.floor),'expected_revision':0,
+            'operation':'add','room_label':'A','reviewer':'Owner','notes':'Missing area','evidence':'Plan page 5',
+            'geometry_px':mapping(Polygon([(10,10),(20,10),(20,20),(10,20)]))}
+        with self.assertRaisesRegex(ValueError,'overlaps'):save_boundary(self.root,body)
+        path=self.root/'house-plan/_room-boundaries/floor1.json';self.assertFalse(path.exists())
+        body['geometry_px']=mapping(Polygon([(72,72),(92,72),(92,92),(72,92)]))
+        save_boundary(self.root,body); saved=path.read_bytes()
+        with self.assertRaises(AnnotationConflict):save_boundary(self.root,body)
+        with self.assertRaisesRegex(ValueError,'bounds'):
+            save_boundary(self.root,{**body,'expected_revision':1,'geometry_px':mapping(Polygon([(90,90),(110,90),(110,110),(90,110)]))})
+        self.assertEqual(path.read_bytes(),saved)
+        # Source checks remain enforced; history is not silently migrated.
+        Image.new('RGB',(100,100),'red').save(self.root/self.floor['trace_image'])
+        with self.assertRaisesRegex(ValueError,'changed source frame'):boundary_snapshot(self.root,self.floor)
+
     def add_second_floor(self, elevation=-3.0):
         floor=copy.deepcopy(self.floor)
         floor.update(key='floor2',floor_id='F2',svg='house-plan/_base-floorplans/floor2_plan.svg',
@@ -633,6 +695,17 @@ class PipelineTests(unittest.TestCase):
             urlopen(Request(origin+'/api/regenerate',data=b'{"floor":"floor3"}',headers=headers))
         self.assertEqual(rejected.exception.code,400)
         self.assertEqual(read_json(self.root/'house-plan/_room-extracts/manifest.json')['processed_floors'],['floor1','floor2'])
+        boundary={'floor':'floor1','basis_sha256':source_basis(self.root,self.floor),'expected_revision':0,
+            'operation':'assign','space_id':'F1-UNLABELLED-001','room_label':'A',
+            'reviewer':'Owner','notes':'Alternate plan identifies this component','evidence':'Plan PDF page 5'}
+        with urlopen(Request(origin+'/api/boundaries/save',data=json.dumps(boundary).encode(),headers=headers)) as response:
+            self.assertEqual(json.load(response)['space_id'],'F1-UNLABELLED-001')
+        with self.assertRaises(HTTPError) as stale:
+            urlopen(Request(origin+'/api/boundaries/save',data=json.dumps(boundary).encode(),headers=headers))
+        self.assertEqual(stale.exception.code,409)
+        with self.assertRaises(HTTPError) as cross_site_boundary:
+            urlopen(Request(origin+'/api/boundaries/save',data=json.dumps(boundary).encode(),headers={**headers,'Origin':'https://example.com'}))
+        self.assertEqual(cross_site_boundary.exception.code,403)
         req=Request(origin+'/api/correction',data=data,headers={'Origin':'https://example.com'})
         with self.assertRaises(HTTPError) as e:urlopen(req)
         self.assertEqual(e.exception.code,403)

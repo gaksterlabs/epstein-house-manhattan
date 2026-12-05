@@ -1,5 +1,5 @@
 'use strict';
-const COVERING_DEFAULTS = Object.freeze({tile_scale: 1, rotation_deg: 0, opacity: 1, offset_x_px: 0, offset_y_px: 0});
+const COVERING_DEFAULTS = Object.freeze({image_fit: 'stretch', tile_scale: 1, rotation_deg: 0, opacity: 1, offset_x_px: 0, offset_y_px: 0});
 const floorCoverings = {assets: {}, records: {}, areaRecords: {}, drafts: new Map(), selectedArea: '', mode: '', gesture: null, importing: false, initialized: false};
 const coveringKey = (floorKey, spaceId) => `${floorKey}/${spaceId}`;
 const coveringAssetUrl = asset => '/api/floor-coverings/assets/' + asset.path.split('/').pop();
@@ -21,7 +21,7 @@ function coveringDraft(target = coveringTarget(), areaId = floorCoverings.select
     if (areaId && (!record || record.deleted || record.floor_key !== floor.key || record.space_id !== target.entity_id)) return null;
     const data = {floor_key: floor.key, space_id: target.entity_id,
       frame_sha256: record?.frame.trace_sha256 || floor.trace_sha256, asset_id: record?.asset_id || null,
-      settings: structuredClone(record?.settings || COVERING_DEFAULTS),
+      settings: {...COVERING_DEFAULTS, ...record?.settings, image_fit: record ? record.settings?.image_fit ?? 'tile' : COVERING_DEFAULTS.image_fit},
       provenance: structuredClone(record?.provenance || {efta_id: '', source_filename: '', notes: '', confidence: 'speculative'})};
     if (areaId) Object.assign(data, {area_id: areaId, label: record.label, rect_px: structuredClone(record.rect_px), deleted: false});
     floorCoverings.drafts.set(key, {data, baseline: coveringSignature(data), revision: record?.revision || 0,
@@ -68,6 +68,12 @@ function syncCoveringControls() {
   for (const name of Object.keys(COVERING_DEFAULTS)) {
     const input = $('covering-' + name); input.disabled = !asset || draft.reloading; input.value = data?.settings[name] ?? COVERING_DEFAULTS[name];
   }
+  const stretch = data?.settings.image_fit === 'stretch';
+  $('covering-image_fit').disabled ||= !state.floor_covering_stretch;
+  $('covering-tile_scale').disabled ||= stretch;
+  $('covering-fit-help').textContent = !state.floor_covering_stretch ? 'Restart the review server to enable Stretch.' : stretch
+    ? 'One image stretches to the room bounds or flooring rectangle. Rotation and offsets adjust it inside the boundary; tile scale is retained for Tile.'
+    : 'Repeat the image at the chosen tile scale.';
   $('covering-opacity-value').textContent = Math.round((data?.settings.opacity ?? 1) * 100) + '%';
   for (const name of ['efta_id', 'source_filename', 'notes', 'confidence']) {
     const input = $('covering-' + name); input.disabled = !asset || draft.reloading; input.value = data?.provenance[name] || (name === 'confidence' ? 'speculative' : '');
@@ -101,7 +107,29 @@ function renderFloorCoverings() {
     const asset = floorCoverings.assets[data?.asset_id];
     const checksum = data?.frame_sha256 || data?.frame.trace_sha256;
     if (!asset || !room || data.deleted || checksum !== floor.trace_sha256) return;
-    const s = data.settings, id = 'floor-covering-pattern-' + index++;
+    const s = {...COVERING_DEFAULTS, ...data.settings, image_fit: data.settings?.image_fit ?? 'tile'}, id = 'floor-covering-pattern-' + index++;
+    if (s.image_fit === 'stretch') {
+      const clip = coveringSvg('clipPath', {id: id + '-clip', clipPathUnits: 'userSpaceOnUse'}, defs);
+      coveringSvg('path', {d: pathData(room.geometry_px), 'clip-rule': 'evenodd'}, clip);
+      let parent = coveringSvg('g', {'clip-path': `url(#${id}-clip)`, opacity: s.opacity,
+        'data-space-id': room.entity_id, ...(data.area_id ? {'data-area-id': data.area_id} : {})}, layer);
+      let bounds = data.rect_px;
+      if (data.area_id) {
+        const areaClip = coveringSvg('clipPath', {id: id + '-area-clip', clipPathUnits: 'userSpaceOnUse'}, defs);
+        coveringSvg('rect', bounds, areaClip);
+        parent = coveringSvg('g', {'clip-path': `url(#${id}-area-clip)`}, parent);
+      } else {
+        const polygons = room.geometry_px.type === 'Polygon' ? [room.geometry_px.coordinates] : room.geometry_px.coordinates;
+        let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+        for (const polygon of polygons) for (const ring of polygon) for (const [x, y] of ring) {
+          left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x); bottom = Math.max(bottom, y);
+        }
+        bounds = {x: left, y: top, width: right - left, height: bottom - top};
+      }
+      coveringSvg('image', {href: coveringAssetUrl(asset), ...bounds, preserveAspectRatio: 'none',
+        transform: `translate(${s.offset_x_px} ${s.offset_y_px}) rotate(${s.rotation_deg} ${bounds.x + bounds.width / 2} ${bounds.y + bounds.height / 2})`}, parent);
+      return;
+    }
     const width = asset.width_px * s.tile_scale, height = asset.height_px * s.tile_scale;
     const pattern = coveringSvg('pattern', {id, patternUnits: 'userSpaceOnUse', x: 0, y: 0, width, height,
       patternTransform: `translate(${s.offset_x_px} ${s.offset_y_px}) rotate(${s.rotation_deg})`}, defs);
@@ -327,7 +355,12 @@ function initializeFloorCoverings(snapshot) {
   $('covering-upload').onclick = () => $('covering-file').click();
   $('covering-file').onchange = event => { void importFloorCovering(event.target.files[0]); event.target.value = ''; };
   $('covering-reuse').onchange = () => { if ($('covering-reuse').value) void assignFloorCovering($('covering-reuse').value); };
-  for (const name of Object.keys(COVERING_DEFAULTS)) $('covering-' + name).oninput = event => {
+  $('covering-image_fit').onchange = event => {
+    const draft = coveringDraft();
+    if (!draft || !state.floor_covering_stretch || !['tile', 'stretch'].includes(event.target.value)) return;
+    draft.data.settings.image_fit = event.target.value; coveringChanged(draft); syncCoveringControls();
+  };
+  for (const name of Object.keys(COVERING_DEFAULTS).filter(name => name !== 'image_fit')) $('covering-' + name).oninput = event => {
     const value = +event.target.value, draft = coveringDraft();
     if (!draft || !event.target.value || !event.target.checkValidity() || !Number.isFinite(value)) return;
     draft.data.settings[name] = value;

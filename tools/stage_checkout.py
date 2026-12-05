@@ -7,7 +7,7 @@ from asset_pipeline import AssetError, install_file, load_manifest, safe_path, s
 
 SUPPORT = [
     '.gitattributes', '.gitignore', 'requirements-assets.txt', 'requirements-contact-sheet.txt', 'README.md', 'CHANGELOG.md',
-    'index.html', '9E71_3d_viewer_offline.html', 'house-plan/index.html',
+    'index.html', '9E71_3d_viewer_offline.html', 'house-plan/index.html', 'start-server.cmd',
     'house-plan/navigate-architectural-diagrams.md',
     '3d-models/9E71_3d_viewer_offline.html', 'assets/manifest.json',
     'assets/reference-manifest.json', 'assets/efta-catalog.json',
@@ -23,6 +23,8 @@ SUPPORT = [
     'docs/decisions/0003-complete-reference-acquisition.md',
     'requirements-rooms.txt', 'schemas/room.schema.json', 'schemas/evidence.schema.json',
     'tools/rooms.py', 'tools/room_geometry.py', 'tools/room_review.py',
+    'tools/room_boundaries.py', 'tools/room-boundaries.js', 'docs/base-boundaries.md',
+    'tools/room-labels.js',
     'tools/room-review.html', 'tools/register_plan_scan.py',
     'tests/test_rooms.py', 'tests/rooms-browser-smoke.cjs',
     'docs/decisions/0004-room-spatial-reference.md', 'docs/room-extraction-discovery.md',
@@ -54,6 +56,7 @@ SUPPORT = [
     'docs/floor-coverings.md', 'docs/specifications/floor-coverings.md',
     'docs/decisions/0014-floor-covering-references.md',
     'docs/decisions/0015-rectangular-flooring-areas.md',
+    'docs/decisions/0016-stretched-floor-coverings.md',
     'tests/test_review_annotations.py', 'tests/review-annotations-browser.cjs',
     'tests/save-all-annotations.test.cjs',
     'tests/duplicate-object.test.cjs', 'docs/decisions/0013-open-space-annotations.md',
@@ -87,6 +90,10 @@ def plan(root):
     for name in SUPPORT:
         p = safe_path(root, name)
         rows.append({'target': name, 'sha256': sha256(p), 'size_bytes': p.stat().st_size})
+    # Owner-authored additions/assignments are rebuild inputs, like room corrections.
+    for p in sorted((root/'house-plan/_room-boundaries').glob('*.json')):
+        name=p.relative_to(root).as_posix()
+        rows.append({'target':name,'sha256':sha256(p),'size_bytes':p.stat().st_size})
     return rows
 
 

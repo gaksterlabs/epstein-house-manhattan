@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Portable floor covering references 1.1.0 (reads 1.0.0)",
+  "title": "Portable floor covering references 1.2.0 (reads 1.0.0 and 1.1.0)",
   "type": "object",
   "required": ["schema_version", "assets", "assignments"],
   "additionalProperties": false,
   "properties": {
-    "schema_version": {"enum": ["1.0.0", "1.1.0"]},
+    "schema_version": {"enum": ["1.0.0", "1.1.0", "1.2.0"]},
     "assets": {"type": "object", "propertyNames": {"pattern": "^[a-f0-9]{64}$"}, "additionalProperties": {"$ref": "#/$defs/asset"}},
     "assignments": {"type": "object", "additionalProperties": {"$ref": "#/$defs/assignment"}},
     "areas": {"type": "object", "propertyNames": {"pattern": "^AREA-[A-F0-9]{32}$"}, "additionalProperties": {"allOf": [{"$ref": "#/$defs/assignment"}, {"required": ["area_id", "label", "rect_px", "deleted"]}]}}
@@ -25,6 +25,7 @@
       "type": "object", "additionalProperties": false,
       "required": ["tile_scale", "rotation_deg", "opacity", "offset_x_px", "offset_y_px"],
       "properties": {
+        "image_fit": {"enum": ["tile", "stretch"], "default": "tile", "description": "New coverings explicitly use stretch; an absent field in saved legacy data means tile."},
         "tile_scale": {"type": "number", "minimum": 0.02, "maximum": 20},
         "rotation_deg": {"type": "number", "minimum": -360, "maximum": 360},
         "opacity": {"type": "number", "minimum": 0, "maximum": 1},

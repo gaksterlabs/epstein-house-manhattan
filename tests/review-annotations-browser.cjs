@@ -46,6 +46,7 @@ const {spawn} = require('node:child_process');
     closeBrowser = () => cdp('Browser.close');
     const evaluate = async expression => { const r = await cdp('Runtime.evaluate', {expression, returnByValue: true, awaitPromise: true}); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
     const until = async (expression, label) => { for (let i = 0; i < 200; i++) { if (await evaluate(expression)) return; await new Promise(r => setTimeout(r, 100)); } throw Error(label + ': ' + await evaluate('document.querySelector("#annotation-status")?.textContent') + ' ' + errors.join('; ')); };
+    const navigate = async params => { const previous = await evaluate('performance.timeOrigin'); await cdp(params ? 'Page.navigate' : 'Page.reload', params || {}); await until(`performance.timeOrigin!==${previous}&&document.readyState==="complete"`, 'new document loaded'); };
     const mouse = (type, point, extra = {}) => cdp('Input.dispatchMouseEvent', {type, ...point, ...extra});
     const clickAt = async point => { await mouse('mouseMoved', point); await mouse('mousePressed', point, {button: 'left', buttons: 1, clickCount: 1}); await mouse('mouseReleased', point, {button: 'left', buttons: 0, clickCount: 1}); };
     const click = async selector => {
@@ -59,9 +60,35 @@ const {spawn} = require('node:child_process');
     const apiPost = async (route, body) => { const state = await (await fetch(origin + '/api/state')).json(); const response = await fetch(origin + route, {method: 'POST', headers: {'Content-Type': 'application/json', 'Origin': origin, 'X-Review-Token': state.token}, body: JSON.stringify(body)}); const value = await response.json(); assert.equal(response.status, 200, JSON.stringify(value)); return value; };
     await cdp('Runtime.enable'); await cdp('Page.enable');
     await cdp('Emulation.setDeviceMetricsOverride', {width: 1540, height: 1150, deviceScaleFactor: 1, mobile: false});
-    await cdp('Page.navigate', {url: origin});
+    await navigate( {url: origin});
     await until('typeof annotationEditor!=="undefined"&&annotationEditor.initialized&&document.querySelectorAll("#gallery .annotate-photo").length===56', 'A photos selectable');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"', 'reference image loaded');
+    assert.ok(await evaluate('document.querySelector("#plan-orientation-reminder").textContent.includes("East 71st Street is at the bottom of every floorplan")'),'street orientation reminder is always available above the plan');
+    for(const floorKey of await evaluate('state.floors.map(f=>f.key)')){
+      await selectValue('#floor',floorKey);
+      await until(`document.querySelector('#floor-image').dataset.loadedFloor===${JSON.stringify(floorKey)}`,'orientation reference '+floorKey);
+      const orientation=await evaluate(`(()=>{
+        const layer=document.querySelector('#plan-orientation-layer'),bounds=layer.getBBox(),[w,h]=floor.dimensions_px;
+        return {text:layer.textContent,north:layer.querySelector('[data-north-bearing]').getAttribute('transform'),
+          passive:getComputedStyle(layer).pointerEvents,
+          top:layer.querySelector('text').getAttribute('y'),
+          streetY:Number([...layer.querySelectorAll('text')].find(t=>t.textContent==='East 71st Street').getAttribute('y'))*w/1344,
+          fitted:bounds.x*w/1344>=box[0]&&bounds.y*w/1344>=box[1]&&(bounds.x+bounds.width)*w/1344<=box[0]+box[2]&&(bounds.y+bounds.height)*w/1344<=box[1]+box[3],
+          dimensions:[Number(document.querySelector('#floor-image').getAttribute('width')),Number(document.querySelector('#floor-image').getAttribute('height'))],expected:[w,h]};
+      })()`);
+      for(const label of ['NE · 030°','SE · 120°','SW · 210° · Front','NW · 300°','Rear','East 71st Street'])assert.ok(orientation.text.includes(label),`${floorKey} shows ${label}`);
+      assert.equal(orientation.north,'rotate(-30)','north points 30 degrees left of plan-up');
+      assert.equal(orientation.passive,'none','orientation never intercepts annotation gestures');
+      assert.ok(Number(orientation.top)<0&&orientation.streetY>orientation.expected[1],'rear and street labels sit outside the top and bottom source edges');
+      assert.ok(orientation.fitted,'Fit includes all orientation labels and compass');
+      assert.deepEqual(orientation.dimensions,orientation.expected,'source pixel dimensions stay unchanged');
+    }
+    await evaluate('state.building.rear_true_bearing_deg=40;renderPlanOrientation()');
+    assert.ok(await evaluate('document.querySelector("#plan-orientation-layer").textContent.includes("NE · 040°")'),'labels use configurable project bearing');
+    assert.equal(await evaluate('document.querySelector("[data-north-bearing]").getAttribute("transform")'),'rotate(-40)','north arrow uses configurable project bearing');
+    await evaluate('state.building.rear_true_bearing_deg=30');
+    await selectValue('#floor','floor1');
+    await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"','first floor restored');
     const previews = path.join(root, '.asset-work/browser-previews'); await fs.mkdir(previews, {recursive: true});
     const layout = () => evaluate(`(()=>{
       const rect=id=>document.querySelector(id).getBoundingClientRect();
@@ -73,7 +100,7 @@ const {spawn} = require('node:child_process');
     const desktopLayout = await layout();
     assert.ok(desktopLayout.header<=54, 'desktop header fits one line');
     assert.ok(desktopLayout.tools<=34, 'desktop annotation actions, visibility and viewing aid fit one line');
-    assert.ok(desktopLayout.canvasTop<300, 'compact controls leave the plan near the top of the page');
+    assert.ok(desktopLayout.canvasTop<360, 'compact controls, orientation reminder and collapsed boundary editor leave the plan near the top of the page: '+JSON.stringify(desktopLayout));
     assert.ok(desktopLayout.canvasHeight>800, 'tall desktop uses recovered space for a larger plan');
     assert.ok(desktopLayout.viewingAidAbovePlan, 'viewing aid is available above the plan');
     assert.equal(desktopLayout.overflow,false);
@@ -82,6 +109,8 @@ const {spawn} = require('node:child_process');
     assert.equal(await evaluate('document.querySelector("#floor-image").style.filter'),'contrast(1.8)','relocated viewing aid still filters the reference');
     await selectValue('#enhancement','none');
     await fs.writeFile(path.join(previews,'floor-context-desktop.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    const planClip=await evaluate(`(()=>{const r=document.querySelector('#viewport').getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height,scale:1};})()`);
+    await fs.writeFile(path.join(previews,'floorplan-orientation.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png',clip:planClip,captureBeyondViewport:true})).data,'base64'));
     await cdp('Emulation.setDeviceMetricsOverride', {width:1540,height:900,deviceScaleFactor:1,mobile:false});
     assert.ok((await layout()).canvasHeight<desktopLayout.canvasHeight,'canvas height adapts to available window height');
     for (const width of [1024,768,430]) {
@@ -148,6 +177,7 @@ const {spawn} = require('node:child_process');
       }
     }
     assert.ok(await evaluate(`(()=>{const photo=document.querySelector('#selected-photo-wrap');photo.hidden=true;const visible=document.querySelector('#annotation-save').getBoundingClientRect().height>0;photo.hidden=false;return visible;})()`),'save controls remain visible without a photo');
+    assert.equal(await evaluate('document.querySelector("#annotation-remove").nextElementSibling.id'),'annotation-save-all-editor','dedicated Save all immediately follows Remove saved annotation');
     await cdp('Emulation.setDeviceMetricsOverride',{width:1540,height:1150,deviceScaleFactor:1,mobile:false});
     await cdp('Emulation.setDeviceMetricsOverride',{width:1540,height:1600,deviceScaleFactor:1,mobile:false});
     const tallPhoto=await photoLayout();
@@ -483,7 +513,7 @@ const {spawn} = require('node:child_process');
     assert.deepEqual(afterSymbols.cameras,beforeSymbols.cameras,'adding symbols preserves saved cameras');
     assert.deepEqual(afterSymbols.furnishings.filter(r=>beforeSymbols.furnishings.some(old=>old.annotation_id===r.annotation_id)),beforeSymbols.furnishings,'adding symbols preserves existing plan objects');
     await stopServer(); await startServer();
-    await cdp('Page.navigate', {url: origin + '/?floor=floor1&photo=' + imageId});
+    await navigate( {url: origin + '/?floor=floor1&photo=' + imageId});
     await until('typeof annotationEditor!=="undefined"&&annotationEditor.initialized&&annotationEditor.photoId===' + JSON.stringify(imageId), 'photo restored after server restart');
     assert.equal(await evaluate('activeAnnotation().revision'), 7);
     assert.equal(await evaluate('activeAnnotation().data.heading_deg'), 50);
@@ -524,6 +554,7 @@ const {spawn} = require('node:child_process');
     await click('#close-shortcuts');
     await cdp('Emulation.setDeviceMetricsOverride',{width:1540,height:1150,deviceScaleFactor:1,mobile:false});
     assert.equal(await evaluate('document.querySelector("#annotation-save-all").disabled'),true,'Save all is disabled when no drafts are outstanding');
+    assert.equal(await evaluate('document.querySelector("#annotation-save-all-editor").disabled'),true,'editor Save all is disabled when no drafts remain');
     const beforeBulk=await snapshot();
     const bulkIds=await evaluate(`(()=>{
       newEditorObject([[850,1750],[900,1750]],'door');const door=annotationEditor.objectId;
@@ -551,8 +582,10 @@ const {spawn} = require('node:child_process');
       newEditorObject([[950,1850],[1000,1850]],'window');const good=annotationEditor.objectId;
       syncAnnotationUI();return{failed,good};
     })()`);
-    await click('#annotation-save-all');
-    await until('!annotationEditor.savingAll&&document.querySelector("#annotation-save-all-status").textContent.includes("Saved 1 of 2")','partial save reports failed duplicate label');
+    assert.equal(await evaluate('document.querySelector("#annotation-save-all-editor").textContent'),'Save all annotations (2)','editor button shares the pending count');
+    assert.equal(await evaluate('document.querySelector("#annotation-save-all-editor").disabled'),false,'pending drafts enable editor Save all');
+    await click('#annotation-save-all-editor');
+    await until('!annotationEditor.savingAll&&document.querySelector("#annotation-save-all-status").textContent.includes("Saved 1 of 2")','editor Save all commits other drafts and reports the failed duplicate label');
     assert.equal(await evaluate(`annotationDirty(annotationDraft('furnishing',${JSON.stringify(failures.failed)}))`),true);
     assert.ok(await evaluate('document.querySelector("#annotation-save-all-errors").textContent.includes("distinct label")'));
     assert.equal((await snapshot()).furnishings.some(r=>r.annotation_id===failures.failed),false);
@@ -668,7 +701,7 @@ const {spawn} = require('node:child_process');
     await fs.writeFile(path.join(previews,'annotation-object-notes-compact.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
     const durableBulk=await snapshot();await stopServer();await startServer();
     const restartedBulk=await snapshot();assert.deepEqual(restartedBulk.cameras,durableBulk.cameras);assert.deepEqual(restartedBulk.furnishings,durableBulk.furnishings,'bulk commits survive server restart');
-    await cdp('Page.navigate',{url:origin});
+    await navigate({url:origin});
     await until('typeof annotationEditor!=="undefined"&&annotationEditor.initialized','editor reloaded for object notes');
     for(const [id,note] of [[objectId,objectNote],[doorId,doorNote]]){
       await selectValue('#object-list',id);

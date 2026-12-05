@@ -4,6 +4,8 @@ The room review page now supports owner estimates directly on a reference plan. 
 
 ## Start
 
+To add a missed physical area or assign an unlabelled component to U or another room group, use **Base boundaries and room assignments** above the plan. See [base-boundary authoring and preservation](base-boundaries.md). These operations retain existing space IDs and annotation coordinates.
+
 Use the existing room environment and extracted catalogue:
 
 ```cmd
@@ -13,6 +15,10 @@ Use the existing room environment and extracted catalogue:
 Stop an older review process on that port before starting the updated server, or choose another unused port. Open its printed loopback URL. Python already supplies SQLite; no PostgreSQL service or additional package is required. If reference extracts are absent, run `tools\rooms.py extract --all` first as described in [room extraction](room-extraction.md).
 
 ## Photograph curation
+
+**Room Labels**, beside the display flags, overlays large white letters with black outlines inside each identified physical room area. Repeated/disconnected components each receive a label; owner room assignments are used, including newly identified U areas. Unassigned spaces stay unlabelled. The toggle is independent of boundary visibility/opacity and remembers its setting in this browser. Letters scale with the plan, fit smaller rooms, and leave plan selection and annotation gestures available.
+
+The **Floor context** reminder states that **East 71st Street is at the bottom of every floorplan**. An orientation layer around the base image shows rear/top NE 030°, right SE 120°, front/bottom SW 210°, left NW 300° and a north arrow pointing 30° left of plan-up. Directions and approximate bearings come from `house-plan/_spatial-reference/building.json`. The layer follows plan zoom/pan, and **Fit plan** includes its labels. It leaves the source image and all annotation coordinates unchanged and does not intercept clicks. Floors with unresolved building registration retain their source-alignment notice; these labels express the shared building orientation convention rather than verified registration.
 
 The header keeps floor, room and photo collection selection together; the architectural-review notice shares the slim status strip. Above the plan, compact icon buttons provide fit/zoom, camera placement/aim, door/window placement, rectangle/polygon drawing, polygon completion and pan/room selection. Hover for action names; the selected tool is highlighted and exposed to assistive technology. **Viewing aid**, visibility and opacity controls remain above the canvas. Controls wrap on smaller screens, and the canvas height adapts to the window.
 
@@ -25,7 +31,7 @@ Above 900 px viewport width, the photograph/annotation panel shares the floor-co
 
 The selected photo remains open when you change the reference level. Use this for photographs taken from a corridor, another room or an inter-floor vantage point. Changing the plan does not move an existing marker; **Place camera** explicitly places/replaces it on that plan. **View placement level** returns to the saved/draft level. A photo can be linked in the URL with `?floor=floor1&photo=EFTA00000014-000`.
 
-The photo queue count sits beside the photo navigation buttons. **Save annotation**, **Save & next photo**, **Undo edit** and **Remove saved annotation** are directly below that row, above the camera/object fields. Both rows wrap on smaller screens; save controls also remain available when drawing without a selected photo.
+The photo queue count sits beside the photo navigation buttons. **Save annotation**, **Save & next photo**, **Undo edit**, **Remove saved annotation** and **Save all annotations** are directly below that row, above the camera/object fields, in that order. Both rows wrap on smaller screens; save controls also remain available when drawing without a selected photo.
 
 The optional **Camera space** field is a manual identification. Its default remains unresolved even when the point overlaps a room polygon. Source folder, camera-containing space and visible rooms are distinct. A point does not assign a metric camera height or solve photographic focal length/perspective. Reference levels without plans, such as Subcellar and Roof, remain unplaced.
 
@@ -135,7 +141,7 @@ These are native-pixel location markers. The printed feet/inches in the supplied
 
 ## Persistence, history and backups
 
-**Save all annotations**, beside the unsaved-draft count above the plan, saves outstanding camera and object drafts across photos, rooms and reference floors, including drafts kept after closing the editor. **Ctrl+Shift+S** (Cmd+Shift+S on macOS) runs the same action from the review workspace. Finish or cancel an unfinished drawing first. The button shows the pending count and is disabled while another save is running or no edits remain.
+**Save all annotations** is available immediately after **Remove saved annotation** in the editor and beside the unsaved-draft count above the plan. Either button saves outstanding camera and object drafts across photos, rooms and reference floors, including drafts kept after closing the editor. Both buttons show the same pending count and are disabled while another save is running or no edits remain. Use a button when the browser intercepts **Ctrl+Shift+S** (Cmd+Shift+S on macOS); the shortcut still runs the same action where supported. Finish or cancel an unfinished drawing first.
 
 Each draft retains its existing revision/conflict check. A failed draft is listed by name and floor, remains unsaved, and does not stop independent saves. Correct its issue and retry; for conflicts, select that annotation and use **Reload saved annotations** before saving again. A batch captures the pending values when started: later edits and newly created annotations remain drafts for another save. It preserves the current photograph/object selection. The completion message distinguishes committed annotations from remaining unsaved drafts and reports backup/export warnings separately.
 

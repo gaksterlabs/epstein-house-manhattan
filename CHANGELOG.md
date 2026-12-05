@@ -4,6 +4,24 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-06
+
+### Added
+
+- Optional Room Labels display flag with large white, black-outlined room letters, positioned inside each physical room component. Labels follow authored room assignments, fit smaller areas and multi-letter designations, remain independent of boundaries, and retain the browser's visibility preference.
+
+- Additive base-boundary authoring and room assignments in room review. Draw a missed physical polygon or assign an existing unlabelled component to U or another existing room group while retaining its ID, source label, camera references, coverings and correction history. Separate revision-checked authored files retain evidence and prior decisions; saved changes regenerate the selected floor. Original plans and coordinate frames remain unchanged.
+
+- Persistent Floor context reminder that East 71st Street is at the bottom of every floorplan, with front/rear labels, all four approximate building bearings and a configurable north arrow around the displayed base image. Fit includes the orientation layer; source images and annotation coordinates remain unchanged.
+- Dedicated Save all annotations button immediately after Remove saved annotation in the editor, sharing pending counts, save state and existing bulk-save behavior with the plan toolbar button.
+- Windows `start-server.cmd` launcher in the project folder, using the existing Python environment, accepting review-server options and keeping startup errors visible.
+- Image fit choice for floor coverings: keep repeating tiles or stretch a single image across a room's bounds or a flooring area's rectangle. Stretch is the default for new coverings and Reset rendering; it respects room boundaries/holes, retains rotation, offsets and opacity, and saves independently per target. Schema 1.2.0 reads 1.0.0/1.1.0 files, retaining tiling for legacy saved coverings without a fit choice.
+- Owner research additions: 45 furniture-reference PDFs, 15 furniture-discovery ZIP archives and a batch checksum, three further research PDFs, and research/extraction notes. The large EFTA batch archive uses Git LFS.
+
+### Changed
+
+- Preserve the latest saved floor-covering assignments, flooring areas and 29 additional original image samples under version control.
+
 ## [2.8.0] - 2026-12-04
 
 ### Added
