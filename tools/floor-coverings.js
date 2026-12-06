@@ -64,7 +64,7 @@ function syncCoveringControls() {
   const asset = floorCoverings.assets[data?.asset_id];
   $('covering-preview').hidden = !asset;
   if (asset) $('covering-preview').src = coveringAssetUrl(asset); else $('covering-preview').removeAttribute('src');
-  $('covering-upload').textContent = asset ? 'Replace image…' : 'Upload image…';
+  setReviewAction($('covering-upload'), asset ? 'Replace image…' : 'Upload image…', 'upload');
   for (const name of Object.keys(COVERING_DEFAULTS)) {
     const input = $('covering-' + name); input.disabled = !asset || draft.reloading; input.value = data?.settings[name] ?? COVERING_DEFAULTS[name];
   }

@@ -1,6 +1,7 @@
 'use strict';
 const annotationEditor = {
   initialized: false, records: new Map(), drafts: new Map(), saving: new Set(),
+  referenceView: 'thumbnails',
   savingAll: false, saveAllStatus: '', saveAllErrors: [],
   photoId: null, objectId: null, activeKind: null, mode: 'select', gesture: null,
   polygon: [], hover: null, visiblePhotos: [], photoQueue: [], lastFloor: null
@@ -202,12 +203,32 @@ function renderAnnotationOverlays() {
   }
 }
 
+function countUnpositionedFloorPhotos() {
+  const e = annotationEditor;
+  const ids = new Set(state.photographs.filter(p => p.candidate_floor === floor.floor_id).map(p => p.image_id));
+  let count = 0;
+  for (const id of ids) {
+    const key = annotationKey('camera', id), record = e.records.get(key);
+    const data = e.drafts.has(key) ? e.drafts.get(key).data : record && !record.deleted ? record.data : null;
+    if (!data) count++;
+  }
+  return count;
+}
+
 function syncAnnotationUI() {
   const e = annotationEditor;
   if (!e.initialized) return;
+  if (floor) {
+    const count = countUnpositionedFloorPhotos();
+    $('unpositioned-photo-count').textContent = `${count} ${count === 1 ? 'photo' : 'photos'} without camera position`;
+  }
   const draft = activeAnnotation(), d = draft?.data;
-  const opened = !!(e.photoId || e.objectId || e.mode.startsWith('draw'));
+  const opened = e.referenceView === 'photo';
   document.body.dataset.annotationEditor = opened ? 'open' : 'closed';
+  $('reference-photo').setAttribute('aria-pressed', String(opened));
+  $('reference-thumbnails').setAttribute('aria-pressed', String(!opened));
+  $('gallery-panel').hidden = opened;
+  $('annotation-empty').hidden = !!(e.photoId || e.objectId || e.mode.startsWith('draw'));
   document.body.dataset.annotationMode = e.mode;
   for (const [id, mode] of [['camera-place', 'place_camera'], ['camera-aim', 'aim_camera'], ...Object.entries(DRAW_TOOLS).map(([id, type]) => [id, 'draw_' + type]), ['editor-pan', 'pan']]) {
     $(id).setAttribute('aria-pressed', String(e.mode === mode));
@@ -242,11 +263,11 @@ function syncAnnotationUI() {
   $('annotation-restore').disabled = e.savingAll || e.saving.size > 0;
   $('annotation-next').disabled = !e.photoId || e.photoQueue.indexOf(e.photoId) >= e.photoQueue.length - 1;
   $('annotation-previous').disabled = e.photoQueue.indexOf(e.photoId) <= 0;
-  $('annotation-queue').textContent = e.photoId ? `Photo ${e.photoQueue.indexOf(e.photoId) + 1} of ${e.photoQueue.length} · queue retained while changing the plan` : '';
+  $('annotation-queue').textContent = e.photoId ? `${e.photoQueue.indexOf(e.photoId) + 1} / ${e.photoQueue.length}` : '';
   $('annotation-link-photo').disabled = !d || !e.photoId;
   $('annotation-unlink-photo').disabled = !d?.photo_ids?.includes(e.photoId);
   const dirty = [...e.drafts.values()].filter(annotationDirty).length;
-  $('annotation-drafts').textContent = dirty ? `${dirty} unsaved ${dirty === 1 ? 'draft' : 'drafts'}` : 'No unsaved edits';
+  $('annotation-drafts').textContent = dirty ? `${dirty} unsaved ${dirty === 1 ? 'draft' : 'drafts'}` : '';
   syncSaveAllAnnotationsUI();
   if (draft) {
     const outdated = d && !freshAnnotation(d);
@@ -298,7 +319,7 @@ function syncAnnotationUI() {
   for (const figure of $('gallery').querySelectorAll('figure[data-image-id]')) {
     const p = annotationDraft('camera', figure.dataset.imageId), button = figure.querySelector('.annotate-photo');
     figure.classList.toggle('selected-photo', e.photoId === p.id);
-    if (button) button.textContent = annotationDirty(p) ? 'Unsaved camera draft' : p.data ? 'Edit saved camera' : 'Place camera';
+    if (button) setReviewAction(button, annotationDirty(p) ? 'Unsaved camera draft' : p.data ? 'Edit saved camera' : 'Place camera', p.data ? 'camera edit' : 'camera');
   }
   renderAnnotationOverlays();
 }
@@ -314,6 +335,7 @@ function selectEditorPhoto(id, scroll = true, keepQueue = false) {
   if (!photo) return;
   const e = annotationEditor;
   if (!keepQueue) e.photoQueue = e.visiblePhotos.includes(id) ? [...e.visiblePhotos] : state.photographs.filter(p => p.original_folder === photo.original_folder).map(p => p.image_id).sort();
+  e.referenceView = 'photo';
   e.photoId = id; e.activeKind = 'camera'; e.mode = annotationDraft('camera', id).data ? 'camera' : 'select';
   e.gesture = null; e.polygon = [];
   $('selected-photo-title').textContent = photo.source_filename;
@@ -326,7 +348,7 @@ function selectEditorPhoto(id, scroll = true, keepQueue = false) {
   $('annotation-history').replaceChildren(new Option('Choose saved revision', ''));
   syncAnnotationUI();
   fitSelectedPhoto();
-  if (scroll) $('plan-panel').scrollIntoView({block: 'start', behavior: 'instant'});
+  if (scroll && matchMedia('(max-width:900px)').matches) $('reference-panel').scrollIntoView({block: 'start', behavior: 'instant'});
 }
 function decorateAnnotationGallery(photos) {
   if (!annotationEditor.initialized) return;
@@ -362,6 +384,7 @@ function annotationFloorChanged() {
 }
 function selectEditorObject(id) {
   if (!id) return;
+  annotationEditor.referenceView = 'photo';
   annotationEditor.objectId = id; annotationEditor.activeKind = 'furnishing'; annotationEditor.mode = 'object';
   annotationEditor.polygon = [];
   $('show-furnishings').checked = true;
@@ -379,6 +402,7 @@ function nextObjectName(prefix) {
 }
 function newEditorObject(points, shapeType) {
   const e = annotationEditor;
+  e.referenceView = 'photo';
   const prefix = PLAN_SYMBOLS[shapeType] || ({door: 'Door', window: 'Window', wall: 'Wall', open_space: 'OpenSpace'}[shapeType]) || 'Sofa';
   const id = 'OBJ-' + crypto.randomUUID().replaceAll('-', '').slice(0, 12).toUpperCase();
   const draft = annotationDraft('furnishing', id); rememberAnnotation(draft);
@@ -629,7 +653,9 @@ function syncSaveAllAnnotationsUI() {
   for (const id of ['annotation-save-all', 'annotation-save-all-editor']) {
     const button = $(id); if (!button) continue;
     button.disabled = !dirty || e.savingAll || e.saving.size > 0 || !!e.gesture || e.polygon.length > 0;
-    button.textContent = e.savingAll ? 'Saving all…' : `Save all annotations${dirty ? ' (' + dirty + ')' : ''}`;
+    const label = e.savingAll ? 'Saving all…' : `Save all annotations${dirty ? ' (' + dirty + ')' : ''}`;
+    setReviewAction(button, label, 'save copy');
+    if (dirty) button.dataset.count = String(dirty); else delete button.dataset.count;
   }
   $('annotation-save-all-status').textContent = e.saveAllStatus || '';
   const failures = $('annotation-save-all-errors'); failures.replaceChildren();
@@ -641,7 +667,7 @@ function toolbarKeyDown(event) {
   const target = event.target, e = annotationEditor;
   if (event.defaultPrevented || event.isComposing || event.altKey || !e.initialized || $('shortcut-dialog').open) return;
   if (!(target instanceof Element) || target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return;
-  if (!target.closest('#plan-panel,#annotation-editor') && target !== document.body) return;
+  if (!target.closest('#plan-panel,#reference-panel') && target !== document.body) return;
   const modified = event.ctrlKey || event.metaKey;
   const key = (modified ? 'mod+' + (event.shiftKey ? 'shift+' : '') : '') + event.key.toLowerCase();
   const shortcut = TOOLBAR_SHORTCUTS.find(s => s.key === key || s.aliases?.includes(key));
@@ -753,7 +779,7 @@ function initializeAnnotationEditor(saved) {
   $('camera-place').onclick = () => { e.mode = 'place_camera'; e.activeKind = 'camera'; e.polygon = []; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
   $('camera-aim').onclick = () => { e.activeKind = 'camera'; e.mode = 'aim_camera'; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
   $('editor-pan').onclick = () => { e.mode = 'pan'; e.polygon = []; syncAnnotationUI(); };
-  for (const [id, type] of Object.entries(DRAW_TOOLS)) $(id).onclick = () => { e.mode = 'draw_' + type; e.polygon = []; $('show-furnishings').checked = true; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
+  for (const [id, type] of Object.entries(DRAW_TOOLS)) $(id).onclick = () => { e.referenceView = 'photo'; e.mode = 'draw_' + type; e.polygon = []; $('show-furnishings').checked = true; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
   $('opening-width').onchange = () => {
     const draft = activeAnnotation(); if (!draft || !isOpening(draft.data)) return;
     const width = Number($('opening-width').value), geometry = openingGeometry(draft.data);
@@ -786,7 +812,11 @@ function initializeAnnotationEditor(saved) {
     } catch (error) { $('annotation-status').textContent = error.message; }
   };
   $('annotation-backup').onclick = async () => { try { const result = await post('/api/editor/backup', {}); $('annotation-backup-result').textContent = 'Backup saved: ' + result.backup; } catch (error) { $('annotation-backup-result').textContent = 'Backup failed: ' + error.message; } };
-  $('annotation-close').onclick = () => { e.photoId = null; e.objectId = null; e.activeKind = null; e.mode = 'select'; e.polygon = []; const params = new URLSearchParams(location.search); params.delete('photo'); history.replaceState(null, '', '?' + params.toString()); syncAnnotationUI(); };
+  for (const [id, view] of [['reference-photo', 'photo'], ['reference-thumbnails', 'thumbnails']]) $(id).onclick = () => {
+    e.referenceView = view; syncAnnotationUI();
+    if (view === 'photo') fitSelectedPhoto();
+  };
+  $('annotation-close').onclick = () => { e.referenceView = 'thumbnails'; e.photoId = null; e.objectId = null; e.activeKind = null; e.mode = 'select'; e.polygon = []; const params = new URLSearchParams(location.search); params.delete('photo'); history.replaceState(null, '', '?' + params.toString()); syncAnnotationUI(); };
   $('object-list').onchange = () => selectEditorObject($('object-list').value);
   $('object-name').oninput = () => { const d = activeAnnotation(); if (d?.kind === 'furnishing' && d.data) { d.data.label = $('object-name').value; syncAnnotationUI(); } };
   $('object-name').onfocus = () => { const d = activeAnnotation(); if (d?.data) rememberAnnotation(d); };

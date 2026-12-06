@@ -4,6 +4,48 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.13.0] - 2026-12-06
+
+### Added
+
+- Recorded the owner's release shorthand in `AGENTS.md`: update the changelog, commit the release changes, then push to GitHub.
+- Preserve the latest owner-authored room names, additional boundaries and assignments, upper-floor corrections, floor-covering sample and zebra-picture research reference.
+
+### Changed
+
+- Compact room-review workspace based on the supplied mockups: the plan stays on the left, while a persistent photo/grid switch changes the right pane between large-photo annotations and thumbnails. Selecting a thumbnail or plan object opens its editor. Switching views retains selection, drafts, photo queue, image zoom/pan and plan zoom/pan. This replaces the earlier Collapse/Expand control.
+- Desktop panes fit the window above 900 px, with thumbnails scrolling independently and additional photo space taken from the available height. Smaller screens retain stacked panels. Room names, base boundaries, coverings and optional room extracts sit below the plan; routine help and reference notes use a collapsed disclosure. Errors and save feedback remain visible.
+- Action buttons use accessible line icons with hover labels, including combined save-and-next and save-all icons with pending-count badges. Existing shortcuts and annotation storage formats are retained.
+
+### Fixed
+
+- General browser smoke checks now compare floor selector, overlay and group component counts with the current catalogue, so owner-authored boundary additions do not trigger obsolete fixed-count failures.
+
+## [2.12.0] - 2026-12-06
+
+### Added
+
+- Selected-floor count of photos without a camera position, immediately left of Fit plan. Counts each assigned photo once across the whole floor, independent of room/gallery filters, and follows unsaved camera placement, undo, removal and history restore. Cameras placed on another floor also count as positioned.
+
+## [2.11.0] - 2026-12-06
+
+### Added
+
+- Collapse/Expand toggle for Photograph and object annotations. Collapsing keeps a compact header above a full-width plan while preserving the selected photograph/object, photo zoom, drawing mode and unsaved drafts. Expand restores the editor; Close editor still clears the active selection.
+
+## [2.10.1] - 2026-12-06
+
+### Fixed
+
+- Display saved area names even when the physical space has no room-letter designation. Names appear on their own in unlettered areas and below the letter in designated rooms; Room Labels controls both.
+
+## [2.10.0] - 2026-12-06
+
+### Added
+
+- Application version displayed after “9E71 · Room evidence review” in the top-left header.
+- Free-text Room name for room groups and individual physical spaces, saved independently of generated extracts. Names appear in smaller wrapped text below room letters and follow the Room Labels flag. Group names apply to member spaces with optional individual overrides; saves detect conflicting revisions, and drafts survive room/floor switching within the page.
+
 ## [2.9.0] - 2026-12-06
 
 ### Added

@@ -23,6 +23,9 @@ from rooms import (extract, validate, sha, digest, save_json, read_json, source_
                    build_photos, inventory, config, evidence_schema, entity_schema,
                    legacy_source_basis,migrate_correction_basis)
 from room_review import save_correction, handler
+from room_names import RoomNameStore
+from rooms import APP_VERSION
+from review_annotations import AnnotationConflict
 from register_plan_scan import fit_registration, ingest
 
 PROJECT=Path(__file__).resolve().parents[1]
@@ -640,11 +643,32 @@ class PipelineTests(unittest.TestCase):
         path=self.root/self.floor['svg'];path.write_text(path.read_text()+' ',encoding='utf-8')
         with self.assertRaisesRegex(ValueError,'SVG changed'):self.run_extract()
 
+    def test_room_names_persist_clear_conflict_and_survive_regeneration(self):
+        self.run_extract()
+        store=RoomNameStore(self.root)
+        self.assertEqual(store.snapshot()['names'],{})
+        body={'floor':'floor1','entity_id':'F1-A','name':'  Master Bedroom  ','expected_revision':0}
+        self.assertEqual(store.save(body)['name'],'Master Bedroom')
+        self.assertEqual(RoomNameStore(self.root).snapshot()['names']['F1-A']['revision'],1)
+        with self.assertRaises(AnnotationConflict):store.save(body)
+        for invalid in [{'floor':'../bad'},{'entity_id':'F2-A'},{'name':None},{'name':'x'*201},{'expected_revision':True}]:
+            with self.assertRaises(ValueError):store.save({**body,**invalid})
+        self.run_extract()
+        self.assertEqual(store.snapshot()['names']['F1-A']['name'],'Master Bedroom')
+        self.assertEqual(store.save({**body,'expected_revision':1,'name':''})['name'],'')
+        self.assertEqual(RoomNameStore(self.root).snapshot()['names']['F1-A']['revision'],2)
+        store.save({**body,'entity_id':'F1-A-01','name':'Shower'})
+        self.assertEqual(store.snapshot()['names']['F1-A-01']['name'],'Shower')
+        store.save({**body,'entity_id':'F1-UNLABELLED-001','name':'Service hall'})
+        self.assertEqual(RoomNameStore(self.root).snapshot()['names']['F1-UNLABELLED-001']['name'],'Service hall')
+
     def test_review_http_and_cross_origin_rejection(self):
         records=self.run_extract();self.add_second_floor();extract(self.root,'floor2')
         (self.root/'tools').mkdir(exist_ok=True)
         shutil.copyfile(PROJECT/'tools/room-collections.js',self.root/'tools/room-collections.js')
         shutil.copyfile(PROJECT/'tools/room-annotations.js',self.root/'tools/room-annotations.js')
+        for asset in ['room-review.css','review-actions.js']:
+            shutil.copyfile(PROJECT/'tools'/asset,self.root/'tools'/asset)
         server=ThreadingHTTPServer(('127.0.0.1',0),handler(self.root,'test-token',0))
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         self.addCleanup(server.server_close);self.addCleanup(server.shutdown)
@@ -653,8 +677,14 @@ class PipelineTests(unittest.TestCase):
             state=json.load(response);self.assertEqual(state['token'],'test-token')
             self.assertIn('photo_collections',state)
             self.assertEqual(state['editor']['cameras'],[])
+            self.assertEqual(state['app_version'],APP_VERSION)
+            self.assertEqual(state['room_names']['names'],{})
         with urlopen(origin+'/tools/room-collections.js') as response:
             self.assertIn(b'function selectPhotoCollection',response.read())
+        for asset in ['room-review.css','review-actions.js']:
+            with urlopen(origin+'/tools/'+asset) as response:
+                self.assertEqual(response.status,200)
+                self.assertIn('no-store',response.headers['Cache-Control'])
         data=json.dumps({'floor':'floor1','space_id':'F1-A-01','basis_sha256':records[0]['basis_sha256'],'geometry_px':None,'review_status':'needs_correction','reviewer':'Owner','notes':'Test review'}).encode()
         req=Request(origin+'/api/correction',data=data,headers={'Content-Type':'application/json','X-Review-Token':'test-token','Origin':origin})
         with urlopen(req) as response:self.assertEqual(json.load(response)['saved']['review_status'],'needs_correction')
@@ -662,6 +692,15 @@ class PipelineTests(unittest.TestCase):
         second_body={'floor':'floor2','space_id':'F2-A-01','basis_sha256':second['basis_sha256'],'geometry_px':None,
                      'review_status':'needs_correction','reviewer':'Owner','notes':'Second-floor review'}
         headers={'Content-Type':'application/json','X-Review-Token':'test-token','Origin':origin}
+        name={'floor':'floor1','entity_id':'F1-A','name':'Master Bedroom','expected_revision':0}
+        with urlopen(Request(origin+'/api/room-names/save',data=json.dumps(name).encode(),headers=headers)) as response:
+            self.assertEqual(json.load(response)['saved']['name'],'Master Bedroom')
+        with self.assertRaises(HTTPError) as stale_name:
+            urlopen(Request(origin+'/api/room-names/save',data=json.dumps(name).encode(),headers=headers))
+        self.assertEqual(stale_name.exception.code,409)
+        with self.assertRaises(HTTPError) as cross_site_name:
+            urlopen(Request(origin+'/api/room-names/save',data=json.dumps(name).encode(),headers={**headers,'Origin':'https://example.com'}))
+        self.assertEqual(cross_site_name.exception.code,403)
         with self.assertRaises(HTTPError) as test_only:
             urlopen(Request(origin+'/api/test/shutdown',data=b'{}',headers=headers))
         self.assertEqual(test_only.exception.code,404)

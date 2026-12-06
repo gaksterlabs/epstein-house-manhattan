@@ -1,4 +1,38 @@
 {
   "schema_version": "1.0.0",
-  "corrections": {}
+  "corrections": {
+    "F6-ADDED-01": {
+      "basis_sha256": "945100ef0f1977ebaa92b91672b3c14982280eebfe667b4d98848f61f53d00f8",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              805.57,
+              661.42
+            ],
+            [
+              809.21,
+              1448.64
+            ],
+            [
+              901.69,
+              1450.9
+            ],
+            [
+              899.91,
+              660.91
+            ],
+            [
+              805.57,
+              661.42
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "EFTA00025135 updated"
+    }
+  }
 }

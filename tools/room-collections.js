@@ -132,6 +132,7 @@ function renderPhotoGallery() {
   photos.sort((a, b) => Number(b.sign_room_id === rid && !!rid) - Number(a.sign_room_id === rid && !!rid) || a.image_id.localeCompare(b.image_id));
   $('photo-count').textContent = `${photos.length} references`;
   $('gallery').replaceChildren();
+  $('gallery-empty').hidden = photos.length > 0;
   for (const photo of photos) {
     const f = document.createElement('figure'); if (photo.sign_room_id) f.className = 'sign';
     const a = document.createElement('a'); a.href = url(photo.source_path); a.target = '_blank';

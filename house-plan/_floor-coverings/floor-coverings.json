@@ -343,6 +343,13 @@
       "width_px": 183,
       "height_px": 180,
       "media_type": "image/png"
+    },
+    "5efab382d75fd0d86afa8b13e47c7b9c44be7d266a2b0bc2e575e664efd90295": {
+      "sha256": "5efab382d75fd0d86afa8b13e47c7b9c44be7d266a2b0bc2e575e664efd90295",
+      "path": "house-plan/_floor-coverings/images/5efab382d75fd0d86afa8b13e47c7b9c44be7d266a2b0bc2e575e664efd90295.png",
+      "width_px": 898,
+      "height_px": 49,
+      "media_type": "image/png"
     }
   },
   "assignments": {
@@ -982,8 +989,9 @@
         ],
         "coordinate_frame": "native_trace_pixels"
       },
-      "asset_id": "ffd9438328a37b678960a8e9adab63a8c9fbd55061bc03346a437d5ce68ed801",
+      "asset_id": "5efab382d75fd0d86afa8b13e47c7b9c44be7d266a2b0bc2e575e664efd90295",
       "settings": {
+        "image_fit": "tile",
         "tile_scale": 1,
         "rotation_deg": 0,
         "opacity": 1,
@@ -997,7 +1005,7 @@
         "confidence": "speculative"
       },
       "method": "approximate_source_image_reference",
-      "revision": 1
+      "revision": 2
     },
     "floor1/F1-C-01": {
       "floor_key": "floor1",

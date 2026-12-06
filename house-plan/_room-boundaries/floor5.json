@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 2,
+  "basis_sha256": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
+  "added_spaces": {
+    "F5-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "TBD",
+      "evidence": "EFTA00025135",
+      "recorded_at": "2026-12-06T05:21:31.432487+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              903.29,
+              797.51
+            ],
+            [
+              911.2,
+              952.06
+            ],
+            [
+              1039.59,
+              951.45
+            ],
+            [
+              1039.59,
+              796.9
+            ],
+            [
+              911.2,
+              798.11
+            ],
+            [
+              903.29,
+              797.51
+            ]
+          ]
+        ]
+      }
+    },
+    "F5-ADDED-02": {
+      "reviewer": "MABO",
+      "notes": "Bathroom",
+      "evidence": "EFTA00025135",
+      "recorded_at": "2026-12-06T05:25:26.745655+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              101.75,
+              1444.74
+            ],
+            [
+              213.25,
+              1443.89
+            ],
+            [
+              214.94,
+              2134.02
+            ],
+            [
+              99.22,
+              2136.55
+            ],
+            [
+              101.75,
+              1444.74
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "room_assignments": {
+    "F5-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "TBD",
+      "evidence": "EFTA00025135",
+      "recorded_at": "2026-12-06T05:21:31.432487+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "F5-ADDED-02": {
+      "reviewer": "MABO",
+      "notes": "Bathroom",
+      "evidence": "EFTA00025135",
+      "recorded_at": "2026-12-06T05:25:26.745655+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "FF"
+    }
+  },
+  "history": [
+    {
+      "revision": 1,
+      "operation": "add",
+      "space_id": "F5-ADDED-01",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "TBD",
+        "evidence": "EFTA00025135",
+        "recorded_at": "2026-12-06T05:21:31.432487+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "TBD",
+        "evidence": "EFTA00025135",
+        "recorded_at": "2026-12-06T05:21:31.432487+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                903.29,
+                797.51
+              ],
+              [
+                911.2,
+                952.06
+              ],
+              [
+                1039.59,
+                951.45
+              ],
+              [
+                1039.59,
+                796.9
+              ],
+              [
+                911.2,
+                798.11
+              ],
+              [
+                903.29,
+                797.51
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "operation": "add",
+      "space_id": "F5-ADDED-02",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "Bathroom",
+        "evidence": "EFTA00025135",
+        "recorded_at": "2026-12-06T05:25:26.745655+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "FF"
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "Bathroom",
+        "evidence": "EFTA00025135",
+        "recorded_at": "2026-12-06T05:25:26.745655+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                101.75,
+                1444.74
+              ],
+              [
+                213.25,
+                1443.89
+              ],
+              [
+                214.94,
+                2134.02
+              ],
+              [
+                99.22,
+                2136.55
+              ],
+              [
+                101.75,
+                1444.74
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,59 @@
 'use strict';
 
+const roomNames = {drafts: new Map(), saving: false};
+const ownRoomName = id => roomNames.drafts.get(id)?.name ?? state.room_names.names[id]?.name ?? '';
+const displayedRoomName = room => ownRoomName(room.entity_id).trim() || ownRoomName(room.logical_room_id).trim();
+
+function syncRoomNameControls() {
+  const enabled = !!entity && !!state.room_names;
+  $('room-name').disabled = !enabled || roomNames.saving;
+  $('room-name-save').disabled = !enabled || roomNames.saving || !roomNames.drafts.has(entity?.entity_id);
+  $('room-name-reload').disabled = !enabled || roomNames.saving;
+  $('room-name').value = enabled ? ownRoomName(entity.entity_id) : '';
+  $('room-name-status').textContent = roomNames.saving ? 'Saving room name…' : roomNames.drafts.has(entity?.entity_id) ? 'Unsaved room name.' : '';
+}
+
+async function saveRoomName() {
+  const target = entity, draft = roomNames.drafts.get(target?.entity_id);
+  if (!draft || roomNames.saving) return;
+  roomNames.saving = true; syncRoomNameControls();
+  try {
+    const result = await post('/api/room-names/save', {floor: floor.key, entity_id: target.entity_id,
+      name: draft.name, expected_revision: draft.revision});
+    state.room_names.names[target.entity_id] = result.saved;
+    roomNames.drafts.delete(target.entity_id);
+    roomNames.saving = false; syncRoomNameControls(); renderRoomLabels();
+    $('room-name-status').textContent = `Saved room name for ${target.entity_id}.`;
+  } catch (error) {
+    roomNames.saving = false; syncRoomNameControls();
+    $('room-name-status').textContent = `${target.entity_id}: ${error.message} Your draft is retained.`;
+  }
+}
+
+async function reloadRoomName() {
+  const id = entity?.entity_id;
+  if (!id || roomNames.saving) return;
+  roomNames.saving = true; syncRoomNameControls();
+  let error;
+  try {
+    const response = await fetch('/api/state'), fresh = await response.json();
+    if (!response.ok) throw Error(fresh.error);
+    state.room_names = fresh.room_names;
+    roomNames.drafts.delete(id);
+  } catch (failure) { error = failure; }
+  roomNames.saving = false; syncRoomNameControls(); renderRoomLabels();
+  if (error) $('room-name-status').textContent = error.message + ' Your draft is retained.';
+}
+
+function roomNameLines(name) {
+  const words = name.match(/\S{1,20}/gu) || [], lines = [];
+  for (const word of words) {
+    if (lines.length && lines.at(-1).length + word.length < 20) lines[lines.length - 1] += ' ' + word;
+    else lines.push(word);
+  }
+  return lines;
+}
+
 // Find a central interior point with room for a label, respecting concavities/holes.
 function roomLabelPosition(rings) {
   const outer = rings[0], xs = outer.map(p => p[0]), ys = outer.map(p => p[1]);
@@ -31,8 +85,10 @@ function roomLabelPosition(rings) {
 function renderRoomLabels(editedId, editedGeometry) {
   const layer = $('room-labels-layer'); layer.replaceChildren();
   if (!$('show-room-labels').checked || !floor) return;
-  for (const room of floor.entities.filter(r => r.entity_type === 'physical_space' && r.logical_room_id)) {
-    const label = room.logical_room_id.slice(floor.floor_id.length + 1);
+  for (const room of floor.entities.filter(r => r.entity_type === 'physical_space')) {
+    const label = room.logical_room_id?.slice(floor.floor_id.length + 1) || '';
+    const name = displayedRoomName(room);
+    if (!label && !name) continue;
     const geometry = room.entity_id === editedId ? editedGeometry : room.geometry_px;
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     for (const rings of polygons) {
@@ -40,9 +96,19 @@ function renderRoomLabels(editedId, editedGeometry) {
       if (!(point.radius > 0)) continue;
       const text = document.createElementNS(NS, 'text');
       text.textContent = label; text.dataset.spaceId = room.entity_id;
+      text.setAttribute('text-anchor', 'middle');
       text.setAttribute('class', 'room-label'); text.setAttribute('font-size', '100');
-      text.setAttribute('aria-label', `${room.entity_id}: room ${label}`);
+      text.setAttribute('aria-label', `${room.entity_id}: ${[label, name].filter(Boolean).join(', ')}`);
       layer.append(text);
+      for (const line of roomNameLines(name)) {
+        const subtitle = document.createElementNS(NS, 'tspan');
+        subtitle.textContent = line; subtitle.setAttribute('class', 'room-name-label');
+        subtitle.setAttribute('x', '0'); subtitle.setAttribute('dy', label || text.childNodes.length ? '36' : '0');
+        subtitle.setAttribute('font-size', '28'); text.append(subtitle);
+        if (subtitle.getComputedTextLength() > 260) {
+          subtitle.setAttribute('textLength', '260'); subtitle.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        }
+      }
       // Fit the actual glyph box inside the central clear area, including double letters.
       const glyph = text.getBBox(), diagonal = Math.hypot(glyph.width, glyph.height);
       const scale = Math.min((floor.dimensions_px?.[0] || 1344) / 1344 * 1.4, point.radius * 1.7 / (diagonal || 1));
@@ -55,6 +121,17 @@ function initializeRoomLabels() {
   const toggle = $('show-room-labels');
   if (toggle.dataset.initialized) return;
   toggle.dataset.initialized = 'true';
+  $('room-name').oninput = () => {
+    if (!entity) return;
+    const id = entity.entity_id, previous = roomNames.drafts.get(id);
+    roomNames.drafts.set(id, {name: $('room-name').value,
+      revision: previous?.revision ?? state.room_names.names[id]?.revision ?? 0});
+    $('room-name-save').disabled = false;
+    $('room-name-status').textContent = 'Unsaved room name.';
+    renderRoomLabels();
+  };
+  $('room-name-save').onclick = saveRoomName;
+  $('room-name-reload').onclick = reloadRoomName;
   try { toggle.checked = localStorage.getItem('9e71-room-labels') === 'true'; } catch {}
   toggle.onchange = () => {
     try { localStorage.setItem('9e71-room-labels', String(toggle.checked)); } catch {}

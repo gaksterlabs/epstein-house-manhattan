@@ -1,6 +1,6 @@
 # 9 East 71st Street model viewer
 
-Version **2.9.0** adds room labels, authored base boundaries and room assignments, plan orientation reminders, stretched floor-covering images and a Windows review-server launcher. It also preserves updated floor coverings and additional furniture research. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.13.0** introduces a compact room-review interface: the plan stays on the left, and photo annotations or thumbnails share a right pane with a persistent photo/grid switch. Desktop panes fit the window, thumbnails scroll independently, help is tucked away, and action buttons use icons with hover labels. Selecting a thumbnail opens its photo; switching views retains drafts, selection and zoom. This replaces Collapse/Expand. Saved area names, room labels, authored boundaries, floor coverings and the Windows review-server launcher remain available. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
 The owner's `house.zip` archive and the large furniture-discovery EFTA batch ZIP use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve it. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.8.0 review snapshot](house-plan/_review-snapshots/README.md) includes the saved cameras/objects and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
 
@@ -105,6 +105,10 @@ No third-party Python or Node packages are required. The script refreshes naviga
 
 ## Room extraction and review
 
+Areas without a room-letter designation can also have a **Room name**. Select the physical space, enter its name and save; it displays on its own when **Room Labels** is enabled.
+
+The review header shows the application version after **9E71 · Room evidence review**. Select a room group or physical space and enter a free-text **Room name** below the plan, then click the **Save room name** disk icon. Examples include “Master Bedroom” and “Shower”. A group name appears on every member space unless that space has its own name; clearing a space name restores the group name. Names wrap in smaller print below the large letter, fit within the room, and hide together with letters using **Room Labels**. Unsaved names survive room/floor switching within the page; **Reload saved name** discards the selected name draft. Save before refreshing or closing the page. Names save separately in `house-plan/_room-names.json`, survive extract regeneration and reject conflicting saves from another tab. Restart the review server and refresh the page after upgrading. See [the room-name data contract](docs/specifications/room-names.md).
+
 **Floor context** keeps a reminder that **East 71st Street is at the bottom of every floorplan**. The displayed base plan includes a north arrow and approximate building bearings: rear/top NE 030°, right SE 120°, front/bottom SW 210° and left NW 300°. Labels pan and zoom with the plan; **Fit plan** includes them. Bearings follow the project orientation settings; source-alignment caveats remain visible where unresolved.
 
 **Floor Coverings** adds visual landmarks to existing rooms: select a room, capture a floor sample with **Win+Shift+S**, focus the plan and paste with **Ctrl+V**. Expand **Floor covering** below the plan for upload/drop, preview/replacement, image reuse, tile scale, rotation, offsets, opacity and optional source provenance. The layer checkbox or **T** toggles coverings independently of annotations. Original images and portable assignments save automatically under `house-plan/_floor-coverings/`; existing source plans and room geometry stay unchanged. Restart the review server to load the feature. See [usage, storage and tests](docs/floor-coverings.md).
@@ -182,9 +186,10 @@ The [additional-floor continuation plan](docs/room-continuation-plan.md) sequenc
 .venv\Scripts\python -m unittest discover -s tests -p "test_room*.py"
 node tests\rooms-browser-smoke.cjs
 node tests\review-annotations-browser.cjs
+node tests\review-layout-browser.cjs
 node tests\floor-coverings-browser.cjs
 .venv\Scripts\python -m unittest discover -s tests -p "test_floor_coverings.py"
-node --test tests\save-all-annotations.test.cjs tests\duplicate-object.test.cjs
+node --test tests\save-all-annotations.test.cjs tests\duplicate-object.test.cjs tests\floor-photo-count.test.cjs
 ```
 
 ## Viewer and asset validation

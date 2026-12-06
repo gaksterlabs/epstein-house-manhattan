@@ -1,6 +1,6 @@
 # Base boundaries and room assignments
 
-Open the registered floor in room review and expand **Base boundaries and room assignments**, above the plan. Restart an older review server and refresh the page to load these controls. Save any existing camera/object work before restarting.
+Open the registered floor in room review and expand **Base boundaries and room assignments**, below the plan. Restart an older review server and refresh the page to load these controls. Save any existing camera/object work before restarting.
 
 ## Identify an existing unlabelled space
 

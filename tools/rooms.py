@@ -24,6 +24,7 @@ from room_collections import (read_definitions, assign_memberships, validate_mem
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "house-plan/_room-extracts"
 VERSION = "1.0.0"
+APP_VERSION = "2.13.0"
 PIPELINE_VERSION = "1.3.0"
 REVIEW = {"unreviewed", "automatically_extracted", "needs_correction", "manually_corrected", "verified"}
 FRAME_KEYS=("key","floor_id","svg","trace_image","svg_to_source","source_to_floor",
@@ -737,6 +738,7 @@ def main():
     review=commands.add_parser("review");review.add_argument("--port",type=int,default=8765)
     review.add_argument("--annotations-db",type=Path,help="Optional SQLite annotation file; defaults to house-plan/_review-data/annotations.sqlite3")
     review.add_argument("--floor-coverings-dir",type=Path,help="Optional isolated floor-covering directory; defaults to house-plan/_floor-coverings")
+    review.add_argument("--room-names-file",type=Path,help="Optional isolated room-name JSON file; defaults to house-plan/_room-names.json")
     review.add_argument("--test-shutdown",action="store_true",help=argparse.SUPPRESS)
     commands.add_parser("annotations-validate")
     migration=commands.add_parser("migrate-correction-basis",help="Explicitly migrate legacy reviews before editing floors.json")
@@ -760,7 +762,7 @@ def main():
             migrate_correction_basis(root,args.floor,args.legacy_floors)
         else:
             from room_review import serve
-            serve(root,args.port,args.annotations_db,args.test_shutdown,args.floor_coverings_dir)
+            serve(root,args.port,args.annotations_db,args.test_shutdown,args.floor_coverings_dir,args.room_names_file)
     except Exception as exc:
         print(json.dumps({"event":"error","type":type(exc).__name__,"message":str(exc)}),file=sys.stderr)
         return 1

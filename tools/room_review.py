@@ -9,8 +9,9 @@ from urllib.parse import urlsplit, unquote, parse_qs
 from review_annotations import AnnotationStore, AnnotationConflict
 from floor_coverings import FloorCoveringStore, MAX_IMAGE_BYTES
 from room_boundaries import boundary_snapshot, save_boundary
+from room_names import RoomNameStore
 
-from rooms import (OUTPUT, read_json, save_json, config, source_basis, load_spaces,
+from rooms import (APP_VERSION, OUTPUT, read_json, save_json, config, source_basis, load_spaces,
                    validate_correction, safe, extract, annotations)
 from room_geometry import mapping, valid_geometry
 
@@ -55,10 +56,11 @@ def save_correction(root, body):
     return record
 
 
-def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_coverings_dir=None):
+def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_coverings_dir=None, room_names_file=None):
     mutation_lock=threading.RLock()
     annotation_store=AnnotationStore(root,annotations_db)
     covering_store=FloorCoveringStore(root,floor_coverings_dir)
+    name_store=RoomNameStore(root,room_names_file)
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kwargs):
             super().__init__(*args,directory=str(root),**kwargs)
@@ -115,7 +117,7 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                             boundary_data=boundary_snapshot(root,definition) if f['extraction_enabled'] else None
                             floors.append({**f,"entities":read_json(index)["entities"] if index.exists() else [],
                                 'boundary_edits':boundary_data})
-                        return self.reply(200,{"token":token,"building":config(root)[0],"floors":floors,
+                        return self.reply(200,{"token":token,"app_version":APP_VERSION,"room_names":name_store.snapshot(),"building":config(root)[0],"floors":floors,
                             "photographs":read_json(root/OUTPUT/"photographs.json")["photographs"],
                             "photo_collections":read_json(root/OUTPUT/"collections.json"),
                             "annotations":annotations(root),"editor":annotation_store.snapshot(),
@@ -125,7 +127,7 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
             if path=="/":
                 self.path="/tools/room-review.html"
             elif path.startswith("/tools/"):
-                if path not in {"/tools/room-review.html","/tools/room-collections.js","/tools/room-annotations.js","/tools/floor-coverings.js","/tools/room-boundaries.js","/tools/room-labels.js"}:return self.reply(404,{"error":"Not served"})
+                if path not in {"/tools/room-review.html","/tools/room-review.css","/tools/review-actions.js","/tools/room-collections.js","/tools/room-annotations.js","/tools/floor-coverings.js","/tools/room-boundaries.js","/tools/room-labels.js"}:return self.reply(404,{"error":"Not served"})
             elif path.casefold().startswith('/house-plan/_review-data/'):
                 return self.reply(404,{'error':'Use the annotation export control'})
             elif not path.startswith("/house-plan/") or Path(path).suffix.lower() not in {".png",".jpg",".svg",".json"}:
@@ -167,6 +169,9 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                 if route=='/api/boundaries/save':
                     with mutation_lock:
                         return self.reply(200,save_boundary(root,body))
+                if route=='/api/room-names/save':
+                    with mutation_lock:
+                        return self.reply(200,{'saved':name_store.save(body)})
                 if route=="/api/regenerate":
                     floor=next((f for f in config(root)[1] if f["key"]==body.get("floor")),None)
                     if not floor or not floor["extraction_enabled"] or not floor["svg_to_source"]:
@@ -184,8 +189,8 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
     return Handler
 
 
-def serve(root,port=8765,annotations_db=None,test_shutdown=False,floor_coverings_dir=None):
+def serve(root,port=8765,annotations_db=None,test_shutdown=False,floor_coverings_dir=None,room_names_file=None):
     token=secrets.token_urlsafe(32)
-    with ReviewHTTPServer(("127.0.0.1",port),handler(root,token,port,annotations_db,test_shutdown,floor_coverings_dir)) as server:
+    with ReviewHTTPServer(("127.0.0.1",port),handler(root,token,port,annotations_db,test_shutdown,floor_coverings_dir,room_names_file)) as server:
         print(f"Review: http://127.0.0.1:{server.server_port}/ (Ctrl+C to stop)",flush=True)
         server.serve_forever()

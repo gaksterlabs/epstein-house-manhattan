@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 9,
+  "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+  "added_spaces": {
+    "F3-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "This is a note",
+      "evidence": "TBD",
+      "recorded_at": "2026-12-05T23:15:03.968801+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              360.71,
+              1436.5
+            ],
+            [
+              563.85,
+              1436.5
+            ],
+            [
+              558.53,
+              1657.95
+            ],
+            [
+              358.94,
+              1658.54
+            ],
+            [
+              357.17,
+              1442.41
+            ],
+            [
+              360.71,
+              1436.5
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "room_assignments": {
+    "F3-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "This is a note",
+      "evidence": "TBD",
+      "recorded_at": "2026-12-05T23:15:03.968801+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "U"
+    },
+    "F3-UNLABELLED-011": {
+      "reviewer": "MABO",
+      "notes": "This is a note",
+      "evidence": "TBD",
+      "recorded_at": "2026-12-05T23:15:37.670533+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "U"
+    },
+    "F3-UNLABELLED-010": {
+      "reviewer": "MABO",
+      "notes": "This is a note",
+      "evidence": "EFTA00257881, page 5",
+      "recorded_at": "2026-12-05T23:16:30.671599+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "U"
+    },
+    "F3-UNLABELLED-009": {
+      "reviewer": "MABO",
+      "notes": "This is a note",
+      "evidence": "EFTA00257881, page 5",
+      "recorded_at": "2026-12-05T23:21:09.674376+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "U"
+    },
+    "F3-UNLABELLED-005": {
+      "reviewer": "MABO",
+      "notes": "This is a note",
+      "evidence": "EFTA00257881, page 5",
+      "recorded_at": "2026-12-05T23:21:38.682411+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "U"
+    },
+    "F3-UNLABELLED-006": {
+      "reviewer": "MABO",
+      "notes": "This is a note",
+      "evidence": "EFTA00257881, page 5",
+      "recorded_at": "2026-12-05T23:21:59.628572+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "U"
+    },
+    "F3-UNLABELLED-007": {
+      "reviewer": "MABO",
+      "notes": "This is a note",
+      "evidence": "EFTA00257881, page 5",
+      "recorded_at": "2026-12-05T23:22:28.072901+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "U"
+    },
+    "F3-UNLABELLED-004": {
+      "reviewer": "MABO",
+      "notes": "tbd",
+      "evidence": "tbd",
+      "recorded_at": "2026-12-05T23:29:52.905970+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "T"
+    },
+    "F3-UNLABELLED-008": {
+      "reviewer": "MABO",
+      "notes": "tbd",
+      "evidence": "tbd",
+      "recorded_at": "2026-12-05T23:32:27.032512+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "U"
+    }
+  },
+  "history": [
+    {
+      "revision": 1,
+      "operation": "add",
+      "space_id": "F3-ADDED-01",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "This is a note",
+        "evidence": "TBD",
+        "recorded_at": "2026-12-05T23:15:03.968801+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "U"
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "This is a note",
+        "evidence": "TBD",
+        "recorded_at": "2026-12-05T23:15:03.968801+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                360.71,
+                1436.5
+              ],
+              [
+                563.85,
+                1436.5
+              ],
+              [
+                558.53,
+                1657.95
+              ],
+              [
+                358.94,
+                1658.54
+              ],
+              [
+                357.17,
+                1442.41
+              ],
+              [
+                360.71,
+                1436.5
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "operation": "assign",
+      "space_id": "F3-UNLABELLED-011",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "This is a note",
+        "evidence": "TBD",
+        "recorded_at": "2026-12-05T23:15:37.670533+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "U"
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 3,
+      "operation": "assign",
+      "space_id": "F3-UNLABELLED-010",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "This is a note",
+        "evidence": "EFTA00257881, page 5",
+        "recorded_at": "2026-12-05T23:16:30.671599+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "U"
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 4,
+      "operation": "assign",
+      "space_id": "F3-UNLABELLED-009",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "This is a note",
+        "evidence": "EFTA00257881, page 5",
+        "recorded_at": "2026-12-05T23:21:09.674376+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "U"
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 5,
+      "operation": "assign",
+      "space_id": "F3-UNLABELLED-005",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "This is a note",
+        "evidence": "EFTA00257881, page 5",
+        "recorded_at": "2026-12-05T23:21:38.682411+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "U"
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 6,
+      "operation": "assign",
+      "space_id": "F3-UNLABELLED-006",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "This is a note",
+        "evidence": "EFTA00257881, page 5",
+        "recorded_at": "2026-12-05T23:21:59.628572+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "U"
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 7,
+      "operation": "assign",
+      "space_id": "F3-UNLABELLED-007",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "This is a note",
+        "evidence": "EFTA00257881, page 5",
+        "recorded_at": "2026-12-05T23:22:28.072901+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "U"
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 8,
+      "operation": "assign",
+      "space_id": "F3-UNLABELLED-004",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "tbd",
+        "evidence": "tbd",
+        "recorded_at": "2026-12-05T23:29:52.905970+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "T"
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 9,
+      "operation": "assign",
+      "space_id": "F3-UNLABELLED-008",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "tbd",
+        "evidence": "tbd",
+        "recorded_at": "2026-12-05T23:32:27.032512+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "U"
+      },
+      "added_boundary": null
+    }
+  ]
+}

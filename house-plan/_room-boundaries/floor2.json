@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 4,
+  "basis_sha256": "9a4e0ec28c0e6c62323be19512208c53301168eba59e0507bf675c18eebe6edd",
+  "added_spaces": {
+    "F2-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "Service Lift",
+      "evidence": "EFTA00025133",
+      "recorded_at": "2026-12-05T23:45:53.260838+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              980.3,
+              850.28
+            ],
+            [
+              1040.83,
+              848.93
+            ],
+            [
+              1043.52,
+              949.82
+            ],
+            [
+              984.34,
+              955.2
+            ],
+            [
+              981.65,
+              858.35
+            ],
+            [
+              980.3,
+              850.28
+            ]
+          ]
+        ]
+      }
+    },
+    "F2-ADDED-02": {
+      "reviewer": "MABO",
+      "notes": "Wet Bar",
+      "evidence": "EFTA00025133",
+      "recorded_at": "2026-12-05T23:47:17.135514+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              845.62,
+              862.32
+            ],
+            [
+              847.95,
+              927.0
+            ],
+            [
+              963.91,
+              928.17
+            ],
+            [
+              968.58,
+              854.74
+            ],
+            [
+              845.04,
+              853.58
+            ],
+            [
+              845.62,
+              862.32
+            ]
+          ]
+        ]
+      }
+    },
+    "F2-ADDED-03": {
+      "reviewer": "MABO",
+      "notes": "Vestibule",
+      "evidence": "EFTA00025133",
+      "recorded_at": "2026-12-05T23:49:54.462698+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              527.96,
+              777.43
+            ],
+            [
+              533.7,
+              894.86
+            ],
+            [
+              799.97,
+              893.07
+            ],
+            [
+              803.4,
+              781.01
+            ],
+            [
+              536.99,
+              777.58
+            ],
+            [
+              527.96,
+              777.43
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "room_assignments": {
+    "F2-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "Wet Bar",
+      "evidence": "EFTA00025133",
+      "recorded_at": "2026-12-05T23:47:54.881299+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "F2-ADDED-02": {
+      "reviewer": "MABO",
+      "notes": "Wet Bar",
+      "evidence": "EFTA00025133",
+      "recorded_at": "2026-12-05T23:47:17.135514+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "F2-ADDED-03": {
+      "reviewer": "MABO",
+      "notes": "Vestibule",
+      "evidence": "EFTA00025133",
+      "recorded_at": "2026-12-05T23:49:54.462698+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "M"
+    }
+  },
+  "history": [
+    {
+      "revision": 1,
+      "operation": "add",
+      "space_id": "F2-ADDED-01",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "Service Lift",
+        "evidence": "EFTA00025133",
+        "recorded_at": "2026-12-05T23:45:53.260838+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "Service Lift",
+        "evidence": "EFTA00025133",
+        "recorded_at": "2026-12-05T23:45:53.260838+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                980.3,
+                850.28
+              ],
+              [
+                1040.83,
+                848.93
+              ],
+              [
+                1043.52,
+                949.82
+              ],
+              [
+                984.34,
+                955.2
+              ],
+              [
+                981.65,
+                858.35
+              ],
+              [
+                980.3,
+                850.28
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "operation": "add",
+      "space_id": "F2-ADDED-02",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "Wet Bar",
+        "evidence": "EFTA00025133",
+        "recorded_at": "2026-12-05T23:47:17.135514+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "Wet Bar",
+        "evidence": "EFTA00025133",
+        "recorded_at": "2026-12-05T23:47:17.135514+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                845.62,
+                862.32
+              ],
+              [
+                847.95,
+                927.0
+              ],
+              [
+                963.91,
+                928.17
+              ],
+              [
+                968.58,
+                854.74
+              ],
+              [
+                845.04,
+                853.58
+              ],
+              [
+                845.62,
+                862.32
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "operation": "assign",
+      "space_id": "F2-ADDED-01",
+      "previous_assignment": {
+        "reviewer": "MABO",
+        "notes": "Service Lift",
+        "evidence": "EFTA00025133",
+        "recorded_at": "2026-12-05T23:45:53.260838+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "Wet Bar",
+        "evidence": "EFTA00025133",
+        "recorded_at": "2026-12-05T23:47:54.881299+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 4,
+      "operation": "add",
+      "space_id": "F2-ADDED-03",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "Vestibule",
+        "evidence": "EFTA00025133",
+        "recorded_at": "2026-12-05T23:49:54.462698+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "M"
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "Vestibule",
+        "evidence": "EFTA00025133",
+        "recorded_at": "2026-12-05T23:49:54.462698+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                527.96,
+                777.43
+              ],
+              [
+                533.7,
+                894.86
+              ],
+              [
+                799.97,
+                893.07
+              ],
+              [
+                803.4,
+                781.01
+              ],
+              [
+                536.99,
+                777.58
+              ],
+              [
+                527.96,
+                777.43
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

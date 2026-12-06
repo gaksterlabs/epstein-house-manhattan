@@ -6,6 +6,7 @@ from pathlib import Path
 from asset_pipeline import AssetError, install_file, load_manifest, safe_path, sha256
 
 SUPPORT = [
+    'AGENTS.md',
     '.gitattributes', '.gitignore', 'requirements-assets.txt', 'requirements-contact-sheet.txt', 'README.md', 'CHANGELOG.md',
     'index.html', '9E71_3d_viewer_offline.html', 'house-plan/index.html', 'start-server.cmd',
     'house-plan/navigate-architectural-diagrams.md',
@@ -25,6 +26,7 @@ SUPPORT = [
     'tools/rooms.py', 'tools/room_geometry.py', 'tools/room_review.py',
     'tools/room_boundaries.py', 'tools/room-boundaries.js', 'docs/base-boundaries.md',
     'tools/room-labels.js',
+    'tools/room_names.py', 'docs/specifications/room-names.md',
     'tools/room-review.html', 'tools/register_plan_scan.py',
     'tests/test_rooms.py', 'tests/rooms-browser-smoke.cjs',
     'docs/decisions/0004-room-spatial-reference.md', 'docs/room-extraction-discovery.md',
@@ -51,6 +53,8 @@ SUPPORT = [
     'house-plan/_room-evidence/owner-annotations/cellar-service-stairs.png',
     'docs/room-shared-spaces.md', 'docs/decisions/0007-shared-photo-collections.md',
     'tools/review_annotations.py', 'tools/room-annotations.js',
+    'tools/room-review.css', 'tools/review-actions.js', 'tests/review-layout-browser.cjs',
+    'docs/specifications/room-review-interface.md', 'docs/decisions/0017-compact-review-workspace.md',
     'tools/floor_coverings.py', 'tools/floor-coverings.js', 'schemas/floor-coverings.schema.json',
     'tests/test_floor_coverings.py', 'tests/floor-coverings-browser.cjs',
     'docs/floor-coverings.md', 'docs/specifications/floor-coverings.md',
@@ -94,6 +98,9 @@ def plan(root):
     for p in sorted((root/'house-plan/_room-boundaries').glob('*.json')):
         name=p.relative_to(root).as_posix()
         rows.append({'target':name,'sha256':sha256(p),'size_bytes':p.stat().st_size})
+    names=root/'house-plan/_room-names.json'
+    if names.exists():
+        rows.append({'target':names.relative_to(root).as_posix(),'sha256':sha256(names),'size_bytes':names.stat().st_size})
     return rows
 
 

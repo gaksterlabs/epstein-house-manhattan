@@ -1,5 +1,9 @@
 # Room reference specifications
 
+The [Room review interface contract](room-review-interface.md), version 1.0.0, defines the compact two-pane workspace introduced in application 2.13.0 from the supplied mockups.
+
+The [Room names contract](room-names.md), version 1.0.0, defines optional saved room names and their display beneath room letters, added in application 2.10.0.
+
 Versioned user requirements, received 2026-11-30:
 
 1. [Room Extraction and Spatial Reference Framework](room-framework.md).

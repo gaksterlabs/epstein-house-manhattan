@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 3,
+  "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+  "added_spaces": {
+    "CELLAR-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "EFTA00025137",
+      "evidence": "EFTA00025137",
+      "recorded_at": "2026-12-06T05:47:41.883524+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              892.12,
+              1046.36
+            ],
+            [
+              1355.31,
+              1045.81
+            ],
+            [
+              1353.11,
+              1279.05
+            ],
+            [
+              893.22,
+              1263.68
+            ],
+            [
+              892.12,
+              1046.36
+            ]
+          ]
+        ]
+      }
+    },
+    "CELLAR-ADDED-02": {
+      "reviewer": "MABO",
+      "notes": "EFTA00025137",
+      "evidence": "EFTA00025137",
+      "recorded_at": "2026-12-06T05:51:29.544492+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1031.25,
+              865.39
+            ],
+            [
+              1151.77,
+              864.03
+            ],
+            [
+              1154.48,
+              1000.8
+            ],
+            [
+              1036.66,
+              1004.87
+            ],
+            [
+              1031.25,
+              865.39
+            ]
+          ]
+        ]
+      }
+    },
+    "CELLAR-ADDED-03": {
+      "reviewer": "MABO",
+      "notes": "EFTA00025137",
+      "evidence": "EFTA00025137",
+      "recorded_at": "2026-12-06T05:52:09.573398+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1164.9,
+              839.56
+            ],
+            [
+              1166.94,
+              1035.17
+            ],
+            [
+              1374.3,
+              1036.19
+            ],
+            [
+              1369.7,
+              837.01
+            ],
+            [
+              1164.9,
+              839.56
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "room_assignments": {
+    "CELLAR-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "EFTA00025137",
+      "evidence": "EFTA00025137",
+      "recorded_at": "2026-12-06T05:47:41.883524+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "JJ"
+    },
+    "CELLAR-ADDED-02": {
+      "reviewer": "MABO",
+      "notes": "EFTA00025137",
+      "evidence": "EFTA00025137",
+      "recorded_at": "2026-12-06T05:51:29.544492+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "CELLAR-ADDED-03": {
+      "reviewer": "MABO",
+      "notes": "EFTA00025137",
+      "evidence": "EFTA00025137",
+      "recorded_at": "2026-12-06T05:52:09.573398+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    }
+  },
+  "history": [
+    {
+      "revision": 1,
+      "operation": "add",
+      "space_id": "CELLAR-ADDED-01",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA00025137",
+        "evidence": "EFTA00025137",
+        "recorded_at": "2026-12-06T05:47:41.883524+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "JJ"
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA00025137",
+        "evidence": "EFTA00025137",
+        "recorded_at": "2026-12-06T05:47:41.883524+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                892.12,
+                1046.36
+              ],
+              [
+                1355.31,
+                1045.81
+              ],
+              [
+                1353.11,
+                1279.05
+              ],
+              [
+                893.22,
+                1263.68
+              ],
+              [
+                892.12,
+                1046.36
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "operation": "add",
+      "space_id": "CELLAR-ADDED-02",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA00025137",
+        "evidence": "EFTA00025137",
+        "recorded_at": "2026-12-06T05:51:29.544492+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA00025137",
+        "evidence": "EFTA00025137",
+        "recorded_at": "2026-12-06T05:51:29.544492+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                1031.25,
+                865.39
+              ],
+              [
+                1151.77,
+                864.03
+              ],
+              [
+                1154.48,
+                1000.8
+              ],
+              [
+                1036.66,
+                1004.87
+              ],
+              [
+                1031.25,
+                865.39
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "operation": "add",
+      "space_id": "CELLAR-ADDED-03",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA00025137",
+        "evidence": "EFTA00025137",
+        "recorded_at": "2026-12-06T05:52:09.573398+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA00025137",
+        "evidence": "EFTA00025137",
+        "recorded_at": "2026-12-06T05:52:09.573398+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                1164.9,
+                839.56
+              ],
+              [
+                1166.94,
+                1035.17
+              ],
+              [
+                1374.3,
+                1036.19
+              ],
+              [
+                1369.7,
+                837.01
+              ],
+              [
+                1164.9,
+                839.56
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}
