@@ -11,6 +11,7 @@ const REVIEW_ICONS = {
   copy:'<rect x="8" y="8" width="13" height="13" rx="1"/><path d="M16 8V3H3v13h5"/>',
   photo:'<rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/>',
   thumbnails:'<path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/>',
+  index:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18"/>',
   camera:'<path d="M3 7h5l2-3h4l2 3h5v14H3Z"/><circle cx="12" cy="14" r="4"/>',
   edit:'<path d="m4 16 12-12 4 4L8 20H4Zm9-9 4 4"/>',
   link:'<path d="m10 8 4-4a4 4 0 0 1 6 6l-4 4M8 10l-4 4a4 4 0 0 0 6 6l4-4m-6 0 8-8"/>',
@@ -52,7 +53,7 @@ function initializeReviewActions() {
     'covering-edit-areas':'edit','covering-delete-area':'remove','covering-upload':'upload',
     'covering-reset':'undo','covering-remove':'remove','covering-save':'save','covering-reload':'reload',
     'save':'save','regenerate':'reload','reference-photo':'photo','reference-thumbnails':'thumbnails',
-    'selected-photo-link':'external'
+    'selected-photo-link':'external','reference-objects':'index'
   };
   for (const [id, icons] of Object.entries(actions)) {
     const button = document.getElementById(id);

@@ -1,7 +1,7 @@
 'use strict';
 const annotationEditor = {
   initialized: false, records: new Map(), drafts: new Map(), saving: new Set(),
-  referenceView: 'thumbnails',
+  referenceView: 'thumbnails', objectIndexSort: 'name', objectIndexDescending: false,
   savingAll: false, saveAllStatus: '', saveAllErrors: [],
   photoId: null, objectId: null, activeKind: null, mode: 'select', gesture: null,
   polygon: [], hover: null, visiblePhotos: [], photoQueue: [], lastFloor: null
@@ -67,6 +67,95 @@ function editableObjects() {
   const ids = new Set([...annotationEditor.records.values()].filter(r => r.kind === 'furnishing').map(r => r.annotation_id));
   for (const d of annotationEditor.drafts.values()) if (d.kind === 'furnishing') ids.add(d.id);
   return [...ids].map(id => annotationDraft('furnishing', id)).filter(d => d.data?.floor_key === floor.key);
+}
+// Room membership is a viewing aid derived from the footprint centre, never a saved assignment.
+function objectIndexSpaces(data, targetFloor) {
+  if (!freshAnnotation(data) || !data.points_px?.length) return [];
+  const point = data.points_px.reduce((p, q) => [p[0] + q[0] / data.points_px.length, p[1] + q[1] / data.points_px.length], [0, 0]);
+  const inRing = ring => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const a = ring[j], b = ring[i], dx = b[0] - a[0], dy = b[1] - a[1];
+      const t = Math.max(0, Math.min(1, ((point[0] - a[0]) * dx + (point[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+      if (Math.hypot(point[0] - a[0] - t * dx, point[1] - a[1] - t * dy) < .01) return true;
+      if ((a[1] > point[1]) !== (b[1] > point[1]) && point[0] < dx * (point[1] - a[1]) / dy + a[0]) inside = !inside;
+    }
+    return inside;
+  };
+  return targetFloor.entities.filter(r => r.entity_type === 'physical_space' &&
+    (r.geometry_px.type === 'Polygon' ? [r.geometry_px.coordinates] : r.geometry_px.coordinates)
+      .some(rings => inRing(rings[0]) && !rings.slice(1).some(inRing)));
+}
+function objectIndexRows() {
+  const e = annotationEditor, objects = new Map();
+  for (const r of e.records.values()) if (r.kind === 'furnishing' && !r.deleted) objects.set(r.annotation_id, r.data);
+  for (const d of e.drafts.values()) if (d.kind === 'furnishing') {
+    if (d.data) objects.set(d.id, d.data); else objects.delete(d.id);
+  }
+  return [...objects].map(([id, data]) => {
+    const targetFloor = state.floors.find(f => f.key === data.floor_key);
+    const spaces = targetFloor ? objectIndexSpaces(data, targetFloor) : [];
+    const room = spaces.map(r => {
+      const name = displayedRoomName(r);
+      return (r.logical_room_id || r.entity_id) + (name ? ' · ' + name : '');
+    }).filter((label, i, labels) => labels.indexOf(label) === i).join('; ');
+    return {id, data, spaces, floor: targetFloor?.floor_id || data.floor_key,
+      floorOrder: data.floor_key === 'cellar' ? 0 : Number(data.floor_key.replace('floor', '')) || 99,
+      name: data.label || 'Unnamed object', notes: data.notes || '', room: room || (freshAnnotation(data) ? 'Outside mapped rooms' : 'Reference changed — room unresolved')};
+  });
+}
+function filteredObjectIndexRows() {
+  const e = annotationEditor, query = $('object-index-search').value.trim().toLowerCase();
+  const compare = (a, b) => String(a).localeCompare(String(b), undefined, {numeric: true, sensitivity: 'base'});
+  return objectIndexRows().filter(r => [r.floor, r.name, r.room, r.notes].some(value => value.toLowerCase().includes(query)))
+    .sort((a, b) => {
+      const result = e.objectIndexSort === 'floor' ? a.floorOrder - b.floorOrder || compare(a.floor, b.floor) : compare(a[e.objectIndexSort], b[e.objectIndexSort]);
+      return (e.objectIndexDescending ? -result : result) || a.floorOrder - b.floorOrder || compare(a.name, b.name) || compare(a.id, b.id);
+    });
+}
+function renderObjectIndex() {
+  const rows = filteredObjectIndexRows(), body = $('object-index-body');
+  body.replaceChildren();
+  for (const row of rows) {
+    const tr = document.createElement('tr'); tr.dataset.objectId = row.id;
+    for (const value of [row.floor, row.name, row.room, row.notes]) {
+      const td = document.createElement('td'); td.textContent = value; tr.append(td);
+    }
+    const td = document.createElement('td'), button = document.createElement('button');
+    button.type = 'button'; button.textContent = 'Go to';
+    button.setAttribute('aria-label', `Go to ${row.name} on ${row.floor}`);
+    button.disabled = !state.floors.some(f => f.key === row.data.floor_key);
+    button.onclick = () => goToIndexedObject(row.id); td.append(button); tr.append(td); body.append(tr);
+  }
+  $('object-index-count').textContent = `${rows.length} ${rows.length === 1 ? 'object' : 'objects'} · all floors`;
+  $('object-index-empty').hidden = rows.length > 0;
+  for (const key of ['floor', 'name', 'room', 'notes']) {
+    const button = $('object-index-sort-' + key), active = annotationEditor.objectIndexSort === key;
+    button.parentElement.setAttribute('aria-sort', active ? annotationEditor.objectIndexDescending ? 'descending' : 'ascending' : 'none');
+    button.querySelector('span').textContent = active ? annotationEditor.objectIndexDescending ? ' ▼' : ' ▲' : ' ↕';
+  }
+}
+function goToIndexedObject(id) {
+  const row = objectIndexRows().find(r => r.id === id);
+  if (!row || !state.floors.some(f => f.key === row.data.floor_key)) return;
+  if (floor.key !== row.data.floor_key) { $('floor').value = row.data.floor_key; selectFloor(); }
+  selectSpace(row.spaces[0]?.entity_id || '');
+  const photo = row.data.photo_ids?.find(id => state.photographs.some(p => p.image_id === id));
+  if (photo) selectEditorPhoto(photo, false);
+  else {
+    annotationEditor.photoId = null;
+    const params = new URLSearchParams(location.search); params.delete('photo'); history.replaceState(null, '', '?' + params.toString());
+  }
+  annotationEditor.gesture = null;
+  selectEditorObject(id);
+  if (freshAnnotation(row.data) && row.data.points_px?.length) {
+    const xs = row.data.points_px.map(p => p[0]), ys = row.data.points_px.map(p => p[1]);
+    const padding = Math.max(120, (floor.dimensions_px?.[0] || 1344) * .15);
+    box = [Math.min(...xs) - padding, Math.min(...ys) - padding, Math.max(...xs) - Math.min(...xs) + padding * 2, Math.max(...ys) - Math.min(...ys) + padding * 2];
+    setBox();
+  }
+  fitSelectedPhoto();
+  if (matchMedia('(max-width:900px)').matches) $('reference-panel').scrollIntoView({block: 'start', behavior: 'instant'});
 }
 function isOpening(data) { return data && ['door', 'window'].includes(data.shape_type); }
 function openingGeometry(data) {
@@ -226,8 +315,12 @@ function syncAnnotationUI() {
   const opened = e.referenceView === 'photo';
   document.body.dataset.annotationEditor = opened ? 'open' : 'closed';
   $('reference-photo').setAttribute('aria-pressed', String(opened));
-  $('reference-thumbnails').setAttribute('aria-pressed', String(!opened));
-  $('gallery-panel').hidden = opened;
+  const indexed = e.referenceView === 'objects';
+  $('reference-thumbnails').setAttribute('aria-pressed', String(e.referenceView === 'thumbnails'));
+  $('reference-objects').setAttribute('aria-pressed', String(indexed));
+  $('gallery-panel').hidden = e.referenceView !== 'thumbnails';
+  $('object-index-panel').hidden = !indexed;
+  if (indexed) renderObjectIndex();
   $('annotation-empty').hidden = !!(e.photoId || e.objectId || e.mode.startsWith('draw'));
   document.body.dataset.annotationMode = e.mode;
   for (const [id, mode] of [['camera-place', 'place_camera'], ['camera-aim', 'aim_camera'], ...Object.entries(DRAW_TOOLS).map(([id, type]) => [id, 'draw_' + type]), ['editor-pan', 'pan']]) {
@@ -812,9 +905,14 @@ function initializeAnnotationEditor(saved) {
     } catch (error) { $('annotation-status').textContent = error.message; }
   };
   $('annotation-backup').onclick = async () => { try { const result = await post('/api/editor/backup', {}); $('annotation-backup-result').textContent = 'Backup saved: ' + result.backup; } catch (error) { $('annotation-backup-result').textContent = 'Backup failed: ' + error.message; } };
-  for (const [id, view] of [['reference-photo', 'photo'], ['reference-thumbnails', 'thumbnails']]) $(id).onclick = () => {
+  for (const [id, view] of [['reference-photo', 'photo'], ['reference-thumbnails', 'thumbnails'], ['reference-objects', 'objects']]) $(id).onclick = () => {
     e.referenceView = view; syncAnnotationUI();
     if (view === 'photo') fitSelectedPhoto();
+  };
+  $('object-index-search').oninput = renderObjectIndex;
+  for (const key of ['floor', 'name', 'room', 'notes']) $('object-index-sort-' + key).onclick = () => {
+    e.objectIndexDescending = e.objectIndexSort === key ? !e.objectIndexDescending : false;
+    e.objectIndexSort = key; renderObjectIndex();
   };
   $('annotation-close').onclick = () => { e.referenceView = 'thumbnails'; e.photoId = null; e.objectId = null; e.activeKind = null; e.mode = 'select'; e.polygon = []; const params = new URLSearchParams(location.search); params.delete('photo'); history.replaceState(null, '', '?' + params.toString()); syncAnnotationUI(); };
   $('object-list').onchange = () => selectEditorObject($('object-list').value);

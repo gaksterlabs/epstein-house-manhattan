@@ -24,7 +24,7 @@ from room_collections import (read_definitions, assign_memberships, validate_mem
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "house-plan/_room-extracts"
 VERSION = "1.0.0"
-APP_VERSION = "2.13.0"
+APP_VERSION = "2.14.0"
 PIPELINE_VERSION = "1.3.0"
 REVIEW = {"unreviewed", "automatically_extracted", "needs_correction", "manually_corrected", "verified"}
 FRAME_KEYS=("key","floor_id","svg","trace_image","svg_to_source","source_to_floor",

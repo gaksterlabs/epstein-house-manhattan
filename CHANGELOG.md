@@ -4,6 +4,13 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.14.0] - 2026-12-07
+
+### Added
+
+- Object Index as the third reference-view button after Thumbnails. Lists objects across all floors, including unsaved edits, with floor, object name, estimated room, word-wrapped Object Notes and Go to action. Click column headings to sort in either direction, or search names, floors, rooms and notes. Go to selects the object's floor/space, opens image mode with an available linked photograph and centres its footprint on the plan; duplicate names remain separate entries.
+- Preserve the latest owner-authored room names for the second-floor Lift and Wet Bar, furniture research notes and eight additional furniture-reference PDFs, including the split Alberto Pinto auction catalogue and blue-checkered-chair reference.
+
 ## [2.13.0] - 2026-12-06
 
 ### Added

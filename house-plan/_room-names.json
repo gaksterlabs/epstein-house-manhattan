@@ -498,6 +498,18 @@
       "floor": "floor2",
       "revision": 1,
       "updated_at": "2026-12-06T07:43:16.178530+00:00"
+    },
+    "F2-ADDED-01": {
+      "name": "Lift",
+      "floor": "floor2",
+      "revision": 1,
+      "updated_at": "2026-12-06T09:32:08.645348+00:00"
+    },
+    "F2-ADDED-02": {
+      "name": "Wet Bar",
+      "floor": "floor2",
+      "revision": 1,
+      "updated_at": "2026-12-06T09:32:16.634924+00:00"
     }
   }
 }
