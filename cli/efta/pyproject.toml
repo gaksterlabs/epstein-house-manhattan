@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "efta-tools"
+version = "0.1.0"
+description = "Conservative, local EFTA PDF filename correction and page splitting"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pdfplumber>=0.11.8,<0.12",
+    "pypdf>=6.9,<7",
+    "rich>=14,<15",
+]
+
+[project.optional-dependencies]
+test = ["reportlab>=4.4,<5"]
+
+[project.scripts]
+efta = "efta.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

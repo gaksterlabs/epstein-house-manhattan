@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "F6",
+  "source_pdf": "house-plan/_Other-floorplans/F6--EFTA00025136.pdf",
+  "source_pdf_sha256": "986e989a367abe6c03ce9df0e40fc0a6de8682e3b139e65865d6821a31b816a7",
+  "page_number": 1,
+  "embedded_image_index": 0,
+  "embedded_dimensions_px": [
+    1900,
+    1425
+  ],
+  "rotation_clockwise_deg": 90,
+  "editor_image": "house-plan/_base-floorplans/floor6_editor_base.png",
+  "coordinate_frame": {
+    "trace_image": "house-plan/_base-floorplans/floor6_trace_check.jpg",
+    "trace_sha256": "5d0a7ad30468ed6ac4d9db18b161197f30fd1cf287ff7c469c753e821fa6ad37",
+    "dimensions_px": [
+      1344,
+      2400
+    ],
+    "basis_sha256": "945100ef0f1977ebaa92b91672b3c14982280eebfe667b4d98848f61f53d00f8"
+  },
+  "control_points": [
+    {
+      "landmark": "HH rear-left wall junction",
+      "trace_px": [
+        118,
+        126
+      ],
+      "upright_px": [
+        208,
+        260
+      ]
+    },
+    {
+      "landmark": "HH rear-right wall junction",
+      "trace_px": [
+        1230,
+        128
+      ],
+      "upright_px": [
+        1098,
+        306
+      ]
+    },
+    {
+      "landmark": "HH chimney notch upper",
+      "trace_px": [
+        1172,
+        302
+      ],
+      "upright_px": [
+        1052,
+        450
+      ]
+    },
+    {
+      "landmark": "HH chimney notch lower",
+      "trace_px": [
+        1172,
+        434
+      ],
+      "upright_px": [
+        1052,
+        546
+      ]
+    },
+    {
+      "landmark": "HH inner shoulder",
+      "trace_px": [
+        752,
+        618
+      ],
+      "upright_px": [
+        720,
+        658
+      ]
+    },
+    {
+      "landmark": "HH court-side corner",
+      "trace_px": [
+        752,
+        834
+      ],
+      "upright_px": [
+        726,
+        794
+      ]
+    },
+    {
+      "landmark": "HH lower-left wall junction",
+      "trace_px": [
+        114,
+        850
+      ],
+      "upright_px": [
+        196,
+        800
+      ]
+    },
+    {
+      "landmark": "Court upper-left inner corner",
+      "trace_px": [
+        122,
+        942
+      ],
+      "upright_px": [
+        196,
+        870
+      ]
+    },
+    {
+      "landmark": "Court upper-right inner corner",
+      "trace_px": [
+        744,
+        940
+      ],
+      "upright_px": [
+        708,
+        880
+      ]
+    },
+    {
+      "landmark": "Court lower-right inner corner",
+      "trace_px": [
+        744,
+        1408
+      ],
+      "upright_px": [
+        706,
+        1198
+      ]
+    },
+    {
+      "landmark": "Court lower-left inner corner",
+      "trace_px": [
+        120,
+        1408
+      ],
+      "upright_px": [
+        192,
+        1202
+      ]
+    },
+    {
+      "landmark": "Terrace upper-left corner",
+      "trace_px": [
+        140,
+        1988
+      ],
+      "upright_px": [
+        182,
+        1616
+      ]
+    },
+    {
+      "landmark": "Terrace upper-right corner",
+      "trace_px": [
+        1208,
+        1988
+      ],
+      "upright_px": [
+        1052,
+        1612
+      ]
+    },
+    {
+      "landmark": "Terrace lower-right corner",
+      "trace_px": [
+        1204,
+        2148
+      ],
+      "upright_px": [
+        1050,
+        1716
+      ]
+    },
+    {
+      "landmark": "Terrace lower-left corner",
+      "trace_px": [
+        136,
+        2148
+      ],
+      "upright_px": [
+        180,
+        1732
+      ]
+    }
+  ],
+  "trace_to_upright_homography": [
+    [
+      0.8670913544487456,
+      -0.012887888941420112,
+      105.9365062563256
+    ],
+    [
+      0.07217679034576038,
+      0.7466435121440865,
+      163.29466161218033
+    ],
+    [
+      4.919454726068319e-05,
+      8.996265726018236e-06,
+      1.0
+    ]
+  ],
+  "status": "provisional",
+  "method": "Distributed architectural-corner initialization followed by local-contrast registration against the unchanged trace, excluding strongly colored trace pixels; full-plan and detailed overlays visually checked.",
+  "notes": [
+    "Display-only replacement. Original PDF, trace image, SVG, metric transforms and saved annotation frames remain unchanged.",
+    "One projective resampling from the native clockwise-rotated embedded image, with bicubic interpolation.",
+    "Alignment follows the existing approximate trace frame; local scan distortions remain and the fit does not validate room boundaries or building measurements.",
+    "Control points are approximate architectural landmark initialization; the stored homography is the visually reviewed refined result."
+  ],
+  "rebuild_command": ".venv\\Scripts\\python tools\\prepare_floor6_reference.py",
+  "editor_image_sha256": "e204ee0cb7fb205989b7f5d653efcf6e038bc199da9e4a1cd5f853b4161e120c"
+}

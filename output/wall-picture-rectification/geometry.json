@@ -1,0 +1,138 @@
+{
+  "source_sha256": {
+    "source-room.webp": "6bb575ac26bcea3cbf14a552b34103f0ee82535741b5e0a091b50d48a03587d9",
+    "source-closeup.webp": "d8f7103807ee75a8c26593a5ecc3dde9e4242a0b41f37718b9968447558bc127"
+  },
+  "room_size": [
+    1152,
+    769
+  ],
+  "closeup_size": [
+    119,
+    861
+  ],
+  "quad_tl_tr_br_bl": [
+    [
+      363,
+      0
+    ],
+    [
+      423,
+      0
+    ],
+    [
+      415,
+      423
+    ],
+    [
+      359,
+      450
+    ]
+  ],
+  "lower_moulding_segment": [
+    [
+      357,
+      529
+    ],
+    [
+      420,
+      484
+    ]
+  ],
+  "horizontal_vanishing_point": [
+    693.1538461538462,
+    288.8901098901099,
+    1.0
+  ],
+  "vertical_vanishing_point": [
+    309.79245283018867,
+    5985.8490566037735,
+    1.0
+  ],
+  "assumed_principal_point": [
+    576.0,
+    384.5
+  ],
+  "conditional_focal_length_pixels": 752.8157847675275,
+  "room_to_output_homography": [
+    [
+      2.036975510629866,
+      0.01810644898337666,
+      -739.4221103586414
+    ],
+    [
+      -0.8744810649264895,
+      0.8177657004889048,
+      369.905490463905
+    ],
+    [
+      -0.0013113056046987126,
+      -8.824075237200166e-05,
+      0.9344284040295411
+    ]
+  ],
+  "output_size": [
+    323,
+    1001
+  ],
+  "closeup_registration_candidates_mse_x_y_width_height": [
+    [
+      10.648222222222222,
+      365,
+      30,
+      55,
+      400
+    ],
+    [
+      13.184444444444445,
+      365,
+      31,
+      55,
+      398
+    ],
+    [
+      13.262444444444444,
+      365,
+      30,
+      55,
+      401
+    ],
+    [
+      13.326888888888888,
+      365,
+      31,
+      55,
+      399
+    ],
+    [
+      15.145333333333333,
+      365,
+      30,
+      55,
+      399
+    ]
+  ],
+  "checks": [
+    "base horizontal",
+    "sides vertical",
+    "camera directions orthogonal",
+    "nearest output colours are exact source colours"
+  ],
+  "exact_inverse_mapped_nearest_pixel_checks": 766,
+  "assumptions": [
+    "flat rectangular picture",
+    "picture vertical",
+    "lower moulding parallel to picture base",
+    "square camera pixels",
+    "zero skew",
+    "principal point at photo centre",
+    "no lens distortion correction"
+  ],
+  "limitations": [
+    "Top boundary is outside photograph; top two controls are cut-line intersections, not actual corners.",
+    "Vanishing points extrapolate short blurry edges; proportions are unstable.",
+    "Width factors 0.75 and 1.25 are illustrative, not confidence limits.",
+    "Closeup is consistent with a crop of the same view and supplies no independent camera geometry.",
+    "No recovery of obscured, blurred or reflected detail."
+  ]
+}

@@ -256,7 +256,7 @@ function goToIndexedObject(id) {
   if (freshAnnotation(row.data) && row.data.points_px?.length) {
     const xs = row.data.points_px.map(p => p[0]), ys = row.data.points_px.map(p => p[1]);
     const padding = Math.max(120, (floor.dimensions_px?.[0] || 1344) * .15);
-    box = [Math.min(...xs) - padding, Math.min(...ys) - padding, Math.max(...xs) - Math.min(...xs) + padding * 2, Math.max(...ys) - Math.min(...ys) + padding * 2];
+    box = planDisplayBounds([Math.min(...xs) - padding, Math.min(...ys) - padding, Math.max(...xs) - Math.min(...xs) + padding * 2, Math.max(...ys) - Math.min(...ys) + padding * 2]);
     setBox();
   }
   fitSelectedPhoto();
@@ -988,7 +988,7 @@ function annotationKeyDown(event) {
       draft.data.points_px = rotatedObjectPoints(draft.data.points_px, angle);
     }
   } else {
-    const dx = key === 'a' ? -step : key === 'd' ? step : 0, dy = key === 'w' ? -step : key === 's' ? step : 0;
+    const {x: dx, y: dy} = planSourceVector(key === 'a' ? -step : key === 'd' ? step : 0, key === 'w' ? -step : key === 's' ? step : 0);
     if (draft.kind === 'camera') { draft.data.x_px += dx; draft.data.y_px += dy; }
     else draft.data.points_px = draft.data.points_px.map(p => [p[0] + dx, p[1] + dy]);
   }

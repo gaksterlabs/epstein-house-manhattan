@@ -1,0 +1,32 @@
+APPROXIMATION OF THE REDACTED AREA USING THE FIRST PHOTOGRAPH
+8 December 2026
+
+The black box in the rectified second angle has been replaced with projected
+pixels from the unredacted first room photograph. No face or other detail was
+generated. This is an approximate cross-view composite, not recovery of the
+second photograph's original hidden pixels.
+
+The labelled preview outlines the transferred area in gold. The first source
+is brighter, blurrier and more severely foreshortened, so a visible difference
+in colour and sharpness remains. No colour matching or detail enhancement was
+applied. The approximate alignment was initialized using visible clothing,
+hands, face and shoe landmarks and refined using shared visible image texture
+outside the black box. The source-to-output transform is projective. Its
+placement within the hidden area cannot be directly checked.
+
+The first photograph's original pixels are used directly through a composed
+transform, avoiding repeated interpolation through intermediate images.
+filled-nearest.png copies exact source RGB values into the mask. Every filled
+pixel is checked against its inverse-mapped first source pixel, and every pixel
+outside the mask is checked against the second-angle nearest-pixel output.
+filled-smooth.png interpolates for display. filled-estimate-labelled.png adds
+a title and the gold outline. replacement-mask.png records the replacement
+region. provenance.json records the transform, sampling checks and alignment
+diagnostics. alignment-review.png is a diagnostic overlay of the two views.
+
+The very limited first-source resolution does not support reliable fine facial
+features or identity conclusions. Blur in this approximation reflects that
+limitation. Original source files and earlier rectifications remain unchanged.
+
+Reproduce from the project root with Pillow, NumPy and SciPy installed:
+  .venv\Scripts\python.exe output\wall-picture-rectification\filled-estimate\fill_from_first.py

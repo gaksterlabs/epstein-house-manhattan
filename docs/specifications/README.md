@@ -1,6 +1,10 @@
 # Room reference specifications
 
-The [Room review interface contract](room-review-interface.md), version 1.3.0, defines the compact two-pane workspace and Object Index.
+The [EFTA PDF CLI contract](efta-cli.md), version 1.0.0, defines the independent
+EFTA tools 0.1.0 package: canonical-stamp filename correction, transactional page
+splitting, review reports and checked rename undo.
+
+The [Room review interface contract](room-review-interface.md), version 1.4.0, defines the compact two-pane workspace and Object Index.
 
 The [Permanent object identities and reference images contract](object-references.md), version 1.0.0, defines immutable `Object_####` citations, clipboard image previews, table thumbnails, migration and backups requested 2026-12-08.
 

@@ -10,6 +10,18 @@ There are **25 physical outlines**: P and R each occur twice, the other five des
 
 Three unlabelled outlines have explicit SVG descriptions: back stair, elevator and stair. The other thirteen remain unknown spatial classifications, without invented functions or assumptions about occupied floor coverage. The legacy JSON associates a carpet note with the central outline, whereas the SVG also mentions carpet annotations in front rooms. Both source observations are retained for interpretation; no surface appearance or texture is assigned from this ambiguity.
 
+## Editor background replacement (2026-12-08)
+
+The editor displays the native EFTA00025132 scan from the local
+`docs/_other-floorplans/F3--EFTA00025132.pdf`, rotated 90 degrees clockwise and
+registered to the existing 1344 x 2400 trace rectangle. The original SVG, trace,
+extraction registration and authored data remain unchanged. The display fit is
+provisional because local scan distortions remain. Its source/frame hashes,
+landmark initialization and reviewed output-to-input homography are recorded in
+`house-plan/_spatial-reference/floor3-editor-reference.json`; replay with
+`.venv\Scripts\python tools\prepare_floor3_reference.py`. This follows
+[decision 0019](decisions/0019-editor-background-coordinate-frame.md).
+
 ## Independent registration
 
 `house-plan/_spatial-reference/floor3-registration.json` records source hashes, authored line-measurement windows, twelve controls from Q/T/V corners and six held-out checks covering both P/R components, U and the central outline. Cyan-overlay measurements align the existing hand trace; they do not independently locate architectural boundaries.

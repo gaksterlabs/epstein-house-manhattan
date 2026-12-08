@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "F3",
+  "source_pdf": "docs/_other-floorplans/F3--EFTA00025132.pdf",
+  "source_pdf_sha256": "9f333b7c14620ad53e8993cd9487d2e1983a4da5b211be4bab6f16c88671be60",
+  "page_number": 1,
+  "embedded_image_index": 0,
+  "embedded_dimensions_px": [
+    1900,
+    1425
+  ],
+  "rotation_clockwise_deg": 90,
+  "editor_image": "house-plan/_base-floorplans/floor3_editor_base.png",
+  "coordinate_frame": {
+    "trace_image": "house-plan/_base-floorplans/floor3_trace_check.jpg",
+    "trace_sha256": "b748b9ea779a5bdbf4faa5f86e5c4b45842cba906e6ec29eee9f7fe99bdb055d",
+    "dimensions_px": [
+      1344,
+      2400
+    ],
+    "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3"
+  },
+  "control_points": [
+    {
+      "landmark": "S rear-left inner corner",
+      "trace_px": [
+        170,
+        160
+      ],
+      "upright_px": [
+        204.14,
+        196
+      ]
+    },
+    {
+      "landmark": "S rear-right inner corner",
+      "trace_px": [
+        460,
+        160
+      ],
+      "upright_px": [
+        432.3,
+        208
+      ]
+    },
+    {
+      "landmark": "S left wall shoulder",
+      "trace_px": [
+        222,
+        542
+      ],
+      "upright_px": [
+        250.18,
+        506
+      ]
+    },
+    {
+      "landmark": "S passage-side corner",
+      "trace_px": [
+        386,
+        608
+      ],
+      "upright_px": [
+        384.27,
+        562
+      ]
+    },
+    {
+      "landmark": "Q rear-left inner corner",
+      "trace_px": [
+        522,
+        168
+      ],
+      "upright_px": [
+        484.34,
+        218
+      ]
+    },
+    {
+      "landmark": "P rear-left inner corner",
+      "trace_px": [
+        828,
+        162
+      ],
+      "upright_px": [
+        716.5,
+        218
+      ]
+    },
+    {
+      "landmark": "P rear-right inner corner",
+      "trace_px": [
+        1156,
+        162
+      ],
+      "upright_px": [
+        964.68,
+        230
+      ]
+    },
+    {
+      "landmark": "P lower-right inner corner",
+      "trace_px": [
+        1156,
+        426
+      ],
+      "upright_px": [
+        960.67,
+        426
+      ]
+    },
+    {
+      "landmark": "Main bedroom rear-left inner corner",
+      "trace_px": [
+        224,
+        1000
+      ],
+      "upright_px": [
+        244.17,
+        840
+      ]
+    },
+    {
+      "landmark": "Main bedroom rear-right inner corner",
+      "trace_px": [
+        730,
+        1000
+      ],
+      "upright_px": [
+        658.46,
+        848
+      ]
+    },
+    {
+      "landmark": "Main bedroom front-right inner corner",
+      "trace_px": [
+        730,
+        1410
+      ],
+      "upright_px": [
+        654.46,
+        1180
+      ]
+    },
+    {
+      "landmark": "Main bedroom front-left inner corner",
+      "trace_px": [
+        224,
+        1410
+      ],
+      "upright_px": [
+        240.17,
+        1176
+      ]
+    },
+    {
+      "landmark": "Octagonal stair center",
+      "trace_px": [
+        1068,
+        1196
+      ],
+      "upright_px": [
+        892.63,
+        1022
+      ]
+    },
+    {
+      "landmark": "U front-left inner corner",
+      "trace_px": [
+        170,
+        2222
+      ],
+      "upright_px": [
+        176.12,
+        1824
+      ]
+    },
+    {
+      "landmark": "U rear-left inner corner",
+      "trace_px": [
+        170,
+        1778
+      ],
+      "upright_px": [
+        172.12,
+        1458
+      ]
+    },
+    {
+      "landmark": "V rear-left inner corner",
+      "trace_px": [
+        588,
+        1778
+      ],
+      "upright_px": [
+        508.36,
+        1454
+      ]
+    },
+    {
+      "landmark": "V rear-right inner corner",
+      "trace_px": [
+        1168,
+        1778
+      ],
+      "upright_px": [
+        972.68,
+        1450
+      ]
+    },
+    {
+      "landmark": "V front-right inner corner",
+      "trace_px": [
+        1170,
+        2220
+      ],
+      "upright_px": [
+        972.68,
+        1804
+      ]
+    },
+    {
+      "landmark": "V front-left inner corner",
+      "trace_px": [
+        588,
+        2220
+      ],
+      "upright_px": [
+        510.36,
+        1812
+      ]
+    }
+  ],
+  "status": "provisional",
+  "trace_to_upright_homography": [
+    [
+      0.8035199832659633,
+      -0.01687570430355267,
+      76.1872625675951
+    ],
+    [
+      0.04177455755689727,
+      0.7618918421744404,
+      74.09085926219103
+    ],
+    [
+      3.547515852172519e-05,
+      -1.5352793334964696e-05,
+      1.0
+    ]
+  ],
+  "method": "Distributed architectural-landmark initialization followed by local-contrast registration against the unchanged trace, excluding strongly colored trace pixels; full-plan, corner and central-detail overlays visually checked.",
+  "notes": [
+    "Display-only replacement. Original PDF, trace image, SVG, metric transforms and saved annotation frames remain unchanged.",
+    "One projective resampling from the native clockwise-rotated embedded image, with bicubic interpolation.",
+    "Alignment follows the existing approximate trace frame; local scan distortions remain and the fit does not validate room boundaries or building measurements.",
+    "Control points are approximate architectural landmark initialization; the stored homography is the visually reviewed refined result."
+  ],
+  "rebuild_command": ".venv\\Scripts\\python tools\\prepare_floor3_reference.py",
+  "editor_image_sha256": "b8a01b70350440147f9f8c295d8cdbf2386cf1c4975468be0df634bcf7998a6c"
+}

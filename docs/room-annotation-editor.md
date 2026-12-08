@@ -12,6 +12,25 @@ Save existing drafts, restart the review server and refresh the page after upgra
 
 ## Start
 
+F3 uses the native EFTA00025132 PDF image, rotated 90 degrees clockwise and
+registered into the unchanged 1344 x 2400 trace frame. Its full-size source link
+opens the registered PNG; saved coordinates, boundaries, coverings and frame
+hashes remain unchanged. The fit is provisional and retains local scan distortion.
+Source/frame hashes and the replayable matrix are in
+`house-plan/_spatial-reference/floor3-editor-reference.json`. Rebuild from the local
+`docs/_other-floorplans/F3--EFTA00025132.pdf` with
+`.venv\Scripts\python tools\prepare_floor3_reference.py`. Save drafts, restart
+the review server and refresh to load the replacement.
+
+F6 uses the native EFTA00025136 PDF image, rotated 90 degrees clockwise and
+registered into its existing 1344 x 2400 trace frame. The full-size source link
+opens the registered PNG. Saved objects, cameras, boundaries, coverings and frame
+hashes remain unchanged. The fit is provisional and preserves existing source
+distortions; it does not establish surveyed geometry. Source/frame hashes and the
+replayable matrix are in `house-plan/_spatial-reference/floor6-editor-reference.json`.
+Rebuild from the local PDF with `.venv\Scripts\python tools\prepare_floor6_reference.py`.
+Save drafts, restart the review server and refresh to load the replacement.
+
 F2 uses the native EFTA00025133 PDF image, rotated 90 degrees clockwise and
 registered into the unchanged 1344 x 2400 trace frame. Its full-size source link
 opens the registered PNG. Registration remains provisional; saved overlays and
@@ -44,7 +63,9 @@ Use the **Photo and annotations** image icon, **Thumbnails** grid icon and **Obj
 
 **Room Labels**, beside the display flags, overlays large white letters with black outlines inside each identified physical room area. Repeated/disconnected components each receive a label; owner room assignments are used, including newly identified U areas. Unassigned spaces stay unlabelled. The toggle is independent of boundary visibility/opacity and remembers its setting in this browser. Letters scale with the plan, fit smaller rooms, and leave plan selection and annotation gestures available.
 
-The **Floor context** reminder states that **East 71st Street is at the bottom of every floorplan**. An orientation layer around the base image shows rear/top NE 030°, right SE 120°, front/bottom SW 210°, left NW 300° and a north arrow pointing 30° left of plan-up. Directions and approximate bearings come from `house-plan/_spatial-reference/building.json`. The layer follows plan zoom/pan, and **Fit plan** includes its labels. It leaves the source image and all annotation coordinates unchanged and does not intercept clicks. Floors with unresolved building registration retain their source-alignment notice; these labels express the shared building orientation convention rather than verified registration.
+The **Floor context** reminder states that **East 71st Street is at the bottom of every floorplan at 0° view rotation**. An orientation layer around the base image shows rear/top NE 030°, right SE 120°, front/bottom SW 210°, left NW 300° and a north arrow pointing 30° left of plan-up. Directions and approximate bearings come from `house-plan/_spatial-reference/building.json`. The layer follows plan zoom/pan, and **Fit plan** includes its labels. It leaves the source image and all annotation coordinates unchanged and does not intercept clicks. Floors with unresolved building registration retain their source-alignment notice; these labels express the shared building orientation convention rather than verified registration.
+
+Use the plan **Rotate left/right** buttons for 15° steps, or enter an exact clockwise angle in **Rotation**, to align the plan with the direction you are looking in a photograph. **Reset plan rotation** returns to 0°. The floorplan, objects, cameras, boundaries, coverings and orientation labels rotate together. **Fit plan** fits the rotated view; drawing, dragging and W/A/S/D nudges work in that view. Saved positions and camera headings stay in the original source frame. The angle stays when switching floors or reference views and resets when you reload the page.
 
 The header keeps floor, room and photo collection selection together. Routine catalogue status is hidden after loading; errors and operational feedback remain visible. Above the plan, compact icon buttons provide fit/zoom and drawing tools. Action buttons throughout the workspace have hover labels and accessible names; save-and-next combines a disk and arrow, and save-all shows a pending-count badge. **Viewing aid**, visibility and opacity remain above the canvas. Room naming, base boundaries and coverings are below the plan. **Room extracts and collection details** exposes geometry correction, provenance and collection context; **Help and reference notes** holds routine guidance. Controls wrap on smaller screens.
 

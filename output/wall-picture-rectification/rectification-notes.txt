@@ -1,0 +1,63 @@
+WALL PICTURE: PROVISIONAL FRONT-ON ESTIMATE
+Prepared 8 December 2026
+
+Result
+rectified-preview.png is the nominal geometric estimate on a checkerboard.
+rectified-smooth.png is the same image with transparency for unavailable areas.
+rectified-nearest.png uses nearest-neighbour sampling to copy source RGB values
+without colour interpolation. The original uploaded WEBP files are preserved
+byte-for-byte as source-room.webp and source-closeup.webp.
+comparison.png shows nominal, 25% narrower and 25% wider versions. These are
+illustrative alternatives, not a confidence interval.
+
+What the sources establish
+The room photograph is 1152 x 769 pixels. The close-up is 119 x 861 pixels.
+Image matching places the close-up at approximately x=365, y=30, width=55,
+height=400 in the room photo, with resizing and compression differences.
+It therefore appears to be the same view, not an independent second camera
+angle. The larger pixel dimensions do not establish additional detail.
+The room photo supplies the wider visible coverage used in the output.
+
+Method
+A deterministic planar projective transform was computed from manually read
+picture-side edges, its visible base and a lower wall moulding assumed parallel
+to that base. The side-edge intersections define a vertical vanishing point;
+the base and moulding define a horizontal vanishing point. Assuming square
+camera pixels, zero skew and a principal point at the room-photo centre gives
+a conditional focal-length estimate and perpendicular wall directions.
+These directions define the front-on plane. This is an estimated calibration,
+not a measured camera calibration. Controls and the transform are recorded in
+geometry.json and marked on geometry-controls.png.
+
+Uncertainty
+The upper picture boundary is cut off. The upper two controls are intersections
+with the photograph boundary, not actual picture corners. The rectified top
+therefore has a missing wedge, and further unseen content may extend above it.
+The full outline and full height are unknown. No missing content was filled.
+
+The short, blurry edges require long extrapolations to vanishing points. Small
+control errors, nonparallel trim, mounting tilt, an off-centre original crop or
+lens distortion could materially alter the width and proportions. No lens
+distortion correction was attempted. The nominal output is 323 x 1001 pixels,
+an enlarged display of roughly 56-60 source columns, not recovered resolution.
+Neither its bounding-box ratio nor the illustrative alternatives establish the
+physical aspect ratio of the complete picture.
+
+Blur, compression, glare, darkness and any reflected content remain in place.
+Fine facial, clothing and background details cannot be reliably recovered.
+No generative reconstruction, retouching, sharpening or colour adjustment was
+used. The smooth preview interpolates neighbouring source values; use the
+nearest-neighbour PNG when exact source RGB values are required. Rectification
+necessarily relocates and repeats or omits sampled pixels, so it does not
+preserve the original pixel grid. The untouched originals remain available.
+
+Verification and reproduction
+Assertions check the horizontal base, vertical sides, orthogonal calibrated
+directions and exact nearest-neighbour source sampling. Original-file SHA-256
+hashes and the sampled-pixel check count are stored in geometry.json.
+From the project root, run:
+  .venv\Scripts\python.exe output\wall-picture-rectification\rectify.py
+Requires Pillow and NumPy. Existing saved source copies are used on reruns.
+
+This is a research output only. No application behaviour, authored room data,
+release version or project configuration was changed.

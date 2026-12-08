@@ -8,6 +8,31 @@ F5 in the room-review editor uses the clearer EFTA00025135 scan, rotated 90 degr
 
 F2 uses the clearer EFTA00025133 scan as a registered editor background. The original 1344 x 2400 trace, SVG, transforms and saved annotation frame remain unchanged; alignment is provisional. Save drafts, restart the review server and refresh to load it. To rebuild from the local `house-plan/_Other-floorplans/F2--EFTA00025133.pdf`, install `requirements-contact-sheet.txt` and run `.venv\Scripts\python tools\prepare_floor2_reference.py`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/floor2-editor-reference.json`.
 
+F6 uses the clearer EFTA00025136 scan as a registered editor background. The original 1344 x 2400 trace, SVG, transforms and saved annotation frame remain unchanged; alignment is provisional. Save drafts, restart the review server and refresh to load it. To rebuild from the local `house-plan/_Other-floorplans/F6--EFTA00025136.pdf`, install `requirements-contact-sheet.txt` into the room environment and run `.venv\Scripts\python tools\prepare_floor6_reference.py`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/floor6-editor-reference.json`.
+
+F3 uses the clearer EFTA00025132 scan as a registered editor background. The original 1344 x 2400 trace, SVG, transforms and saved annotation frame remain unchanged; alignment is provisional. Save drafts, restart the review server and refresh to load it. To rebuild from the local `docs/_other-floorplans/F3--EFTA00025132.pdf`, install `requirements-contact-sheet.txt` into the room environment and run `.venv\Scripts\python tools\prepare_floor3_reference.py`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/floor3-editor-reference.json`.
+
+## EFTA PDF CLI tools
+
+The independently packaged [EFTA CLI](cli/efta/README.md), version **0.1.0**, reads
+lower-right page stamps to correct single-page filenames while preserving your
+suffixes, or split multi-page PDFs into canonically named pages. Rich provides
+coloured progress/results; uncertain files remain unchanged and are reported.
+Splitting validates all pages before publishing a complete output folder and
+preserves the source PDF. Commands preview by default:
+
+```cmd
+uv tool install --editable .\cli\efta
+efta rename "D:\PDFs"
+efta split "D:\PDFs"
+```
+
+Add `--apply` to perform verified changes, or `--recursive` for subdirectories.
+Every run saves a CSV report and JSONL journal; `efta undo JOURNAL --apply`
+restores checked filename changes. See the package guide for installation without
+uv, reports, colour controls, limitations and tests. Future function-specific
+packages belong under [`cli/`](cli/README.md), separate from editor scripts.
+
 ## Rebuild assets after cloning
 
 Install **Python 3.12**, **Poppler 26.09.0** (`pdfimages` on PATH), and **Chrome or Edge** for DOJ downloads. Python 3.10+ syntax is supported; exact extraction bytes are pinned to the tested Poppler build. On Windows, install Poppler with `winget install --id oschwartz10612.Poppler --exact --version 26.09.0-0 --source winget`, then add its `Library\bin` directory to PATH or pass `--pdfimages "path\to\pdfimages.exe"`.
@@ -123,7 +148,7 @@ Areas without a room-letter designation can also have a **Room name**. Select th
 
 The review header shows the application version after **9E71 · Room evidence review**. Select a room group or physical space and enter a free-text **Room name** below the plan, then click the **Save room name** disk icon. Examples include “Master Bedroom” and “Shower”. A group name appears on every member space unless that space has its own name; clearing a space name restores the group name. Names wrap in smaller print below the large letter, fit within the room, and hide together with letters using **Room Labels**. Unsaved names survive room/floor switching within the page; **Reload saved name** discards the selected name draft. Save before refreshing or closing the page. Names save separately in `house-plan/_room-names.json`, survive extract regeneration and reject conflicting saves from another tab. Restart the review server and refresh the page after upgrading. See [the room-name data contract](docs/specifications/room-names.md).
 
-**Floor context** keeps a reminder that **East 71st Street is at the bottom of every floorplan**. The displayed base plan includes a north arrow and approximate building bearings: rear/top NE 030°, right SE 120°, front/bottom SW 210° and left NW 300°. Labels pan and zoom with the plan; **Fit plan** includes them. Bearings follow the project orientation settings; source-alignment caveats remain visible where unresolved.
+**Floor context** keeps a reminder that **East 71st Street is at the bottom of every floorplan at 0° view rotation**. The displayed base plan includes a north arrow and approximate building bearings: rear/top NE 030°, right SE 120°, front/bottom SW 210° and left NW 300°. Labels pan and zoom with the plan; **Fit plan** includes them. Bearings follow the project orientation settings; source-alignment caveats remain visible where unresolved.
 
 **Floor Coverings** adds visual landmarks to existing rooms: select a room, capture a floor sample with **Win+Shift+S**, focus the plan and paste with **Ctrl+V**. Expand **Floor covering** below the plan for upload/drop, preview/replacement, image reuse, tile scale, rotation, offsets, opacity and optional source provenance. The layer checkbox or **T** toggles coverings independently of annotations. Original images and portable assignments save automatically under `house-plan/_floor-coverings/`; existing source plans and room geometry stay unchanged. Restart the review server to load the feature. See [usage, storage and tests](docs/floor-coverings.md).
 
@@ -156,6 +181,8 @@ Select any plan object and click **Duplicate object** or press **Ctrl+D** (Cmd+D
 Dedicated **Toilet**, **Sink**, **Bidet** and **Stairs** toolbar buttons draw distinct plan symbols. Drag opposite corners to set their footprint, then move, resize or rotate them using the existing controls. Stairs show illustrative treads and an arrow pointing up the flight; the arrow rotates with the symbol. Save current edits and restart the review server after upgrading to enable these new saved annotation types, then refresh the page.
 
 The compact floor toolbar uses icon buttons with hover labels and an active-tool highlight. **Viewing aid** sits above the plan with the drawing controls, and the floor-context canvas grows with the window height for more annotation space.
+
+Use the plan **Rotate left/right** buttons for 15° steps, or enter an exact clockwise angle in **Rotation**, to align the plan with the direction you are looking in a photograph. **Reset plan rotation** returns to 0°. The floorplan, objects, cameras, boundaries, coverings and orientation labels rotate together. **Fit plan** fits the rotated view; drawing, dragging and W/A/S/D nudges work in that view. Saved positions and camera headings stay in the original source frame. The angle stays when switching floors or reference views and resets when you reload the page.
 
 On desktop, the photograph/annotation panel matches the floor-context panel height, with spare height given to the reference photo. Images retain their aspect ratio; photo zoom scrolls inside the image area. Smaller screens keep the stacked layout.
 

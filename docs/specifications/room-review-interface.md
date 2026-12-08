@@ -1,8 +1,10 @@
 # Room review interface contract
 
-Version: 1.3.0. Application: 2.15.0. Updated: 2026-12-08.
+Version: 1.4.0. Application: 2.15.0 + unreleased changes. Updated: 2026-12-08.
 
 The supplied photo-editor and thumbnail mockups specify a compact review workspace that reduces page scrolling. Routine help moves out of the primary flow; action buttons use icons, including combined icons where needed. Hover labels and accessible names identify every action.
+
+Plan view controls include left/right rotation in 15-degree steps, an exact clockwise angle in degrees and reset to 0 degrees. One shared SVG layer rotates the source image and every overlay, including cameras, object footprints, room labels, coverings, boundaries, handles and orientation markers. Rotation retains the viewed source centre and zoom; Fit encloses the rotated plan and orientation margins. Pan and wheel zoom operate in display coordinates, while placement/drawing/dragging map pointer positions back into the original source frame. W/A/S/D nudges follow screen directions. Object Index navigation centres rotated footprints. The angle persists across floor and reference-view switches in the current page and resets on reload. Rotation changes no authored geometry, camera headings, database revisions or frame hashes. Orientation text describes the plan at 0 degrees. The layout browser suite verifies rotated drawing, saving, dragging, nudging, undo, Object Index focus, fit, pan, pointer-anchored zoom and reset.
 
 An optional floor `editor_image` replaces only the displayed plan background and
 its full-size source link. The bitmap must already be registered to the original

@@ -18,6 +18,26 @@ There are **11 extraction entities**: two logical groups and nine physical space
 
 ## Validation and review
 
+Editor background update, 2026-12-08: the review editor displays the native
+1900 x 1425 image from EFTA00025136, rotated 90 degrees clockwise and registered
+to the original 1344 x 2400 trace rectangle with one bicubic projective
+resampling. Distributed architectural corners initialize a local-contrast fit;
+the full plan and detailed overlays were visually checked, including HH's notch,
+the light court, stairs, lift, II components and terrace. Registration remains
+provisional and retains approximate source distortions. This display change
+does not alter the original PDF, trace, SVG, metric transforms, room extraction,
+saved annotations, authored boundaries or coverings. The original-photo
+registration discussed above remains unresolved. Provenance and the replayable
+matrix are in `house-plan/_spatial-reference/floor6-editor-reference.json`;
+`tools/prepare_floor6_reference.py` rebuilds the included PNG from the local PDF.
+Verification passed all 38 room pipeline tests and the Chromium editor test,
+including F6's display/source paths, unchanged canvas and frame hash, and a
+saved overlay reloaded from disposable annotation storage. F1, F2 and F5 display
+checks also passed. The rebuild reproduced the reviewed PNG exactly, and the
+original trace hash, dimensions, floor-scoped review basis and PDF hash remained
+unchanged. The browser screenshot with boundaries and the saved overlay was
+visually inspected; no owner annotation stores were written.
+
 Review HH's notch, all three II components, handwritten annotations, the court/terrace classification and inferred setback. The SVG has no positive-area physical-space overlap. All **580 earlier floor-1–5 output files** retain their hashes and modification times; the five earlier correction files, fourteen SVG/JPEG sources and photo overrides are unchanged.
 
 Final verification passed **71 Python tests**, **12 Node index/walkthrough tests** and real Chromium review checks across all seven floor catalogues. The new floor-6 test checks original source entities, all three II components and transparent gaps, HH sign association, separate court/terrace classifications, null elevations/ceilings and preservation of earlier outputs. Browser checks cover matching references, deep links, HH sign, void/terrace labels, repeated groups, restored approximate upper-floor bearings and compact layouts.

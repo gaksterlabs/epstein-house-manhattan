@@ -34,7 +34,6 @@
 *
 https://www.liveauctioneers.com/item/220347982_pair-italian-empire-bronze-mounted-walnut-lamps-boonton-nj
 https://www.liveauctioneers.com/item/207000234_pair-hellenistic-style-composition-krater-lamps-boonton-nj
-t
 https://www.liveauctioneers.com/item/210038284_pair-george-i-style-silvered-wood-side-chairs-boonton-nj
 https://www.liveauctioneers.com/item/206999758_pair-large-chinese-figures-ex-alberto-pinto-coll-boonton-nj
 https://www.liveauctioneers.com/item/210038284_pair-george-i-style-silvered-wood-side-chairs-boonton-nj
@@ -66,3 +65,13 @@ https://www.liveauctioneers.com/item/207000207_jj-saint-germain-attrib-candelabr
 
 * https://www.1stdibs.com/furniture/asian-art-furniture/antiquities/antique-chinese-terracotta-warrior-figure-qin-shi-huang-style-1900s/id-f_40432012/
 0215
+
+
+
+** another auction list
+https://www.invaluable.com/artist/pinto-alberto-kekmfaj7lm/sold-at-auction-prices/
+
+
+* https://www.invaluable.com/auction-lot/alberto-pinto-supplied-floor-lamp-1254-c-872406992f?objectID=197306526&algIndex=archive_prod&queryID=acb21f16ceb869a9ae0613b61896d7bb
+
+* https://www.invaluable.com/auction-lot/alberto-pinto-sourced-art-deco-style-credenza-1343-c-7654cb4b53?objectID=197306615&algIndex=archive_prod&queryID=acb21f16ceb869a9ae0613b61896d7bb

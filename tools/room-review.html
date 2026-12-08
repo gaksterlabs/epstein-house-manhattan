@@ -11,7 +11,8 @@
 <button class="icon-button" id="fit" title="Fit plan" aria-label="Fit plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
 <button class="icon-button" id="zoom-in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
 <button class="icon-button" id="zoom-out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-<label><input type="checkbox" id="boundaries" checked>Boundaries</label><label>Opacity <input id="opacity" type="range" min="0" max="1" step=".05" value=".65"></label></div><div class="plan-visibility"><label><input id="show-room-labels" type="checkbox">Room Labels</label><label><input id="show-cameras" type="checkbox">Other cameras</label><label><input id="show-furnishings" type="checkbox" checked>Plan objects</label><label><input id="show-floor-coverings" type="checkbox" checked>Floor Coverings</label></div></div>
+<span class="plan-rotation-controls" role="group" aria-label="Plan rotation"><button id="plan-rotate-left">Rotate plan left 15°</button><label><span class="visually-hidden">Rotation</span><input id="plan-rotation" type="number" step="1" value="0" aria-label="Plan view rotation in degrees clockwise" title="Plan rotation in degrees clockwise">°</label><button id="plan-rotate-right">Rotate plan right 15°</button><button id="plan-rotation-reset">Reset plan rotation</button></span>
+</div><div class="plan-visibility"><label><input id="show-room-labels" type="checkbox">Room Labels</label><label><input id="show-cameras" type="checkbox">Other cameras</label><label><input id="show-furnishings" type="checkbox" checked>Plan objects</label><label><input id="show-floor-coverings" type="checkbox" checked>Floor Coverings</label><label><input type="checkbox" id="boundaries" checked>Boundaries</label><label>Opacity <input id="opacity" type="range" min="0" max="1" step=".05" value=".65"></label></div></div>
 <div id="annotation-tools" class="plan-actions"><div class="plan-action-buttons" role="group" aria-label="Annotation tools">
 <button class="icon-button" id="camera-place" title="Place camera" aria-label="Place camera" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4Z"/><circle cx="12" cy="13" r="4"/></svg></button>
 <button class="icon-button" id="camera-aim" title="Aim camera" aria-label="Aim camera" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg></button>
@@ -62,7 +63,7 @@
 <details><summary>Original architectural photograph (unregistered)</summary><p class="notice">Its orientation, resolution and perspective differ. No aligned original-plan extract is available.</p><a id="original-link" target="_blank"><img id="original" alt="Unregistered original architectural source"></a></details></section>
 <section class="panel" id="collection-panel" hidden><h2 id="collection-title">Photo collection</h2><p id="collection-levels"></p><ul id="collection-notes"></ul><p class="notice">Connections are recorded for reconstruction planning. Their dimensions, stair meshes and VR navigation remain unresolved.</p><div id="collection-links" class="row"></div><figure id="owner-annotation" hidden><a id="owner-annotation-link" target="_blank"><img id="owner-annotation-image" alt="Owner red-box annotation locating cellar service stairs below JJ, beside elevator"></a><figcaption>Owner location annotation · unregistered crop pixels; no cellar stair boundary or metric transform has been inferred.</figcaption></figure></section>
 </details>
-<details id="review-guidance"><summary>Help and reference notes</summary><p id="gallery-scope" class="notice"></p><p class="muted">Existing owner folder associations are preserved. Gold border = owner-reported identification-sign evidence. A sign names a room; it does not establish the camera room, visible spaces or wall geometry. No bulk photo recognition has been performed.</p><div class="legend" id="plan-orientation-reminder"><strong>Reminder: East 71st Street is at the bottom of every floorplan.</strong><div id="orientation">Loading configured orientation…</div></div>
+<details id="review-guidance"><summary>Help and reference notes</summary><p id="gallery-scope" class="notice"></p><p class="muted">Existing owner folder associations are preserved. Gold border = owner-reported identification-sign evidence. A sign names a room; it does not establish the camera room, visible spaces or wall geometry. No bulk photo recognition has been performed.</p><div class="legend" id="plan-orientation-reminder"><strong>Reminder: East 71st Street is at the bottom of every floorplan at 0° view rotation. Orientation labels rotate with the plan.</strong><div id="orientation">Loading configured orientation…</div></div>
 <p id="annotation-help" class="muted">Choose a photograph to place its camera, or draw a furnishing footprint.</p><p id="room-name-help" class="muted">Name the selected room group or space, including areas without a letter designation. A group name applies to its spaces unless they have their own name. With Room Labels enabled, names appear beneath room letters or on their own in unlettered areas.</p><p class="muted" data-review-help>Click a blue space to select it. Wheel to zoom at the pointer; drag to pan. Edit physical-space vertices below. Images retain source orientation. Bearings are approximate and configurable.</p><p class="muted" data-review-help>Viewing filters are temporary aids; interpolated pixels are not recovered evidence.</p></details>
 <p class="plan-links"><a id="sheet" target="_blank">Logical-room contact sheet</a> · <a id="space-sheet" target="_blank">Physical-space sheet</a> · <a id="overlay-link" target="_blank">Validation overlay</a> · <a id="source-link" target="_blank">Unfiltered source</a></p></div></section>
 <section id="reference-panel" aria-label="Photographic references and annotations">
@@ -118,7 +119,27 @@ function correctionStatus(text,error=false){$('correction-status').textContent=t
 initializeReviewActions();
 function pathData(g){const polygons=g.type==='Polygon'?[g.coordinates]:g.coordinates;return polygons.map(p=>p.map(r=>'M'+r.map(p=>p.join(',')).join('L')+'Z').join(' ')).join(' ');}
 function setBox(){ $('plan').setAttribute('viewBox',box.join(' ')); renderAnnotationOverlays(); renderFlooringHandles(); renderBoundaryDraft(); }
-function fit(){const [w,h]=floor.dimensions_px||[1860,2398],s=w/1344;box=[-210*s,-160*s,w+420*s,h+370*s];setBox();}
+function fit(){const [w,h]=floor.dimensions_px||[1860,2398],s=w/1344;box=planDisplayBounds([-210*s,-160*s,w+420*s,h+370*s]);setBox();}
+// Rotate the shared display layer; authored geometry stays in the source frame.
+let planRotation=0;
+const planContent=document.createElementNS(NS,'g');planContent.id='plan-content';
+planContent.append(...$('plan').children);$('plan').append(planContent);
+function planDisplayPoint(x,y){return new DOMPoint(x,y).matrixTransform(new DOMMatrix().rotate(planRotation));}
+function planSourceVector(x,y){return new DOMPoint(x,y).matrixTransform(new DOMMatrix().rotate(-planRotation));}
+function planDisplayBounds([x,y,w,h]){
+  const points=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(p=>planDisplayPoint(...p));
+  const xs=points.map(p=>p.x),ys=points.map(p=>p.y),left=Math.min(...xs),top=Math.min(...ys);
+  return [left,top,Math.max(...xs)-left,Math.max(...ys)-top];
+}
+function rotatePlan(angle){
+  if(!floor||!Number.isFinite(angle))return;
+  const center=planSourceVector(box[0]+box[2]/2,box[1]+box[3]/2);
+  planRotation=((angle%360)+360)%360;
+  planContent.setAttribute('transform',`rotate(${planRotation})`);
+  $('plan-rotation').value=planRotation;
+  const next=planDisplayPoint(center.x,center.y);
+  box=[next.x-box[2]/2,next.y-box[3]/2,box[2],box[3]];setBox();vertices();
+}
 function renderPlanOrientation(){
   const layer=$('plan-orientation-layer'),b=state.building,[w,height]=floor.dimensions_px||[1860,2398],s=w/1344,h=height/s;
   layer.replaceChildren();layer.setAttribute('transform',`scale(${s})`);
@@ -143,7 +164,8 @@ function renderPlanOrientation(){
   label(-112,-14,'N','#203847');
 }
 function zoom(scale,at){const f=at||[box[0]+box[2]/2,box[1]+box[3]/2];box=[f[0]+(box[0]-f[0])*scale,f[1]+(box[1]-f[1])*scale,box[2]*scale,box[3]*scale];setBox();}
-function svgPoint(event){const p=new DOMPoint(event.clientX,event.clientY);return p.matrixTransform($('plan').getScreenCTM().inverse());}
+function viewPoint(event){return new DOMPoint(event.clientX,event.clientY).matrixTransform($('plan').getScreenCTM().inverse());}
+function svgPoint(event){return new DOMPoint(event.clientX,event.clientY).matrixTransform(planContent.getScreenCTM().inverse());}
 async function load(keep){
   const response=await fetch('/api/state');state=await response.json();if(!response.ok)throw Error(state.error);
   if(!state.app_version||!state.room_names)throw Error('Restart the review server, then refresh this page to load room names and the application version. Save pending annotations before restarting.');
@@ -185,16 +207,18 @@ function updateEdited(){const p=[...$('overlays').children].find(p=>p.dataset.id
 function renderGallery(){renderPhotoGallery();}
 async function post(route,body){const r=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json','X-Review-Token':state.token},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}
 $('floor').onchange=selectFloor;$('room').onchange=()=>{clearPhotoCollection();selectRoom();};$('mode').onchange=preview;$('photo-filter').onchange=renderGallery;$('fit').onclick=fit;$('zoom-in').onclick=()=>zoom(.8);$('zoom-out').onclick=()=>zoom(1.25);$('boundaries').onchange=()=>{$('overlays').style.display=$('boundaries').checked?'':'none';};$('opacity').oninput=()=>{$('overlays').style.opacity=$('opacity').value;};$('enhancement').onchange=()=>{$('floor-image').style.filter=$('enhancement').value;};$('edit').onchange=vertices;$('geometry').onchange=()=>{try{geometry=JSON.parse($('geometry').value);updateEdited();}catch(e){message('Invalid GeoJSON: '+e.message);}};
-$('plan').addEventListener('wheel',e=>{e.preventDefault();const p=svgPoint(e);zoom(e.deltaY<0?.85:1.18,[p.x,p.y]);vertices();},{passive:false});$('plan').addEventListener('pointerdown',e=>{
+$('plan-rotate-left').onclick=()=>rotatePlan(planRotation-15);$('plan-rotate-right').onclick=()=>rotatePlan(planRotation+15);$('plan-rotation-reset').onclick=()=>rotatePlan(0);
+$('plan-rotation').onchange=()=>{const input=$('plan-rotation');if(input.value!==''&&input.validity.valid)rotatePlan(input.valueAsNumber);else input.value=planRotation;};
+$('plan').addEventListener('wheel',e=>{e.preventDefault();const p=viewPoint(e);zoom(e.deltaY<0?.85:1.18,[p.x,p.y]);vertices();},{passive:false});$('plan').addEventListener('pointerdown',e=>{
   if(drag||e.button!==0)return;
-  const p=svgPoint(e);
+  const p=viewPoint(e);
   drag={kind:'pan',pointerId:e.pointerId,x:p.x,y:p.y,clientX:e.clientX,clientY:e.clientY,
     moved:false,spaceId:e.target.closest('.boundary')?.dataset.id};
   $('plan').setPointerCapture(e.pointerId);
 });
 $('plan').addEventListener('pointermove',e=>{
   if(!drag||drag.pointerId!==e.pointerId)return;
-  const p=svgPoint(e);
+  const p=drag.kind==='vertex'?svgPoint(e):viewPoint(e);
   if(drag.kind==='vertex'){
     drag.ring[drag.index]=[Math.round(p.x*100)/100,Math.round(p.y*100)/100];
     if(drag.index===0)drag.ring[drag.ring.length-1]=[...drag.ring[0]];

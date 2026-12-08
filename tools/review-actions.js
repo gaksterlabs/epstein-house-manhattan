@@ -68,7 +68,8 @@ function initializeReviewActions() {
     'covering-edit-areas':'edit','covering-delete-area':'remove','covering-upload':'upload',
     'covering-reset':'undo','covering-remove':'remove','covering-save':'save','covering-reload':'reload',
     'save':'save','regenerate':'reload','reference-photo':'photo','reference-thumbnails':'thumbnails',
-    'selected-photo-link':'external','reference-objects':'index'
+    'selected-photo-link':'external','reference-objects':'index',
+    'plan-rotate-left':'rotateLeft','plan-rotate-right':'rotateRight','plan-rotation-reset':'undo'
   };
   for (const [id, icons] of Object.entries(actions)) {
     const button = document.getElementById(id);

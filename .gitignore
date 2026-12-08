@@ -26,8 +26,12 @@ docs/*-preview.png
 house-plan/_room-extracts/
 # Replacement source PDFs remain local evidence; registered editor PNGs are versioned.
 house-plan/_Other-floorplans/*.pdf
+docs/_other-floorplans/*.pdf
 # Original owner scans remain local evidence; registration JSON stays versioned.
 house-plan/_annotation-scans/
 # Live owner annotations, revision history, automatic exports and SQLite backups.
 # Review portable JSON snapshots explicitly before versioning them elsewhere.
 house-plan/_review-data/
+# CLI run records and private transactional staging are local generated data.
+.efta-runs/
+.efta-stage-*/

@@ -4,6 +4,17 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+### Added
+
+- Preserve new furniture/art research sources and reproducible wall-picture rectification studies, including their originals and labelled approximation provenance. Move furniture-image ZIPs into their own research folder while retaining Git LFS for the large EFTA batch.
+- Independently packaged EFTA CLI 0.1.0 under `cli/efta/`: preview-first single-page filename correction preserving descriptive text, all-or-nothing multi-page splitting from canonical page stamps, Rich progress/results, persistent CSV/JSONL reports and checksum-checked rename undo. Discrepancies and destination conflicts leave affected sources unchanged; original multi-page PDFs are preserved.
+- Main plan editor view rotation: left/right 15-degree buttons, an exact clockwise angle and reset rotate the floorplan, objects, cameras, boundaries, coverings and orientation labels together. Fit, pan, zoom, drawing, dragging, keyboard nudges and Object Index navigation respect the rotated view while saved source coordinates remain unchanged.
+
+### Changed
+
+- F3's editor background uses the native EFTA00025132 PDF image, rotated 90 degrees clockwise and registered to the existing 1344 x 2400 trace frame. Saved object/camera coordinates, frame hashes, boundaries and floor coverings remain unchanged; registration remains provisional.
+- F6's editor background uses the native EFTA00025136 PDF image, rotated 90 degrees clockwise and registered to the existing 1344 x 2400 trace frame. Saved object/camera coordinates, frame hashes, boundaries and floor coverings remain unchanged; registration remains provisional.
+
 ## [2.15.0] - 2026-12-08
 
 ### Added

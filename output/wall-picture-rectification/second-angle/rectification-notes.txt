@@ -1,0 +1,46 @@
+UPDATED FRONT-ON ESTIMATE FROM THE REDACTED SECOND ANGLE
+8 December 2026
+
+This independent viewpoint shows the four apparent picture corners, giving a
+stronger geometric constraint than the first photograph. This estimate should
+replace the earlier nominal proportions, which were too narrow.
+
+The estimated complete picture width/height is 0.52 (about 1:1.9). This depends
+on a flat rectangular picture, square camera pixels, zero skew, an image-centred
+principal point and no lens distortion. The camera calibration and original
+crop are unknown. The manually selected dark corners are approximate.
+
+The four edges define two vanishing points. Orthogonality with the assumed
+principal point determines a conditional focal length and rectangle aspect
+ratio. A four-corner projective transform maps the photographed surface to a
+469 x 900 pixel rectangle. Output dimensions are display dimensions and do not
+indicate recovered resolution. Controls, assumptions, source hash and the
+transform are recorded in geometry.json and geometry-controls.png.
+
+A deterministic exercise perturbing each corner by up to 3 pixels and the
+assumed camera centre by up to 5% of each photo dimension produced width/height
+ratios of approximately 0.47 to 0.59 in 2000 sampled cases. This illustrates
+sensitivity under those assumptions; it is not a confidence interval, a bound
+on all possible results, or a substitute for actual camera calibration.
+
+Files:
+- source-redacted.png: untouched copy of the newly supplied photograph.
+- rectified-nearest.png: exact source RGB values sampled with nearest neighbour.
+- rectified-smooth.png: the same geometry with bicubic interpolation for display.
+
+The original black redaction is preserved and changes shape with perspective
+correction. No pixels from the earlier, unredacted viewpoint were inserted.
+There is no generated detail, sharpening, exposure adjustment or reconstruction
+behind the black area. Darkness, glare, blur and compression remain visible.
+Geometric resampling relocates pixels; it cannot preserve the original grid.
+
+Validation passed for all four corner mappings and all 422100 output pixels in
+the nearest-neighbour image against their exact inverse-mapped source samples.
+18706 sampled pixels in the interior of the redaction were verified as black.
+The smooth image was visually inspected.
+
+Reproduce from the project root using the existing Pillow/NumPy environment:
+  .venv\Scripts\python.exe output\wall-picture-rectification\second-angle\rectify_second_angle.py
+
+This is a research artifact. No application code, room data or release settings
+were changed.

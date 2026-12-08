@@ -1,0 +1,86 @@
+{
+  "source_sha256": "953648d9c2a257d7595c50b2bc7f1469b89a4cfb5a79bdd370c3fc669598abef",
+  "source_size": [
+    1152,
+    769
+  ],
+  "quad_tl_tr_br_bl": [
+    [
+      310.0,
+      124.0
+    ],
+    [
+      500.0,
+      11.0
+    ],
+    [
+      485.0,
+      683.0
+    ],
+    [
+      266.0,
+      630.0
+    ]
+  ],
+  "estimated_full_picture_width_over_height": 0.5212534711743408,
+  "conditional_focal_length_pixels": 570.2418877238139,
+  "principal_point": [
+    576.0,
+    384.5
+  ],
+  "horizontal_vanishing_point": [
+    -307.44952178533475,
+    491.2199787460149,
+    1.0
+  ],
+  "vertical_vanishing_point": [
+    562.2222222222222,
+    -2776.5555555555557,
+    1.0
+  ],
+  "source_to_output_homography": [
+    [
+      10.011103581176926,
+      0.8705307461892978,
+      -3211.38792269232
+    ],
+    [
+      3.8530080207382755,
+      6.478509061418339,
+      -1997.7676100447395
+    ],
+    [
+      0.005658722021991004,
+      0.001505987971958641,
+      1.0
+    ]
+  ],
+  "output_size": [
+    469,
+    900
+  ],
+  "exact_inverse_mapped_pixel_checks": 422100,
+  "black_redaction_pixel_checks": 18706,
+  "sensitivity_exercise": {
+    "draws": 2000,
+    "corner_perturbation_pixels": 3,
+    "principal_point_perturbation_fraction_of_image_dimensions": 0.05,
+    "observed_min_ratio": 0.465404120053232,
+    "observed_max_ratio": 0.589818647377835,
+    "interpretation": "illustrative sampled sensitivity, not confidence bounds or guaranteed extrema"
+  },
+  "assumptions": [
+    "flat rectangular picture",
+    "square pixels",
+    "zero skew",
+    "principal point at image centre",
+    "rectilinear lens with no distortion correction"
+  ],
+  "limitations": [
+    "Manual corner locations are uncertain in dark areas.",
+    "Camera intrinsics and original crop are unknown.",
+    "Black redaction is retained; no pixels from the first view are inserted.",
+    "The first estimate had incomplete boundaries and should be superseded by this one.",
+    "No generative processing, brightness correction, sharpening or missing detail recovery."
+  ]
+}

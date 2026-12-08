@@ -93,7 +93,7 @@ const {spawn} = require('node:child_process');
     await evaluate('delete floorCoverings.records["floor1/F1-A-01"].settings.image_fit;floorCoverings.drafts.delete("floor1/F1-A-01");syncCoveringControls();renderFloorCoverings()');
     assert.equal(await evaluate('document.querySelector("#covering-image_fit").value'),'tile','legacy settings default to tiling');
     assert.equal(await evaluate('coveringDirty(coveringDraft())'),false,'loading legacy settings does not create a draft change');
-    assert.deepEqual(await evaluate('[...document.querySelector("#plan").children].map(e=>e.id)'),['floor-image','floor-coverings-layer','plan-orientation-layer','overlays','room-labels-layer','vertices','annotation-layer','flooring-area-handles','boundary-draft-layer'],'textures stay below all existing overlays');
+    assert.deepEqual(await evaluate('[...document.querySelector("#plan-content").children].map(e=>e.id)'),['floor-image','floor-coverings-layer','plan-orientation-layer','overlays','room-labels-layer','vertices','annotation-layer','flooring-area-handles','boundary-draft-layer'],'textures stay below all existing overlays in the rotated content layer');
     const stablePattern = await evaluate('document.querySelector("#floor-coverings-layer").innerHTML');
     await evaluate('zoom(.6);box[0]+=75;box[1]-=40;setBox()');
     assert.equal(await evaluate('document.querySelector("#floor-coverings-layer").innerHTML'),stablePattern,'zoom and pan only change the plan viewBox');

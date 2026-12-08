@@ -1,0 +1,171 @@
+{
+  "initial_old_landmarks": [
+    [
+      146.0,
+      326.0
+    ],
+    [
+      205.0,
+      320.0
+    ],
+    [
+      151.0,
+      377.0
+    ],
+    [
+      209.0,
+      369.0
+    ],
+    [
+      112.0,
+      414.0
+    ],
+    [
+      150.0,
+      443.0
+    ],
+    [
+      248.0,
+      410.0
+    ],
+    [
+      199.0,
+      595.0
+    ],
+    [
+      159.0,
+      800.0
+    ],
+    [
+      212.0,
+      850.0
+    ]
+  ],
+  "initial_new_landmarks": [
+    [
+      153.0,
+      264.0
+    ],
+    [
+      251.0,
+      284.0
+    ],
+    [
+      181.0,
+      337.0
+    ],
+    [
+      252.0,
+      325.0
+    ],
+    [
+      138.0,
+      373.0
+    ],
+    [
+      178.0,
+      396.0
+    ],
+    [
+      325.0,
+      374.0
+    ],
+    [
+      241.0,
+      550.0
+    ],
+    [
+      194.0,
+      734.0
+    ],
+    [
+      242.0,
+      770.0
+    ]
+  ],
+  "optimized_old_positions_at_new_landmarks": [
+    [
+      130.80515610149249,
+      295.0408262909831
+    ],
+    [
+      202.7612396063561,
+      335.3149143566789
+    ],
+    [
+      151.01543437376537,
+      373.5253069365451
+    ],
+    [
+      203.26854446742624,
+      374.7813813612796
+    ],
+    [
+      116.6558691475056,
+      402.41608937037864
+    ],
+    [
+      147.7690722935871,
+      432.9502768635066
+    ],
+    [
+      253.30662962731589,
+      433.64383118645424
+    ],
+    [
+      193.9542819717941,
+      601.1480117685215
+    ],
+    [
+      155.06213787200093,
+      805.9518945220506
+    ],
+    [
+      193.1415418205576,
+      845.6162862418904
+    ]
+  ],
+  "optimization_success": true,
+  "optimizer_message": "`ftol` termination condition is satisfied.",
+  "initial_texture_residual_rms": 0.6484101302559099,
+  "final_texture_residual_rms": 0.2647635123139287,
+  "visible_texture_samples": 3711,
+  "new_rectified_to_first_room_homography": [
+    [
+      0.6095791087765239,
+      -0.06971122181355824,
+      366.88239537970486
+    ],
+    [
+      0.35153680508703994,
+      0.5281179197324355,
+      -64.85343182640837
+    ],
+    [
+      0.001151611785394424,
+      -0.00014978228562843147,
+      1.0
+    ]
+  ],
+  "source_redaction_mask_xyxy": [
+    337,
+    143,
+    414,
+    219
+  ],
+  "replacement_pixel_checks": 28556,
+  "unique_first_photo_pixels_in_patch": 1850,
+  "source_patch_bbox_xyxy": [
+    381,
+    5,
+    407,
+    145
+  ],
+  "limitations": [
+    "A source-pixel transplant, not recovery of pixels underneath the redaction.",
+    "Registration uses visible surrounding features; hidden-region placement remains approximate.",
+    "The first photograph is severely foreshortened and supplies very little facial detail.",
+    "Source lighting, glare and blur are retained; no identity inference or invented facial detail.",
+    "Nearest output copies exact first-source RGB values; smooth preview interpolates."
+  ]
+}
