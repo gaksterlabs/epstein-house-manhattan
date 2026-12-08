@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "F5",
+  "source_pdf": "house-plan/_Other-floorplans/F5--EFTA00025135.pdf",
+  "source_pdf_sha256": "ee76d9a93cd9475b00425111a1903c56ac0357ff4ed0e46c90991650679f12e1",
+  "page_number": 1,
+  "embedded_image_index": 0,
+  "embedded_dimensions_px": [
+    1900,
+    1425
+  ],
+  "rotation_clockwise_deg": 90,
+  "editor_image": "house-plan/_base-floorplans/floor5_editor_base.png",
+  "coordinate_frame": {
+    "trace_image": "house-plan/_base-floorplans/floor5_trace_check.jpg",
+    "trace_sha256": "9904b6b7bbdcafdb309dd6436725efb18e31620ba347fb5ba343cb358f754abd",
+    "dimensions_px": [
+      1344,
+      2400
+    ]
+  },
+  "trace_to_upright_homography": [
+    [
+      0.8297498611139374,
+      -0.004327022796583734,
+      102.75150173505116
+    ],
+    [
+      0.028787536465346035,
+      0.750575649749592,
+      159.148576402633
+    ],
+    [
+      3.3155882112019677e-05,
+      -7.417266655714034e-06,
+      1.0
+    ]
+  ],
+  "status": "provisional",
+  "method": "Architectural-corner initialization followed by local-contrast image registration against the existing trace; visually checked across the floor.",
+  "notes": [
+    "Display-only replacement. Original PDF, trace image, SVG, metric transforms and saved annotation frames remain unchanged.",
+    "One projective resampling from the native clockwise-rotated embedded image, with bicubic interpolation.",
+    "Alignment follows the existing approximate trace frame; it does not validate room boundaries or building measurements."
+  ],
+  "rebuild_command": ".venv\\Scripts\\python tools\\prepare_floor5_reference.py"
+}

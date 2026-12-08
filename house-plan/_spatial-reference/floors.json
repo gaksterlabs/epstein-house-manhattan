@@ -442,6 +442,7 @@
       "floor_id": "F2",
       "svg": "house-plan/_base-floorplans/floor2_plan.svg",
       "trace_image": "house-plan/_base-floorplans/floor2_trace_check.jpg",
+      "editor_image": "house-plan/_base-floorplans/floor2_editor_base.png",
       "original_image": "house-plan/2nd/EFTA00000773-000.png",
       "efta_document_id": "EFTA00000773",
       "extraction_enabled": true,
@@ -1240,6 +1241,7 @@
     {
       "key": "floor5",
       "floor_id": "F5",
+      "editor_image": "house-plan/_base-floorplans/floor5_editor_base.png",
       "svg": "house-plan/_base-floorplans/floor5_plan.svg",
       "trace_image": "house-plan/_base-floorplans/floor5_trace_check.jpg",
       "original_image": "house-plan/5th/EFTA00000776-000.png",

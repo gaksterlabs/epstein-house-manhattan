@@ -16,7 +16,7 @@ function editor(shape = 'rectangle', saved = true) {
   vm.runInContext(source + '\nsyncAnnotationUI=()=>{};globalThis.api={e:annotationEditor,duplicate:duplicateEditorObject,active:activeAnnotation,dirty:annotationDirty};', context);
   const a = context.api, id = 'OBJ-AAAAAAAAAAAA';
   const data = {feature_id: id, floor_key: 'floor1', frame: {trace_sha256: 'current'},
-    label: 'Desk_01', shape_type: shape,
+    object_id: 'Object_0042', reference_image_id: 'a'.repeat(64), label: 'Desk_01', shape_type: shape,
     points_px: ['door', 'window'].includes(shape) ? [[10, 20], [40, 60]] : [[10, 20], [40, 60], [0, 90], [-30, 50]],
     photo_ids: ['photo-a'], photo_sources: [{image_id: 'photo-a', sha256: 'photo-hash'}],
     confidence: 'probable', notes: 'Layout estimate', annotator: 'Owner',
@@ -35,6 +35,8 @@ for (const shape of ['rectangle', 'polygon', 'wall', 'open_space', 'door', 'wind
     assert.notEqual(copy.id, original.id);
     assert.match(copy.id, /^OBJ-[A-F0-9]{12}$/);
     assert.equal(copy.data.feature_id, copy.id);
+    assert.equal(copy.data.object_id, undefined, 'permanent identity is never copied');
+    assert.equal(copy.data.reference_image_id, original.data.reference_image_id, 'reference image can be shared independently');
     assert.equal(copy.data.label, 'Desk_02');
     assert.equal(copy.revision, 0); assert.equal(copy.baseline, null); assert.equal(a.dirty(copy), true);
     assert.equal(JSON.stringify(copy.undo), '[null]', 'one undo discards the new object');

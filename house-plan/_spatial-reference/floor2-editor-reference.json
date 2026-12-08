@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "F2",
+  "source_pdf": "house-plan/_Other-floorplans/F2--EFTA00025133.pdf",
+  "source_pdf_sha256": "2e187b4041203dee62a577fcdb1b60620a35ef3d84a2fa79d164b6efc9facd7d",
+  "page_number": 1,
+  "embedded_image_index": 0,
+  "embedded_dimensions_px": [
+    1900,
+    1425
+  ],
+  "rotation_clockwise_deg": 90,
+  "editor_image": "house-plan/_base-floorplans/floor2_editor_base.png",
+  "coordinate_frame": {
+    "trace_image": "house-plan/_base-floorplans/floor2_trace_check.jpg",
+    "trace_sha256": "624fc4af61a4d3e308879f7aeee3cdce2d284f66453029993910de6783081791",
+    "dimensions_px": [
+      1344,
+      2400
+    ]
+  },
+  "control_points": [
+    {
+      "landmark": "L rear-left wall junction",
+      "trace_px": [
+        158,
+        156
+      ],
+      "upright_px": [
+        159,
+        127
+      ]
+    },
+    {
+      "landmark": "K rear-right inner corner",
+      "trace_px": [
+        1147,
+        182
+      ],
+      "upright_px": [
+        970,
+        204
+      ]
+    },
+    {
+      "landmark": "J front-right wall junction",
+      "trace_px": [
+        1182,
+        704
+      ],
+      "upright_px": [
+        1009,
+        617
+      ]
+    },
+    {
+      "landmark": "M outer-left wall junction",
+      "trace_px": [
+        133,
+        755
+      ],
+      "upright_px": [
+        133,
+        618
+      ]
+    },
+    {
+      "landmark": "central stair-hall left rear corner",
+      "trace_px": [
+        124,
+        943
+      ],
+      "upright_px": [
+        114,
+        790
+      ]
+    },
+    {
+      "landmark": "central stair-hall left front corner",
+      "trace_px": [
+        126,
+        1419
+      ],
+      "upright_px": [
+        115,
+        1189
+      ]
+    },
+    {
+      "landmark": "lift rear-left corner",
+      "trace_px": [
+        1036,
+        1442
+      ],
+      "upright_px": [
+        859,
+        1213
+      ]
+    },
+    {
+      "landmark": "O rear-left wall junction",
+      "trace_px": [
+        150,
+        1712
+      ],
+      "upright_px": [
+        142,
+        1418
+      ]
+    },
+    {
+      "landmark": "O front-left wall junction",
+      "trace_px": [
+        151,
+        2236
+      ],
+      "upright_px": [
+        140,
+        1836
+      ]
+    },
+    {
+      "landmark": "O rear-right wall junction",
+      "trace_px": [
+        1184,
+        1712
+      ],
+      "upright_px": [
+        972,
+        1407
+      ]
+    },
+    {
+      "landmark": "O front-right wall junction",
+      "trace_px": [
+        1185,
+        2236
+      ],
+      "upright_px": [
+        976,
+        1817
+      ]
+    }
+  ],
+  "trace_to_upright_homography": [
+    [
+      0.8949383577445243,
+      -0.00026253778225262235,
+      12.256444949683154
+    ],
+    [
+      0.06514064645671058,
+      0.8716689328598236,
+      -20.649606537997904
+    ],
+    [
+      5.321544134161168e-05,
+      1.991768741120946e-05,
+      1.0
+    ]
+  ],
+  "status": "provisional",
+  "basis_sha256": "9a4e0ec28c0e6c62323be19512208c53301168eba59e0507bf675c18eebe6edd",
+  "output_dimensions_px": [
+    1344,
+    2400
+  ],
+  "editor_image_sha256": "f2fb0d3774db55346671f18284b788970e28a903cde1385c3dc4b25824594999",
+  "method": "Distributed architectural-corner initialization followed by local-contrast homography refinement against the original trace, excluding strongly colored trace pixels; visually reviewed across the full plan.",
+  "notes": [
+    "Display-only replacement; original PDF, trace, SVG, transforms and authored coordinates remain intact.",
+    "One bicubic projective resampling from the native embedded raster rotated 90 degrees clockwise. No intermediate resize.",
+    "Provisional fit to the approximate existing trace; source perspective/local distortion and hand-drawn marks are not surveyed geometry.",
+    "Control points record approximate initialization landmarks, not post-refinement error measurements."
+  ],
+  "rebuild_command": ".venv\\Scripts\\python tools\\prepare_floor2_reference.py"
+}

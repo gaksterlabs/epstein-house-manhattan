@@ -11,7 +11,7 @@ const {spawn}=require('node:child_process');
   const temp=await fs.mkdtemp(path.join(os.tmpdir(),'house-rooms-browser-'));
   let server,browser,ws,origin,closeBrowser;
   try{
-    server=spawn(path.join(root,'.venv','Scripts','python.exe'),['tools/rooms.py','review','--port','0','--annotations-db',path.join(temp,'annotations.sqlite3'),'--room-names-file',path.join(temp,'room-names.json'),'--test-shutdown'],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});
+    server=spawn(path.join(root,'.venv','Scripts','python.exe'),['tools/rooms.py','review','--port','0','--annotations-db',path.join(temp,'annotations.sqlite3'),'--room-names-file',path.join(temp,'room-names.json'),'--floor-coverings-dir',path.join(temp,'coverings'),'--test-shutdown'],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});
     // Drain errors from requests cancelled during navigation, avoiding a full pipe.
     server.stderr.resume();
     origin=await new Promise((resolve,reject)=>{
@@ -61,7 +61,7 @@ const {spawn}=require('node:child_process');
     await navigate({url:origin});
     await until('document.querySelector("#room")?.options.length===24','first-floor entities');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"','first-floor reference image');
-    assert.equal(await evaluate('document.querySelector("header h1").textContent'),'9E71 · Room evidence review v2.13.0');
+    assert.equal(await evaluate('document.querySelector("header h1").textContent'),'9E71 · Room evidence review v'+(await (await fetch(origin+'/api/state')).json()).app_version);
     await evaluate("document.querySelector('#room-name').value='Master Bedroom';document.querySelector('#room-name').dispatchEvent(new Event('input'));document.querySelector('#room-name-save').click()");
     await until('document.querySelector("#room-name-status").textContent.startsWith("Saved")','room name saved');
     await navigate();
@@ -321,7 +321,7 @@ const {spawn}=require('node:child_process');
     await until('document.querySelector("#floor-image")?.dataset.loadedFloor==="cellar"','cellar deep link');
     await evaluate("for(const key of ['floor1','floor6','cellar','floor5','floor4','floor3','floor2']){document.querySelector('#floor').value=key;document.querySelector('#floor').dispatchEvent(new Event('change'));}");
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor2"','rapid-switch image generation guard');
-    assert.ok(await evaluate('document.querySelector("#floor-image").getAttribute("href").includes("floor2_trace_check.jpg")'));
+    assert.ok(await evaluate('document.querySelector("#floor-image").getAttribute("href").includes("floor2_editor_base.png")'));
     await evaluate("document.querySelector('#floor').value='floor1';document.querySelector('#floor').dispatchEvent(new Event('change'));document.querySelector('#photo-filter').value='all';document.querySelector('#photo-filter').dispatchEvent(new Event('change'))");
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"','restored first-floor reference');
     const chooseCollection=async id=>{

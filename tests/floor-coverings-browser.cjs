@@ -10,7 +10,7 @@ const {spawn} = require('node:child_process');
   const database = path.join(temp, 'annotations.sqlite3');
   let server, browser, ws, origin, closeBrowser; const serverEvents=[];
   async function startServer() {
-    server = spawn(path.join(root, '.venv/Scripts/python.exe'), ['tools/rooms.py', 'review', '--port', '0', '--annotations-db', database, '--floor-coverings-dir', path.join(temp,'coverings'), '--test-shutdown'], {cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']});
+    server = spawn(path.join(root, '.venv/Scripts/python.exe'), ['tools/rooms.py', 'review', '--port', '0', '--annotations-db', database, '--floor-coverings-dir', path.join(temp,'coverings'), '--room-names-file',path.join(temp,'room-names.json'),'--test-shutdown'], {cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']});
     origin = await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(Error('Review server startup timeout')), 60000); let output = '';
       server.stdout.on('data', chunk => { output += chunk; serverEvents.push(String(chunk)); const m = output.match(/http:\/\/127\.0\.0\.1:\d+/); if (m) { clearTimeout(timer); resolve(m[0]); } });

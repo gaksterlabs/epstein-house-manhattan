@@ -50,8 +50,10 @@ async function commitBoundary(operation) {
   const reference = floor, draft = boundaryDraft(), selected = entity?.entity_id;
   if (operation === 'add' && (!draft || draft.drawing)) return;
   if (operation === 'assign' && entity?.entity_type !== 'physical_space') return;
+  if (!validateRequiredReviewFields(['boundary-reviewer', 'boundary-evidence', 'boundary-notes'])) {
+    boundaryStatus('Complete the required fields highlighted in red: reviewer, evidence reference and note.'); return;
+  }
   const fields = {reviewer: $('boundary-reviewer').value.trim(), notes: $('boundary-notes').value.trim(), evidence: $('boundary-evidence').value.trim()};
-  if (Object.values(fields).some(value => !value)) { boundaryStatus('Enter a reviewer, evidence reference and note before saving.'); return; }
   const body = {operation, floor: reference.key, expected_revision: reference.boundary_edits.revision,
     basis_sha256: reference.boundary_edits.basis_sha256, room_label: $('boundary-room').value || null, ...fields};
   if (operation === 'add') body.geometry_px = {type: 'Polygon', coordinates: [[...draft.points, draft.points[0]]]};

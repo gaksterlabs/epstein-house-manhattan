@@ -40,3 +40,19 @@ The browser review now waits for the selected floor image before showing it with
 The real Chromium review smoke test passed both floors' source/overlay display, previews, editing controls, direct links, rapid floor changes, J's sign evidence, unregistered-floor gating and compact layout. Its inspected floor-2 screenshot is `.asset-work/browser-previews/rooms-floor2-desktop.png`.
 
 Review J–O, all four unlabelled outlines, context needed for crossing architectural features, and O's designation warning. Check the full-floor overlay before any further floor is enabled. Room functions, internal doors/windows, solid-floor coverage and vertical geometry remain unresolved where the evidence does not establish them.
+
+## Display background replacement, 2026-12-08
+
+The editor now displays the native 1900 x 1425 embedded image from
+EFTA00025133, rotated 90 degrees clockwise and registered with a homography
+into the existing 1344 x 2400 trace rectangle. Distributed architectural
+landmarks initialize local-contrast refinement; the full-floor blend was
+visually reviewed at the outer walls, stair hall, lift and drawing room.
+The fit remains provisional and does not establish survey accuracy.
+
+`house-plan/_spatial-reference/floor2-editor-reference.json` records the PDF
+and frame hashes, initialization points, replayable matrix and output hash.
+`tools/prepare_floor2_reference.py` rebuilds from the unchanged local PDF.
+Only F2's `editor_image` changes: extraction still uses the original trace/SVG;
+geometry, transforms, room names, cameras, objects, boundaries and coverings
+are preserved. This extends decision 0019 without changing its frame contract.

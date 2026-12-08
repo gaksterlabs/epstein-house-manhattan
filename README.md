@@ -1,8 +1,12 @@
 # 9 East 71st Street model viewer
 
-Version **2.14.0** adds a searchable, sortable **Object Index** after Thumbnails in the compact room-review workspace. Find objects across every floor by name, room or word-wrapped object notes, then use **Go to** to open image mode and centre the selected footprint. Duplicate names remain distinct, and unsaved edits appear in the index. The plan stays on the left while photos, thumbnails and the index share the right pane; switching views retains drafts, selection and zoom. Saved area names, room labels, authored boundaries, floor coverings and the Windows review-server launcher remain available. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.15.0** adds permanent, project-wide **Object_####** IDs and one saved reference image per object, with clipboard paste, upload, history and portable export. Object Index includes IDs, reference thumbnails and shortened linked EFTA numbers; selection stays in the current view, and **Open linked photo** opens a supporting image. F2 and F5 use clearer registered editor backgrounds while preserving saved coordinates. Required review fields show validation errors beside the controls. Saved room names, boundaries and floor coverings remain available. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
 The owner's `house.zip` archive and the large furniture-discovery EFTA batch ZIP use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve it. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.8.0 review snapshot](house-plan/_review-snapshots/README.md) includes the saved cameras/objects and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
+
+F5 in the room-review editor uses the clearer EFTA00025135 scan, rotated 90 degrees clockwise and aligned to the existing saved coordinates. Restart the review server and refresh the page to load it. The registered background is included in the checkout; the original trace remains the annotation frame. To rebuild the background from the local `house-plan/_Other-floorplans/F5--EFTA00025135.pdf`, install `requirements-contact-sheet.txt` into the room environment and run `.venv\Scripts\python tools\prepare_floor5_reference.py`. Source hashes and registration are recorded in `house-plan/_spatial-reference/floor5-editor-reference.json`.
+
+F2 uses the clearer EFTA00025133 scan as a registered editor background. The original 1344 x 2400 trace, SVG, transforms and saved annotation frame remain unchanged; alignment is provisional. Save drafts, restart the review server and refresh to load it. To rebuild from the local `house-plan/_Other-floorplans/F2--EFTA00025133.pdf`, install `requirements-contact-sheet.txt` and run `.venv\Scripts\python tools\prepare_floor2_reference.py`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/floor2-editor-reference.json`.
 
 ## Rebuild assets after cloning
 
@@ -105,7 +109,15 @@ No third-party Python or Node packages are required. The script refreshes naviga
 
 ## Room extraction and review
 
-**Object Index**, the third reference-view button after **Thumbnails** (table icon), lists objects across all floors with **Floor**, **Object Name**, **Room It Is In**, word-wrapped **Object Notes** and **Go to**. Notes retain their line breaks and include unsaved edits. Click a data-column heading to sort ascending/descending, or search for a name such as `Blue_checkered_chair`, a floor, a room or notes. Duplicate names remain separate rows. Go to selects the object's floor and mapped space, opens image mode with an available linked photo and brings the footprint into view. Objects without linked photos still open their annotation controls. The index includes unsaved edits and retains drafts when switching views. Room names are estimated from footprint centres and current mapped boundaries; holes, unmapped locations and changed reference images remain unresolved. This is a viewing aid and does not save room assignments.
+Click an existing object's shape on the plan to select it without switching views. When you open **Object Index**, its row is already selected and scrolls into view; if the table is already visible, it follows the selection immediately. A search that hides that object is cleared when revealing its row. Object picker and **Go to** also retain the current view. Use the photo-view button to open the photo/notes editor.
+
+**Permanent Object IDs and reference images (Unreleased):** each saved plan object has a copyable `Object_####` ID, independent of its name. Existing objects receive IDs automatically when the upgraded review server starts. New objects receive an ID on their first successful save; renaming/deletion/restoration never changes or recycles it, and duplicates receive their own IDs. Object Index searches and sorts these IDs. Select an object, click the paste field below its reference preview beside **Object notes**, and press **Ctrl+V** to paste your screenshot (including ShareX captures). Pasting an image into Object notes also targets that object's reference. **Paste…** focuses that editable field and asks for Ctrl+V (Cmd+V on Mac), avoiding Firefox's delayed clipboard-access menu. **Upload** is also available, and **Remove**/Undo support replacement and correction. Click **Save annotation** or **Save all annotations** to keep the reference change. Click the preview or index thumbnail to enlarge it; Escape closes it. Floor-covering paste requires focus on the plan or its covering controls; object-editor pastes cannot change flooring. Restart the review server and refresh the page after upgrading. The upgrade creates a database backup before assigning existing IDs; saved images are included in subsequent database backups and JSON exports. See [the identity/image contract](docs/specifications/object-references.md).
+
+**Open linked photo**, the image button immediately after **Object ID**, loads the selected object's first available supporting photograph using the same photo links as the Object Index Open/Go to action. It keeps the object selected, preserves drafts and plan position, and is disabled when no linked photograph is available.
+
+**Required review fields:** geometry corrections require their own Reviewer and Review note; boundary additions/assignments require Reviewer, Evidence reference and Note. Missing or whitespace-only values turn red when saving, and focus moves to the first missing field before any request is sent. Highlights clear as values are completed. Correction save errors also appear beside its save controls.
+
+**Object Index**, the third reference-view button after **Thumbnails** (table icon), lists objects across all floors with **Floor**, **Object Name**, **Room It Is In**, word-wrapped **Object Notes**, **Object ID**, a reference **Image**, **EFTA** and **Go to**. EFTA lists linked photograph document numbers without the prefix, leading zeros or image suffix (`EFTA00000014-000` displays as `14`); multiple document numbers are separated by semicolons and objects without EFTA links show a dash. Notes retain their line breaks and include unsaved edits. Click a data-column heading to sort ascending/descending, or search for a name such as `Blue_checkered_chair`, an EFTA number/full ID, a floor, a room or notes. Duplicate names remain separate rows. Go to selects the object's floor and mapped space, prepares an available linked photo and brings the footprint into view while keeping the table visible. Use the photo-view button to open annotation controls. The index includes unsaved edits and retains drafts when switching views. Room names are estimated from footprint centres and current mapped boundaries; holes, unmapped locations and changed reference images remain unresolved. This is a viewing aid and does not save room assignments.
 
 Areas without a room-letter designation can also have a **Room name**. Select the physical space, enter its name and save; it displays on its own when **Room Labels** is enabled.
 
@@ -137,7 +149,7 @@ Select a scene object and use **Object notes** to record observations specifical
 
 Select any plan object and click **Duplicate object** or press **Ctrl+D** (Cmd+D on macOS) with the plan focused. The copy keeps its shape, rotation and details, receives a unique name and appears slightly offset, ready to move and save.
 
-**Place door** and **Place window** add resizable opening spans. Doors use dashed swing symbols with automatic arc sizing, rotation, In/Out and single-leaf Left/Right flips, plus an equal double-leaf option. **Draw wall rectangle** adds internal wall annotations with dark grey outlines and translucent medium grey fill. Walls can be moved, resized and rotated, and appear beneath door/window symbols. These share object naming, photo evidence links, SQLite saving and history; annotation exports are schema **1.4.0**, with existing camera/furnishing records preserved.
+**Place door** and **Place window** add resizable opening spans. Doors use dashed swing symbols with automatic arc sizing, rotation, In/Out and single-leaf Left/Right flips, plus an equal double-leaf option. **Draw wall rectangle** adds internal wall annotations with dark grey outlines and translucent medium grey fill. Walls can be moved, resized and rotated, and appear beneath door/window symbols. These share object naming, photo evidence links, SQLite saving and history; annotation exports are schema **1.5.0**, with existing camera/furnishing records preserved.
 
 **Draw open space** (shortcut **0**) marks an open passage or clear area where the source plan appears solid. Drag a rectangle: its pale fill and dashed teal border distinguish it from walls and furnishings. Rename it immediately, link supporting photos, then save. Move, rotate, resize, duplicate and history work as for other objects. Save current edits and restart the review server after upgrading, then refresh the page to enable saving the new type.
 
@@ -189,7 +201,10 @@ The [additional-floor continuation plan](docs/room-continuation-plan.md) sequenc
 node tests\rooms-browser-smoke.cjs
 node tests\review-annotations-browser.cjs
 node tests\review-layout-browser.cjs
+node tests\reference-paste-firefox.cjs
 node tests\floor-coverings-browser.cjs
+.venv\Scripts\python -m unittest discover -s tests -p "test_review_annotations.py"
+node --test tests\object-index.test.cjs tests\duplicate-object.test.cjs tests\save-all-annotations.test.cjs
 .venv\Scripts\python -m unittest discover -s tests -p "test_floor_coverings.py"
 node --test tests\save-all-annotations.test.cjs tests\duplicate-object.test.cjs tests\floor-photo-count.test.cjs
 node --test tests\object-index.test.cjs
@@ -219,4 +234,19 @@ Asset tests and clean-checkout staging:
 .venv\Scripts\python tools\stage_checkout.py --stage .asset-work\clean-checkout
 ```
 
+The Firefox reference-paste check requires an installed Firefox (default `C:\Program Files\Mozilla Firefox\firefox.exe`; override with `FIREFOX_PATH`). It uses an isolated browser profile, annotation database and floor-covering directory, and writes a temporary test image/text to the system clipboard.
+
 Node index tests and browser smoke require at least `--scope plans` assets installed. Python unit tests use synthetic PDFs/images. See [installation evidence](docs/installation-report.md) for the tested scope and remaining live-network limitations.
+
+## Batch a separate file directory
+
+`tools/split_files.py` previews batches of at most 2,000 loose files by default.
+Pass an explicit source directory; add `--apply` to move files without renaming
+or overwriting them. Rerun with the same batch size to resume. Existing indexes
+that use the old paths need updating. For example:
+
+```cmd
+.venv\Scripts\python tools\split_files.py "D:\archive\images" --files-per-dir 2000
+.venv\Scripts\python tools\split_files.py "D:\archive\images" --files-per-dir 2000 --apply
+.venv\Scripts\python -m unittest discover -s tests -p test_split_files.py
+```

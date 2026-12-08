@@ -669,6 +669,15 @@ class PipelineTests(unittest.TestCase):
         shutil.copyfile(PROJECT/'tools/room-annotations.js',self.root/'tools/room-annotations.js')
         for asset in ['room-review.css','review-actions.js']:
             shutil.copyfile(PROJECT/'tools'/asset,self.root/'tools'/asset)
+        # A display replacement is picked up without regenerating the manifest,
+        # and must not invalidate reviews or annotation coordinates.
+        basis=source_basis(self.root,self.floor)
+        display='house-plan/_base-floorplans/floor1_editor_base.png'
+        Image.new('RGB',(200,200),'white').save(self.root/display)
+        definitions=read_json(self.root/'house-plan/_spatial-reference/floors.json')
+        definitions['floors'][0]['editor_image']=display
+        save_json(self.root/'house-plan/_spatial-reference/floors.json',definitions)
+        self.assertEqual(source_basis(self.root,config(self.root)[1][0]),basis)
         server=ThreadingHTTPServer(('127.0.0.1',0),handler(self.root,'test-token',0))
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         self.addCleanup(server.server_close);self.addCleanup(server.shutdown)
@@ -679,6 +688,14 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(state['editor']['cameras'],[])
             self.assertEqual(state['app_version'],APP_VERSION)
             self.assertEqual(state['room_names']['names'],{})
+            first=next(f for f in state['floors'] if f['key']=='floor1')
+            second_floor=next(f for f in state['floors'] if f['key']=='floor2')
+            self.assertEqual(first['editor_image'],display)
+            self.assertEqual(first['dimensions_px'],[100,100])
+            self.assertEqual(first['trace_sha256'],sha(self.root/self.floor['trace_image']))
+            self.assertEqual(second_floor['editor_image'],second_floor['trace_image'])
+        with urlopen(origin+'/'+display) as response:
+            self.assertEqual(response.headers['Content-Type'],'image/png')
         with urlopen(origin+'/tools/room-collections.js') as response:
             self.assertIn(b'function selectPhotoCollection',response.read())
         for asset in ['room-review.css','review-actions.js']:

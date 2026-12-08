@@ -66,7 +66,16 @@ test('save-all waits for individual saves and unfinished drawing gestures', asyn
   a.e.saving.add('camera:other');await a.all();a.e.saving.clear();
   a.e.gesture={type:'rectangle'};await a.all();a.e.gesture=null;
   a.e.polygon=[[0,0]];await a.all();a.e.polygon=[];assert.equal(count,0);
+  a.e.referenceImports.add('object');await a.all();a.e.referenceImports.clear();assert.equal(count,0);
   await a.all();assert.equal(count,1);
+});
+
+test('first-save permanent ID is retained when the object is edited during saving', async()=>{
+  let release;const a=editor((route,body)=>new Promise(resolve=>{release=()=>{const result=accepted(body);result.saved.data.object_id='Object_0042';resolve(result);};}));
+  const d=draft('furnishing','statue',{label:'Statue',floor_key:'floor1'});a.e.drafts.set('statue',d);
+  const run=a.all();await ready();d.data.label='Terracotta warrior';release();await run;
+  assert.equal(d.data.label,'Terracotta warrior');assert.equal(d.data.object_id,'Object_0042');
+  assert.equal(d.baseline.object_id,'Object_0042');assert.equal(a.dirty(d),true);
 });
 
 test('a draft undone to absence after a concurrent save uses recoverable deletion', async()=>{

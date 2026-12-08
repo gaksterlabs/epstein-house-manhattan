@@ -38,12 +38,27 @@ function setReviewAction(button, label, icons) {
   const shortcut = button.getAttribute('aria-keyshortcuts');
   button.title = label + (shortcut ? ` (${shortcut})` : '');
 }
+function markRequiredReviewField(field) {
+  const valid = !!field.value.trim();
+  field.setAttribute('aria-invalid', String(!valid));
+  field.setCustomValidity(valid ? '' : 'This field is required.');
+  return valid;
+}
+function validateRequiredReviewFields(ids) {
+  const missing = ids.map(id => document.getElementById(id)).filter(field => !markRequiredReviewField(field));
+  if (!missing.length) return true;
+  for (let parent = missing[0].parentElement; parent; parent = parent.parentElement) {
+    if (parent.tagName === 'DETAILS') parent.open = true;
+  }
+  missing[0].focus(); missing[0].scrollIntoView({block: 'nearest'});
+  return false;
+}
 function initializeReviewActions() {
   const actions = {
     'annotation-save':'save','annotation-save-next':'save next','annotation-undo':'undo',
     'annotation-remove':'remove','annotation-save-all':'save copy','annotation-save-all-editor':'save copy',
     'annotation-previous':'previous','annotation-next':'next','annotation-close':'close',
-    'room-name-save':'save','room-name-reload':'reload','object-duplicate':'copy',
+    'room-name-save':'save','room-name-reload':'reload','object-duplicate':'copy','object-open-photo':'photo',
     'annotation-link-photo':'link','annotation-unlink-photo':'unlink','opening-rotate-left':'rotateLeft',
     'opening-rotate-right':'rotateRight','door-flip-swing':'flipVertical','door-flip-hinge':'flipHorizontal',
     'camera-view-placement':'camera','annotation-history-load':'database','annotation-restore':'undo',
@@ -58,5 +73,10 @@ function initializeReviewActions() {
   for (const [id, icons] of Object.entries(actions)) {
     const button = document.getElementById(id);
     setReviewAction(button, button.textContent.trim(), icons);
+  }
+  for (const field of document.querySelectorAll('input[required]')) {
+    field.addEventListener('input', () => {
+      if (field.hasAttribute('aria-invalid')) markRequiredReviewField(field);
+    });
   }
 }

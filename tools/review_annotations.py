@@ -2,6 +2,8 @@
 from contextlib import contextmanager, closing
 from datetime import datetime, timezone, timedelta
 import hashlib
+import base64
+import io
 import json
 import math
 from pathlib import Path
@@ -9,7 +11,8 @@ import re
 import sqlite3
 import uuid
 
-from PIL import Image
+from PIL import Image, ImageOps
+from image_assets import decode_image
 from shapely.geometry import Polygon
 
 
@@ -49,9 +52,11 @@ class AnnotationStore:
         self.path = Path(database).resolve() if database else self.root / DEFAULT_DATABASE
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
+            if db.execute('PRAGMA user_version').fetchone()[0] == 1:
+                self.backup()  # Keep a complete pre-upgrade database, including revision history.
             db.execute('BEGIN IMMEDIATE')
             version = db.execute('PRAGMA user_version').fetchone()[0]
-            if version not in (0, 1):
+            if version not in (0, 1, 2):
                 raise ValueError('Unsupported annotation database version; existing data was not modified')
             if version == 0:
                 if db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchone():
@@ -67,7 +72,20 @@ class AnnotationStore:
                     annotation_id TEXT NOT NULL, revision INTEGER NOT NULL,
                     operation TEXT NOT NULL, payload TEXT NOT NULL, deleted INTEGER NOT NULL,
                     updated_at TEXT NOT NULL, UNIQUE(kind,annotation_id,revision))''')
-                db.execute('PRAGMA user_version=1')
+            if version < 2:
+                db.execute('''CREATE TABLE object_ids (
+                    sequence INTEGER PRIMARY KEY AUTOINCREMENT,
+                    annotation_id TEXT NOT NULL UNIQUE)''')
+                # Include tombstones; first creation order is independent of mutable labels.
+                ids = db.execute('''SELECT a.annotation_id FROM annotations a
+                    LEFT JOIN revisions r ON r.kind=a.kind AND r.annotation_id=a.annotation_id
+                    WHERE a.kind='furnishing' GROUP BY a.annotation_id
+                    ORDER BY MIN(r.event_id),a.annotation_id''').fetchall()
+                db.executemany('INSERT INTO object_ids(annotation_id) VALUES(?)', [(r[0],) for r in ids])
+                db.execute('''CREATE TABLE object_reference_images (
+                    image_id TEXT PRIMARY KEY, original BLOB NOT NULL, thumbnail BLOB NOT NULL,
+                    media_type TEXT NOT NULL, width_px INTEGER NOT NULL, height_px INTEGER NOT NULL)''')
+                db.execute('PRAGMA user_version=2')
 
     @contextmanager
     def connect(self):
@@ -180,14 +198,47 @@ class AnnotationStore:
             if isinstance(leaves, bool) or not isinstance(leaves, int) or leaves not in (1, 2):
                 raise ValueError('Choose one or two door leaves')
             door = {'hinge_side': hinge, 'swing_side': swing, 'door_leaves': leaves}
-        return {**common, **door, 'feature_id': annotation_id, 'label': label,
+        reference = payload.get('reference_image_id')
+        if reference is not None:
+            self.reference_image(reference)  # Only allow validated, already imported image bytes.
+        return {**common, **door, **({'reference_image_id': reference} if reference else {}),
+                'feature_id': annotation_id, 'label': label,
                 'shape_type': shape_type, 'points_px': checked, 'photo_ids': ids,
                 'photo_sources': [{'image_id': i, 'sha256': photos[i]['sha256']} for i in ids]}
 
     @staticmethod
-    def record(row):
+    def record(row, object_ids=None):
+        data = json.loads(row['payload'])
+        if row['kind'] == 'furnishing' and object_ids is not None:
+            data['object_id'] = object_ids[row['annotation_id']]
         return {'kind': row['kind'], 'annotation_id': row['annotation_id'], 'revision': row['revision'],
-                'deleted': bool(row['deleted']), 'data': json.loads(row['payload']), 'updated_at': row['updated_at']}
+                'deleted': bool(row['deleted']), 'data': data, 'updated_at': row['updated_at']}
+
+    @staticmethod
+    def identities(db):
+        return {r['annotation_id']: f"Object_{r['sequence']:04d}" for r in db.execute('SELECT * FROM object_ids')}
+
+    def import_reference_image(self, body):
+        original, _, media_type, width, height = decode_image(body)
+        image_id = hashlib.sha256(original).hexdigest()
+        preview = io.BytesIO()
+        with Image.open(io.BytesIO(original)) as image:
+            thumb = ImageOps.exif_transpose(image).convert('RGBA')
+            thumb.thumbnail((320, 240))
+            thumb.save(preview, format='PNG')
+        with self.connect() as db:
+            db.execute('INSERT OR IGNORE INTO object_reference_images VALUES(?,?,?,?,?,?)',
+                       (image_id, original, preview.getvalue(), media_type, width, height))
+        return {'image_id': image_id, 'width_px': width, 'height_px': height}
+
+    def reference_image(self, image_id, thumbnail=False):
+        if not isinstance(image_id, str) or not re.fullmatch(r'[a-f0-9]{64}', image_id):
+            raise ValueError('Invalid object reference image')
+        with self.connect() as db:
+            row = db.execute('SELECT * FROM object_reference_images WHERE image_id=?', (image_id,)).fetchone()
+        if row is None:
+            raise ValueError('Object reference image is missing; paste or upload it again')
+        return (row['thumbnail'], 'image/png') if thumbnail else (row['original'], row['media_type'])
 
     def snapshot(self, history=False):
         with self.connect() as db:
@@ -195,16 +246,24 @@ class AnnotationStore:
 
     def _snapshot(self, db, history=False):
         rows = db.execute('SELECT * FROM annotations ORDER BY kind,annotation_id').fetchall()
+        object_ids = self.identities(db)
         try:
             location = self.path.relative_to(self.root).as_posix()
         except ValueError:
             location = str(self.path)
-        result = {'schema_version': '1.4.0', 'database': location,
+        result = {'schema_version': '1.5.0', 'database': location,
                   'cameras': [self.record(r) for r in rows if r['kind'] == 'camera'],
-                  'furnishings': [self.record(r) for r in rows if r['kind'] == 'furnishing']}
+                  'furnishings': [self.record(r, object_ids) for r in rows if r['kind'] == 'furnishing']}
         if history:
-            result['history'] = [{**self.record(r), 'operation': r['operation']} for r in
+            result['history'] = [{**self.record(r, object_ids), 'operation': r['operation']} for r in
                                  db.execute('SELECT * FROM revisions ORDER BY event_id')]
+            # Portable export includes original image bytes used by current OR historical revisions.
+            used = {r['data']['reference_image_id'] for r in result['history'] + result['furnishings']
+                    if r['data'].get('reference_image_id')}
+            result['reference_images'] = {r['image_id']: {
+                'image_base64': base64.b64encode(r['original']).decode('ascii'),
+                'media_type': r['media_type'], 'width_px': r['width_px'], 'height_px': r['height_px']}
+                for r in db.execute('SELECT * FROM object_reference_images') if r['image_id'] in used}
         return result
 
     def write(self, body, operation='save'):
@@ -221,8 +280,17 @@ class AnnotationStore:
             revision = old['revision'] if old else 0
             if revision != expected:
                 raise AnnotationConflict('This annotation changed in another tab. Reload saved annotations before saving again; your draft is retained.')
-            if operation == 'save' and old and not old['deleted'] and encoded(data) == old['payload']:
-                return {'saved':self.record(old),'warnings':[]}
+            object_ids = self.identities(db)
+            if operation == 'save' and kind == 'furnishing':
+                supplied_id = body['data'].get('object_id')
+                if supplied_id is not None and supplied_id != object_ids.get(aid):
+                    raise ValueError('Object ID is permanent and assigned by the server')
+                if aid not in object_ids:
+                    sequence = db.execute('INSERT INTO object_ids(annotation_id) VALUES(?)', (aid,)).lastrowid
+                    object_ids[aid] = f'Object_{sequence:04d}'
+                data['object_id'] = object_ids[aid]
+            if operation == 'save' and old and not old['deleted'] and encoded(data) == encoded(self.record(old, object_ids)['data']):
+                return {'saved':self.record(old, object_ids),'warnings':[]}
             deleted = 0
             if operation == 'delete':
                 if not old or old['deleted']:
@@ -239,6 +307,8 @@ class AnnotationStore:
                 data, deleted = json.loads(row['payload']), row['deleted']
             elif operation != 'save':
                 raise ValueError('Unknown annotation operation')
+            if kind == 'furnishing':
+                data['object_id'] = object_ids[aid]
             if kind == 'furnishing' and not deleted:
                 others = db.execute("SELECT annotation_id,payload FROM annotations WHERE kind='furnishing' AND floor_key=? AND deleted=0", (data['floor_key'],))
                 if any(r['annotation_id'] != aid and json.loads(r['payload'])['label'].casefold() == data['label'].casefold() for r in others):
@@ -263,7 +333,8 @@ class AnnotationStore:
 
     def history(self, kind, aid):
         with self.connect() as db:
-            return [{**self.record(r), 'operation': r['operation']} for r in db.execute(
+            object_ids = self.identities(db)
+            return [{**self.record(r, object_ids), 'operation': r['operation']} for r in db.execute(
                 'SELECT * FROM revisions WHERE kind=? AND annotation_id=? ORDER BY revision DESC', (kind, aid))]
 
     def export_snapshot(self):

@@ -10,7 +10,7 @@ const {spawn} = require('node:child_process');
   const database = path.join(temp, 'annotations.sqlite3');
   let server, browser, ws, origin, closeBrowser;
   async function startServer() {
-    server = spawn(path.join(root, '.venv/Scripts/python.exe'), ['tools/rooms.py', 'review', '--port', '0', '--annotations-db', database, '--test-shutdown'], {cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']});
+    server = spawn(path.join(root, '.venv/Scripts/python.exe'), ['tools/rooms.py', 'review', '--port', '0', '--annotations-db', database, '--floor-coverings-dir',path.join(temp,'coverings'),'--room-names-file',path.join(temp,'room-names.json'),'--test-shutdown'], {cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']});
     origin = await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(Error('Review server startup timeout')), 60000); let output = '';
       server.stdout.on('data', chunk => { output += chunk; const m = output.match(/http:\/\/127\.0\.0\.1:\d+/); if (m) { clearTimeout(timer); resolve(m[0]); } });
@@ -50,6 +50,7 @@ const {spawn} = require('node:child_process');
     const mouse = (type, point, extra = {}) => cdp('Input.dispatchMouseEvent', {type, ...point, ...extra});
     const clickAt = async point => { await mouse('mouseMoved', point); await mouse('mousePressed', point, {button: 'left', buttons: 1, clickCount: 1}); await mouse('mouseReleased', point, {button: 'left', buttons: 0, clickCount: 1}); };
     const click = async selector => {
+      await evaluate(`(()=>{if(document.querySelector(${JSON.stringify(selector)})?.closest('#annotation-editor')&&annotationEditor.referenceView!=='photo')document.querySelector('#reference-photo').click()})()`);
       if(selector.startsWith('#gallery '))await evaluate("document.querySelector('#reference-thumbnails').click()");
       const point = await evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});if(!el)throw Error('Missing ${selector}');for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
       await clickAt(point);
@@ -556,7 +557,7 @@ const {spawn} = require('node:child_process');
     assert.deepEqual((await snapshot()).furnishings.find(r=>r.annotation_id===wallId),savedWall,'wall classification and geometry survive restart');
     assert.equal((await snapshot()).furnishings.find(r=>r.annotation_id===doorId).data.door_leaves,2,'door swing survives restart');
     assert.equal((await snapshot()).furnishings.find(r=>r.annotation_id===windowId).data.shape_type,'window','window survives restart');
-    assert.equal((await snapshot()).schema_version,'1.4.0');
+    assert.equal((await snapshot()).schema_version,'1.5.0');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"', 'restarted source plan ready');
     await evaluate('document.querySelector("#plan").focus()');await key('Enter',false,undefined,2);
     await until('annotationEditor.photoId===' + JSON.stringify(image2), 'save and next selects the next shown photo');

@@ -4,6 +4,33 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.15.0] - 2026-12-08
+
+### Added
+
+- Preserve the latest authored F3/F5 boundaries, F5 room correction, room names and floor-covering references, plus furniture research sources and F3 image references.
+- File-batching helper `tools/split_files.py` previews or applies resumable directory batches without overwriting files.
+- Open linked photo button immediately after the selected object's ID loads its first available supporting photograph in the photo pane, using the same link selection as Object Index. Keeps the object selected, unsaved edits and plan position; disabled when no linked photo is available.
+- Object Index EFTA column lists the document numbers of linked photographs without the `EFTA` prefix, leading zeros or image suffix, with search and numeric sorting. Multiple links to the same document display once; unsaved link edits appear immediately.
+- Permanent, project-wide `Object_####` identifiers, assigned automatically to existing objects and on a new object's first save. Names can change freely; deletion never recycles an ID, restoration retains it and duplicates receive a new ID. IDs can be copied in the editor and searched/sorted in Object Index.
+- One screenshot/reference image per object: paste into its notes/preview area or use Paste/Upload, replace/remove with undo, and save with the object. Fixed previews sit beside Object Notes and clickable thumbnails in Object Index open the original-size image. Original bytes, historical images and IDs are included in database backups and portable JSON exports.
+
+### Changed
+
+- F2's editor background now uses the native EFTA00025133 plan, rotated 90 degrees clockwise and registered to its existing 1344 x 2400 trace frame. Saved annotation coordinates, frame hashes, boundaries and coverings remain intact.
+- F5's editor background now uses the clearer EFTA00025135 plan, extracted from the PDF, rotated 90 degrees clockwise and aligned to the existing frame. Saved objects, cameras, boundaries and floor coverings retain their coordinates and reference checksums.
+- Clicking an object's shape selects it without switching views. Object Index highlights and scrolls to that selection when opened, or immediately when already visible. A search that hides the selected object is cleared when revealing it; drafts and table sorting are retained.
+- Annotation export schema 1.5.0 and SQLite schema 2 add durable identity and image tables. Existing databases receive an automatic pre-upgrade backup; annotation keys, original payload/history rows and revision numbers remain intact during migration. Reconstruction continues to read older databases and snapshots.
+
+### Fixed
+
+- Increase the loopback review server connection queue to accommodate gallery/reload request bursts on Windows; seven-floor reload and deep-link browser checks pass.
+
+- Correction and boundary saves highlight every missing required field in red, focus the first missing value and show an explanatory message before sending a request. Required fields are labelled, whitespace-only entries are rejected, and highlights clear as values are completed. Correction save errors now also appear beside its save controls.
+- Reference-image paste uses a real editable field so Firefox Ctrl+V reaches the object. Paste focuses that field without the delayed clipboard-access menu. Object-editor pastes cannot change floor coverings; flooring paste requires focus on the plan or its covering controls.
+- Retain the current reference view through all object-selection paths, including the object picker and Object Index Go to action, and plan camera selection. Selecting from the plan or table no longer implicitly switches to photo view; use the photo-view button to open the editor.
+- Clear the previous object's revision choices when drawing a new object or requesting history, preventing stale choices from being selected while the new history request is still loading.
+
 ## [2.14.0] - 2026-12-07
 
 ### Added

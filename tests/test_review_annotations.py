@@ -2,6 +2,8 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import hashlib
+import base64
+import io
 import json
 from pathlib import Path
 import sqlite3
@@ -145,7 +147,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.store.write(self.opening(hinge_side='right',swing_side='out',door_leaves=2))
         self.store.write(self.opening('window'))
         restored=AnnotationStore(self.root).snapshot()
-        self.assertEqual(restored['schema_version'],'1.4.0')
+        self.assertEqual(restored['schema_version'],'1.5.0')
         door=next(r for r in restored['furnishings'] if r['data']['shape_type']=='door')['data']
         self.assertEqual((door['hinge_side'],door['swing_side'],door['door_leaves']),('right','out',2))
         self.assertEqual(door['photo_ids'],['EFTA00000001-000'])
@@ -174,7 +176,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['cameras'],after['cameras'])
         old=next(r for r in after['furnishings'] if r['annotation_id']==before['furnishings'][0]['annotation_id'])
         self.assertEqual(before['furnishings'][0],old)
-        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],1)
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],2)
 
     def test_wall_roundtrip_export_history_and_existing_records(self):
         self.store.write(self.camera());self.store.write(self.object())
@@ -189,7 +191,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['cameras'],after['cameras'])
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id']!=wall['annotation_id']])
         exported=json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
-        self.assertEqual(exported['schema_version'],'1.4.0')
+        self.assertEqual(exported['schema_version'],'1.5.0')
         self.assertEqual(next(r for r in exported['furnishings'] if r['annotation_id']==wall['annotation_id']),saved)
         wall['expected_revision']=1
         wall['data']['points_px']=[[10,10],[50,50],[40,60],[0,20]]
@@ -198,7 +200,7 @@ class AnnotationStoreTests(unittest.TestCase):
         restored=self.store.write({**wall,'expected_revision':3,'target_revision':1},'restore')['saved']
         self.assertEqual(restored['data'],saved['data'])
         self.assertFalse(restored['deleted']);self.assertEqual(restored['revision'],4)
-        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],1)
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],2)
 
     def test_wall_requires_a_valid_rectangle(self):
         for points in [[[0,0],[20,0],[20,20]],[[0,0],[40,0],[30,20],[0,20]],
@@ -230,8 +232,8 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id'] in old_ids])
         exported=json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
         self.assertEqual(exported,after)
-        self.assertEqual(exported['schema_version'],'1.4.0')
-        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],1)
+        self.assertEqual(exported['schema_version'],'1.5.0')
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],2)
 
     def test_plan_symbols_require_rectangular_footprints(self):
         for shape in ['toilet','sink','bidet','stairs','open_space']:
@@ -255,10 +257,103 @@ class AnnotationStoreTests(unittest.TestCase):
         restored=self.store.write({**body,'expected_revision':3,'target_revision':1},'restore')['saved']
         self.assertEqual(restored['data'],saved['data']);self.assertEqual(restored['revision'],4)
         after=AnnotationStore(self.root).snapshot(history=True)
-        self.assertEqual(after['schema_version'],'1.4.0')
+        self.assertEqual(after['schema_version'],'1.5.0')
         self.assertEqual(before['cameras'],after['cameras'])
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id']!=body['annotation_id']])
         self.assertEqual(json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8')),after)
-        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],1)
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],2)
+
+    def test_public_object_ids_survive_rename_delete_restore_and_restart(self):
+        first = self.store.write(self.object())['saved']
+        self.assertEqual(first['data']['object_id'], 'Object_0001')
+        renamed = self.store.write(self.object(1, label='Renamed statue'))['saved']
+        self.assertEqual(renamed['data']['object_id'], 'Object_0001')
+        self.store.write({**self.object(), 'expected_revision': 2}, 'delete')
+        second = self.object(label='Another object'); second['annotation_id'] = 'OBJ-AAAAAAAAAAAA'
+        self.assertEqual(self.store.write(second)['saved']['data']['object_id'], 'Object_0002')
+        store = AnnotationStore(self.root)
+        restored = store.write({**self.object(), 'expected_revision': 3, 'target_revision': 1}, 'restore')['saved']
+        self.assertEqual(restored['data']['object_id'], 'Object_0001')
+        self.assertEqual({r['data']['object_id'] for r in store.history('furnishing', first['annotation_id'])}, {'Object_0001'})
+        with self.assertRaisesRegex(ValueError, 'permanent'):
+            store.write(self.object(4, object_id='Object_0002'))
+        self.assertEqual(store.snapshot()['furnishings'][0]['revision'], 4)
+
+    def test_public_ids_allocate_safely_across_concurrent_objects_and_grow_past_four_digits(self):
+        def save(index):
+            body = self.object(label=f'Object {index}'); body['annotation_id'] = f'OBJ-{index:012X}'
+            return self.store.write(body)['saved']['data']['object_id']
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            ids = list(pool.map(save, range(8)))
+        self.assertEqual(set(ids), {f'Object_{i:04d}' for i in range(1, 9)})
+        with self.store.connect() as db:
+            db.execute("UPDATE sqlite_sequence SET seq=9999 WHERE name='object_ids'")
+        self.assertEqual(save(9), 'Object_10000')
+
+    def test_legacy_migration_backs_up_and_preserves_payloads_revisions_and_tombstones(self):
+        self.store.write(self.object()); self.store.write(self.object(1, label='Renamed'))
+        body = self.object(label='Deleted'); body['annotation_id'] = 'OBJ-AAAAAAAAAAAA'
+        self.store.write(body); self.store.write({**body, 'expected_revision': 1}, 'delete')
+        with self.store.connect() as db:
+            # A real version-1 file has neither identity nor image tables/fields.
+            for table in ('annotations', 'revisions'):
+                for row in db.execute(f'SELECT rowid AS row_number,payload FROM {table}').fetchall():
+                    data = json.loads(row['payload']); data.pop('object_id', None)
+                    db.execute(f'UPDATE {table} SET payload=? WHERE rowid=?', (json.dumps(data), row['row_number']))
+            db.execute('DROP TABLE object_ids'); db.execute('DROP TABLE object_reference_images')
+            db.execute('PRAGMA user_version=1')
+            before = [tuple(r) for r in db.execute('SELECT * FROM revisions ORDER BY event_id')]
+        upgraded = AnnotationStore(self.root)
+        with upgraded.connect() as db:
+            self.assertEqual(before, [tuple(r) for r in db.execute('SELECT * FROM revisions ORDER BY event_id')])
+        records = upgraded.snapshot()['furnishings']
+        self.assertEqual([(r['data']['object_id'], r['revision'], r['deleted']) for r in records],
+                         [('Object_0001', 2, False), ('Object_0002', 2, True)])
+        self.assertEqual(upgraded.history('furnishing', self.object()['annotation_id'])[1]['data']['object_id'], 'Object_0001')
+        backups = list((upgraded.path.parent / 'backups').glob('manual-*.sqlite3'))
+        self.assertEqual(len(backups), 1)
+        with closing(sqlite3.connect(backups[0])) as db:
+            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0], 1)
+        self.assertEqual(AnnotationStore(self.root).snapshot(), upgraded.snapshot())
+        # Saving the unchanged legacy payload adds no artificial revision.
+        self.assertEqual(upgraded.write(self.object(2, label='Renamed'))['saved']['revision'], 2)
+
+    def reference(self, color='red', size=(900, 600)):
+        stream = io.BytesIO(); Image.new('RGB', size, color).save(stream, format='PNG')
+        original = stream.getvalue()
+        image = self.store.import_reference_image({'image_base64': base64.b64encode(original).decode('ascii')})
+        return image['image_id'], original
+
+    def test_reference_image_replacement_removal_history_export_and_backup(self):
+        red, original = self.reference()
+        self.assertEqual(self.reference()[0], red, 'identical bytes reuse an image')
+        saved = self.store.write(self.object(reference_image_id=red))['saved']
+        blue, _ = self.reference('blue')
+        self.store.write(self.object(1, reference_image_id=blue))
+        self.store.write(self.object(2))  # Removing only the reference keeps the object.
+        self.store.write({**self.object(), 'expected_revision': 3, 'target_revision': 1}, 'restore')
+        store = AnnotationStore(self.root)
+        self.assertEqual(store.snapshot()['furnishings'][0]['data'], saved['data'])
+        self.assertEqual(store.reference_image(red), (original, 'image/png'))
+        preview, media = store.reference_image(red, thumbnail=True)
+        self.assertEqual(media, 'image/png')
+        with Image.open(io.BytesIO(preview)) as image:self.assertEqual(image.size, (320, 213))
+        exported = store.snapshot(history=True)
+        self.assertEqual(set(exported['reference_images']), {red, blue})
+        self.assertEqual(base64.b64decode(exported['reference_images'][red]['image_base64']), original)
+        backup = self.root / store.backup()
+        with closing(sqlite3.connect(backup)) as db:
+            self.assertEqual(db.execute('SELECT original FROM object_reference_images WHERE image_id=?', (red,)).fetchone()[0], original)
+            self.assertEqual(db.execute('SELECT sequence FROM object_ids').fetchone()[0], 1)
+
+    def test_invalid_references_leave_saved_image_and_annotation_unchanged(self):
+        red, _ = self.reference(); self.store.write(self.object(reference_image_id=red))
+        before = self.store.snapshot(history=True)
+        for reference in ['../escape', 'a' * 64, 1]:
+            with self.subTest(reference=reference):
+                with self.assertRaises(ValueError):self.store.write(self.object(1, reference_image_id=reference))
+        for body in [{'image_base64':'not base64'}, {'image_base64':base64.b64encode(b'not an image').decode()}, {}]:
+            with self.assertRaises((ValueError, OSError)):self.store.import_reference_image(body)
+        self.assertEqual(self.store.snapshot(history=True), before)
 
 if __name__=='__main__':unittest.main()

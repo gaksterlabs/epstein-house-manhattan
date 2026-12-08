@@ -23,7 +23,8 @@ function setup() {
   vm.runInContext(source + `
     syncAnnotationUI=()=>{}; fitSelectedPhoto=()=>{};
     selectEditorPhoto=(id)=>{annotationEditor.photoId=id;globalThis.calls.push(['photo',id]);};
-    globalThis.api={e:annotationEditor,rows:objectIndexRows,filtered:filteredObjectIndexRows,spaces:objectIndexSpaces,go:goToIndexedObject};`, context);
+    revealSelectedObjectIndex=()=>{};
+    globalThis.api={e:annotationEditor,rows:objectIndexRows,filtered:filteredObjectIndexRows,spaces:objectIndexSpaces,go:goToIndexedObject,openPhoto:openSelectedObjectPhoto};`, context);
   context.calls = calls;
   const a = context.api;
   const data = (label, floor_key = 'floor1', points_px = ring(10,10,10,10)) => ({label, floor_key, points_px, frame_sha256: 'current', photo_ids: []});
@@ -44,6 +45,17 @@ test('index merges all floors and live drafts by ID, retaining duplicate names a
   assert.deepEqual(Array.from(a.rows(), r => [r.id, r.name, r.floor]), [['first','Renamed chair','F6'], ['second','Blue_checkered_chair','F2'], ['new','Unsaved chair','F1']]);
   a.e.drafts.get('furnishing:first').data = null;
   assert.equal(a.rows().length, 2);
+});
+
+test('permanent IDs stay searchable after renaming and sort numerically', () => {
+  const {a, data, record, elements} = setup();
+  record('a', {...data('Renamed statue'), object_id: 'Object_0009'});
+  record('b', {...data('Chair'), object_id: 'Object_10000'});
+  record('c', {...data('Unassigned draft')});
+  elements.set('object-index-search', {value: 'object_0009'});
+  assert.equal(a.filtered()[0].name, 'Renamed statue');
+  elements.get('object-index-search').value = ''; a.e.objectIndexSort = 'objectId';
+  assert.deepEqual(Array.from(a.filtered(), r => r.objectId), ['', 'Object_0009', 'Object_10000']);
 });
 
 test('room lookup uses physical polygons, holes and multipolygons, and leaves unmapped or stale objects unresolved', () => {
@@ -91,12 +103,40 @@ test('notes include saved values and live edits, support searching/sorting, and 
   assert.deepEqual(Array.from(a.filtered(), r => r.id), ['saved', 'draft', 'blank']);
 });
 
-test('Go to selects the correct floor, space, linked photo and object in image mode while retaining drafts', () => {
+test('EFTA numbers come from linked photos, strip prefixes/zeros/page suffixes and deduplicate documents', () => {
+  const {a, data, record} = setup();
+  const photos = ['EFTA00000124-000', 'EFTA00000014-000', 'EFTA00000124-001', 'other-photo', 'efta00000002', 'EFTA00000000-000'];
+  record('linked', {...data('Chair'), photo_ids: photos});
+  record('unlinked', data('Desk'));
+  record('legacy', {...data('Lamp'), photo_ids: undefined});
+  assert.deepEqual(Array.from(a.rows(), r => r.efta), ['0; 2; 14; 124', '', '']);
+  assert.deepEqual(a.rows()[0].data.photo_ids, photos, 'formatting preserves stored links');
+  a.e.drafts.set('furnishing:linked', {kind: 'furnishing', id: 'linked', data: {...data('Chair'), photo_ids: ['EFTA00000481-000']}});
+  assert.equal(a.rows()[0].efta, '481', 'live link edits replace saved numbers');
+});
+
+test('EFTA column searches both shortened numbers and full IDs and sorts naturally in either direction', () => {
+  const {a, data, record, elements} = setup();
+  record('ten', {...data('Chair'), photo_ids: ['EFTA00000010-000']});
+  record('two', {...data('Desk'), photo_ids: ['EFTA00000002-000']});
+  record('blank', data('Lamp'));
+  elements.set('object-index-search', {value: '10'});
+  assert.deepEqual(Array.from(a.filtered(), r => r.id), ['ten']);
+  elements.get('object-index-search').value = 'efta00000002';
+  assert.deepEqual(Array.from(a.filtered(), r => r.id), ['two']);
+  elements.get('object-index-search').value = ''; a.e.objectIndexSort = 'efta';
+  assert.deepEqual(Array.from(a.filtered(), r => r.id), ['blank', 'two', 'ten']);
+  a.e.objectIndexDescending = true;
+  assert.deepEqual(Array.from(a.filtered(), r => r.id), ['ten', 'two', 'blank']);
+});
+
+test('Go to selects the floor, space, linked photo and object while retaining the table and drafts', () => {
   const {a, data, record, calls} = setup();
   record('chair', {...data('Blue_checkered_chair', 'floor2'), photo_ids: ['missing-photo', 'linked-photo']});
   a.e.drafts.set('camera:other', {kind:'camera', id:'other', data:{notes:'Keep this draft'}});
+  a.e.referenceView = 'objects';
   a.go('chair');
-  assert.equal(a.e.referenceView, 'photo'); assert.equal(a.e.activeKind, 'furnishing'); assert.equal(a.e.objectId, 'chair');
+  assert.equal(a.e.referenceView, 'objects'); assert.equal(a.e.activeKind, 'furnishing'); assert.equal(a.e.objectId, 'chair');
   assert.equal(a.e.photoId, 'linked-photo');
   assert.deepEqual(structuredClone(calls.slice(0,3)), [['floor','floor2'], ['space','F2-A-S1'], ['photo','linked-photo']]);
   assert.ok(calls.some(c => c[0] === 'box'));
@@ -108,4 +148,22 @@ test('Go to selects the correct floor, space, linked photo and object in image m
   record('outside', data('Outside', 'floor1', ring(150,150,5,5)));
   a.go('outside');
   assert.ok(calls.some(c => c[0] === 'space' && c[1] === ''), 'unmapped object clears an unrelated selected room');
+});
+
+test('Open linked photo uses current object links, retains object drafts and leaves the plan in place', () => {
+  const {a, data, record, calls} = setup();
+  record('chair', {...data('Chair'), photo_ids: ['missing-photo', 'linked-photo']});
+  a.e.objectId = 'chair'; a.e.activeKind = 'furnishing'; a.e.referenceView = 'objects';
+  a.e.drafts.set('furnishing:chair', {kind: 'furnishing', id: 'chair', data: {...data('Chair'), photo_ids: ['linked-photo'], notes: 'Keep unsaved notes'}});
+  a.openPhoto();
+  assert.equal(a.e.photoId, 'linked-photo');
+  assert.equal(a.e.objectId, 'chair'); assert.equal(a.e.activeKind, 'furnishing');
+  assert.equal(a.e.referenceView, 'photo');
+  assert.equal(a.e.drafts.get('furnishing:chair').data.notes, 'Keep unsaved notes');
+  assert.deepEqual(structuredClone(calls), [['photo', 'linked-photo']], 'does not switch floors/spaces or centre the plan');
+  a.e.drafts.get('furnishing:chair').data.photo_ids = ['missing-photo'];
+  a.e.photoId = 'other-photo'; a.openPhoto();
+  assert.equal(a.e.photoId, 'other-photo', 'unavailable draft links do not open an unrelated photograph');
+  a.e.activeKind = 'camera'; a.openPhoto();
+  assert.equal(calls.length, 1, 'camera selection is ignored');
 });

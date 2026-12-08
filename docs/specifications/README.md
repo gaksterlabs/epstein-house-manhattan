@@ -1,6 +1,8 @@
 # Room reference specifications
 
-The [Room review interface contract](room-review-interface.md), version 1.0.0, defines the compact two-pane workspace introduced in application 2.13.0 from the supplied mockups.
+The [Room review interface contract](room-review-interface.md), version 1.3.0, defines the compact two-pane workspace and Object Index.
+
+The [Permanent object identities and reference images contract](object-references.md), version 1.0.0, defines immutable `Object_####` citations, clipboard image previews, table thumbnails, migration and backups requested 2026-12-08.
 
 The [Room names contract](room-names.md), version 1.0.0, defines optional saved room names and their display beneath room letters, added in application 2.10.0.
 

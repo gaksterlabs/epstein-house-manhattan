@@ -2,6 +2,8 @@
 
 Open the registered floor in room review and expand **Base boundaries and room assignments**, below the plan. Restart an older review server and refresh the page to load these controls. Save any existing camera/object work before restarting.
 
+Reviewer, evidence reference and boundary/assignment note are labelled **required**. Saving with any missing or whitespace-only value highlights all missing fields in red, focuses the first and stops the request. The red highlight clears as each value is completed. Geometry corrections have their own required Reviewer and Review note fields under **Room extracts and collection details → Review or correct a physical space**; correction save errors also appear beside those save controls.
+
 ## Identify an existing unlabelled space
 
 1. Click its blue outline, or choose its physical ID in **Room / space**.

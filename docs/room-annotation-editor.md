@@ -1,8 +1,30 @@
 # Visual camera and furnishing editor
 
-The room review page now supports owner estimates directly on a reference plan. Annotation/export schema **1.4.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. Existing camera and furnishing records retain their data and revisions; the SQLite table schema remains version 1.
+The room review page supports owner estimates directly on a reference plan. Annotation/export schema **1.5.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. SQLite schema 2 adds permanent object identities and reference-image storage; the automatic upgrade backs up schema-1 databases and preserves existing annotation/history rows and revision numbers.
+
+Each saved plan object has a permanent **Object ID** such as `Object_0042`, with a **Copy ID** button above its notes. Existing objects receive IDs when the upgraded server starts; new drawings receive one on their first successful save. Renaming, deletion or history restoration retains the same ID; deleted numbers are never recycled and duplicates receive a new number. Use the public ID for documentation and search/sort it in Object Index. Internal `OBJ-…` keys remain intact for existing reconstruction/configuration links.
+
+Click the **Open linked photo** image button immediately after **Object ID** to load the selected object's first available supporting photograph in the photo pane. It uses the same linked-photo selection as Object Index's Open/Go to action. The object stays selected, its unsaved notes remain intact and the plan stays in place. The button is disabled when no linked photograph is available; unsaved link changes are included.
+
+To attach one reference screenshot, select the object, click the **Click here, then Ctrl+V** field below its fixed preview, then press **Ctrl+V** (**Cmd+V** on Mac). Clicking an empty preview or **Paste…** focuses this editable field; the button then asks you to press the shortcut, avoiding Firefox's delayed clipboard-read menu. Image paste in Object notes also targets the reference; text pastes normally. ShareX screenshots work through the regular image clipboard. **Upload** is also available (still PNG/JPEG/WebP, at most 16 MiB). A new image replaces the current reference; **Remove** clears it and Undo restores the previous draft. Click **Save annotation** or **Save all annotations** to persist the change. Click a populated preview or its Object Index thumbnail for a larger view, with **Open original image**, Close and Escape. Floor-covering paste requires focus on the plan or its covering controls; pasting elsewhere in the object editor cannot change flooring.
+
+Save existing drafts, restart the review server and refresh the page after upgrading. SQLite backups contain original/thumbnail images, the ID registry and all annotation history. JSON exports embed current and historical reference originals with their hashes. See [the identity/image contract](specifications/object-references.md) for migration and storage details.
 
 ## Start
+
+F2 uses the native EFTA00025133 PDF image, rotated 90 degrees clockwise and
+registered into the unchanged 1344 x 2400 trace frame. Its full-size source link
+opens the registered PNG. Registration remains provisional; saved overlays and
+frame hashes are unchanged. See `floor2-editor-reference.json` under
+`house-plan/_spatial-reference/` and rebuild with
+`.venv\Scripts\python tools\prepare_floor2_reference.py` from the local PDF.
+Save drafts, restart the review server and refresh to load the replacement.
+
+F5 uses the clearer EFTA00025135 background, extracted and rotated clockwise into
+the existing plan frame. Saved objects, cameras, boundaries and floor coverings
+retain their coordinates and checksums. The original trace remains the frame
+used for extraction and validation. The full-size source link opens the new
+background. Restart the review server and refresh the page to load it.
 
 To add a missed physical area or assign an unlabelled component to U or another room group, use **Base boundaries and room assignments** below the plan. See [base-boundary authoring and preservation](base-boundaries.md). These operations retain existing space IDs and annotation coordinates.
 
@@ -18,7 +40,7 @@ Stop an older review process on that port before starting the updated server, or
 
 Immediately left of **Fit plan**, **N photos without camera position** counts unique photos assigned to the selected floor by the catalogue's `candidate_floor` field. It covers the whole floor, including photos outside the selected room or gallery filter. A camera position on any floor counts as placed. Unsaved placements and undo update the count immediately, as do saving, removal and history restore. Save drafts before refreshing the page.
 
-Use the **Photo and annotations** image icon and **Thumbnails** grid icon at the top of the right pane to switch views. Clicking a thumbnail or selecting a plan object opens the editor. Switching retains selection, photo zoom/pan, gallery scroll, drawing mode, queue and unsaved drafts. The plan stays in place. **Close editor** (×) clears the active selection and returns to thumbnails. View switching replaces the former Collapse/Expand action and does not save edits.
+Use the **Photo and annotations** image icon, **Thumbnails** grid icon and **Object Index** table icon at the top of the right pane to switch views. Clicking a thumbnail opens the editor. Selecting an existing plan object, using the object picker or clicking Go to retains the current view. Object Index highlights and scrolls to the selected object when opened, or immediately if already visible. Use the photo-view button to open its notes/editor. Switching retains selection, photo zoom/pan, gallery scroll, drawing mode, queue and unsaved drafts. The plan stays in place. **Close editor** (×) clears the active selection and returns to thumbnails. View switching replaces the former Collapse/Expand action and does not save edits.
 
 **Room Labels**, beside the display flags, overlays large white letters with black outlines inside each identified physical room area. Repeated/disconnected components each receive a label; owner room assignments are used, including newly identified U areas. Unassigned spaces stay unlabelled. The toggle is independent of boundary visibility/opacity and remembers its setting in this browser. Letters scale with the plan, fit smaller rooms, and leave plan selection and annotation gestures available.
 
@@ -117,7 +139,7 @@ Choose **Draw open space** (the dashed rectangle with passage arrows), or press 
 
 After placement, **Object name** receives focus with the suggested name selected. Type a replacement, then save. The selected photograph is linked automatically; use the existing photo-link controls to add or remove supporting evidence. Move, rotate, resize and duplicate it as for a furnishing rectangle. Corner resizing preserves right angles after rotation. Save, undo, recoverable deletion and history use the same controls as other objects.
 
-This is a distinct `open_space` object type in annotation/export schema 1.4.0, with four ordered rectangle vertices. Existing saved objects and SQLite schema 1 are preserved. Save existing work, restart the review server to load the expanded validator, then refresh the page before saving this type. Reconstruction accepts older 1.3.0 snapshots and new 1.4.0 snapshots; open-space markers remain plan evidence rather than solid furnishings or automatic 3D wall cuts. See [decision 0013](decisions/0013-open-space-annotations.md).
+The distinct `open_space` object type, introduced in annotation/export schema 1.4.0, has four ordered rectangle vertices and remains supported by schema 1.5.0. Existing saved objects retain their internal keys and revision history. Reconstruction accepts 1.3.0/1.4.0/1.5.0 snapshots; open-space markers remain plan evidence rather than solid furnishings or automatic 3D wall cuts. See [decision 0013](decisions/0013-open-space-annotations.md).
 
 ## Walls
 
@@ -161,7 +183,7 @@ Each record uses an expected revision. If another tab changes it, the server rej
 
 Successful changes refresh `latest-export.json` with complete history. The first successful write each Brisbane day creates a verified `backups/daily-...-AEST-....sqlite3` snapshot. **Project annotation storage and backups** offers a manual database backup and a portable **Download annotations and history (JSON)** snapshot. Incorporate these files in your normal project backups. Historical frames/checksums remain intact when restored; stale-reference warnings require inspection and re-placement/redrawing rather than automatic coordinate rebasing.
 
-The live `_review-data` directory, exports and backups are ignored by Git and excluded from source publication. If a snapshot is to be versioned/shared, review it and save it separately. Database schema version 1 is tracked using SQLite `user_version`; the server refuses unknown versions or an unrelated existing database. Default journaling is retained, connections close after each operation, and backups use SQLite's live backup API.
+The live `_review-data` directory, exports and backups are ignored by Git and excluded from source publication. If a snapshot is to be versioned/shared, review it and save it separately. Database schema version 2 is tracked using SQLite `user_version`; the server upgrades version 1 after creating a verified backup and refuses unknown versions or an unrelated existing database. Default journaling is retained, connections close after each operation, and backups use SQLite's live backup API. The `object_ids` registry retains numbers for deleted objects. `object_reference_images` stores immutable original bytes and thumbnails so a database backup restores the complete reference history.
 
 For a different local database file:
 

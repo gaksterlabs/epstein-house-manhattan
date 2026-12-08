@@ -1,25 +1,21 @@
 """Portable, authored floor-covering references; never mutate plans or room geometry."""
-import base64
 import hashlib
-import io
 import json
 import math
 import os
 from pathlib import Path
 import re
 import tempfile
-import warnings
 
-from PIL import Image, ImageOps
+from PIL import Image
+from image_assets import decode_image, MAX_IMAGE_BYTES
 
 from review_annotations import AnnotationConflict
 
 
 DIRECTORY = 'house-plan/_floor-coverings'
 VERSION = '1.2.0'
-MAX_IMAGE_BYTES = 16 * 1024 * 1024
 DEFAULT_SETTINGS = {'image_fit': 'stretch', 'tile_scale': 1, 'rotation_deg': 0, 'opacity': 1, 'offset_x_px': 0, 'offset_y_px': 0}
-FORMATS = {'PNG': ('png', 'image/png'), 'JPEG': ('jpg', 'image/jpeg'), 'WEBP': ('webp', 'image/webp')}
 
 
 def atomic_write(path, data):
@@ -65,23 +61,7 @@ class FloorCoveringStore:
         return path
 
     def import_image(self, body):
-        encoded = body.get('image_base64')
-        if not isinstance(encoded, str) or len(encoded) > (MAX_IMAGE_BYTES + 2) // 3 * 4:
-            raise ValueError('Choose a PNG, JPEG or WebP image up to 16 MiB')
-        try:
-            original = base64.b64decode(encoded, validate=True)
-        except ValueError as exc:
-            raise ValueError('Invalid image encoding') from exc
-        if not original or len(original) > MAX_IMAGE_BYTES:
-            raise ValueError('Choose an image up to 16 MiB')
-        with warnings.catch_warnings():
-            warnings.simplefilter('error', Image.DecompressionBombWarning)
-            with Image.open(io.BytesIO(original)) as image:
-                if image.format not in FORMATS or getattr(image, 'n_frames', 1) != 1:
-                    raise ValueError('Choose a still PNG, JPEG or WebP image')
-                extension, media_type = FORMATS[image.format]
-                image.load()  # Reject incomplete images, and validate before any file is written.
-                width, height = ImageOps.exif_transpose(image).size
+        original, extension, media_type, width, height = decode_image(body)
         asset_id = hashlib.sha256(original).hexdigest()
         name = f'{asset_id}.{extension}'
         asset = {'sha256': asset_id, 'path': f'{DIRECTORY}/images/{name}',

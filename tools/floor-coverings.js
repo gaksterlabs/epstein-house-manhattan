@@ -388,6 +388,10 @@ function initializeFloorCoverings(snapshot) {
     finally { draft.reloading = false; syncCoveringControls(); }
   };
   document.addEventListener('paste', event => {
+    // Only deliberate pastes on the plan or covering controls may change flooring.
+    // Firefox's event target can follow an old document selection; use current focus.
+    const inCoveringArea = element => element instanceof Element && !!element.closest('#viewport,#covering-controls');
+    if (!inCoveringArea(document.activeElement) || coveringTextTarget(document.activeElement)) return;
     if (event.defaultPrevented || coveringTextTarget(event.target) || $('shortcut-dialog').open || !coveringTarget() || drag || floorCoverings.gesture || annotationEditor.gesture || annotationEditor.polygon.length) return;
     const item = [...(event.clipboardData?.items || [])].find(item => item.kind === 'file' && item.type.startsWith('image/'));
     if (!item) return; // Leave text and existing clipboard operations alone.

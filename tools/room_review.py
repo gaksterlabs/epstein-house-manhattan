@@ -19,6 +19,8 @@ from room_geometry import mapping, valid_geometry
 class ReviewHTTPServer(ThreadingHTTPServer):
     # Windows SO_REUSEADDR permits competing listeners, mixing old/new handlers.
     allow_reuse_address=False
+    # Gallery loads and reloads can briefly exceed Python 3.12's five-slot queue.
+    request_queue_size=128
 
     def server_bind(self):
         if hasattr(socket,'SO_EXCLUSIVEADDRUSE'):
@@ -81,6 +83,20 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
             if self.headers.get("Host")!=f"127.0.0.1:{self.server.server_port}":
                 return self.reply(403,{"error":"Use the displayed loopback URL"})
             path=unquote(urlsplit(self.path).path)
+            image_prefix='/api/editor/reference-images/'
+            if path.startswith(image_prefix):
+                try:
+                    parts=path[len(image_prefix):].split('/')
+                    if len(parts)>2 or (len(parts)==2 and parts[1]!='thumbnail'):
+                        raise ValueError('Unknown object image operation')
+                    data,media=annotation_store.reference_image(parts[0],len(parts)==2)
+                    self.send_response(200);self.send_header('Content-Type',media)
+                    self.send_header('Content-Length',str(len(data)))
+                    self.send_header('Cache-Control','public, max-age=31536000, immutable')
+                    self.send_header('X-Content-Type-Options','nosniff')
+                    self.end_headers();self.wfile.write(data)
+                    return
+                except ValueError as exc:return self.reply(404,{'error':str(exc)})
             if path.startswith('/api/floor-coverings'):
                 try:
                     if path=='/api/floor-coverings':
@@ -115,7 +131,8 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                             index=root/OUTPUT/f["key"]/"rooms.json"
                             definition=next(d for d in config(root)[1] if d['key']==f['key'])
                             boundary_data=boundary_snapshot(root,definition) if f['extraction_enabled'] else None
-                            floors.append({**f,"entities":read_json(index)["entities"] if index.exists() else [],
+                            floors.append({**f,"editor_image":definition.get('editor_image',f['trace_image']),
+                                "entities":read_json(index)["entities"] if index.exists() else [],
                                 'boundary_edits':boundary_data})
                         return self.reply(200,{"token":token,"app_version":APP_VERSION,"room_names":name_store.snapshot(),"building":config(root)[0],"floors":floors,
                             "photographs":read_json(root/OUTPUT/"photographs.json")["photographs"],
@@ -146,9 +163,11 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
             try:
                 length=int(self.headers.get("Content-Length","0"))
                 route=urlsplit(self.path).path
-                limit=MAX_IMAGE_BYTES*4//3+4096 if route=='/api/floor-coverings/import' else 2_000_000
+                limit=MAX_IMAGE_BYTES*4//3+4096 if route in {'/api/floor-coverings/import','/api/editor/reference-images/import'} else 2_000_000
                 if not 0<length<=limit:raise ValueError("Invalid request size")
                 body=json.loads(self.rfile.read(length))
+                if route=='/api/editor/reference-images/import':
+                    with mutation_lock:return self.reply(200,annotation_store.import_reference_image(body))
                 if route in {'/api/floor-coverings/import','/api/floor-coverings/save','/api/floor-coverings/remove'}:
                     with mutation_lock:
                         result=covering_store.import_image(body) if route.endswith('/import') else covering_store.write(body,route.rsplit('/',1)[-1])
