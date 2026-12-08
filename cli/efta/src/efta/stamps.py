@@ -51,7 +51,11 @@ def require_visible_stamp(page, stamp: str):
             mode = int(args[0])
         elif operator == b"gs":
             resources = page.get("/Resources", {})
+            if hasattr(resources, "get_object"):
+                resources = resources.get_object()
             states = resources.get("/ExtGState", {})
+            if hasattr(states, "get_object"):
+                states = states.get_object()
             state = states.get(args[0], {})
             if hasattr(state, "get_object"):
                 state = state.get_object()

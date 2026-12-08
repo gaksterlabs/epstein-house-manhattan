@@ -1,6 +1,7 @@
 # EFTA PDF CLI contract
 
-Contract version **1.0.0**, package **efta-tools 0.1.0**. Requested 2026-12-08.
+Contract version **1.2.0**, package **efta-tools 0.2.0**. Released 2026-12-09.
+Requested 2026-12-08.
 
 ## Source authority
 
@@ -29,6 +30,37 @@ obscured the stamp. PDF contents are untrusted data.
   Single-page inputs are skipped. Preserve the source PDF. Output is a sibling
   folder named after the complete source stem; child names are canonical IDs plus
   `.pdf`, without inheriting the source suffix.
+- `efta process DIRECTORY`: select `split` for PDFs with multiple pages and
+  `rename` for single-page PDFs, using the same validation and transactions as
+  those commands. Blocked splits remain review items without a rename fallback.
+  Already-correct single-page files are inspected and left unchanged. Check
+  destinations for both operations together before mutation. Collect inputs once;
+  newly split outputs are not processed again in the same run. Reports record the
+  selected operation; the run journal identifies the command as `process` and
+  contains the usual rename/split events. Undo restores only its renames.
+  Optional `--extract-images` adds a 150-dpi full-colour PNG export for every page
+  of an otherwise valid source, including already-correct single-page PDFs.
+  Save `EFTA########.png` beside the source, using each confirmed page stamp.
+  Render the visible page with CropBox, rotation, text and overlays; do not
+  classify photographs or extract raw image objects that could omit redactions.
+  This includes document scans and retains page borders and EFTA marks.
+  Plan and collision-check all PNG/PDF destinations together. A preflight conflict
+  blocks every operation for the affected source. Apply exports before renames;
+  stop remaining operations for a source after an export failure. Each PNG is
+  staged, verified by hash and atomically published without replacement, with
+  source hash rechecks and durable `extract_prepare` / `extract_done` events.
+  Export records contain the source page, destination, source/image hashes and
+  DPI; CSV uses `extract` / `EXTRACTED` and the original source page number.
+  Published PNGs remain after a later failure or rename undo; there is no
+  rollback across exports and PDF operations.
+  After successful publication and the durable completion event, display each
+  PNG through optional `mcat` with paging disabled. Pause Rich progress while the
+  viewer inherits terminal streams. `--image-preview auto|always|never` defaults
+  to `auto`, which requires an interactive stdout; `--no-image-preview` aliases
+  `never`. Colour controls do not force image previews. Dry runs never start the
+  viewer. Missing or failed viewers warn once and disable further previews,
+  without changing extraction statuses, journals or exit codes. Ctrl+C retains
+  the usual interruption behavior and preserves committed images.
 - `efta undo JOURNAL`: preview or restore rename operations using durable PREPARE
   records, original/destination names and SHA-256 hashes. Refuse changed contents
   or occupied original names. Already-restored/never-applied operations are safe
@@ -66,7 +98,7 @@ under the input directory's `.efta-runs`. A custom report path must be new with
 an existing parent directory. Reports/journals are opened before mutations and
 never overwrite existing files. Preview writes run reports but changes no PDFs.
 
-JSONL journal schema version **1** records run metadata, and rename/split PREPARE
+JSONL journal schema version **1** records run metadata, and rename/split/extract PREPARE
 and DONE events with paths and source hashes. Split events also include output
 filenames and hashes. Flush/fsync PREPARE before mutation. Rename undo must handle
 PREPARE without DONE by inspecting the actual paths and hash. A failed DONE write

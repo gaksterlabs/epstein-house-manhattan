@@ -7,7 +7,7 @@ documentation and tests. Share implementation only when a real shared need arise
 
 | Package | Commands | Purpose |
 | --- | --- | --- |
-| [EFTA tools](efta/README.md) | `efta rename`, `efta split`, `efta undo` | Correct single-page PDF names and safely split multi-page PDFs using page stamps. |
+| [EFTA tools](efta/README.md) | `efta process`, `efta rename`, `efta split`, `efta undo` | Correct single-page PDF names and safely split multi-page PDFs using page stamps. |
 
 Run commands from any directory after `uv tool install --editable .\cli\efta`
 from the repository root. Local development uses `uv run --project cli\efta efta`.

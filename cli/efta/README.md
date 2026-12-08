@@ -1,6 +1,6 @@
 # EFTA tools
 
-Version **0.1.0**. Python 3.12+, Windows (primary) and Linux. Local PDF processing;
+Version **0.2.0**. Python 3.12+, Windows (primary) and Linux. Local PDF processing;
 no network service, account, API key or editor server is needed at runtime.
 
 ## Install
@@ -25,6 +25,73 @@ py -3.12 -m venv cli\efta\.venv
 cli\efta\.venv\Scripts\python -m pip install -e ".\cli\efta[test]"
 cli\efta\.venv\Scripts\efta --help
 ```
+
+## Process a mix of single-page and multi-page PDFs
+
+```cmd
+efta process "D:\PDFs"
+efta process "D:\PDFs" --apply
+efta process "D:\PDFs" --recursive --report "D:\reports\process.csv"
+```
+
+`process` selects the operation for each PDF by its page count: split multi-page
+inputs into canonically named pages, or correct the filename of a single-page
+input. It uses the same validation and preservation rules as `split` and `rename`
+below. A blocked split remains a review item. Already-correct single-page names
+are checked and left unchanged. Preview is the default; `--apply` performs READY
+operations. All proposed destinations are checked together before applying.
+
+Reports identify each selected operation as `split` or `rename`; one run journal
+records both. `efta undo` on that journal restores renames only, leaving split
+folders and their original source PDFs intact. The input list is collected before
+applying, so newly split pages are not scanned again in the same run.
+
+### Also export images
+
+```cmd
+efta process "D:\PDFs" --extract-images
+efta process "D:\PDFs" --extract-images --apply
+efta process "D:\PDFs" --extract-images --recursive --apply
+```
+
+The optional `--extract-images` switch also renders **every validated page** to a
+full-colour PNG at 150 dpi, named from its confirmed page stamp, for example
+`EFTA00245994.png`. Images are saved beside the source PDF, including for
+multi-page inputs. This includes photographs, emails, scans and text documents;
+there is no photo classifier. The exported image includes the visible page's
+border, EFTA mark, text and redaction overlays, with CropBox and rotation applied.
+It is a rendered page rather than an original embedded-image extraction.
+
+Normal rename/split operations still run and PDFs are retained. Already-correct
+single-page filenames also receive image exports. Preview creates reports only.
+Existing image filenames, including differently-cased names, are never replaced;
+a preflight conflict blocks all operations for that source. Invalid or blocked
+sources produce no images. Each PNG is staged and published atomically, with
+`extract` / `EXTRACTED` report rows and durable `extract_prepare` / `extract_done`
+journal events. A failed export stops remaining work for its source; previously
+published images remain recorded. There is no rollback across multiple exports
+or the following PDF operation. Undo restores renames only and keeps PNGs.
+Transient Windows sharing locks during publication or PNG staging cleanup are
+retried for up to 3.15 seconds. Persistent locks still stop the affected source.
+If cleanup is also locked, the error identifies the retained private staging file.
+
+When applying image exports in an interactive shell, each newly published PNG is
+also displayed through `mcat` if it is on `PATH`. Rich progress pauses during the
+preview and resumes below it; paging is disabled so processing continues after
+each image. Previews happen after the image's completion journal entry is saved.
+Missing or failed `mcat` produces one warning and disables previews for that run;
+image exports and PDF operations continue normally.
+
+```cmd
+efta process "D:\PDFs" --extract-images --apply
+efta process "D:\PDFs" --extract-images --apply --no-image-preview
+```
+
+`--image-preview auto|always|never` controls previews (default `auto`). `auto`
+skips images when standard output is redirected; `always` explicitly forces
+them. `--no-image-preview` is shorthand for `--image-preview never`. Colour
+settings are independent of image previews. Preview-only runs never invoke
+`mcat`; `mcat` is optional and is not installed by this package.
 
 ## Rename single-page PDFs
 

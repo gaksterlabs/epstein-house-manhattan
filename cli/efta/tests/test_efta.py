@@ -22,12 +22,14 @@ from efta.reports import RunLog
 
 
 def make_pdf(path, stamps, *, rotation=0, origin=0, footer_y=12, crop=None,
-             annotation=False, encrypted=False, render_mode=0):
+             annotation=False, encrypted=False, render_mode=0, alpha=1):
     data = io.BytesIO()
     pdf = canvas.Canvas(data, pagesize=(600, 800))
     for index, stamp in enumerate(stamps):
         pdf.setFont("Helvetica", 11)
         pdf.drawString(30, 750, f"Original content {index + 1} EFTA99999999")
+        pdf.saveState()
+        pdf.setFillAlpha(alpha)
         if stamp:
             if render_mode:
                 text = pdf.beginText(400, footer_y)
@@ -36,6 +38,7 @@ def make_pdf(path, stamps, *, rotation=0, origin=0, footer_y=12, crop=None,
                 pdf.drawText(text)
             else:
                 pdf.drawRightString(590, footer_y, stamp)
+        pdf.restoreState()
         if annotation:
             pdf.linkURL("https://example.com/", (30, 730, 200, 750))
         pdf.showPage()
@@ -123,6 +126,18 @@ class EftaTests(unittest.TestCase):
                 plan = inspect_pdf(self.pdf(render_mode=mode), "rename")
                 self.assertEqual(plan.status, "REVIEW")
                 self.assertIn("visible text", plan.reason)
+
+    def test_transparent_footer_never_authorises_rename(self):
+        plan = inspect_pdf(self.pdf(alpha=0), "rename")
+        self.assertEqual(plan.status, "REVIEW")
+        self.assertIn("visible text", plan.reason)
+
+    def test_no_color_environment_is_respected_by_auto_mode(self):
+        self.pdf()
+        with patch.dict(os.environ, {"NO_COLOR": "1"}):
+            code, output = self.cli("rename", self.root)
+        self.assertEqual(code, 0, output)
+        self.assertNotIn("\x1b[", output)
 
     def test_ambiguous_malformed_and_missing_stamps_are_flagged(self):
         for text in (None, "EFTA00258282 EFTA00258283", "EFTA00258282 EFTA00258282",

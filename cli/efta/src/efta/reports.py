@@ -55,7 +55,7 @@ class RunLog:
                     destination = destination / (stamp + ".pdf")
                 writer.writerow(dict(operation=plan.operation, status=plan.status,
                     source=str(plan.source), destination=str(destination),
-                    page=index + 1 if plan.stamps else "", page_count=plan.page_count,
+                    page=plan.page_number or (index + 1 if plan.stamps else ""), page_count=plan.page_count,
                     stamp=stamp, reason=plan.reason))
         self.csv_stream.flush()
         os.fsync(self.csv_stream.fileno())

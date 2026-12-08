@@ -13,10 +13,13 @@ from rich.text import Text
 
 from . import __version__
 from .files import pdf_files
-from .operations import apply_rename, apply_split, check_collisions, inspect_pdf, undo_plans
+from .operations import (apply_image, apply_rename, apply_split, check_collisions,
+                         image_plans, inspect_pdf, undo_plans)
 from .reports import RunLog, default_report
+from .previews import ImagePreview
 
 COLOURS = {"READY": "cyan", "CORRECT": "green", "RENAMED": "green", "SPLIT": "green",
+           "EXTRACTED": "green",
            "SKIP": "dim", "REVIEW": "yellow", "ERROR": "red", "NOT_APPLIED": "yellow"}
 
 
@@ -26,12 +29,20 @@ def parser():
     commands = root.add_subparsers(dest="command", required=True)
     for name, description in [("rename", "Correct single-page PDF filenames."),
                               ("split", "Create a complete folder of canonically named pages."),
+                              ("process", "Split multi-page PDFs or rename single-page PDFs automatically."),
                               ("undo", "Restore filenames using a rename journal and content hashes.")]:
         command = commands.add_parser(name, help=description, description=description)
         command.add_argument("source", type=Path, help="Rename journal" if name == "undo" else "PDF directory")
         command.add_argument("--apply", action="store_true", help="Apply changes (default: preview only)")
         if name != "undo":
             command.add_argument("--recursive", action="store_true", help="Include subdirectories; never follow links")
+        if name == "process":
+            command.add_argument("--extract-images", action="store_true",
+                                 help="Also export every validated visible page as EFTA-named PNG (150 dpi)")
+            command.add_argument("--image-preview", choices=["auto", "always", "never"], default="auto",
+                                 help="Show each exported PNG using mcat (default: auto, interactive terminals only)")
+            command.add_argument("--no-image-preview", action="store_const", const="never", dest="image_preview",
+                                 help="Disable mcat image previews")
         command.add_argument("--report", type=Path, help="New CSV report path (parent directory must exist)")
         command.add_argument("--color", choices=["auto", "always", "never"], default="auto")
         command.add_argument("--no-color", action="store_const", const="never", dest="color")
@@ -82,32 +93,50 @@ def main(argv=None):
             sources = pdf_files(args.source, args.recursive)
             report_root = args.source.absolute()
             console.print(f"Directory: {report_root}", markup=False, soft_wrap=True)
-            with Progress(SpinnerColumn(), TextColumn("{task.description}", markup=False), BarColumn(),
+            with Progress(SpinnerColumn("line"), TextColumn("{task.description}", markup=False), BarColumn(),
                           MofNCompleteColumn(), console=console) as progress:
                 task = progress.add_task("Inspecting PDFs", total=len(sources))
                 for source in sources:
                     progress.update(task, description=f"Inspecting {source.name}")
-                    plans.append(inspect_pdf(source, args.command))
+                    plan = inspect_pdf(source, args.command)
+                    if getattr(args, "extract_images", False):
+                        plans.extend(image_plans(plan))
+                    plans.append(plan)
                     progress.advance(task)
             check_collisions(plans)
         log = RunLog(args.report or default_report(report_root))
-        log.write("run", command=args.command, apply=args.apply, tool_version=__version__)
+        log.write("run", command=args.command, apply=args.apply, tool_version=__version__,
+                  extract_images=getattr(args, "extract_images", False))
         try:
             if args.apply:
-                with Progress(SpinnerColumn(), TextColumn("{task.description}", markup=False),
+                preview = (ImagePreview(args.image_preview, console)
+                           if getattr(args, "extract_images", False) else None)
+                with Progress(SpinnerColumn("line"), TextColumn("{task.description}", markup=False),
                               BarColumn(), MofNCompleteColumn(), console=console) as progress:
                     ready = [p for p in plans if p.status == "READY"]
                     task = progress.add_task("Applying verified changes", total=len(ready))
                     for plan in ready:
+                        if plan.status != "READY":
+                            progress.advance(task)
+                            continue
                         progress.update(task, description=f"Applying {plan.source.name}")
                         try:
-                            (apply_split if plan.operation == "split" else apply_rename)(plan, log)
+                            action = {"split": apply_split, "extract": apply_image}.get(plan.operation, apply_rename)
+                            action(plan, log)
                         except Exception as error:
                             # A failed completion log must not conceal a committed operation.
-                            if plan.status in {"RENAMED", "SPLIT"}:
+                            if plan.status in {"RENAMED", "SPLIT", "EXTRACTED"}:
                                 plan.reason += f" Completion journal failed: {error}"
                                 raise
                             plan.status, plan.reason = "ERROR", f"{type(error).__name__}: {error}"
+                            if getattr(error, "__notes__", None):
+                                plan.reason += " " + " ".join(error.__notes__)
+                            for pending in ready:
+                                if pending.source == plan.source and pending.status == "READY":
+                                    pending.status, pending.reason = "NOT_APPLIED", "Earlier operation for this source failed."
+                        else:
+                            if preview and plan.status == "EXTRACTED":
+                                preview.show(plan.destination, progress)
                         progress.advance(task)
         except KeyboardInterrupt:
             interrupted = True

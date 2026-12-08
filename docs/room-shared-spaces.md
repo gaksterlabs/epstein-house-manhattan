@@ -11,7 +11,7 @@ Unreleased pipeline **1.3.0**, compatible room/evidence metadata **1.0.0**. Thes
 
 Open `http://127.0.0.1:8765/`. **Photo collection** offers seven floor-context collections, Outside, Entryway, grand stairs/mezzanine, service stairs and their connections, the spiral staircase, Subcellar, Roof and remaining unlocated references. **Source folder** filters a collection without moving or copying originals. A collection hides the unrelated room-edit panel and highlights only existing linked shapes on the displayed plan. Its **View space** buttons return to the corresponding physical-space selection.
 
-Links can retain both a plan and a collection, for example `http://127.0.0.1:8765/?floor=floor3&collection=SPIRAL-STAIR`. The seven registered plans remain the plan selector's choices. Subcellar and Roof are available as reference collections and connected levels, with no invented plan or elevation.
+Links can retain both a plan and a collection, for example `http://127.0.0.1:8765/?floor=floor3&collection=SPIRAL-STAIR`. The plan selector includes Cellar, F1-F7 and ROOF. Roof now has the owner-supplied EFTA00258227 plan, initially without regions; its existing collection and service-stair identifiers are preserved. Subcellar remains a reference collection and connected level without a plan. Neither level has a verified elevation; adding the Roof plan does not independently verify the existing stair connections.
 
 ## Floor catch-alls
 

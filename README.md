@@ -1,8 +1,10 @@
 # 9 East 71st Street model viewer
 
-Version **2.15.0** adds permanent, project-wide **Object_####** IDs and one saved reference image per object, with clipboard paste, upload, history and portable export. Object Index includes IDs, reference thumbnails and shortened linked EFTA numbers; selection stays in the current view, and **Open linked photo** opens a supporting image. F2 and F5 use clearer registered editor backgrounds while preserving saved coordinates. Required review fields show validation errors beside the controls. Saved room names, boundaries and floor coverings remain available. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.16.0** adds selectable seventh-floor and roof plans ready for owner-drawn regions, registered editor backgrounds for CELLAR and F3–F6, and plan-view rotation that preserves saved coordinates. The independently packaged EFTA CLI **0.2.0** combines PDF renaming/splitting with optional PNG page exports and terminal image previews. Permanent **Object_####** IDs, saved object reference images, room names, boundaries and floor coverings remain available. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
 The owner's `house.zip` archive and the large furniture-discovery EFTA batch ZIP use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve it. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.8.0 review snapshot](house-plan/_review-snapshots/README.md) includes the saved cameras/objects and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
+
+CELLAR uses the native EFTA00025137 PDF image as a registered editor background in the existing 1400 x 2450 trace frame. Rotation matches the existing display; building orientation, scale and elevation remain unresolved. Saved coordinates, boundaries, coverings and frame hashes are unchanged; local scan distortion remains and registration is provisional. Save drafts, restart the review server and refresh to load it. Rebuild from the local `docs/_other-floorplans/Cellar--EFTA00025137.pdf` with `.venv\Scripts\python tools\prepare_cellar_reference.py` after installing `requirements-contact-sheet.txt`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/cellar-editor-reference.json`.
 
 F5 in the room-review editor uses the clearer EFTA00025135 scan, rotated 90 degrees clockwise and aligned to the existing saved coordinates. Restart the review server and refresh the page to load it. The registered background is included in the checkout; the original trace remains the annotation frame. To rebuild the background from the local `house-plan/_Other-floorplans/F5--EFTA00025135.pdf`, install `requirements-contact-sheet.txt` into the room environment and run `.venv\Scripts\python tools\prepare_floor5_reference.py`. Source hashes and registration are recorded in `house-plan/_spatial-reference/floor5-editor-reference.json`.
 
@@ -12,9 +14,31 @@ F6 uses the clearer EFTA00025136 scan as a registered editor background. The ori
 
 F3 uses the clearer EFTA00025132 scan as a registered editor background. The original 1344 x 2400 trace, SVG, transforms and saved annotation frame remain unchanged; alignment is provisional. Save drafts, restart the review server and refresh to load it. To rebuild from the local `docs/_other-floorplans/F3--EFTA00025132.pdf`, install `requirements-contact-sheet.txt` into the room environment and run `.venv\Scripts\python tools\prepare_floor3_reference.py`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/floor3-editor-reference.json`.
 
+F4 uses the clearer EFTA00025134 scan as a registered editor background. The original 1344 x 2400 trace, SVG, transforms and saved annotation frame remain unchanged; alignment is provisional. Save drafts, restart the review server and refresh to load it. To rebuild from the local `docs/_other-floorplans/F4--EFTA00025134.pdf`, install `requirements-contact-sheet.txt` into the room environment and run `.venv\Scripts\python tools\prepare_floor4_reference.py`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/floor4-editor-reference.json`.
+
+The **Seventh floor (F7)** is a new, independent editor floor from EFTA00258226
+(drawing A-108). Its native plan is cropped and rotated 90 degrees clockwise,
+with the street/front at the bottom. No regions have been traced. Run
+`.venv\Scripts\python tools\rooms.py extract --floor floor7`, refresh the editor
+and [select F7](http://127.0.0.1:8765/?floor=floor7). Use **Base boundaries and
+room assignments** to draw regions, then name them in the editor. Coordinates
+use the new 860 x 1260 pixel frame; scale, building alignment and elevation
+remain unresolved. Rebuild the exact image from the supplied local PDF with
+`.venv\Scripts\python tools\prepare_floor7_reference.py` after installing
+`requirements-contact-sheet.txt`. See the [seventh-floor reference](docs/room-floor7-report.md).
+
+The **ROOF** level is selectable from its own cropped and rotated EFTA00258227
+reference, with no predefined regions. Run `.venv\Scripts\python tools\rooms.py
+extract --floor roof`, refresh the editor and select **ROOF**, or open
+`?floor=roof`. Draw regions using **Base boundaries and room assignments**.
+The new 1340 x 2260 pixel frame preserves the existing Roof collection/stair
+identifiers; scale, elevation and building alignment remain unresolved. See the
+[roof reference](docs/room-roof-report.md). Rebuild from the supplied local PNG
+with `.venv\Scripts\python tools\prepare_roof_reference.py`.
+
 ## EFTA PDF CLI tools
 
-The independently packaged [EFTA CLI](cli/efta/README.md), version **0.1.0**, reads
+The independently packaged [EFTA CLI](cli/efta/README.md), version **0.2.0**, reads
 lower-right page stamps to correct single-page filenames while preserving your
 suffixes, or split multi-page PDFs into canonically named pages. Rich provides
 coloured progress/results; uncertain files remain unchanged and are reported.
@@ -25,9 +49,16 @@ preserves the source PDF. Commands preview by default:
 uv tool install --editable .\cli\efta
 efta rename "D:\PDFs"
 efta split "D:\PDFs"
+efta process "D:\PDFs"
+efta process "D:\PDFs" --extract-images
 ```
 
-Add `--apply` to perform verified changes, or `--recursive` for subdirectories.
+`process` automatically splits multi-page PDFs and renames single-page PDFs in
+one scan. Add `--apply` to perform verified changes, or `--recursive` for subdirectories.
+The optional `--extract-images` switch also saves each validated visible page as
+an EFTA-named PNG beside its source PDF, including text documents and redactions.
+During apply, interactive shells also preview each exported PNG using `mcat`
+when available on `PATH`; add `--no-image-preview` to disable this.
 Every run saves a CSV report and JSONL journal; `efta undo JOURNAL --apply`
 restores checked filename changes. See the package guide for installation without
 uv, reports, colour controls, limitations and tests. Future function-specific

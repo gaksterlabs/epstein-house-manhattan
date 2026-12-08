@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "floor_key": "roof",
+  "efta_document_id": "EFTA00258227",
+  "source_image": "docs/_other-floorplans/new-acquires/EFTA00258227.png",
+  "source_image_sha256": "f9f20f597aedbb0d4ac0792f9e663629c14b793bfc5433bbdf49cc5351339d67",
+  "native_dimensions_px": [
+    2979,
+    2068
+  ],
+  "native_crop_box_px": [
+    245,
+    280,
+    2505,
+    1620
+  ],
+  "rotation_clockwise_degrees": 90,
+  "editor_image": "house-plan/_base-floorplans/roof_editor_base.png",
+  "coordinate_frame": {
+    "image": "house-plan/_base-floorplans/roof_editor_base.png",
+    "dimensions_px": [
+      1340,
+      2260
+    ],
+    "sha256": "5e95c003c6c829284fba2d368aff781cb2840c342c00e3608151aa87a8fd25ae"
+  },
+  "native_to_frame_affine": [
+    0,
+    1,
+    -1,
+    0,
+    1619,
+    -245
+  ],
+  "pixel_mapping": "Integer pixel centers: frame_x = 1619 - native_y; frame_y = native_x - 245. Crop box uses Pillow exclusive right/bottom edges.",
+  "svg_to_source": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "method": "Owner-supplied native PNG, exact crop and quarter-turn, lossless PNG; no interpolation, upscaling, mirroring or geometric rectification.",
+  "status": "provisional; independent pixel reference only",
+  "previous_reference_level": {
+    "level_id": "ROOF",
+    "label": "Roof (no floorplan)",
+    "floorplan": null,
+    "geometry_px": null,
+    "elevation_m": null
+  },
+  "notes": [
+    "Roof-level plan from owner-supplied EFTA00258227 PNG, drawing A-109; independent native-pixel frame.",
+    "Native image cropped to [245,280,2505,1620] then rotated 90 degrees clockwise, with the street/front end at the bottom; no mirroring or resampling.",
+    "Title block, facade elevation and excess sheet margins omitted; plan content and nearby dimensions retained as source evidence.",
+    "No regions traced or numbered ROOF areas interpreted as editor regions; define physical regions using Base boundaries and room assignments.",
+    "Existing ROOF collection identity and service-stair links retained; the plan does not verify those connections or their geometry.",
+    "Metric scale, building registration and elevation remain unresolved; printed levels/scale have not been adopted as verified measurements."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "floor_key": "floor7",
+  "efta_document_id": "EFTA00258226",
+  "source_pdf": "docs/_other-floorplans/EFTA00258225/EFTA00258226.pdf",
+  "source_pdf_sha256": "6e7c3f9f0d4645f4bdc6a741b8b4eadce7cd7c99670185f8cf7488c54f58065d",
+  "source_page": 1,
+  "embedded_image_index": 0,
+  "native_dimensions_px": [
+    1906,
+    1285
+  ],
+  "native_crop_box_px": [
+    335,
+    165,
+    1595,
+    1025
+  ],
+  "rotation_clockwise_degrees": 90,
+  "editor_image": "house-plan/_base-floorplans/floor7_editor_base.png",
+  "coordinate_frame": {
+    "image": "house-plan/_base-floorplans/floor7_editor_base.png",
+    "dimensions_px": [
+      860,
+      1260
+    ],
+    "sha256": "0e742ef322979ff5bc605c4b4a86cd0c7bb2c48c743cc3fc52eaabe7ce534fcb"
+  },
+  "native_to_frame_affine": [
+    0,
+    1,
+    -1,
+    0,
+    1024,
+    -335
+  ],
+  "pixel_mapping": "Integer pixel centers: frame_x = 1024 - native_y; frame_y = native_x - 335. Crop box uses Pillow exclusive right/bottom edges.",
+  "svg_to_source": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "method": "Native embedded raster, exact crop and quarter-turn, lossless PNG; no interpolation, upscaling, mirroring or geometric rectification.",
+  "status": "provisional; independent pixel reference only",
+  "notes": [
+    "New seventh-floor plan from EFTA00258226, drawing A-108; independent native-pixel frame, not a replacement for F6.",
+    "Native raster cropped to [335,165,1595,1025] then rotated 90 degrees clockwise, matching the other above-ground plans with the street/front end at the bottom; no mirroring or resampling.",
+    "Title block, elevation drawing and excess sheet margins omitted; original in-plan notes and coloured markup retained as source evidence.",
+    "No regions traced or room/photo associations inferred; define physical regions using Base boundaries and room assignments in the editor.",
+    "Metric scale, building registration and elevation remain unresolved; printed level/scale have not been adopted as verified measurements."
+  ]
+}

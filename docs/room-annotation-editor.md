@@ -12,6 +12,36 @@ Save existing drafts, restart the review server and refresh the page after upgra
 
 ## Start
 
+**ROOF** is a separate selectable plan from EFTA00258227, cropped and rotated
+clockwise with no predefined regions. Run `.venv\Scripts\python tools\rooms.py
+extract --floor roof` to refresh the catalogue, refresh the editor and select
+ROOF (or open `?floor=roof`). Use **Base boundaries and room assignments** to draw
+regions; saving regenerates their extracts for selection and naming. Its
+independent 1340 x 2260 pixel frame has no verified metric scale, elevation or
+building registration. Existing Roof collections and stair links retain their
+identifiers. See the [reference and rebuild details](room-roof-report.md).
+
+**Seventh floor (F7)** is available as a new reference with no predefined regions.
+Run `.venv\Scripts\python tools\rooms.py extract --floor floor7` once to refresh
+the floor catalogue, then refresh the page and select F7 (or open `?floor=floor7`).
+Under **Base boundaries and room assignments**, draw a physical region, save it
+with the required reviewer/evidence/notes, and regenerate to select and name it.
+The cropped EFTA00258226 image defines an independent 860 x 1260 pixel frame.
+It has no verified metric scale, elevation or inter-floor registration. See the
+[reference and rebuild details](room-floor7-report.md).
+
+CELLAR uses the native EFTA00025137 PDF image as a registered editor background in the existing 1400 x 2450 trace frame. Rotation matches the existing display; building orientation, scale and elevation remain unresolved. Saved coordinates, boundaries, coverings and frame hashes are unchanged; local scan distortion remains and registration is provisional. Save drafts, restart the review server and refresh to load it. Rebuild from the local `docs/_other-floorplans/Cellar--EFTA00025137.pdf` with `.venv\Scripts\python tools\prepare_cellar_reference.py` after installing `requirements-contact-sheet.txt`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/cellar-editor-reference.json`.
+
+F4 uses the native EFTA00025134 PDF image, rotated 90 degrees clockwise and
+registered into the unchanged 1344 x 2400 trace frame. The full-size source link
+opens the registered PNG; saved coordinates, boundaries, coverings and frame
+hashes remain unchanged. Local scan distortion remains and the fit is provisional.
+Source/frame hashes and the replayable matrix are in
+`house-plan/_spatial-reference/floor4-editor-reference.json`. Rebuild from the local
+`docs/_other-floorplans/F4--EFTA00025134.pdf` with
+`.venv\Scripts\python tools\prepare_floor4_reference.py`. Save drafts, restart
+the review server and refresh to load the replacement.
+
 F3 uses the native EFTA00025132 PDF image, rotated 90 degrees clockwise and
 registered into the unchanged 1344 x 2400 trace frame. Its full-size source link
 opens the registered PNG; saved coordinates, boundaries, coverings and frame

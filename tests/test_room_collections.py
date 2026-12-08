@@ -143,7 +143,10 @@ class CollectionTests(unittest.TestCase):
             'F3-UNLABELLED-016', 'F4-UNLABELLED-006', 'F5-UNLABELLED-005', 'F6-UNLABELLED-003'])
         self.assertEqual(sum(b['scope'] == 'connection' for b in d['folder_bindings']), 13)
         self.assertEqual(sum(c['kind'] == 'connection' for c in d['collections']), 11)
-        self.assertEqual({l['level_id'] for l in d['levels']}, {'SUBCELLAR', 'ROOF'})
+        self.assertEqual({l['level_id'] for l in d['levels']}, {'SUBCELLAR'})
+        self.assertIn('ROOF', {f['floor_id'] for f in config(PROJECT)[1]})
+        self.assertEqual(by_id['ROOF-REFERENCES']['level_ids'], ['ROOF'])
+        self.assertEqual(by_id['SERVICE-F6-ROOF']['connection'], {'lower_level':'F6','upper_level':'ROOF'})
         self.assertTrue(all(l['floorplan'] is None and l['elevation_m'] is None for l in d['levels']))
         self.assertTrue(all(c['geometry_px'] is None for c in d['collections']))
         annotation = by_id['SERVICE-STAIRS']['owner_annotation']

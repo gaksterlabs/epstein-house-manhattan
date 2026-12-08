@@ -12,13 +12,6 @@
       "floorplan": null,
       "geometry_px": null,
       "elevation_m": null
-    },
-    {
-      "level_id": "ROOF",
-      "label": "Roof (no floorplan)",
-      "floorplan": null,
-      "geometry_px": null,
-      "elevation_m": null
     }
   ],
   "collections": [
@@ -511,7 +504,7 @@
     },
     {
       "collection_id": "ROOF-REFERENCES",
-      "label": "Roof · no floorplan",
+      "label": "Roof · plan reference",
       "kind": "level_context",
       "level_ids": [
         "ROOF"
@@ -521,7 +514,7 @@
       "geometry_px": null,
       "notes": [
         "No dedicated roof photo folder is currently catalogued. The F6-to-Roof service-stair folder is available separately.",
-        "No roof footprint, access opening, elevation or walkable geometry is inferred."
+        "Roof plan EFTA00258227 is available in the editor. No regions, access openings, elevation or walkable geometry have been defined or verified."
       ]
     },
     {

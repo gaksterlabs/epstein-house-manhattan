@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "CELLAR",
+  "source_pdf": "docs/_other-floorplans/Cellar--EFTA00025137.pdf",
+  "source_pdf_sha256": "9c6a4a7b1857c2bb46cef26796b15fab37f9e2c2bec920588dd776927e9e30e9",
+  "page_number": 1,
+  "embedded_image_index": 0,
+  "embedded_dimensions_px": [
+    1900,
+    1425
+  ],
+  "rotation_clockwise_deg": 90,
+  "editor_image": "house-plan/_base-floorplans/cellar_editor_base.png",
+  "coordinate_frame": {
+    "trace_image": "house-plan/_base-floorplans/cellar_trace_check.jpg",
+    "trace_sha256": "7a8fab49f4bdae077e334132d8e56ac045dc180ec69811b5dac212e4ac15304b",
+    "dimensions_px": [
+      1400,
+      2450
+    ],
+    "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426"
+  },
+  "control_points": [
+    {
+      "landmark": "Dining room top-left inner wall junction",
+      "trace_px": [
+        58,
+        70
+      ],
+      "upright_px": [
+        302,
+        264
+      ]
+    },
+    {
+      "landmark": "Dining room top-right inner wall junction",
+      "trace_px": [
+        474,
+        70
+      ],
+      "upright_px": [
+        564,
+        262
+      ]
+    },
+    {
+      "landmark": "Dining room bottom-left inner wall junction",
+      "trace_px": [
+        62,
+        694
+      ],
+      "upright_px": [
+        296,
+        684
+      ]
+    },
+    {
+      "landmark": "Kitchen top-left inner wall junction",
+      "trace_px": [
+        546,
+        82
+      ],
+      "upright_px": [
+        594,
+        266
+      ]
+    },
+    {
+      "landmark": "Cold room top-right inner wall junction",
+      "trace_px": [
+        1362,
+        94
+      ],
+      "upright_px": [
+        1072,
+        290
+      ]
+    },
+    {
+      "landmark": "Kitchen lower-right wall notch",
+      "trace_px": [
+        1078,
+        706
+      ],
+      "upright_px": [
+        898,
+        694
+      ]
+    },
+    {
+      "landmark": "Serving room lower-right inner wall junction",
+      "trace_px": [
+        1362,
+        706
+      ],
+      "upright_px": [
+        1076,
+        700
+      ]
+    },
+    {
+      "landmark": "Kitchen stores top-left inner wall junction",
+      "trace_px": [
+        66,
+        754
+      ],
+      "upright_px": [
+        298,
+        706
+      ]
+    },
+    {
+      "landmark": "Kitchen stores bottom-left inner wall junction",
+      "trace_px": [
+        66,
+        1054
+      ],
+      "upright_px": [
+        298,
+        900
+      ]
+    },
+    {
+      "landmark": "Kitchen stores bottom-right inner wall junction",
+      "trace_px": [
+        654,
+        1054
+      ],
+      "upright_px": [
+        656,
+        906
+      ]
+    },
+    {
+      "landmark": "Store/trunk room top-left inner wall junction",
+      "trace_px": [
+        80,
+        1104
+      ],
+      "upright_px": [
+        300,
+        938
+      ]
+    },
+    {
+      "landmark": "Store/trunk room bottom-left inner wall junction",
+      "trace_px": [
+        80,
+        1886
+      ],
+      "upright_px": [
+        298,
+        1450
+      ]
+    },
+    {
+      "landmark": "OO top-left inner wall junction",
+      "trace_px": [
+        900,
+        1418
+      ],
+      "upright_px": [
+        792,
+        1138
+      ]
+    },
+    {
+      "landmark": "OO bottom-right inner wall junction",
+      "trace_px": [
+        1150,
+        1704
+      ],
+      "upright_px": [
+        936,
+        1332
+      ]
+    },
+    {
+      "landmark": "Servants sitting room bottom-left inner wall junction",
+      "trace_px": [
+        904,
+        2292
+      ],
+      "upright_px": [
+        782,
+        1702
+      ]
+    },
+    {
+      "landmark": "Servants sitting room bottom-right inner wall junction",
+      "trace_px": [
+        1340,
+        2292
+      ],
+      "upright_px": [
+        1044,
+        1702
+      ]
+    },
+    {
+      "landmark": "Receiving room top-left inner wall junction",
+      "trace_px": [
+        80,
+        1946
+      ],
+      "upright_px": [
+        298,
+        1484
+      ]
+    },
+    {
+      "landmark": "Receiving room bottom-right inner wall junction",
+      "trace_px": [
+        642,
+        2240
+      ],
+      "upright_px": [
+        636,
+        1676
+      ]
+    }
+  ],
+  "trace_to_upright_homography": [
+    [
+      0.613709622296584,
+      -0.0024503101474710773,
+      265.5478421254567
+    ],
+    [
+      0.021250708650887597,
+      0.6664159653427804,
+      211.10990008872983
+    ],
+    [
+      1.7157003807847394e-05,
+      7.005515687110846e-06,
+      1.0
+    ]
+  ],
+  "status": "provisional",
+  "method": "Distributed architectural wall-junction initialization followed by local-contrast homography refinement against the unchanged trace, excluding strongly colored trace pixels; full plan, outer corners, lift, stores, receiving room and lavatory junctions visually checked.",
+  "output_dimensions_px": [
+    1400,
+    2450
+  ],
+  "notes": [
+    "Display-only replacement. Original PDF, trace bytes/path, SVG, transforms and authored annotations remain unchanged.",
+    "Clockwise rotation preserves the existing CELLAR display orientation and handedness; street end, metric scale, building alignment and elevation remain unresolved.",
+    "One projective resampling from the native rotated embedded image, with bicubic interpolation. No intermediate resize is used for the final asset.",
+    "Registration follows an approximate existing frame. Local scan distortion remains visible around lower room edges and lavatory junctions; this does not establish surveyed geometry or validate authored boundaries.",
+    "Control points record approximate architectural initialization; the stored homography is the visually reviewed refined result. Marker strokes and handwriting are not surveyed landmarks.",
+    "This display source does not resolve the legacy EFTA00001491/EFTA00000771 source relationship or untranscribed room identifiers."
+  ],
+  "rebuild_command": ".venv\\Scripts\\python tools\\prepare_cellar_reference.py",
+  "editor_image_sha256": "998fc21a972814a1784b13560fc8c1a71edc34cafa0d00b8569e2738f4f07347"
+}

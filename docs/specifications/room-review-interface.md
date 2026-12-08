@@ -1,6 +1,6 @@
 # Room review interface contract
 
-Version: 1.4.0. Application: 2.15.0 + unreleased changes. Updated: 2026-12-08.
+Version: 1.4.0. Application: 2.16.0. Updated: 2026-12-09.
 
 The supplied photo-editor and thumbnail mockups specify a compact review workspace that reduces page scrolling. Routine help moves out of the primary flow; action buttons use icons, including combined icons where needed. Hover labels and accessible names identify every action.
 

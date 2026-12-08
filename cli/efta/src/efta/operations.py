@@ -2,16 +2,19 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import shutil
+import sys
 import tempfile
 
 import pdfplumber
 from pypdf import PdfReader, PdfWriter
 
-from .files import digest, linked, occupied, path_key, rename_exclusive
+from .files import digest, linked, occupied, path_key, rename_exclusive, retry_sharing_lock
 from .stamps import ReviewRequired, corrected_name, filename_id, stamp_for_page
 
 
@@ -26,6 +29,7 @@ class Plan:
     sha256: str = ""
     reason: str = ""
     issues: list[dict] = field(default_factory=list)
+    page_number: int | None = None
 
     def review(self, reason: str, page: int | None = None):
         self.status = "REVIEW"
@@ -45,6 +49,8 @@ def inspect_pdf(source: Path, operation: str) -> Plan:
             if reader.is_encrypted:
                 raise ReviewRequired("Encrypted PDF needs review; no password guessing.")
             plan.page_count = len(reader.pages)
+            if operation == "process":
+                operation = plan.operation = "split" if plan.page_count > 1 else "rename"
             if operation == "rename" and plan.page_count != 1:
                 raise ReviewRequired(f"Expected exactly one page; found {plan.page_count}. Use efta split.")
             if operation == "split" and plan.page_count == 1:
@@ -103,6 +109,71 @@ def check_collisions(plans: list[Plan]):
         if len(group) > 1:
             for plan in group:
                 plan.review("Multiple inputs propose the same destination.")
+    # Image exports and the PDF operation share one source. A preflight issue
+    # must block all proposed mutations for that source.
+    blocked = {path_key(p.source) for p in plans if p.status == "REVIEW"}
+    for plan in plans:
+        if plan.status == "READY" and path_key(plan.source) in blocked:
+            plan.review("Another operation for this source needs review; source left unchanged.")
+
+
+def image_plans(plan: Plan) -> list[Plan]:
+    """Export each validated page before a possible source filename change."""
+    if plan.status not in {"READY", "CORRECT"}:
+        return []
+    return [Plan(plan.source, "extract", page_count=plan.page_count, stamps=[stamp],
+                 destination=plan.source.with_name(stamp + ".png"), sha256=plan.sha256,
+                 page_number=index + 1,
+                 reason="Render visible page to PNG at 150 dpi; PDF retained.")
+            for index, stamp in enumerate(plan.stamps)]
+
+
+def apply_image(plan: Plan, journal):
+    source_unchanged(plan)
+    if occupied(plan.destination):
+        raise ReviewRequired("Destination appeared since inspection.")
+    with pdfplumber.open(plan.source) as doc:
+        page = doc.pages[plan.page_number - 1]
+        try:
+            image = page.to_image(resolution=150, antialias=True)
+            buffer = BytesIO()
+            image.save(buffer, format="PNG", quantize=False)
+            data = buffer.getvalue()
+        finally:
+            page.close()
+    image_hash = hashlib.sha256(data).hexdigest()
+    descriptor, name = tempfile.mkstemp(prefix=".efta-stage-", dir=plan.source.parent)
+    stage = Path(name)
+    try:
+        with os.fdopen(descriptor, "wb") as output:
+            output.write(data)
+            output.flush()
+            os.fsync(output.fileno())
+        if digest(stage) != image_hash:
+            raise ReviewRequired("Staged PNG verification failed.")
+        source_unchanged(plan)
+        record = {"source": str(plan.source), "destination": str(plan.destination),
+                  "sha256": plan.sha256, "page": plan.page_number,
+                  "image_sha256": image_hash, "dpi": 150}
+        journal.write("extract_prepare", **record)
+        try:
+            rename_exclusive(stage, plan.destination)
+        except BaseException:
+            if (not stage.exists() and plan.destination.is_file()
+                    and digest(plan.destination) == image_hash):
+                plan.status, plan.reason = "EXTRACTED", "PNG committed before interruption; consult PREPARE."
+            raise
+        plan.status, plan.reason = "EXTRACTED", "Visible page exported at 150 dpi; PDF retained."
+        journal.write("extract_done", **record)
+    finally:
+        if stage.exists():
+            original_error = sys.exception()
+            try:
+                retry_sharing_lock(stage.unlink)
+            except OSError as cleanup_error:
+                if original_error is None:
+                    raise
+                original_error.add_note(f"Staging cleanup also failed; private file retained at {stage}: {cleanup_error}")
 
 
 def source_unchanged(plan: Plan):

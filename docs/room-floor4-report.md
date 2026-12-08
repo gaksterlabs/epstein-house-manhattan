@@ -10,6 +10,31 @@ W is partly obscured by marker in the source and is the SVG author's reading. Pr
 
 The unlabelled outlines include a stair hall, back stair, elevator, stair and two undescribed regions. The stair hall contains the SVG's **OPEN TO BELOW** ellipse (`cx=521, cy=1248.4, rx=96, ry=66`). Its complete source outline remains an extraction region with unknown floor coverage. The ellipse annotation is preserved in the source, metadata warning and context; it is not subtracted as a verified void or treated as a solid slab. Stair outlines do not establish landings or elevations.
 
+## Editor background replacement (2026-12-09)
+
+The editor displays the native 1900 x 1425 image from
+`docs/_other-floorplans/F4--EFTA00025134.pdf`, rotated 90 degrees clockwise and
+registered to the original 1344 x 2400 trace rectangle with one bicubic
+projective resampling. Architectural landmarks initialize the fit; local-contrast
+refinement excludes strongly colored trace pixels. Full-plan and detail overlays
+were checked across the rear/front rooms, stair hall, octagonal stair and lift.
+Local scan distortion remains, so this display fit is provisional.
+
+The original trace bytes, SVG, transforms, correction basis, room geometry and
+saved annotation coordinates remain unchanged. This replacement does not resolve
+the existing W/X-02 overlap or uncertain room interpretations. Provenance and
+the replayable matrix are in
+`house-plan/_spatial-reference/floor4-editor-reference.json`; rebuild with
+`.venv\Scripts\python tools\prepare_floor4_reference.py`. This follows
+[decision 0019](decisions/0019-editor-background-coordinate-frame.md).
+
+Verification: all 38 room pipeline tests and the Chromium review layout/editor
+suite passed. F4 checks cover the current-config API path without regeneration,
+full-size PNG link, unchanged canvas/frame hash, floor switching and a saved
+object reloaded from disposable annotation storage. The browser screenshot with
+boundaries and that overlay was inspected; the original trace hash, floor-scoped
+basis and authored spatial/boundary/correction/covering files were preserved.
+
 ## Independent registration
 
 `floor4-registration.json` records source hashes, authored line windows, twelve controls spanning X-01, the stair-hall outline and Y, and nine held-out checks spanning W, X-02, both Z components and unlabelled outlines. The fit aligns existing colored trace edges; it does not independently locate architectural boundaries.

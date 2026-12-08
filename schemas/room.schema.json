@@ -6,7 +6,7 @@
   "required": ["schema_version", "entity_id", "entity_type", "floor_id", "source_label", "logical_room_id", "component_ids", "source", "source_image_dimensions_px", "bounding_box_px", "geometry_px", "transforms", "identification", "review_status", "confidence", "photograph_ids", "warnings"],
   "properties": {
     "schema_version": {"const": "1.0.0"},
-    "entity_id": {"type": "string", "pattern": "^(F[1-6]|CELLAR|BASEMENT)-([A-Z]+(-[0-9]{2})?|UNLABELLED-[0-9]{3})$"},
+    "entity_id": {"type": "string", "pattern": "^(F[1-7]|ROOF|CELLAR|BASEMENT)-([A-Z]+(-[0-9]{2})?|UNLABELLED-[0-9]{3})$"},
     "entity_type": {"enum": ["logical_room", "physical_space"]},
     "floor_id": {"type": "string"},
     "source_label": {"type": ["string", "null"], "pattern": "^[A-Z]+$"},

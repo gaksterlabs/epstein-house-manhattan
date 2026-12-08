@@ -1,8 +1,9 @@
 # Room reference specifications
 
-The [EFTA PDF CLI contract](efta-cli.md), version 1.0.0, defines the independent
-EFTA tools 0.1.0 package: canonical-stamp filename correction, transactional page
-splitting, review reports and checked rename undo.
+The [EFTA PDF CLI contract](efta-cli.md), version 1.2.0, defines the independent
+EFTA tools 0.2.0 package: canonical-stamp filename correction, transactional page
+splitting, combined processing, PNG page exports, terminal previews, review
+reports and checked rename undo.
 
 The [Room review interface contract](room-review-interface.md), version 1.4.0, defines the compact two-pane workspace and Object Index.
 

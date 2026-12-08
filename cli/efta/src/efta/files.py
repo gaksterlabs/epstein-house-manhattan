@@ -6,6 +6,19 @@ import hashlib
 import os
 from pathlib import Path
 import sys
+import time
+
+
+def retry_sharing_lock(action):
+    """Briefly tolerate Windows scanners holding a just-written file open."""
+    delays = (.05, .1, .2, .4, .8, 1.6)
+    for attempt in range(len(delays) + 1):
+        try:
+            return action()
+        except OSError as error:
+            if getattr(error, "winerror", None) not in (32, 33) or attempt == len(delays):
+                raise
+            time.sleep(delays[attempt])
 
 
 def digest(path: Path) -> str:
@@ -35,7 +48,7 @@ def rename_exclusive(source: Path, target: Path):
         raise FileExistsError(f"Destination already exists: {target}")
     if os.name == "nt":
         # Windows MoveFile semantics fail if a file OR directory already exists.
-        os.rename(source, target)
+        retry_sharing_lock(lambda: os.rename(source, target))
     elif sys.platform.startswith("linux"):
         # Ordinary POSIX rename can replace even an empty output directory.
         libc = ctypes.CDLL(None, use_errno=True)

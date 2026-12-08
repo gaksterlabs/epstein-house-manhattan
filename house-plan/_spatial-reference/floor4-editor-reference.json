@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "F4",
+  "source_pdf": "docs/_other-floorplans/F4--EFTA00025134.pdf",
+  "source_pdf_sha256": "5434f72f80c7114de2c5f6285b1757be8c55320fad8b0c4554df6cdf1087c446",
+  "page_number": 1,
+  "embedded_image_index": 0,
+  "embedded_dimensions_px": [
+    1900,
+    1425
+  ],
+  "rotation_clockwise_deg": 90,
+  "editor_image": "house-plan/_base-floorplans/floor4_editor_base.png",
+  "coordinate_frame": {
+    "trace_image": "house-plan/_base-floorplans/floor4_trace_check.jpg",
+    "trace_sha256": "ced5db6327488902fea1e608ddcd05dff2cc94aa97824bba2e267f1c8620cf7b",
+    "dimensions_px": [
+      1344,
+      2400
+    ],
+    "basis_sha256": "f79dac3c52b8873dc2f555041b62ee942b1fd7e8b2fc11b19868b516f3ed9e5d"
+  },
+  "control_points": [
+    {
+      "landmark": "X-01 rear-left inner corner",
+      "trace_px": [
+        226,
+        200
+      ],
+      "upright_px": [
+        261.82,
+        162
+      ]
+    },
+    {
+      "landmark": "X-01 rear-right inner corner",
+      "trace_px": [
+        604,
+        208
+      ],
+      "upright_px": [
+        599.58,
+        174
+      ]
+    },
+    {
+      "landmark": "W rear-left inner corner",
+      "trace_px": [
+        692,
+        162
+      ],
+      "upright_px": [
+        667.53,
+        150
+      ]
+    },
+    {
+      "landmark": "W rear-right inner corner",
+      "trace_px": [
+        1154,
+        170
+      ],
+      "upright_px": [
+        1035.27,
+        170
+      ]
+    },
+    {
+      "landmark": "X-02 left wall shoulder",
+      "trace_px": [
+        176,
+        648
+      ],
+      "upright_px": [
+        215.85,
+        534
+      ]
+    },
+    {
+      "landmark": "X-02 front-right inner corner",
+      "trace_px": [
+        768,
+        878
+      ],
+      "upright_px": [
+        717.5,
+        738
+      ]
+    },
+    {
+      "landmark": "Stair hall rear-left inner corner",
+      "trace_px": [
+        114,
+        954
+      ],
+      "upright_px": [
+        141.9,
+        788
+      ]
+    },
+    {
+      "landmark": "Stair hall rear-right inner corner",
+      "trace_px": [
+        762,
+        954
+      ],
+      "upright_px": [
+        687.52,
+        798
+      ]
+    },
+    {
+      "landmark": "Stair hall front-left inner corner",
+      "trace_px": [
+        114,
+        1418
+      ],
+      "upright_px": [
+        137.9,
+        1164
+      ]
+    },
+    {
+      "landmark": "Stair hall front-right inner corner",
+      "trace_px": [
+        762,
+        1418
+      ],
+      "upright_px": [
+        687.52,
+        1168
+      ]
+    },
+    {
+      "landmark": "Octagonal stair center",
+      "trace_px": [
+        1078,
+        1190
+      ],
+      "upright_px": [
+        959.33,
+        984
+      ]
+    },
+    {
+      "landmark": "Lift rear-left inner corner",
+      "trace_px": [
+        1040,
+        1448
+      ],
+      "upright_px": [
+        929.35,
+        1206
+      ]
+    },
+    {
+      "landmark": "Z-01 rear-left inner corner",
+      "trace_px": [
+        176,
+        1772
+      ],
+      "upright_px": [
+        187.87,
+        1470
+      ]
+    },
+    {
+      "landmark": "Z-01 front-left inner corner",
+      "trace_px": [
+        176,
+        2178
+      ],
+      "upright_px": [
+        183.87,
+        1806
+      ]
+    },
+    {
+      "landmark": "Y front-left inner corner",
+      "trace_px": [
+        586,
+        2164
+      ],
+      "upright_px": [
+        545.62,
+        1794
+      ]
+    },
+    {
+      "landmark": "Y front-right inner corner",
+      "trace_px": [
+        1104,
+        2164
+      ],
+      "upright_px": [
+        995.3,
+        1784
+      ]
+    }
+  ],
+  "trace_to_upright_homography": [
+    [
+      0.8902986610375951,
+      -0.01954546207775098,
+      67.90739388247343
+    ],
+    [
+      0.04967936772620413,
+      0.8318067393356318,
+      -17.588803798902532
+    ],
+    [
+      4.171907566676377e-05,
+      -5.802136197757806e-06,
+      1.0
+    ]
+  ],
+  "status": "provisional",
+  "method": "Distributed architectural-landmark initialization followed by local-contrast registration against the unchanged trace, excluding strongly colored trace pixels; full-plan, rear/front corners, stair hall, octagonal stair and lift overlays visually checked.",
+  "notes": [
+    "Display-only replacement. Original PDF, trace image, SVG, metric transforms and saved annotation frames remain unchanged.",
+    "One projective resampling from the native clockwise-rotated embedded image, with bicubic interpolation.",
+    "Alignment follows the existing approximate trace frame; local scan distortion and marker/handwriting differences remain. The fit does not validate room boundaries or building measurements.",
+    "Control points are approximate architectural landmark initialization; the stored homography is the visually reviewed refined result."
+  ],
+  "rebuild_command": ".venv\\Scripts\\python tools\\prepare_floor4_reference.py",
+  "editor_image_sha256": "620b899aecd465629f25b79de61f862339378ae0bc00eaa31c27fb3ac98f9731"
+}

@@ -101,7 +101,7 @@ const {spawn}=require('node:child_process');
     assert.equal(await evaluate('document.querySelectorAll("#room-labels-layer text").length'),0,'Room Labels hides standalone area names');
     assert.equal(JSON.parse(await fs.readFile(path.join(temp,'room-names.json'),'utf8')).names['F1-UNLABELLED-001'].name,'Service hall','unlettered area name persists');
     await evaluate("document.querySelector('#room').value='F1-A';document.querySelector('#room').dispatchEvent(new Event('change'))");
-    assert.equal(await evaluate('document.querySelector("#floor").options.length'),7);
+    assert.equal(await evaluate('document.querySelector("#floor").options.length'),9);
     assert.equal(await evaluate('document.querySelectorAll("#overlays path").length'),15);
     assert.ok(await evaluate('document.querySelector("#orientation").textContent.includes("~30.0")'),'registered first-floor bearing retained');
     await until('document.querySelector("#preview").naturalWidth>0','trace preview');
@@ -338,7 +338,8 @@ const {spawn}=require('node:child_process');
       assert.ok(await evaluate('document.querySelector("#collection-panel").hidden===false'));
     }
     assert.ok(await evaluate('document.querySelector("#collection-links").textContent.includes("F6 ↔ ROOF")'),'roof retains its service-stair connection');
-    assert.ok(await evaluate('document.querySelector("#collection-links").textContent.includes("no floorplan")'),'roof has no fabricated plan');
+    assert.ok(await evaluate('state.floors.some(f=>f.key==="roof"&&f.floor_id==="ROOF"&&f.entities.length===0)'),'roof has its supplied reference plan without inferred regions');
+    assert.ok(await evaluate('!state.photo_collections.levels.some(l=>l.level_id==="ROOF")'),'roof is no longer duplicated as an unplanned level');
     await chooseCollection('SERVICE-F1-F2');
     assert.equal(await evaluate('document.querySelectorAll("#gallery figure").length'),15);
     assert.ok(await evaluate('document.querySelector("#gallery").textContent.includes("F1 → F2 (up; owner folder context)")'));
@@ -383,7 +384,7 @@ const {spawn}=require('node:child_process');
     assert.ok(await evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'),'compact shared-space controls fit viewport');
     await fs.writeFile(path.join(previews,'rooms-shared-compact.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
     assert.deepEqual(exceptions,[],'no browser exceptions');
-    console.log('Room review browser smoke passed: seven plans, 27 collections, mapped mezzanine, service/spiral references, directional folder filters, Subcellar/Roof without plans, owner annotation, deep links, editing and compact layout.');
+    console.log('Room review browser smoke passed: nine plans, 27 collections, mapped mezzanine, service/spiral references, directional folder filters, Subcellar references, supplied Roof plan, owner annotation, deep links, editing and compact layout.');
   }finally{
     if(closeBrowser)await closeBrowser().catch(()=>{});ws?.close();browser?.unref();
     if(server&&origin){

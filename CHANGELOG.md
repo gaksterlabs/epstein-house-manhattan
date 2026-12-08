@@ -4,14 +4,44 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.16.0] - 2026-12-09
+
+### Fixed
+
+- EFTA output publication briefly retries Windows file-sharing locks, and locked
+  PNG staging cleanup preserves the underlying error and retained-file path.
+- EFTA image-preview progress uses an ASCII spinner compatible with Windows
+  cp1252 terminals.
+
 ### Added
 
+- Selectable ROOF level from EFTA00258227: cropped native plan rotated clockwise
+  into a new 1340 x 2260 pixel frame, starting without regions for owner drawing.
+  Existing Roof photo collections and stair links retain their identifiers;
+  metric scale, elevation and building registration remain unresolved.
+- Selectable Seventh floor (F7) from EFTA00258226: native plan cropped to remove
+  sheet furniture and rotated clockwise into a new 860 x 1260 pixel frame.
+  Starts with no regions, ready for owner-drawn boundaries in the editor;
+  metric scale, elevation and building registration remain unresolved.
+- EFTA image extraction displays each committed PNG through optional `mcat` in
+  interactive shells, with preview controls and nonfatal viewer fallback.
+- Optional `efta process --extract-images` exports all validated pages as
+  EFTA-named PNGs beside their source PDFs, retaining visible text/redactions,
+  preview-first behavior, collision checks and the usual rename/split work.
+- Combined `efta process` command automatically splits multi-page PDFs or renames
+  single-page PDFs in one preview-first run, retaining validation, collision
+  checks and rename undo.
 - Preserve new furniture/art research sources and reproducible wall-picture rectification studies, including their originals and labelled approximation provenance. Move furniture-image ZIPs into their own research folder while retaining Git LFS for the large EFTA batch.
 - Independently packaged EFTA CLI 0.1.0 under `cli/efta/`: preview-first single-page filename correction preserving descriptive text, all-or-nothing multi-page splitting from canonical page stamps, Rich progress/results, persistent CSV/JSONL reports and checksum-checked rename undo. Discrepancies and destination conflicts leave affected sources unchanged; original multi-page PDFs are preserved.
 - Main plan editor view rotation: left/right 15-degree buttons, an exact clockwise angle and reset rotate the floorplan, objects, cameras, boundaries, coverings and orientation labels together. Fit, pan, zoom, drawing, dragging, keyboard nudges and Object Index navigation respect the rotated view while saved source coordinates remain unchanged.
+- Preserve seven owner-supplied, floor-labelled PDF references from EFTA00257881.
 
 ### Changed
 
+- Independently versioned EFTA CLI advances to 0.2.0 for combined PDF processing,
+  optional page-image exports and terminal previews.
+- CELLAR's editor background uses the native EFTA00025137 PDF image, rotated 90 degrees clockwise to match the existing display and registered to the unchanged 1400 x 2450 trace frame. Saved coordinates, frame hashes, boundaries and floor coverings remain unchanged; the fit is provisional and building orientation remains unresolved.
+- F4's editor background uses the native EFTA00025134 PDF image, rotated 90 degrees clockwise and registered to the existing 1344 x 2400 trace frame. Saved object/camera coordinates, frame hashes, boundaries and floor coverings remain unchanged; registration remains provisional.
 - F3's editor background uses the native EFTA00025132 PDF image, rotated 90 degrees clockwise and registered to the existing 1344 x 2400 trace frame. Saved object/camera coordinates, frame hashes, boundaries and floor coverings remain unchanged; registration remains provisional.
 - F6's editor background uses the native EFTA00025136 PDF image, rotated 90 degrees clockwise and registered to the existing 1344 x 2400 trace frame. Saved object/camera coordinates, frame hashes, boundaries and floor coverings remain unchanged; registration remains provisional.
 

@@ -138,6 +138,35 @@ class PipelineTests(unittest.TestCase):
     def run_extract(self):
         extract(self.root,'floor1');return read_json(self.root/'house-plan/_room-extracts/floor1/rooms.json')['entities']
 
+    def test_new_reference_levels_start_empty_and_accept_first_owner_region(self):
+        from room_boundaries import save_boundary, boundary_snapshot
+        from rooms import load_spaces
+        for key, prefix, expected_dimensions in [('floor7','F7',[860,1260]),('roof','ROOF',[1340,2260])]:
+            with self.subTest(floor=key):
+                level=next(copy.deepcopy(f) for f in config(PROJECT)[1] if f['key']==key)
+                for name in {level['svg'],level['trace_image']}:
+                    destination=self.root/name;destination.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copy2(PROJECT/name,destination)
+                save_json(self.root/'house-plan/_spatial-reference/floors.json',{'schema_version':'1.0.0','floors':[level]})
+                report=extract(self.root,key)[0]
+                index=self.root/f'house-plan/_room-extracts/{key}/rooms.json'
+                self.assertEqual(report['physical_spaces'],0)
+                self.assertEqual(read_json(index)['entities'],[])
+                spaces,basis,dimensions=load_spaces(self.root,level)
+                self.assertEqual(spaces,[]);self.assertEqual(dimensions,expected_dimensions)
+                self.assertIsNone(level['source_to_floor']);self.assertIsNone(level['floor_to_building'])
+                self.assertEqual(boundary_snapshot(self.root,level)['revision'],0)
+                saved=save_boundary(self.root,{'floor':key,'basis_sha256':basis,'expected_revision':0,
+                    'operation':'add','geometry_px':mapping(Polygon([(100,100),(300,100),(300,300),(100,300)])),
+                    'room_label':None,'reviewer':'Test owner','notes':'First region','evidence':'Source plan'})
+                self.assertEqual(saved['space_id'],f'{prefix}-ADDED-01')
+                extract(self.root,key)
+                records=read_json(index)['entities']
+                self.assertEqual([r['entity_id'] for r in records],[f'{prefix}-ADDED-01'])
+                self.assertEqual(records[0]['entity_type'],'physical_space')
+                self.assertEqual(source_basis(self.root,level),basis)
+                self.assertEqual(validate(self.root,key)['errors'],[])
+
     def test_additive_boundaries_preserve_ids_corrections_cameras_and_coverings(self):
         from room_boundaries import save_boundary, physical_space_ids
         from review_annotations import AnnotationStore

@@ -2,6 +2,30 @@
 
 Date: 2026-12-01. Status: approved by the owner for source publication in release **2.5.0**. The owner explicitly requested cellar after floor 6, and subsequently requested updating the changelog, committing and pushing all three catalogues. Pipeline 1.2.1; metadata schema remains 1.0.0.
 
+## Editor background replacement
+
+The editor displays the native EFTA00025137 scan, rotated clockwise to match the
+existing display and registered into the unchanged 1400 x 2450 trace rectangle.
+The fit remains provisional, with local distortion around lower room edges and
+lavatory junctions. Metric scale, street orientation, inter-floor alignment and
+elevation remain unresolved. The original trace, SVG, authored boundaries,
+corrections and saved annotation frames are preserved. See
+`house-plan/_spatial-reference/cellar-editor-reference.json` for source/frame
+hashes, landmark initialization and the reviewed homography. Rebuild from the
+local replacement PDF with `.venv\Scripts\python tools\prepare_cellar_reference.py`.
+
+Verification on 2026-12-09: all 38 room pipeline tests and the Chromium editor
+workflow passed, including CELLAR's display/source paths, decoded 1400 x 2450
+image, original annotation frame hash, saved overlay reload and floor switching.
+The full-plan browser screenshot and blended architectural-landmark crops were
+reviewed. Rebuilding reproduces the PNG bytes. The trace checksum remains
+`7a8fab49f4bdae077e334132d8e56ac045dc180ec69811b5dac212e4ac15304b`;
+the floor-scoped review basis remains
+`940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426`.
+All 967 existing asset/data files other than the edited floor configuration
+retained their checksums, including authored records and generated manifests.
+Tests used disposable annotation, covering and room-name storage.
+
 ## Sources and authority
 
 The immutable `cellar_plan.svg` / `cellar_trace_check.jpg` pair in `house-plan/_base-floorplans/` cites **EFTA00001491**. The viewBox is 1860 × 2398; the trace is **1400 × 2450** native pixels. Its SVG states that perspective correction has already been applied and that dimensions/scale are unverified. The existing correction matrix and original-photo registration are unknown; no new correction or original-plan homography is invented.

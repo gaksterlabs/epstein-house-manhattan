@@ -6,6 +6,7 @@
       "floor_id": "CELLAR",
       "svg": "house-plan/_base-floorplans/cellar_plan.svg",
       "trace_image": "house-plan/_base-floorplans/cellar_trace_check.jpg",
+      "editor_image": "house-plan/_base-floorplans/cellar_editor_base.png",
       "original_image": "house-plan/Cellar/EFTA00001491-000.png",
       "efta_document_id": "EFTA00001491",
       "extraction_enabled": true,
@@ -928,6 +929,7 @@
       "floor_id": "F4",
       "svg": "house-plan/_base-floorplans/floor4_plan.svg",
       "trace_image": "house-plan/_base-floorplans/floor4_trace_check.jpg",
+      "editor_image": "house-plan/_base-floorplans/floor4_editor_base.png",
       "original_image": "house-plan/4th/EFTA00000775-000.png",
       "efta_document_id": "EFTA00000775",
       "extraction_enabled": true,
@@ -1943,6 +1945,75 @@
         ],
         "check_rms_error_px": 0.6270647672693755,
         "check_max_error_px": 1.2163345755078931
+      }
+    },
+    {
+      "key": "floor7",
+      "floor_id": "F7",
+      "svg": "house-plan/_base-floorplans/floor7_plan.svg",
+      "trace_image": "house-plan/_base-floorplans/floor7_editor_base.png",
+      "editor_image": "house-plan/_base-floorplans/floor7_editor_base.png",
+      "original_image": null,
+      "efta_document_id": "EFTA00258226",
+      "extraction_enabled": true,
+      "svg_to_source": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_to_floor": null,
+      "floor_to_building": null,
+      "metric_status": "unresolved",
+      "floor_elevation_m": null,
+      "source_notes": [
+        "New seventh-floor plan from EFTA00258226, drawing A-108; independent native-pixel frame, not a replacement for F6.",
+        "Native raster cropped to [335,165,1595,1025] then rotated 90 degrees clockwise, matching the other above-ground plans with the street/front end at the bottom; no mirroring or resampling.",
+        "Title block, elevation drawing and excess sheet margins omitted; original in-plan notes and coloured markup retained as source evidence.",
+        "No regions traced or room/photo associations inferred; define physical regions using Base boundaries and room assignments in the editor.",
+        "Metric scale, building registration and elevation remain unresolved; printed level/scale have not been adopted as verified measurements."
+      ],
+      "registration": {
+        "method": "Identity SVG-to-cropped-native-pixel frame; no inter-floor or metric fit",
+        "status": "provisional",
+        "reference": "house-plan/_spatial-reference/floor7-editor-reference.json"
+      }
+    },
+    {
+      "key": "roof",
+      "floor_id": "ROOF",
+      "svg": "house-plan/_base-floorplans/roof_plan.svg",
+      "trace_image": "house-plan/_base-floorplans/roof_editor_base.png",
+      "editor_image": "house-plan/_base-floorplans/roof_editor_base.png",
+      "original_image": null,
+      "efta_document_id": "EFTA00258227",
+      "extraction_enabled": true,
+      "svg_to_source": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_to_floor": null,
+      "floor_to_building": null,
+      "metric_status": "unresolved",
+      "floor_elevation_m": null,
+      "source_notes": [
+        "Roof-level plan from owner-supplied EFTA00258227 PNG, drawing A-109; independent native-pixel frame.",
+        "Native image cropped to [245,280,2505,1620] then rotated 90 degrees clockwise, with the street/front end at the bottom; no mirroring or resampling.",
+        "Title block, facade elevation and excess sheet margins omitted; plan content and nearby dimensions retained as source evidence.",
+        "No regions traced or numbered ROOF areas interpreted as editor regions; define physical regions using Base boundaries and room assignments.",
+        "Existing ROOF collection identity and service-stair links retained; the plan does not verify those connections or their geometry.",
+        "Metric scale, building registration and elevation remain unresolved; printed levels/scale have not been adopted as verified measurements."
+      ],
+      "registration": {
+        "method": "Identity SVG-to-cropped-native-pixel frame; no inter-floor or metric fit",
+        "status": "provisional",
+        "reference": "house-plan/_spatial-reference/roof-editor-reference.json"
       }
     }
   ]
