@@ -388,6 +388,7 @@ function initializeFloorCoverings(snapshot) {
     finally { draft.reloading = false; syncCoveringControls(); }
   };
   document.addEventListener('paste', event => {
+    if (annotationEditor.mode === 'markup') return;
     // Only deliberate pastes on the plan or covering controls may change flooring.
     // Firefox's event target can follow an old document selection; use current focus.
     const inCoveringArea = element => element instanceof Element && !!element.closest('#viewport,#covering-controls');
@@ -405,6 +406,7 @@ function initializeFloorCoverings(snapshot) {
     element.addEventListener('drop', event => {
       if (!event.dataTransfer?.files.length) return;
       event.preventDefault();
+      if (annotationEditor.mode === 'markup') return;
       if (coveringTarget() && !drag && !floorCoverings.gesture && !annotationEditor.gesture) void importFloorCovering(event.dataTransfer.files[0]);
     });
   }

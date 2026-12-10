@@ -4,6 +4,51 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.17.0] - 2026-12-11
+
+### Fixed
+
+- Include annotation and photo-reassignment modules in the clean-checkout
+  staging allowlist. Browser layout checks account for annotation controls and
+  retain current authored F7/ROOF regions instead of assuming those floors are empty.
+
+### Changed
+
+- Use a crosshair as the default cursor over the floorplan in the room-review editor.
+- Associate EFTA00001359 and EFTA00001360 with F4 / Room Y using tentative
+  owner-supplied photo overrides, preserving original sources and clearing their
+  imported F5 general-photo membership. Document the reassignment workflow.
+
+### Added
+
+- Preserve the latest owner-authored CELLAR/F5/F6/F7/ROOF boundaries, room
+  corrections and names, floor-covering assignments and samples, stair drawing
+  sources and additional furniture research references.
+- Independent, floor-scoped research annotations: arrows, multiline text,
+  callouts, lines, rectangles and ellipses above all plan layers, with endpoint,
+  move, resize and rotation controls, styling, notes and EFTA references.
+  Includes separate visibility/locking, duplication, deletion, undo/redo and
+  existing Save all, revision, export and backup integration. Existing annotation
+  databases are backed up before an additive upgrade; research data is preserved.
+- Reassign EFTA photographs from the selected-photo editor, with the current
+  floor selected by default, saved room names, cross-floor destinations,
+  Reassign & next, persistent Undo and revision conflict recovery. Galleries
+  and remaining-photo counts update immediately; original images, camera
+  placements, sign evidence and object links are preserved.
+- Independently packaged auction image CLI 0.2.0 with Invaluable/LiveAuctioneers
+  gallery adapters, original-image validation, resumable manifests and CSV reports,
+  optional browser rendering, and a guide for authoring additional site adapters.
+  Pages, images and portable metadata share readable lot folders; offline migration
+  preserves the original flat layout in a backup directory.
+- Remaining photos overlay highlights associated rooms with live counts and a
+  complete review list, including general/unmapped references and a separate
+  list for shared or unlocated photos outside floor totals. Mark irrelevant
+  excludes a photo from remaining counts immediately after saving; exclusions
+  persist in the annotation database/export/backup and can be restored without
+  changing source images, camera placements or object links.
+- Reviewable CSV transcription of 232 photo entries across seven FBI photographic
+  logs, retaining source rows, photo ranges, redactions and handwriting notes.
+
 ## [2.16.0] - 2026-12-09
 
 ### Fixed

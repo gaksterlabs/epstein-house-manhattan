@@ -65,14 +65,18 @@ const {spawn} = require('node:child_process');
     await until('typeof annotationEditor!=="undefined"&&annotationEditor.initialized&&document.querySelectorAll("#gallery .annotate-photo").length===56', 'A photos selectable');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"', 'reference image loaded');
 
+    assert.equal(await evaluate('getComputedStyle(document.querySelector("#viewport")).cursor'),'crosshair','floorplan viewport defaults to a crosshair');
+    assert.equal(await evaluate('getComputedStyle(document.querySelector("#floor-image")).cursor'),'crosshair','floorplan image inherits the crosshair cursor');
+
     const previews=path.join(root,'.asset-work/browser-previews');await fs.mkdir(previews,{recursive:true});
-    // ROOF is promoted from an unplanned reference level, with no regions seeded.
+    // ROOF retains its native frame and the owner's current authored regions.
     await selectValue('#floor','roof');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="roof"', 'roof reference loaded');
     assert.match(await evaluate(`$('floor-image').getAttribute('href')`),/roof_editor_base\.png$/);
     assert.match(await evaluate(`$('source-link').getAttribute('href')`),/roof_editor_base\.png$/);
     assert.deepEqual(await evaluate(`[$('floor-image').getAttribute('width'),$('floor-image').getAttribute('height')]`),['1340','2260']);
-    assert.equal(await evaluate('floor.entities.length'),0,'ROOF begins without regions');
+    const roofEntities = JSON.parse(await fs.readFile(path.join(root,'house-plan/_room-extracts/roof/rooms.json'),'utf8')).entities;
+    assert.deepEqual(await evaluate('floor.entities.map(e=>e.entity_id)'),roofEntities.map(e=>e.entity_id),'ROOF preserves the current authored catalogue');
     assert.equal(await evaluate(`$('boundary-start').disabled`),false,'roof boundary drawing is ready');
     await click('#boundary-start');
     await clickAt(await planPoint(150,200));await clickAt(await planPoint(450,200));await clickAt(await planPoint(450,500));
@@ -88,15 +92,16 @@ const {spawn} = require('node:child_process');
     const roofSource=await fetch(origin+await evaluate(`$('source-link').getAttribute('href')`));
     assert.equal(roofSource.status,200);assert.match(roofSource.headers.get('content-type'),/image\/png/);
     await fs.writeFile(path.join(previews,'review-roof-reference.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
-    // New F7 has a native pixel frame and no regions; boundary drawing is ready.
+    // F7 retains its native pixel frame and current authored regions; drawing remains available.
     await selectValue('#floor','floor7');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor7"', 'new seventh-floor reference loaded');
     assert.match(await evaluate(`$('floor-image').getAttribute('href')`),/floor7_editor_base\.png$/);
     assert.match(await evaluate(`$('source-link').getAttribute('href')`),/floor7_editor_base\.png$/);
     assert.deepEqual(await evaluate(`[$('floor-image').getAttribute('width'),$('floor-image').getAttribute('height')]`),['860','1260']);
-    assert.equal(await evaluate('floor.entities.length'),0,'F7 begins without authored regions');
+    const f7Entities = JSON.parse(await fs.readFile(path.join(root,'house-plan/_room-extracts/floor7/rooms.json'),'utf8')).entities;
+    assert.deepEqual(await evaluate('floor.entities.map(e=>e.entity_id)'),f7Entities.map(e=>e.entity_id),'F7 preserves the current authored catalogue');
     assert.equal(await evaluate(`$('boundary-start').disabled`),false,'first region can be drawn');
-    assert.match(await evaluate(`$('status').textContent`),/No regions defined yet/);
+    assert.match(await evaluate(`$('status').textContent`),f7Entities.length ? /extraction entities/ : /No regions defined yet/);
     await click('#boundary-start');
     await clickAt(await planPoint(120,120));await clickAt(await planPoint(300,120));await clickAt(await planPoint(300,300));
     assert.equal(await evaluate('boundaryDraft().points.length'),3,'empty floor accepts native pointer boundary drawing');
@@ -316,6 +321,7 @@ const {spawn} = require('node:child_process');
     const bounds=()=>evaluate(`(()=>{
       const rect=id=>{const r=document.getElementById(id).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom};};
       return {plan:rect('plan-panel'),pane:rect('reference-panel'),canvas:rect('viewport'),
+        markupControls:rect('markup-toolbar').height+rect('markup-properties').height,
         pageHeight:document.documentElement.scrollHeight,pageWidth:document.documentElement.scrollWidth,
         height:innerHeight,width:innerWidth,galleryScroll:document.querySelector('#gallery').scrollHeight>document.querySelector('#gallery').clientHeight};
     })()`);
@@ -325,7 +331,7 @@ const {spawn} = require('node:child_process');
       assert.ok(b.pageHeight<=height+1,'desktop page has no vertical scrolling '+JSON.stringify(b));
       assert.ok(b.pageWidth<=width+1,'desktop page has no horizontal scrolling');
       assert.ok(Math.abs(b.plan.y-b.pane.y)<2&&Math.abs(b.plan.height-b.pane.height)<2,'panes share top and bottom');
-      assert.ok(b.canvas.height>height*.55,'plan occupies most of window '+JSON.stringify(b));
+      assert.ok(b.canvas.height>height*.45,'plan remains usable alongside annotation controls '+JSON.stringify(b));
       await fs.writeFile(path.join(previews,'review-layout-debug.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
       assert.ok(b.galleryScroll,'gallery scrolls within its pane '+JSON.stringify(b));
     }
@@ -522,7 +528,8 @@ const {spawn} = require('node:child_process');
     for(const view of ['objects','photo','thumbnails']) {
       await evaluate(`annotationEditor.referenceView='${view}';$('object-index-search').value='no matching object';syncAnnotationUI()`);
       const target=await planPoint(1150,2150);
-      assert.equal(await evaluate(`document.elementFromPoint(${target.x},${target.y})?.closest('[data-object-id]')?.dataset.objectId`),referenceObject,'shape is clickable from '+view);
+      const hit=await evaluate(`(()=>{const el=document.elementFromPoint(${target.x},${target.y}),r=$('viewport').getBoundingClientRect();return {object:el?.closest('[data-object-id]')?.dataset.objectId,tag:el?.tagName,id:el?.id,target:${JSON.stringify(target)},canvas:{x:r.x,y:r.y,width:r.width,height:r.height},box,mode:annotationEditor.mode,scroll:[scrollX,scrollY,$('main')?.scrollLeft]};})()`);
+      assert.equal(hit.object,referenceObject,'shape is clickable from '+view+' '+JSON.stringify(hit));
       await clickAt(target);
       assert.equal(await evaluate('annotationEditor.referenceView'),view,'plan selection retains '+view);
       assert.equal(await evaluate('annotationEditor.objectId'),referenceObject,'plan selects the object before opening the table');

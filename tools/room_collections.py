@@ -185,5 +185,5 @@ def collection_catalogue(root, definitions, photos):
 
 
 def related_photographs(photos, entity_id, logical_id):
-    return [p for p in photos if (logical_id and any(a['room_id'] == logical_id for a in p['associations'])) or
+    return [p for p in photos if any(a['room_id'] in {entity_id, logical_id} for a in p['associations']) or
             any(entity_id in m['space_ids'] for m in p.get('collection_memberships', []))]

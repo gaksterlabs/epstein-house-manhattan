@@ -50,7 +50,7 @@ The [sixth-floor catalogue](room-floor6-report.md) retains HH/II, all three II c
 
 The [visual camera/furnishing editor](room-annotation-editor.md) adds persistent photo curation beside the reference plan. SQLite stores these owner annotations independently of source room corrections and generated extracts; [decision 0008](decisions/0008-sqlite-review-annotations.md) defines the coordinate, persistence and provenance contract.
 
-Unreleased pipeline **1.3.0** adds the [shared-space and connection catalogue](room-shared-spaces.md). It preserves room/evidence schema 1.0.0 with optional collection memberships and physical-space references, while keeping floor catch-alls and unplanned levels outside room geometry. Use **Photo collection** to browse Outside, Entryway, stair systems, inter-level connections, general floor references, Subcellar and Roof; **Source folder** retains the owner's original subgroups. [Decision 0007](decisions/0007-shared-photo-collections.md) documents the separation between connectivity and unresolved 3D geometry.
+Pipeline **1.3.0** adds the [shared-space and connection catalogue](room-shared-spaces.md). It preserves room/evidence schema 1.0.0 with optional collection memberships and physical-space references, while keeping floor catch-alls and unplanned levels outside room geometry. Use **Photo collection** to browse Outside, Entryway, stair systems, inter-level connections, general floor references, Subcellar and Roof; **Source folder** retains the owner's original subgroups. [Decision 0007](decisions/0007-shared-photo-collections.md) documents the separation between connectivity and unresolved 3D geometry.
 
 Start the loopback server, then open [127.0.0.1:8765](http://127.0.0.1:8765/). The interface offers floor/room selection, source/overlays, zoom/pan, trace/boundary/mask/context previews, approximate orientation, coordinates, uncertainty and owner-associated photo galleries. Unprocessed floors expose their inventory and gallery, without pretending their image transforms are resolved. Contrast/grayscale/brightness/inversion are temporary CSS viewing aids; the unfiltered original remains linked separately.
 
@@ -84,6 +84,51 @@ The import reuses `assets/efta-catalog.json`, including exact owner folder paths
 Folder placement imports a `project_owner_confirmed` association with unknown classification confidence and unreviewed import status. This records who supplied the association; it does not claim an independent image review. Explicit filename room references are retained without interpreting camera location. A sign's target, camera-containing room and visible rooms are separate fields. Multiple candidate rooms, classifications, evidence observations, interpretations, temporal qualifiers and alternative associations remain possible. `Cellar/PP` has photographs but no PP label in the base SVG; its floorplan link is unresolved.
 
 Add authored changes to `photograph-overrides.json`, keyed by original image ID. Overrides take precedence on every import; they cannot change filename, document ID, path or checksum. Associations are lists, so preserve both conflicting observations when appropriate. The generated report lists missing photos, unresolved floorplan links and images without a room association. Gallery gold borders distinguish owner-reported sign evidence; appearance images remain separately classified or unclassified. Per-photo annotations and association provenance are expandable.
+
+### Reassigning a photograph to another room or floor
+
+Open a photograph from its room gallery or Remaining photos, then expand
+**Reassign room** below the image. The floor defaults to the photo's assigned
+floor (or the current plan for unlocated references). Choose the destination
+room by ID/name and click **Reassign room** (save/link icon). **Reassign & next**
+saves and advances through the original photo queue. Change **Floor** to move
+between levels. Unlettered spaces are available; components of a lettered room
+share their logical room destination. Floors need an extracted room or drawn
+space before they can receive photographs.
+
+The move replaces previous room and collection associations. Galleries, shared
+collection membership and remaining-photo counts update immediately without
+refreshing or discarding camera/object drafts. Original filenames, paths, sign
+evidence, observations, saved cameras and object links remain unchanged.
+**Undo room reassignment** restores the preceding assignment, including earlier
+manual overrides and collection membership; undo history survives server restarts.
+If another tab saves first, use **Reload saved assignment** and retry. Reload
+retains your destination choice.
+
+Assignments and their revision/undo history are authored in
+`house-plan/_room-evidence/photograph-overrides.json`. They take effect in the
+editor immediately and are also applied during the next extraction. Regenerate
+affected floors when updating exported room JSON/reports/contact sheets.
+The optional review-server `--photo-overrides-file PATH` isolates this file for
+testing; the CLI extraction command continues to use the project's normal file.
+
+For tentative or more detailed associations, manually edit
+`house-plan/_room-evidence/photograph-overrides.json`, using the image ID without
+`.png` as the key. Set `candidate_floor` (for example `F4`), `candidate_rooms`
+and `associations` (for example `F4-Y`). Include the association's source,
+rationale, method, confidence and review status. Use `possible` / `unreviewed`
+for a tentative identification. Set `collection_memberships` to `[]` when
+replacing an imported general-floor collection with a room association.
+Source paths and original folders stay intact; camera placements are separate.
+
+For example, EFTA00001359-000 and EFTA00001360-000 have tentative owner-supplied
+F4-Y overrides while retaining their original `5th/5th-somewhere` source paths.
+To refresh exported floor catalogues for those manual overrides:
+
+```cmd
+.venv\Scripts\python tools\rooms.py extract --floor floor4
+.venv\Scripts\python tools\rooms.py extract --floor floor5
+```
 
 ## Independent features and annotated scans
 

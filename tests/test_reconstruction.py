@@ -149,6 +149,17 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(before,self.store.path.read_bytes());self.assertEqual(len(s['history']),3)
         self.assertEqual(s['cameras'],self.store.snapshot()['cameras'])
 
+    def test_research_markups_are_preserved_without_changing_reconstruction(self):
+        self.store.write({'kind':'markup','annotation_id':'MARK-'+'A'*32,'expected_revision':0,
+            'data':{'floor_key':'floor1','frame_sha256':self.trace_hash,'shape_type':'arrow',
+                    'points_px':[[-50,-50],[200,300]],'text':'Hypothesis'}})
+        before = self.store.path.read_bytes()
+        bundle = capture(self.root,self.config,self.store.path)
+        self.assertEqual(bundle['annotations']['schema_version'],'1.7.0')
+        self.assertEqual(bundle['annotations']['markups'],self.store.snapshot()['markups'])
+        self.assertEqual(build_scene(bundle,self.root)[0],build_scene(self.bundle,self.root)[0])
+        self.assertEqual(before,self.store.path.read_bytes())
+
     def test_missing_database_is_never_created(self):
         missing=self.root/'not-created.sqlite3'
         with self.assertRaises(sqlite3.OperationalError):read_annotations(missing)

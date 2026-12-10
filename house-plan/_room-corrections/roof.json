@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "corrections": {
+    "ROOF-ADDED-05": {
+      "basis_sha256": "d1bfb3952ccadd8ac9b2e5ac486afe8a65ee1f260b3eda08927b1234531e4fdf",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              887.71,
+              1046.69
+            ],
+            [
+              1201.19,
+              1048.96
+            ],
+            [
+              1200.05,
+              1326.1
+            ],
+            [
+              888.81,
+              1326.3
+            ],
+            [
+              887.71,
+              1046.69
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "Making room for corridor"
+    }
+  }
+}

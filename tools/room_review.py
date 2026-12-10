@@ -10,6 +10,8 @@ from review_annotations import AnnotationStore, AnnotationConflict
 from floor_coverings import FloorCoveringStore, MAX_IMAGE_BYTES
 from room_boundaries import boundary_snapshot, save_boundary
 from room_names import RoomNameStore
+from photo_assignments import PhotoAssignmentStore
+from room_collections import related_photographs
 
 from rooms import (APP_VERSION, OUTPUT, read_json, save_json, config, source_basis, load_spaces,
                    validate_correction, safe, extract, annotations)
@@ -58,11 +60,12 @@ def save_correction(root, body):
     return record
 
 
-def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_coverings_dir=None, room_names_file=None):
+def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_coverings_dir=None, room_names_file=None, photo_overrides_file=None):
     mutation_lock=threading.RLock()
     annotation_store=AnnotationStore(root,annotations_db)
     covering_store=FloorCoveringStore(root,floor_coverings_dir)
     name_store=RoomNameStore(root,room_names_file)
+    photo_store=PhotoAssignmentStore(root,photo_overrides_file)
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self,*args,**kwargs):
             super().__init__(*args,directory=str(root),**kwargs)
@@ -126,17 +129,21 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                 try:
                     with mutation_lock:
                         manifest=read_json(root/OUTPUT/"manifest.json")
+                        photo_state=photo_store.snapshot()
                         floors=[]
                         for f in manifest["floors"]:
                             index=root/OUTPUT/f["key"]/"rooms.json"
                             definition=next(d for d in config(root)[1] if d['key']==f['key'])
                             boundary_data=boundary_snapshot(root,definition) if f['extraction_enabled'] else None
+                            entities=read_json(index)["entities"] if index.exists() else []
+                            for entity in entities:
+                                entity['photograph_ids']=[p['image_id'] for p in related_photographs(
+                                    photo_state['photographs'],entity['entity_id'],entity['logical_room_id'])]
                             floors.append({**f,"editor_image":definition.get('editor_image',f['trace_image']),
-                                "entities":read_json(index)["entities"] if index.exists() else [],
+                                "entities":entities,
                                 'boundary_edits':boundary_data})
                         return self.reply(200,{"token":token,"app_version":APP_VERSION,"room_names":name_store.snapshot(),"building":config(root)[0],"floors":floors,
-                            "photographs":read_json(root/OUTPUT/"photographs.json")["photographs"],
-                            "photo_collections":read_json(root/OUTPUT/"collections.json"),
+                            **photo_state,
                             "annotations":annotations(root),"editor":annotation_store.snapshot(),
                             "floor_coverings":covering_store.snapshot(),"floor_covering_areas":True,"floor_covering_stretch":True})
                 except (OSError,ValueError) as exc:
@@ -144,7 +151,7 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
             if path=="/":
                 self.path="/tools/room-review.html"
             elif path.startswith("/tools/"):
-                if path not in {"/tools/room-review.html","/tools/room-review.css","/tools/review-actions.js","/tools/room-collections.js","/tools/room-annotations.js","/tools/floor-coverings.js","/tools/room-boundaries.js","/tools/room-labels.js"}:return self.reply(404,{"error":"Not served"})
+                if path not in {"/tools/room-review.html","/tools/room-review.css","/tools/review-actions.js","/tools/room-collections.js","/tools/room-annotations.js","/tools/plan-markups.js","/tools/photo-assignments.js","/tools/floor-coverings.js","/tools/room-boundaries.js","/tools/room-labels.js"}:return self.reply(404,{"error":"Not served"})
             elif path.casefold().startswith('/house-plan/_review-data/'):
                 return self.reply(404,{'error':'Use the annotation export control'})
             elif not path.startswith("/house-plan/") or Path(path).suffix.lower() not in {".png",".jpg",".svg",".json"}:
@@ -166,6 +173,9 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                 limit=MAX_IMAGE_BYTES*4//3+4096 if route in {'/api/floor-coverings/import','/api/editor/reference-images/import'} else 2_000_000
                 if not 0<length<=limit:raise ValueError("Invalid request size")
                 body=json.loads(self.rfile.read(length))
+                if route in {'/api/photo-assignments/save','/api/photo-assignments/undo'}:
+                    with mutation_lock:
+                        return self.reply(200,photo_store.write(body,route.rsplit('/',1)[-1]))
                 if route=='/api/editor/reference-images/import':
                     with mutation_lock:return self.reply(200,annotation_store.import_reference_image(body))
                 if route in {'/api/floor-coverings/import','/api/floor-coverings/save','/api/floor-coverings/remove'}:
@@ -176,6 +186,9 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                     self.reply(200,{'stopping':True})
                     threading.Thread(target=self.server.shutdown,daemon=True).start()
                     return
+                if route=='/api/editor/photo-relevance':
+                    with mutation_lock:
+                        return self.reply(200,annotation_store.set_photo_relevance(body))
                 if route in {'/api/editor/save','/api/editor/delete','/api/editor/restore'}:
                     with mutation_lock:
                         return self.reply(200,annotation_store.write(body,route.rsplit('/',1)[-1]))
@@ -208,8 +221,8 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
     return Handler
 
 
-def serve(root,port=8765,annotations_db=None,test_shutdown=False,floor_coverings_dir=None,room_names_file=None):
+def serve(root,port=8765,annotations_db=None,test_shutdown=False,floor_coverings_dir=None,room_names_file=None,photo_overrides_file=None):
     token=secrets.token_urlsafe(32)
-    with ReviewHTTPServer(("127.0.0.1",port),handler(root,token,port,annotations_db,test_shutdown,floor_coverings_dir,room_names_file)) as server:
+    with ReviewHTTPServer(("127.0.0.1",port),handler(root,token,port,annotations_db,test_shutdown,floor_coverings_dir,room_names_file,photo_overrides_file)) as server:
         print(f"Review: http://127.0.0.1:{server.server_port}/ (Ctrl+C to stop)",flush=True)
         server.serve_forever()

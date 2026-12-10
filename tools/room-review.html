@@ -7,12 +7,12 @@
 <main>
 <section class="panel" id="plan-panel">
 <div class="plan-heading"><h2>Floor context</h2><div class="plan-navigation" role="group" aria-label="Plan view controls">
-<span id="unpositioned-photo-count" class="muted" role="status" title="Photos assigned to this floor without a camera position on any floor. Includes unsaved camera edits; independent of room and gallery filters.">Loading camera count…</span>
+<button id="unpositioned-photo-count" class="muted" aria-controls="remaining-photos-panel" title="Relevant photos assigned to this floor without a camera position on any floor. Excludes photos marked irrelevant. Includes unsaved camera edits; independent of room and gallery filters.">Loading camera count…</button>
 <button class="icon-button" id="fit" title="Fit plan" aria-label="Fit plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
 <button class="icon-button" id="zoom-in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
 <button class="icon-button" id="zoom-out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
 <span class="plan-rotation-controls" role="group" aria-label="Plan rotation"><button id="plan-rotate-left">Rotate plan left 15°</button><label><span class="visually-hidden">Rotation</span><input id="plan-rotation" type="number" step="1" value="0" aria-label="Plan view rotation in degrees clockwise" title="Plan rotation in degrees clockwise">°</label><button id="plan-rotate-right">Rotate plan right 15°</button><button id="plan-rotation-reset">Reset plan rotation</button></span>
-</div><div class="plan-visibility"><label><input id="show-room-labels" type="checkbox">Room Labels</label><label><input id="show-cameras" type="checkbox">Other cameras</label><label><input id="show-furnishings" type="checkbox" checked>Plan objects</label><label><input id="show-floor-coverings" type="checkbox" checked>Floor Coverings</label><label><input type="checkbox" id="boundaries" checked>Boundaries</label><label>Opacity <input id="opacity" type="range" min="0" max="1" step=".05" value=".65"></label></div></div>
+</div><div class="plan-visibility"><label><input id="show-remaining-photos" type="checkbox">Remaining photos</label><label><input id="show-room-labels" type="checkbox">Room Labels</label><label><input id="show-cameras" type="checkbox">Other cameras</label><label><input id="show-furnishings" type="checkbox" checked>Plan objects</label><label><input id="show-floor-coverings" type="checkbox" checked>Floor Coverings</label><label><input type="checkbox" id="boundaries" checked>Boundaries</label><label>Opacity <input id="opacity" type="range" min="0" max="1" step=".05" value=".65"></label></div></div>
 <div id="annotation-tools" class="plan-actions"><div class="plan-action-buttons" role="group" aria-label="Annotation tools">
 <button class="icon-button" id="camera-place" title="Place camera" aria-label="Place camera" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4Z"/><circle cx="12" cy="13" r="4"/></svg></button>
 <button class="icon-button" id="camera-aim" title="Aim camera" aria-label="Aim camera" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg></button>
@@ -31,8 +31,26 @@
 <button class="icon-button" id="show-shortcuts" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8a3 3 0 0 1 6 0c0 2-3 2-3 5m0 4h.01"/></svg></button>
 </div>
 <label class="viewing-aid">Viewing aid <select id="enhancement"><option value="none">Original</option><option value="grayscale(1)">Grayscale</option><option value="contrast(1.8)">Contrast</option><option value="brightness(1.4)">Brightness</option><option value="invert(1)">Invert</option></select></label></div>
+<div id="markup-toolbar" class="row" role="toolbar" aria-label="Floor plan annotations">
+<strong>Annotations</strong><button id="markup-select" aria-pressed="false">Select</button><button id="markup-arrow">Arrow</button><button id="markup-text">Text</button><button id="markup-callout">Callout</button><button id="markup-line">Line</button><button id="markup-rectangle">Rectangle</button><button id="markup-ellipse">Ellipse</button>
+<label><input id="show-markups" type="checkbox" checked>Annotations</label><label><input id="lock-markups" type="checkbox">Lock annotations</label>
+</div>
+<details id="markup-properties"><summary>Annotation properties</summary>
+<p id="markup-help" class="muted">Choose a tool, then drag on the plan. Text: click to place. Select: drag bodies or handles; double-click text to edit. Drag empty space to pan. Escape cancels or deselects.</p>
+<fieldset id="markup-fields"><div class="row">
+<label>Colour <input id="markup-color" type="color" value="#e84c3d"></label><label>Stroke <input id="markup-stroke_width" type="number" min="0.1" max="100" step=".1" value="3"></label>
+<label>Line <select id="markup-dash"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select></label>
+<label>Font size <input id="markup-font_size" type="number" min="4" max="500" value="24"></label><label><input id="markup-bold" type="checkbox">Bold</label>
+<label>Opacity <input id="markup-opacity" type="number" min="0" max="1" step=".05" value="1"></label>
+<label>Arrowhead <select id="markup-arrowhead"><option value="filled">Filled</option><option value="open">Open</option><option value="none">None</option></select></label>
+<label><input id="markup-background-enabled" type="checkbox">Text background <input id="markup-background" type="color" value="#ffffff"></label>
+<label><input id="markup-fill-enabled" type="checkbox">Shape fill <input id="markup-fill" type="color" value="#ffffff"></label>
+<label>Rotation ° <input id="markup-rotation" type="number" min="-360" max="360" step="1" value="0"></label>
+</div><label id="markup-text-field">Text <textarea id="markup-content" rows="3" maxlength="10000" placeholder="Multiline annotation text"></textarea></label>
+<details><summary>Research metadata (optional)</summary><label>Research note <textarea id="markup-notes" rows="3" maxlength="20000"></textarea></label><label>EFTA references (one per line) <textarea id="markup-refs" rows="2"></textarea></label></details></fieldset>
+<div class="row"><button id="markup-duplicate" disabled>Duplicate</button><button id="markup-delete" disabled>Delete</button><button id="markup-undo" disabled>Undo</button><button id="markup-redo" disabled>Redo</button><button id="markup-save" disabled>Save annotation</button><button id="markup-reload" disabled>Reload saved</button></div><p id="markup-status" role="status" class="muted"></p></details>
 <div class="row" id="annotation-save-all-bar"><p id="annotation-drafts" role="status" class="muted"></p><button id="annotation-save-all" disabled>Save all annotations</button></div><p id="annotation-save-all-status" role="status" class="muted"></p><ul id="annotation-save-all-errors" class="warnings" hidden></ul>
-<p id="source-loading" class="muted" role="status"></p><p id="plan-scope" class="notice"></p><div id="viewport"><svg id="plan" tabindex="0" aria-label="Floor plan and annotation canvas" aria-describedby="plan-orientation-reminder" xmlns="http://www.w3.org/2000/svg"><image id="floor-image"/><g id="floor-coverings-layer" pointer-events="none"></g><g id="plan-orientation-layer" pointer-events="none" role="img" aria-label="Approximate building orientation"></g><g id="overlays"></g><g id="room-labels-layer" pointer-events="none"></g><g id="vertices"></g><g id="annotation-layer"></g><g id="flooring-area-handles" style="pointer-events:none"></g><g id="boundary-draft-layer" pointer-events="none"></g></svg></div>
+<p id="source-loading" class="muted" role="status"></p><p id="plan-scope" class="notice"></p><div id="viewport"><svg id="plan" tabindex="0" aria-label="Floor plan and annotation canvas" aria-describedby="plan-orientation-reminder" xmlns="http://www.w3.org/2000/svg"><image id="floor-image"/><g id="floor-coverings-layer" pointer-events="none"></g><g id="plan-orientation-layer" pointer-events="none" role="img" aria-label="Approximate building orientation"></g><g id="overlays"></g><g id="room-labels-layer" pointer-events="none"></g><g id="vertices"></g><g id="annotation-layer"></g><g id="remaining-photos-layer" pointer-events="none"></g><g id="flooring-area-handles" style="pointer-events:none"></g><g id="boundary-draft-layer" pointer-events="none"></g></svg></div>
 <div id="plan-support">
 <details id="boundary-controls"><summary>Base boundaries and room assignments</summary>
 <p class="muted">Add a missed physical area, or assign an existing space to a room group such as F3-U. Existing space IDs, cameras, objects and covering assignments are retained. Cite the plan and page supporting your decision.</p>
@@ -67,10 +85,20 @@
 <p id="annotation-help" class="muted">Choose a photograph to place its camera, or draw a furnishing footprint.</p><p id="room-name-help" class="muted">Name the selected room group or space, including areas without a letter designation. A group name applies to its spaces unless they have their own name. With Room Labels enabled, names appear beneath room letters or on their own in unlettered areas.</p><p class="muted" data-review-help>Click a blue space to select it. Wheel to zoom at the pointer; drag to pan. Edit physical-space vertices below. Images retain source orientation. Bearings are approximate and configurable.</p><p class="muted" data-review-help>Viewing filters are temporary aids; interpolated pixels are not recovered evidence.</p></details>
 <p class="plan-links"><a id="sheet" target="_blank">Logical-room contact sheet</a> · <a id="space-sheet" target="_blank">Physical-space sheet</a> · <a id="overlay-link" target="_blank">Validation overlay</a> · <a id="source-link" target="_blank">Unfiltered source</a></p></div></section>
 <section id="reference-panel" aria-label="Photographic references and annotations">
-<div id="reference-toolbar"><div class="view-switch" role="group" aria-label="Reference view"><button id="reference-photo" aria-pressed="false" aria-controls="annotation-editor">Photo and annotations</button><button id="reference-thumbnails" aria-pressed="true" aria-controls="gallery-panel">Thumbnails</button><button id="reference-objects" aria-pressed="false" aria-controls="object-index-panel">Object Index</button></div><label class="object-picker"><span class="visually-hidden">Object on this plan</span><select id="object-list"><option value="">Select an object on this plan</option></select></label></div>
+<div id="reference-toolbar"><div class="view-switch" role="group" aria-label="Reference view"><button id="reference-photo" aria-pressed="false" aria-controls="annotation-editor">Photo and annotations</button><button id="reference-thumbnails" aria-pressed="true" aria-controls="gallery-panel">Thumbnails</button><button id="reference-objects" aria-pressed="false" aria-controls="object-index-panel">Object Index</button><button id="reference-remaining" aria-pressed="false" aria-controls="remaining-photos-panel">Remaining photos</button></div><label class="object-picker"><span class="visually-hidden">Object on this plan</span><select id="object-list"><option value="">Select an object on this plan</option></select></label></div>
+<section id="remaining-photos-panel" class="panel" hidden aria-label="Remaining photographs">
+<h2>Photos to review</h2>
+<label>Show <select id="remaining-scope"><option value="floor">Selected floor · remaining</option><option value="outside">Outside floor counts · remaining</option><option value="irrelevant">Marked irrelevant · all floors</option></select></label>
+<p id="remaining-summary" role="status" class="notice"></p>
+<p class="muted">Room associations describe the reference, not the camera location. A badge repeats across a room's components; room counts must not be added together. Counts include unsaved camera edits and ignore gallery filters.</p>
+<div id="remaining-groups" class="row" aria-label="Photo groups"></div>
+<div id="remaining-gallery"></div>
+</section>
+<p id="photo-relevance-status" class="muted" role="status"></p>
 <section class="panel" id="annotation-editor" hidden><div class="row"><h2>Photograph and object annotations</h2><button id="annotation-close">Close editor</button></div>
 <p id="annotation-empty" class="muted">Choose a thumbnail or select an object on the plan.</p><div id="annotation-editor-content">
-<div id="selected-photo-wrap" hidden><h3 id="selected-photo-title"></h3><div class="photo-view"><img id="selected-photo" alt="Selected photographic reference"></div><div class="row" id="photo-navigation"><label>Photo zoom <input id="photo-zoom" type="range" min="100" max="400" step="25" value="100"></label><a id="selected-photo-link" target="_blank">Open original</a><button id="annotation-previous">Previous photo</button><button id="annotation-next">Next photo / skip</button><span id="annotation-queue" class="muted"></span></div></div>
+<div id="selected-photo-wrap" hidden><h3 id="selected-photo-title"></h3><div class="photo-view"><img id="selected-photo" alt="Selected photographic reference"></div><div class="row" id="photo-navigation"><label>Photo zoom <input id="photo-zoom" type="range" min="100" max="400" step="25" value="100"></label><a id="selected-photo-link" target="_blank">Open original</a><button id="photo-relevance" type="button" aria-pressed="false" disabled>Mark irrelevant</button><button id="annotation-previous">Previous photo</button><button id="annotation-next">Next photo / skip</button><span id="annotation-queue" class="muted"></span></div><p id="photo-relevance-state" class="muted"></p></div>
+<details id="photo-assignment-controls" hidden><summary>Reassign room · <span id="photo-assignment-current"></span></summary><div class="row"><label>Floor <select id="photo-assignment-floor"></select></label><label>Room <select id="photo-assignment-room"></select></label><button id="photo-assignment-save" type="button">Reassign room</button><button id="photo-assignment-next" type="button">Reassign &amp; next photo</button><button id="photo-assignment-undo" type="button">Undo room reassignment</button><button id="photo-assignment-reload" type="button">Reload saved assignment</button></div><p class="muted">Replaces room and collection associations. Source files, sign evidence, cameras and object links are preserved.</p><p id="photo-assignment-status" role="status"></p></details>
 <div class="row" id="annotation-actions" role="group" aria-label="Annotation save controls"><button id="annotation-save">Save annotation</button><button id="annotation-save-next">Save &amp; next photo</button><button id="annotation-undo">Undo edit</button><button id="annotation-remove">Remove saved annotation</button><button id="annotation-save-all-editor" disabled title="Save all pending camera and object annotations across photos, rooms and floors" aria-describedby="annotation-save-all-status">Save all annotations</button></div>
 <div id="camera-controls"><p id="camera-description"></p><div class="row"><label>View cone <input id="camera-fov" type="range" min="15" max="150" step="5" value="60" title="Shift+Left/Right narrows/widens the cone with plan focus"><span id="camera-fov-value">60° · illustrative</span></label><label>Display length <input id="camera-length" type="range" min="20" max="1000" step="20" value="240" title="Shift+Up/Down lengthens/shortens the cone with plan focus"></label><button id="camera-view-placement">View placement level</button></div><p class="muted">The selected photograph stays open when you change reference level. Camera location is independent of its source room folder. Cone width is an estimate, not lens calibration.</p></div>
 <div id="object-controls" hidden><p id="object-type" class="muted"></p><label>Object name <input id="object-name" maxlength="100" placeholder="Sofa_01"></label><button id="object-duplicate" disabled>Duplicate object</button><div id="opening-controls" hidden><p id="opening-description" class="muted"></p><div class="row"><label>Opening width (pixels) <input id="opening-width" type="number" min="2" step="1" style="width:110px"></label><button id="opening-rotate-left">Rotate −5°</button><button id="opening-rotate-right">Rotate +5°</button></div><div id="door-controls" class="row" hidden><label>Leaves <select id="door-leaves"><option value="1">Single door</option><option value="2">Double door</option></select></label><button id="door-flip-swing">Flip In / Out</button><button id="door-flip-hinge">Flip Left / Right</button></div></div><p id="object-photo-links" class="muted"></p><div class="row"><button id="annotation-link-photo">Link selected photo</button><button id="annotation-unlink-photo">Unlink selected photo</button></div></div>
@@ -110,6 +138,8 @@
 <script src="/tools/floor-coverings.js"></script>
 <script src="/tools/room-boundaries.js"></script>
 <script src="/tools/room-labels.js"></script>
+<script src="/tools/photo-assignments.js"></script>
+<script src="/tools/plan-markups.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';let state,floor,entity,box,drag=null,geometry=null,floorRequest=0;
@@ -118,7 +148,7 @@ const message=(text,routine=false)=>{$('status').textContent=text;$('status').da
 function correctionStatus(text,error=false){$('correction-status').textContent=text;$('correction-status').dataset.error=String(error);message(text);}
 initializeReviewActions();
 function pathData(g){const polygons=g.type==='Polygon'?[g.coordinates]:g.coordinates;return polygons.map(p=>p.map(r=>'M'+r.map(p=>p.join(',')).join('L')+'Z').join(' ')).join(' ');}
-function setBox(){ $('plan').setAttribute('viewBox',box.join(' ')); renderAnnotationOverlays(); renderFlooringHandles(); renderBoundaryDraft(); }
+function setBox(){ $('plan').setAttribute('viewBox',box.join(' ')); renderAnnotationOverlays(); renderFlooringHandles(); renderBoundaryDraft(); renderMarkups(); }
 function fit(){const [w,h]=floor.dimensions_px||[1860,2398],s=w/1344;box=planDisplayBounds([-210*s,-160*s,w+420*s,h+370*s]);setBox();}
 // Rotate the shared display layer; authored geometry stays in the source frame.
 let planRotation=0;
@@ -169,6 +199,7 @@ function svgPoint(event){return new DOMPoint(event.clientX,event.clientY).matrix
 async function load(keep){
   const response=await fetch('/api/state');state=await response.json();if(!response.ok)throw Error(state.error);
   if(!state.app_version||!state.room_names)throw Error('Restart the review server, then refresh this page to load room names and the application version. Save pending annotations before restarting.');
+  if(!state.photo_assignments)throw Error('Save pending annotations, restart the review server, then refresh this page to enable photo room reassignment.');
   $('app-version').textContent='v'+state.app_version;
   if(!state.floor_coverings||typeof initializeFloorCoverings!=='function')throw Error('Review server and page versions do not match. Stop all review servers on this port, restart tools/rooms.py review, then refresh the page.');
   if(typeof initializeBoundaryEditor!=='function'||state.floors.some(f=>f.extraction_enabled&&!f.boundary_edits))throw Error('Restart the review server and refresh this page to enable base-boundary authoring. Save existing annotation drafts before restarting.');
@@ -179,6 +210,7 @@ async function load(keep){
   if(typeof initializeRoomLabels!=='function')throw Error('Restart the review server, then refresh this page to load Room Labels. Save pending annotations before restarting.');
   initializeBoundaryEditor();
   initializeRoomLabels();
+  initializePhotoAssignments();
   if(state.editor)initializeAnnotationEditor(state.editor);
   initializeFloorCoverings(state.floor_coverings);
   initializePhotoCollections();$('floor').replaceChildren();
@@ -190,7 +222,7 @@ async function load(keep){
 }
 function loadFloorReference(record){
   const request=++floorRequest,image=$('floor-image');
-  const hidden=hide=>{for(const id of ['floor-image','floor-coverings-layer','overlays','room-labels-layer','vertices','flooring-area-handles'])$(id).style.visibility=hide?'hidden':'visible';};
+  const hidden=hide=>{for(const id of ['floor-image','floor-coverings-layer','overlays','room-labels-layer','remaining-photos-layer','vertices','flooring-area-handles'])$(id).style.visibility=hide?'hidden':'visible';};
   hidden(true);image.removeAttribute('href');delete image.dataset.loadedFloor;$('viewport').setAttribute('aria-busy','true');$('source-loading').textContent='Loading '+record.floor_id+' source image…';
   const bitmap=new Image();
   const failed=()=>{if(request===floorRequest){$('source-loading').textContent='Could not load '+record.floor_id+' source image. Open its source link to inspect availability.';$('viewport').setAttribute('aria-busy','false');}};

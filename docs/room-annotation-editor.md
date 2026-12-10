@@ -1,6 +1,41 @@
 # Visual camera and furnishing editor
 
-The room review page supports owner estimates directly on a reference plan. Annotation/export schema **1.5.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. SQLite schema 2 adds permanent object identities and reference-image storage; the automatic upgrade backs up schema-1 databases and preserves existing annotation/history rows and revision numbers.
+Open a photo and expand **Reassign room** to move its reference to another room.
+The picker starts on its assigned floor and includes saved room names.
+**Reassign room** (save/link icon) saves immediately; **Reassign & next** advances
+through the current photo queue. Change **Floor** for another level, or use
+**Undo room reassignment** to restore the previous assignment. Camera/object
+drafts and original images are preserved. See the [reassignment workflow](room-extraction.md#reassigning-a-photograph-to-another-room-or-floor)
+for persistence, conflict recovery and exported artifacts.
+
+The room review page supports owner estimates directly on a reference plan. Annotation/export schema **1.7.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. SQLite schema 4 adds independent research graphics alongside reversible photo relevance flags, permanent object identities and reference-image storage. Automatic upgrades back up schema-1/2/3 databases and preserve existing annotation/history rows and revision numbers.
+
+Use the **Annotations** toolbar for arrows, multiline text, callouts, lines,
+rectangles and ellipses. Select enables body, endpoint, resize and rotation
+handles; double-click text/callouts to edit. Properties include styling, optional
+research notes and multiple EFTA references. The Annotations display flag and
+Lock annotations operate independently. Save annotation or Save all annotations
+persists graphics through the same revision/backup system. See the
+[independent annotation contract](specifications/plan-markups.md) for controls
+and current-floor undo/redo behaviour.
+
+Enable **Remaining photos** above the plan or click the count beside **Fit plan**
+to see room highlights/count badges and a review list grouped by room or photo
+collection. Each photo appears once in the list; a room badge repeats across its
+physical components. Counts describe photo associations, not camera locations.
+General/unmapped floor references appear in the list even without a badge.
+**Outside floor counts · remaining** covers shared stairs, connections and other
+photos without one known floor; **Marked irrelevant · all floors** provides a
+recovery list. Gallery filters do not affect these lists. Opening a thumbnail
+starts a photo queue for the current review group.
+
+**Mark irrelevant** saves immediately and excludes the photo from remaining
+counts without changing its source image, camera or object links. **Mark relevant**
+reverses the exclusion; a photo with an existing camera stays positioned. Flags
+survive restart and travel in JSON exports and database backups. Failed or
+conflicting saves retain the previous relevance and show an error. Counts use
+live camera drafts on any floor, including placement, removal and undo; object
+photo links alone do not position a camera.
 
 Each saved plan object has a permanent **Object ID** such as `Object_0042`, with a **Copy ID** button above its notes. Existing objects receive IDs when the upgraded server starts; new drawings receive one on their first successful save. Renaming, deletion or history restoration retains the same ID; deleted numbers are never recycled and duplicates receive a new number. Use the public ID for documentation and search/sort it in Object Index. Internal `OBJ-…` keys remain intact for existing reconstruction/configuration links.
 

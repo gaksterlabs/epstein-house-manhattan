@@ -1,6 +1,6 @@
 # 9 East 71st Street model viewer
 
-Version **2.16.0** adds selectable seventh-floor and roof plans ready for owner-drawn regions, registered editor backgrounds for CELLAR and F3–F6, and plan-view rotation that preserves saved coordinates. The independently packaged EFTA CLI **0.2.0** combines PDF renaming/splitting with optional PNG page exports and terminal image previews. Permanent **Object_####** IDs, saved object reference images, room names, boundaries and floor coverings remain available. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.17.0** adds independent floor-plan annotations, saved photo room reassignment and remaining-photo review with reversible relevance flags. It also includes the independently packaged auction image CLI **0.2.0**, FBI photographic-log research and the latest authored floor-plan updates. Registered editor backgrounds, plan-view rotation, permanent **Object_####** IDs, reference images, room names, boundaries and floor coverings remain available. The EFTA CLI **0.2.0** combines PDF renaming/splitting with optional PNG page exports and terminal image previews. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
 The owner's `house.zip` archive and the large furniture-discovery EFTA batch ZIP use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve it. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.8.0 review snapshot](house-plan/_review-snapshots/README.md) includes the saved cameras/objects and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
 
@@ -35,6 +35,62 @@ The new 1340 x 2260 pixel frame preserves the existing Roof collection/stair
 identifiers; scale, elevation and building alignment remain unresolved. See the
 [roof reference](docs/room-roof-report.md). Rebuild from the supplied local PNG
 with `.venv\Scripts\python tools\prepare_roof_reference.py`.
+
+## Independent floor plan annotations (2.17.0)
+
+Start the existing editor with `.venv\Scripts\python tools\rooms.py review`.
+After updating, restart the review server and refresh the page. The **Annotations**
+toolbar adds Select, Arrow, Text, Callout, Line, Rectangle and Ellipse. Click to
+place text; drag to draw the other types. Use Select to move annotation bodies,
+drag arrow/line endpoints, resize boxes or drag their rotation handle. Rotation
+is also editable in **Annotation properties**. Callout text moves independently
+of its target; dragging its leader moves both together. Double-click text or a
+callout to edit multiline text in the properties panel.
+
+Properties include colour, stroke width/pattern, font size/bold, optional text
+background/shape fill, opacity, arrowhead, research notes and EFTA references.
+The last styles are remembered in this browser. The **Annotations** display flag
+and **Lock annotations** are independent viewing/editing controls. Annotations
+can cross rooms and extend outside the plan; they never belong to a room.
+While Select or a drawing tool is active, underlying plan objects are protected.
+Drag blank space to pan; Escape cancels a gesture/tool or deselects. Switch back
+to an existing camera, plan-object or Pan tool to resume architectural editing.
+
+Use **Save annotation** or **Save all annotations** (Ctrl/Cmd+S while annotating).
+Delete stages a removal; save it to persist. Ctrl/Cmd+Z undoes, Ctrl/Cmd+Shift+Z
+or Ctrl/Cmd+Y redoes, Ctrl/Cmd+D duplicates, and arrow keys nudge (Shift: 10 px).
+Undo/redo spans annotation edits on the current floor, including saved changes;
+it resets on floor change or page reload. Persisted revision history, JSON export
+and database backups include all markups. Database version 4/export 1.7.0 adds
+markups without changing existing cameras, plan-object IDs or research files;
+upgrading version 1–3 databases first creates a complete backup.
+
+Verify with `.venv\Scripts\python -m unittest discover -s tests -p test_review_annotations.py`
+and `node tests/plan-markups-browser.cjs`. The browser test uses a disposable
+database and covers creation, endpoint editing, save/reload, visibility/locking,
+callout independence and preservation of existing data. See the
+[annotation contract](docs/specifications/plan-markups.md).
+
+## Auction image downloader
+
+The independently packaged [auction image CLI](cli/auction-images/README.md),
+version **0.2.0**, downloads known Invaluable and LiveAuctioneers lot galleries
+without AI calls. It preserves source-list notes and original image bytes, records
+dimensions/provenance, and resumes verified downloads with a manifest and CSV report.
+Each lot has its own folder for its page, images and metadata.
+`auction-images organize` migrates older flat downloads offline with an original-layout backup.
+Unsupported sites and listing pages are reported for attention. See the
+[adapter authoring guide](cli/auction-images/ADAPTERS.md) to add another auction site.
+
+```cmd
+uv tool install --editable .\cli\auction-images
+auction-images download docs\research\STILL_TO_EXTRACT-3.md --limit 2
+auction-images download docs\research\STILL_TO_EXTRACT-3.md
+```
+
+The default `auction-downloads/` output stays local and is ignored by Git. Package
+installation, optional browser mode, output semantics and test commands are in
+the linked guide. This tool does not change the room editor's object records.
 
 ## EFTA PDF CLI tools
 
@@ -167,7 +223,7 @@ No third-party Python or Node packages are required. The script refreshes naviga
 
 Click an existing object's shape on the plan to select it without switching views. When you open **Object Index**, its row is already selected and scrolls into view; if the table is already visible, it follows the selection immediately. A search that hides that object is cleared when revealing its row. Object picker and **Go to** also retain the current view. Use the photo-view button to open the photo/notes editor.
 
-**Permanent Object IDs and reference images (Unreleased):** each saved plan object has a copyable `Object_####` ID, independent of its name. Existing objects receive IDs automatically when the upgraded review server starts. New objects receive an ID on their first successful save; renaming/deletion/restoration never changes or recycles it, and duplicates receive their own IDs. Object Index searches and sorts these IDs. Select an object, click the paste field below its reference preview beside **Object notes**, and press **Ctrl+V** to paste your screenshot (including ShareX captures). Pasting an image into Object notes also targets that object's reference. **Paste…** focuses that editable field and asks for Ctrl+V (Cmd+V on Mac), avoiding Firefox's delayed clipboard-access menu. **Upload** is also available, and **Remove**/Undo support replacement and correction. Click **Save annotation** or **Save all annotations** to keep the reference change. Click the preview or index thumbnail to enlarge it; Escape closes it. Floor-covering paste requires focus on the plan or its covering controls; object-editor pastes cannot change flooring. Restart the review server and refresh the page after upgrading. The upgrade creates a database backup before assigning existing IDs; saved images are included in subsequent database backups and JSON exports. See [the identity/image contract](docs/specifications/object-references.md).
+**Permanent Object IDs and reference images (2.15.0):** each saved plan object has a copyable `Object_####` ID, independent of its name. Existing objects receive IDs automatically when the upgraded review server starts. New objects receive an ID on their first successful save; renaming/deletion/restoration never changes or recycles it, and duplicates receive their own IDs. Object Index searches and sorts these IDs. Select an object, click the paste field below its reference preview beside **Object notes**, and press **Ctrl+V** to paste your screenshot (including ShareX captures). Pasting an image into Object notes also targets that object's reference. **Paste…** focuses that editable field and asks for Ctrl+V (Cmd+V on Mac), avoiding Firefox's delayed clipboard-access menu. **Upload** is also available, and **Remove**/Undo support replacement and correction. Click **Save annotation** or **Save all annotations** to keep the reference change. Click the preview or index thumbnail to enlarge it; Escape closes it. Floor-covering paste requires focus on the plan or its covering controls; object-editor pastes cannot change flooring. Restart the review server and refresh the page after upgrading. The upgrade creates a database backup before assigning existing IDs; saved images are included in subsequent database backups and JSON exports. See [the identity/image contract](docs/specifications/object-references.md).
 
 **Open linked photo**, the image button immediately after **Object ID**, loads the selected object's first available supporting photograph using the same photo links as the Object Index Open/Go to action. It keeps the object selected, preserves drafts and plan position, and is disabled when no linked photograph is available.
 
@@ -194,6 +250,27 @@ The [Room A reconstruction trial](docs/room-reconstruction-pilot.md) turns saved
 New [architectural floor and ceiling findings](docs/vertical-dimensions.md) record drawing elevations, exact derived storey heights and room-specific ceiling examples from the two additional PDFs. The source readings and checksums are saved separately from active model settings; plan annotation can continue while the vertical datum and room mappings are reconciled.
 
 The [visual annotation editor](docs/room-annotation-editor.md) lets you select a photograph, place/aim an outline camera cone anywhere on a registered plan, and draw named rectangle/polygon furnishing footprints with photo links. Saves go to `house-plan/_review-data/annotations.sqlite3` through the existing server, with revisions, conflict checks, JSON export and backups. These estimates stay separate from original room boundaries and photographic calibration. **Save & next photo** supports gradual F1-A/B curation without spreadsheet entry. Save, undo and remove controls sit directly below photo navigation, with the photo count beside the navigation buttons; the rows wrap on smaller screens.
+
+Enable **Remaining photos** above the plan, or click the count beside **Fit plan**,
+to highlight associated rooms and open every remaining photo grouped by room or
+collection. Badges describe reference associations, not camera positions; the
+same count repeats across a room's physical components. General floor photos
+and references without mapped shapes remain in the list. **Outside floor counts**
+lists remaining photos with no single known floor (including shared stairs and
+connections); these do not contribute to the selected floor total. Counts ignore
+gallery filters and include unsaved camera placements/removals on any floor.
+Object photo links alone do not position a camera.
+
+Use **Mark irrelevant** on a thumbnail or selected photo to exclude it from
+remaining counts. It saves immediately, independently of camera/object drafts,
+and preserves the source, placements and links. Restore it with **Mark relevant**
+in the photo view, gallery, or **Marked irrelevant · all floors** review list.
+Exclusions survive reloads and are included in JSON exports and database backups
+(annotation schema 1.6.0 / SQLite schema 3, with a backup before upgrading).
+Save existing drafts, restart the review server and refresh to load this feature.
+Verify with `node --test tests/floor-photo-count.test.cjs`,
+`.venv\Scripts\python -m unittest discover -s tests -p test_review_annotations.py`
+and `node tests/review-annotations-browser.cjs` (disposable annotation database).
 
 **Base boundaries and room assignments**, above the review plan, lets you draw a missed physical area or assign an existing unlabelled space to a group such as F3-U. Existing IDs, camera/object annotations and covering assignments are retained. Separate authored files record evidence, revisions and previous assignments; saving regenerates the selected floor. See [the workflow and preservation notes](docs/base-boundaries.md).
 
@@ -238,7 +315,7 @@ On Windows, after setup, double-click **start-server.cmd** in the project folder
 
 Open [the local review page](http://127.0.0.1:8765/) after starting the server. Generated references live under `house-plan/_room-extracts/floor1/`: `contact-sheet.png`, `spaces-contact-sheet.png`, `validation-overlay.png`, `reconstruction.png`, room directories and processing reports. Generated outputs are ignored by Git; authored spatial configuration, evidence annotations and corrections are kept separately. No existing source asset is changed.
 
-See [discovery and revised plan](docs/room-extraction-discovery.md), [coordinate conventions](house-plan/_spatial-reference/coordinate-system.md), and [commands, review and unresolved issues](docs/room-extraction.md). The unregistered original photo produces no aligned `_plan.png`; metric scale and room B's curved outline remain estimates. Photo folder placement and room-sign evidence do not establish camera location or viewing direction.
+See [discovery and revised plan](docs/room-extraction-discovery.md), [coordinate conventions](house-plan/_spatial-reference/coordinate-system.md), and [commands, review and unresolved issues](docs/room-extraction.md). To move an EFTA photo, open its thumbnail, expand **Reassign room**, choose a room on its current floor and click **Reassign room** (save/link icon). Use **Reassign & next** to work through the current queue, change **Floor** for another level, or **Undo room reassignment** to restore its previous assignment. Room names appear alongside IDs. Changes update galleries and remaining-photo counts immediately and persist through restarts and extraction. Restart the review server and refresh to load the new controls. See the [reassignment workflow](docs/room-extraction.md#reassigning-a-photograph-to-another-room-or-floor). The unregistered original photo produces no aligned `_plan.png`; metric scale and room B's curved outline remain estimates. Photo folder placement and room-sign evidence do not establish camera location or viewing direction.
 
 The [additional-floor continuation plan](docs/room-continuation-plan.md) sequences floors 2–6, then cellar, with independent registration, stable components and review checkpoints for each floor.
 
@@ -258,6 +335,7 @@ The [additional-floor continuation plan](docs/room-continuation-plan.md) sequenc
 .venv\Scripts\python -m unittest discover -s tests -p "test_room*.py"
 node tests\rooms-browser-smoke.cjs
 node tests\review-annotations-browser.cjs
+node tests\plan-markups-browser.cjs
 node tests\review-layout-browser.cjs
 node tests\reference-paste-firefox.cjs
 node tests\floor-coverings-browser.cjs
@@ -266,6 +344,7 @@ node --test tests\object-index.test.cjs tests\duplicate-object.test.cjs tests\sa
 .venv\Scripts\python -m unittest discover -s tests -p "test_floor_coverings.py"
 node --test tests\save-all-annotations.test.cjs tests\duplicate-object.test.cjs tests\floor-photo-count.test.cjs
 node --test tests\object-index.test.cjs
+node --test tests\photo-assignments.test.cjs
 ```
 
 ## Viewer and asset validation

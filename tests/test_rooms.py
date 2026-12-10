@@ -24,6 +24,7 @@ from rooms import (extract, validate, sha, digest, save_json, read_json, source_
                    legacy_source_basis,migrate_correction_basis)
 from room_review import save_correction, handler
 from room_names import RoomNameStore
+from photo_assignments import PhotoAssignmentStore
 from rooms import APP_VERSION
 from review_annotations import AnnotationConflict
 from register_plan_scan import fit_registration, ingest
@@ -108,6 +109,8 @@ class PipelineTests(unittest.TestCase):
         shutil.copytree(PROJECT/'schemas',self.root/'schemas')
         shutil.copytree(PROJECT/'house-plan/_spatial-reference',self.root/'house-plan/_spatial-reference')
         shutil.copytree(PROJECT/'house-plan/_room-evidence',self.root/'house-plan/_room-evidence')
+        save_json(self.root/'house-plan/_room-evidence/photograph-overrides.json',
+            {'schema_version':'1.0.0','photographs':{}})
         save_json(self.root/'house-plan/_room-evidence/collections.json',{'schema_version':'1.0.0',
             'levels':[],'collections':[],'folder_bindings':[],'fallback_collection_id':None})
         floor=config(self.root)[1][1]
@@ -672,6 +675,63 @@ class PipelineTests(unittest.TestCase):
         path=self.root/self.floor['svg'];path.write_text(path.read_text()+' ',encoding='utf-8')
         with self.assertRaisesRegex(ValueError,'SVG changed'):self.run_extract()
 
+    def test_photo_reassignment_persists_regenerates_and_undoes_without_changing_sources(self):
+        self.run_extract()
+        store=PhotoAssignmentStore(self.root)
+        photo_id='EFTA00000014-000'
+        original=store.snapshot()['photographs'][0]
+        body={'image_id':photo_id,'floor':'floor1','entity_id':'F1-BB','expected_revision':0}
+        result=store.write(body)
+        reassigned=result['photographs'][0]
+        self.assertEqual(reassigned['candidate_floor'],'F1')
+        self.assertEqual([a['room_id'] for a in reassigned['associations']],['F1-BB'])
+        for key in ['source_path','original_folder','sha256','camera','sign_room_id','observations','visible_room_ids']:
+            self.assertEqual(reassigned[key],original[key])
+        self.assertEqual(result['photo_assignments'][photo_id],{'revision':1,'can_undo':True})
+        self.assertEqual(PhotoAssignmentStore(self.root).snapshot()['photographs'][0],reassigned)
+        entities=self.run_extract()
+        self.assertEqual(next(e for e in entities if e['entity_id']=='F1-A')['photograph_ids'],[])
+        self.assertEqual(next(e for e in entities if e['entity_id']=='F1-BB')['photograph_ids'],[photo_id])
+        restored=PhotoAssignmentStore(self.root).write({'image_id':photo_id,'expected_revision':1},'undo')
+        self.assertEqual(restored['photographs'][0],original)
+        self.assertFalse(restored['photo_assignments'][photo_id]['can_undo'])
+        self.assertNotIn(photo_id,read_json(store.path)['photographs'])
+        for path,checksum in self.before.items():self.assertEqual(sha(path),checksum)
+
+    def test_photo_reassignment_cross_floor_unlettered_space_and_existing_override_undo(self):
+        self.run_extract();self.add_second_floor();extract(self.root,'floor2')
+        path=self.root/'house-plan/_room-evidence/photograph-overrides.json'
+        previous={'candidate_floor':'F1','confidence':'possible','observations':[{'notes':'Preserve owner note'}]}
+        save_json(path,{'schema_version':'1.0.0','photographs':{'EFTA00000014-000':previous}})
+        store=PhotoAssignmentStore(self.root)
+        body={'image_id':'EFTA00000014-000','floor':'floor2','entity_id':'F2-A-01','expected_revision':0}
+        result=store.write(body)['photographs'][0]
+        self.assertEqual(result['candidate_floor'],'F2')
+        self.assertEqual(result['candidate_rooms'],['F2-A'])
+        self.assertEqual(result['observations'],previous['observations'])
+        result=store.write({**body,'floor':'floor1','entity_id':'F1-UNLABELLED-001','expected_revision':1})['photographs'][0]
+        self.assertEqual(result['candidate_rooms'],['F1-UNLABELLED-001'])
+        entities=self.run_extract()
+        self.assertEqual(next(e for e in entities if e['entity_id']=='F1-UNLABELLED-001')['photograph_ids'],[body['image_id']])
+        store.write({'image_id':body['image_id'],'expected_revision':2},'undo')
+        self.assertEqual(store.snapshot()['photographs'][0]['candidate_floor'],'F2')
+        store.write({'image_id':body['image_id'],'expected_revision':3},'undo')
+        self.assertEqual(read_json(path)['photographs'][body['image_id']],previous)
+
+    def test_photo_reassignment_rejects_invalid_and_conflicting_requests_atomically(self):
+        self.run_extract();store=PhotoAssignmentStore(self.root)
+        body={'image_id':'EFTA00000014-000','floor':'floor1','entity_id':'F1-BB','expected_revision':0}
+        before=store.path.read_bytes()
+        for changes in [{'image_id':'missing'},{'image_id':[]},{'floor':'../floor1'},{'entity_id':'F2-A'},
+                        {'expected_revision':True},{'expected_revision':-1}]:
+            with self.assertRaises(ValueError):store.write({**body,**changes})
+            self.assertEqual(store.path.read_bytes(),before)
+        with self.assertRaises(ValueError):store.write(body,'undo')
+        store.write(body)
+        saved=store.path.read_bytes()
+        with self.assertRaises(AnnotationConflict):PhotoAssignmentStore(self.root).write(body)
+        self.assertEqual(store.path.read_bytes(),saved)
+
     def test_room_names_persist_clear_conflict_and_survive_regeneration(self):
         self.run_extract()
         store=RoomNameStore(self.root)
@@ -738,6 +798,21 @@ class PipelineTests(unittest.TestCase):
         second_body={'floor':'floor2','space_id':'F2-A-01','basis_sha256':second['basis_sha256'],'geometry_px':None,
                      'review_status':'needs_correction','reviewer':'Owner','notes':'Second-floor review'}
         headers={'Content-Type':'application/json','X-Review-Token':'test-token','Origin':origin}
+        assignment={'image_id':'EFTA00000014-000','floor':'floor1','entity_id':'F1-BB','expected_revision':0}
+        with urlopen(Request(origin+'/api/photo-assignments/save',data=json.dumps(assignment).encode(),headers=headers)) as response:
+            self.assertEqual(json.load(response)['photo_assignments'][assignment['image_id']]['revision'],1)
+        with urlopen(origin+'/api/state') as response:
+            updated=json.load(response)
+            assigned_floor=next(f for f in updated['floors'] if f['key']=='floor1')
+            self.assertEqual(next(e for e in assigned_floor['entities'] if e['entity_id']=='F1-A')['photograph_ids'],[])
+        with self.assertRaises(HTTPError) as stale_assignment:
+            urlopen(Request(origin+'/api/photo-assignments/save',data=json.dumps(assignment).encode(),headers=headers))
+        self.assertEqual(stale_assignment.exception.code,409)
+        with self.assertRaises(HTTPError) as cross_site_assignment:
+            urlopen(Request(origin+'/api/photo-assignments/save',data=json.dumps(assignment).encode(),headers={**headers,'Origin':'https://example.com'}))
+        self.assertEqual(cross_site_assignment.exception.code,403)
+        with urlopen(Request(origin+'/api/photo-assignments/undo',data=json.dumps({**assignment,'expected_revision':1}).encode(),headers=headers)) as response:
+            self.assertFalse(json.load(response)['photo_assignments'][assignment['image_id']]['can_undo'])
         name={'floor':'floor1','entity_id':'F1-A','name':'Master Bedroom','expected_revision':0}
         with urlopen(Request(origin+'/api/room-names/save',data=json.dumps(name).encode(),headers=headers)) as response:
             self.assertEqual(json.load(response)['saved']['name'],'Master Bedroom')

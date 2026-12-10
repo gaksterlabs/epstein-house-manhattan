@@ -12,6 +12,7 @@ const REVIEW_ICONS = {
   photo:'<rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/>',
   thumbnails:'<path d="M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z"/>',
   index:'<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+  remaining:'<circle cx="9" cy="9" r="6"/><path d="M9 5v4l3 2M3 19h18M16 5h5m-3 5h3m-5 5h5"/>',
   camera:'<path d="M3 7h5l2-3h4l2 3h5v14H3Z"/><circle cx="12" cy="14" r="4"/>',
   edit:'<path d="m4 16 12-12 4 4L8 20H4Zm9-9 4 4"/>',
   link:'<path d="m10 8 4-4a4 4 0 0 1 6 6l-4 4M8 10l-4 4a4 4 0 0 0 6 6l4-4m-6 0 8-8"/>',
@@ -59,6 +60,8 @@ function initializeReviewActions() {
     'annotation-remove':'remove','annotation-save-all':'save copy','annotation-save-all-editor':'save copy',
     'annotation-previous':'previous','annotation-next':'next','annotation-close':'close',
     'room-name-save':'save','room-name-reload':'reload','object-duplicate':'copy','object-open-photo':'photo',
+    'photo-assignment-save':'save link','photo-assignment-next':'save next',
+    'photo-assignment-undo':'undo','photo-assignment-reload':'reload',
     'annotation-link-photo':'link','annotation-unlink-photo':'unlink','opening-rotate-left':'rotateLeft',
     'opening-rotate-right':'rotateRight','door-flip-swing':'flipVertical','door-flip-hinge':'flipHorizontal',
     'camera-view-placement':'camera','annotation-history-load':'database','annotation-restore':'undo',
@@ -68,7 +71,7 @@ function initializeReviewActions() {
     'covering-edit-areas':'edit','covering-delete-area':'remove','covering-upload':'upload',
     'covering-reset':'undo','covering-remove':'remove','covering-save':'save','covering-reload':'reload',
     'save':'save','regenerate':'reload','reference-photo':'photo','reference-thumbnails':'thumbnails',
-    'selected-photo-link':'external','reference-objects':'index',
+    'selected-photo-link':'external','reference-objects':'index','reference-remaining':'remaining',
     'plan-rotate-left':'rotateLeft','plan-rotate-right':'rotateRight','plan-rotation-reset':'undo'
   };
   for (const [id, icons] of Object.entries(actions)) {

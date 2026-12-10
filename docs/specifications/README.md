@@ -1,11 +1,15 @@
 # Room reference specifications
 
+The [Independent floor plan annotations contract](plan-markups.md), version 1.0.0,
+defines floor-scoped research graphics, manipulation, styling, metadata,
+visibility/locking and shared persistence without architectural membership.
+
 The [EFTA PDF CLI contract](efta-cli.md), version 1.2.0, defines the independent
 EFTA tools 0.2.0 package: canonical-stamp filename correction, transactional page
 splitting, combined processing, PNG page exports, terminal previews, review
 reports and checked rename undo.
 
-The [Room review interface contract](room-review-interface.md), version 1.4.0, defines the compact two-pane workspace and Object Index.
+The [Room review interface contract](room-review-interface.md), version 1.7.0, defines the compact two-pane workspace, Object Index, Remaining photos, saved photo reassignment and independent annotation controls.
 
 The [Permanent object identities and reference images contract](object-references.md), version 1.0.0, defines immutable `Object_####` citations, clipboard image previews, table thumbnails, migration and backups requested 2026-12-08.
 

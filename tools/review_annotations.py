@@ -46,17 +46,71 @@ def short_text(value, name, limit=4000):
     return value.strip()
 
 
+def validate_markup(annotation_id, payload, floor_key, frame):
+    """Free research graphics have no room, photograph or architectural membership."""
+    if not re.fullmatch(r'MARK-[A-F0-9]{32}', annotation_id):
+        raise ValueError('Invalid markup identifier')
+    shape = payload.get('shape_type')
+    if shape not in {'arrow', 'text', 'callout', 'line', 'rectangle', 'ellipse'}:
+        raise ValueError('Invalid markup shape')
+    points = payload.get('points_px')
+    if not isinstance(points, list) or len(points) != 2:
+        raise ValueError('Markup requires two control points')
+    checked = []
+    for p in points:
+        if not isinstance(p, list) or len(p) != 2:
+            raise ValueError('Invalid markup point')
+        checked.append([number(p[0], 'markup X'), number(p[1], 'markup Y')])
+    if shape in {'arrow', 'line'} and math.dist(*checked) < 2:
+        raise ValueError('Endpoints must be at least two pixels apart')
+    if shape in {'text', 'callout', 'rectangle', 'ellipse'} and any(checked[1][i] - checked[0][i] < 2 for i in (0, 1)):
+        raise ValueError('Markup box must have positive width and height')
+    target = payload.get('target_px', checked[1])
+    if not isinstance(target, list) or len(target) != 2:
+        raise ValueError('Invalid callout target')
+    style = payload.get('style', {})
+    if not isinstance(style, dict):
+        raise ValueError('Invalid markup style')
+    def colour(key, default, optional=False):
+        value = style.get(key, default)
+        if optional and value is None:
+            return None
+        if not isinstance(value, str) or not re.fullmatch(r'#[a-fA-F0-9]{6}', value):
+            raise ValueError('Invalid markup colour')
+        return value.lower()
+    dash, head, bold = style.get('dash', 'solid'), style.get('arrowhead', 'filled'), style.get('bold', False)
+    if dash not in {'solid', 'dashed', 'dotted'} or head not in {'filled', 'open', 'none'} or not isinstance(bold, bool):
+        raise ValueError('Invalid markup appearance')
+    refs = payload.get('efta_refs', [])
+    if not isinstance(refs, list) or len(refs) > 100:
+        raise ValueError('Invalid EFTA references')
+    text = payload.get('text', '')
+    if not isinstance(text, str) or len(text) > 10000:
+        raise ValueError('Invalid markup text')
+    return {'floor_key': floor_key, 'frame': frame, 'shape_type': shape, 'points_px': checked,
+            'target_px': [number(target[0], 'target X'), number(target[1], 'target Y')],
+            'rotation_deg': number(payload.get('rotation_deg', 0), 'rotation', -360, 360),
+            'text': text,
+            'notes': short_text(payload.get('notes', ''), 'research note', 20000),
+            'efta_refs': [short_text(r, 'EFTA reference', 500) for r in refs],
+            'style': {'color': colour('color', '#e84c3d'), 'fill': colour('fill', None, True),
+                      'background': colour('background', None, True), 'dash': dash, 'bold': bold, 'arrowhead': head,
+                      'stroke_width': number(style.get('stroke_width', 3), 'stroke width', .1, 100),
+                      'font_size': number(style.get('font_size', 24), 'font size', 4, 500),
+                      'opacity': number(style.get('opacity', 1), 'opacity', 0, 1)}}
+
+
 class AnnotationStore:
     def __init__(self, root, database=None):
         self.root = Path(root).resolve()
         self.path = Path(database).resolve() if database else self.root / DEFAULT_DATABASE
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
-            if db.execute('PRAGMA user_version').fetchone()[0] == 1:
+            if db.execute('PRAGMA user_version').fetchone()[0] in (1, 2, 3):
                 self.backup()  # Keep a complete pre-upgrade database, including revision history.
             db.execute('BEGIN IMMEDIATE')
             version = db.execute('PRAGMA user_version').fetchone()[0]
-            if version not in (0, 1, 2):
+            if version not in (0, 1, 2, 3, 4):
                 raise ValueError('Unsupported annotation database version; existing data was not modified')
             if version == 0:
                 if db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchone():
@@ -85,7 +139,23 @@ class AnnotationStore:
                 db.execute('''CREATE TABLE object_reference_images (
                     image_id TEXT PRIMARY KEY, original BLOB NOT NULL, thumbnail BLOB NOT NULL,
                     media_type TEXT NOT NULL, width_px INTEGER NOT NULL, height_px INTEGER NOT NULL)''')
-                db.execute('PRAGMA user_version=2')
+            if version < 3:
+                db.execute('''CREATE TABLE IF NOT EXISTS photo_relevance (
+                    image_id TEXT PRIMARY KEY, irrelevant INTEGER NOT NULL CHECK(irrelevant IN (0,1)),
+                    revision INTEGER NOT NULL, updated_at TEXT NOT NULL)''')
+                db.execute('PRAGMA user_version=3')
+            if version < 4:
+                # Only widen the kind constraint; retain all payloads, IDs and history verbatim.
+                db.execute('''CREATE TABLE annotations_v4 (
+                    kind TEXT NOT NULL CHECK(kind IN ('camera','furnishing','markup')),
+                    annotation_id TEXT NOT NULL, revision INTEGER NOT NULL,
+                    floor_key TEXT NOT NULL, payload TEXT NOT NULL,
+                    deleted INTEGER NOT NULL CHECK(deleted IN (0,1)), updated_at TEXT NOT NULL,
+                    PRIMARY KEY(kind,annotation_id))''')
+                db.execute('INSERT INTO annotations_v4 SELECT * FROM annotations')
+                db.execute('DROP TABLE annotations')
+                db.execute('ALTER TABLE annotations_v4 RENAME TO annotations')
+                db.execute('PRAGMA user_version=4')
 
     @contextmanager
     def connect(self):
@@ -122,10 +192,12 @@ class AnnotationStore:
                 'coordinate_frame': 'native_trace_pixels', 'heading_convention': 'clockwise_from_plan_top'}
 
     def validate(self, kind, annotation_id, payload):
-        if kind not in {'camera', 'furnishing'} or not isinstance(payload, dict):
+        if kind not in {'camera', 'furnishing', 'markup'} or not isinstance(payload, dict):
             raise ValueError('Unknown annotation type or missing annotation')
         floor_key = short_text(payload.get('floor_key'), 'reference level', 80)
         frame = self.frame(floor_key, payload.get('frame_sha256'))
+        if kind == 'markup':
+            return validate_markup(annotation_id, payload, floor_key, frame)
         confidence = payload.get('confidence', 'possible')
         if confidence not in CONFIDENCE:
             raise ValueError('Invalid confidence')
@@ -251,9 +323,12 @@ class AnnotationStore:
             location = self.path.relative_to(self.root).as_posix()
         except ValueError:
             location = str(self.path)
-        result = {'schema_version': '1.5.0', 'database': location,
+        result = {'schema_version': '1.7.0', 'database': location,
+                  'photo_relevance': [{**dict(r), 'irrelevant': bool(r['irrelevant'])} for r in
+                                      db.execute('SELECT * FROM photo_relevance ORDER BY image_id')],
                   'cameras': [self.record(r) for r in rows if r['kind'] == 'camera'],
-                  'furnishings': [self.record(r, object_ids) for r in rows if r['kind'] == 'furnishing']}
+                  'furnishings': [self.record(r, object_ids) for r in rows if r['kind'] == 'furnishing'],
+                  'markups': [self.record(r) for r in rows if r['kind'] == 'markup']}
         if history:
             result['history'] = [{**self.record(r, object_ids), 'operation': r['operation']} for r in
                                  db.execute('SELECT * FROM revisions ORDER BY event_id')]
@@ -266,10 +341,40 @@ class AnnotationStore:
                 for r in db.execute('SELECT * FROM object_reference_images') if r['image_id'] in used}
         return result
 
+    def set_photo_relevance(self, body):
+        image_id, irrelevant, expected = body.get('image_id'), body.get('irrelevant'), body.get('expected_revision')
+        _, photos = self.sources()
+        if not isinstance(image_id, str) or image_id not in photos:
+            raise ValueError('Unknown source photograph')
+        if not isinstance(irrelevant, bool):
+            raise ValueError('Invalid photo relevance')
+        if isinstance(expected, bool) or not isinstance(expected, int) or expected < 0:
+            raise ValueError('Invalid expected revision')
+        with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            old = db.execute('SELECT * FROM photo_relevance WHERE image_id=?', (image_id,)).fetchone()
+            revision = old['revision'] if old else 0
+            if expected != revision:
+                raise AnnotationConflict('Photo relevance changed in another tab. Reload saved annotations before retrying.')
+            if old and bool(old['irrelevant']) == irrelevant:
+                saved = {**dict(old), 'irrelevant': irrelevant}
+            else:
+                saved = {'image_id': image_id, 'irrelevant': irrelevant, 'revision': revision + 1, 'updated_at': timestamp()}
+                db.execute('''INSERT INTO photo_relevance VALUES(?,?,?,?) ON CONFLICT(image_id)
+                    DO UPDATE SET irrelevant=excluded.irrelevant,revision=excluded.revision,updated_at=excluded.updated_at''',
+                           (image_id, irrelevant, saved['revision'], saved['updated_at']))
+        warnings = []
+        try:
+            self.export_snapshot()
+            self.backup(daily=True)
+        except (OSError, sqlite3.Error) as exc:
+            warnings.append(f'Photo relevance committed, but snapshot/backup needs retry: {exc}')
+        return {'saved': saved, 'warnings': warnings}
+
     def write(self, body, operation='save'):
         kind, aid = body.get('kind'), body.get('annotation_id')
         expected = body.get('expected_revision')
-        if kind not in {'camera', 'furnishing'} or not isinstance(aid, str):
+        if kind not in {'camera', 'furnishing', 'markup'} or not isinstance(aid, str):
             raise ValueError('Unknown annotation identifier')
         if isinstance(expected, bool) or not isinstance(expected, int) or expected < 0:
             raise ValueError('Supply the saved revision before changing this annotation')

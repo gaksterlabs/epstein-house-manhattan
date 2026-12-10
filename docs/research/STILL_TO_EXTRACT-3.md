@@ -75,3 +75,15 @@ https://www.invaluable.com/artist/pinto-alberto-kekmfaj7lm/sold-at-auction-price
 * https://www.invaluable.com/auction-lot/alberto-pinto-supplied-floor-lamp-1254-c-872406992f?objectID=197306526&algIndex=archive_prod&queryID=acb21f16ceb869a9ae0613b61896d7bb
 
 * https://www.invaluable.com/auction-lot/alberto-pinto-sourced-art-deco-style-credenza-1343-c-7654cb4b53?objectID=197306615&algIndex=archive_prod&queryID=acb21f16ceb869a9ae0613b61896d7bb
+
+* https://www.1stdibs.com/furniture/lighting/floor-lamps/megaron-lamp-gianfranco-frattini-artemide-1979/id-f_40682152/
+327
+
+* https://www.klipsch.com/au/products/r-28f
+1359
+
+* https://www.aussieaudiomart.com.au/yamaha-rx-a810-aventage-av-receiver-7611.html
+1359
+
+https://www.ebay.com/itm/146801142474
+1359

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 6,
+  "revision": 8,
   "basis_sha256": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
   "added_spaces": {
     "F5-ADDED-01": {
@@ -176,6 +176,44 @@
           ]
         ]
       }
+    },
+    "F5-ADDED-06": {
+      "reviewer": "MABO",
+      "notes": "EFTA00025135",
+      "evidence": "EFTA00025135",
+      "recorded_at": "2026-12-09T07:40:53.842321+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              891.69,
+              768.44
+            ],
+            [
+              1055.37,
+              767.57
+            ],
+            [
+              1276.8,
+              753.68
+            ],
+            [
+              1279.84,
+              685.51
+            ],
+            [
+              887.79,
+              682.47
+            ],
+            [
+              891.69,
+              768.44
+            ]
+          ]
+        ]
+      }
     }
   },
   "room_assignments": {
@@ -226,6 +264,22 @@
       "recorded_at": "2026-12-08T07:24:38.690935+00:00",
       "review_status": "manually_corrected",
       "room_label": "DD"
+    },
+    "F5-UNLABELLED-005": {
+      "reviewer": "MABO",
+      "notes": "EFTA00025135",
+      "evidence": "EFTA00025135",
+      "recorded_at": "2026-12-09T07:40:12.560408+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "F5-ADDED-06": {
+      "reviewer": "MABO",
+      "notes": "EFTA00025135",
+      "evidence": "EFTA00025135",
+      "recorded_at": "2026-12-09T07:40:53.842321+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
     }
   },
   "history": [
@@ -482,6 +536,73 @@
               [
                 123.81,
                 693.78
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 7,
+      "operation": "assign",
+      "space_id": "F5-UNLABELLED-005",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA00025135",
+        "evidence": "EFTA00025135",
+        "recorded_at": "2026-12-09T07:40:12.560408+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 8,
+      "operation": "add",
+      "space_id": "F5-ADDED-06",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA00025135",
+        "evidence": "EFTA00025135",
+        "recorded_at": "2026-12-09T07:40:53.842321+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA00025135",
+        "evidence": "EFTA00025135",
+        "recorded_at": "2026-12-09T07:40:53.842321+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                891.69,
+                768.44
+              ],
+              [
+                1055.37,
+                767.57
+              ],
+              [
+                1276.8,
+                753.68
+              ],
+              [
+                1279.84,
+                685.51
+              ],
+              [
+                887.79,
+                682.47
+              ],
+              [
+                891.69,
+                768.44
               ]
             ]
           ]

@@ -8,9 +8,11 @@ const {spawn} = require('node:child_process');
 (async () => {
   const root = path.resolve(__dirname, '..'), temp = await fs.mkdtemp(path.join(os.tmpdir(), '9e71-editor-'));
   const database = path.join(temp, 'annotations.sqlite3');
+  const photoOverrides = path.join(temp, 'photograph-overrides.json');
+  await fs.copyFile(path.join(root, 'house-plan/_room-evidence/photograph-overrides.json'), photoOverrides);
   let server, browser, ws, origin, closeBrowser;
   async function startServer() {
-    server = spawn(path.join(root, '.venv/Scripts/python.exe'), ['tools/rooms.py', 'review', '--port', '0', '--annotations-db', database, '--floor-coverings-dir',path.join(temp,'coverings'),'--room-names-file',path.join(temp,'room-names.json'),'--test-shutdown'], {cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']});
+    server = spawn(path.join(root, '.venv/Scripts/python.exe'), ['tools/rooms.py', 'review', '--port', '0', '--annotations-db', database, '--floor-coverings-dir',path.join(temp,'coverings'),'--room-names-file',path.join(temp,'room-names.json'),'--photo-overrides-file',photoOverrides,'--test-shutdown'], {cwd: root, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']});
     origin = await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(Error('Review server startup timeout')), 60000); let output = '';
       server.stdout.on('data', chunk => { output += chunk; const m = output.match(/http:\/\/127\.0\.0\.1:\d+/); if (m) { clearTimeout(timer); resolve(m[0]); } });
@@ -69,6 +71,65 @@ const {spawn} = require('node:child_process');
     const assignedPhotos = key => evaluate(`new Set(state.photographs.filter(p=>p.candidate_floor===${JSON.stringify(key)}).map(p=>p.image_id)).size`);
     const floor1Photos = await assignedPhotos('F1');
     assert.equal(await countText(), `${floor1Photos} photos without camera position`);
+    // Room reassignment uses a disposable override file, retaining the current
+    // plan, image queue and camera/object drafts while updating galleries live.
+    await click('#gallery .annotate-photo');
+    const reassignedId = await evaluate('annotationEditor.photoId');
+    const originalPhoto = await evaluate('state.photographs.find(p=>p.image_id===annotationEditor.photoId)');
+    const originalQueue = await evaluate('[...annotationEditor.photoQueue]');
+    const originalView = await evaluate('[...box]');
+    assert.equal(await evaluate('document.querySelector("#photo-assignment-floor").value'), 'floor1');
+    await selectValue('#photo-assignment-room', 'F1-B');
+    await click('#photo-assignment-next');
+    await until(`annotationEditor.photoId===${JSON.stringify(originalQueue[1])}&&!photoAssignments.saving`, 'reassign and advance in original queue');
+    assert.deepEqual(await evaluate('box'), originalView, 'room changes retain plan zoom/pan');
+    let reassigned = await evaluate(`state.photographs.find(p=>p.image_id===${JSON.stringify(reassignedId)})`);
+    assert.deepEqual(reassigned.associations.map(a=>a.room_id), ['F1-B']);
+    assert.equal(reassigned.source_path, originalPhoto.source_path);
+    assert.equal(await countText(), `${floor1Photos} photos without camera position`, 'same-floor move preserves floor total');
+    assert.ok(!await evaluate(`annotationEditor.visiblePhotos.includes(${JSON.stringify(reassignedId)})`), 'old room gallery updates immediately');
+    await evaluate(`selectEditorPhoto(${JSON.stringify(reassignedId)},false)`);
+    await selectValue('#photo-assignment-floor', 'floor2');
+    await selectValue('#photo-assignment-room', 'F2-J');
+    await click('#photo-assignment-save');
+    await until('!photoAssignments.saving&&document.querySelector("#photo-assignment-status").textContent.startsWith("Reassigned")', 'cross-floor assignment saved');
+    assert.equal(await countText(), `${floor1Photos-1} photos without camera position`);
+    assert.equal(await evaluate('floor.key'), 'floor1', 'assignment does not navigate the reference plan');
+    // A stale tab cannot overwrite a newer assignment; reload retains its choice.
+    const assignmentRevision = await evaluate(`state.photo_assignments[${JSON.stringify(reassignedId)}].revision`);
+    await apiPost('/api/photo-assignments/save', {image_id:reassignedId,floor:'floor2',entity_id:'F2-K',expected_revision:assignmentRevision});
+    await selectValue('#photo-assignment-room', 'F2-L');
+    await click('#photo-assignment-save');
+    await until('!photoAssignments.saving&&document.querySelector("#photo-assignment-status").textContent.includes("another session")', 'assignment conflict reported');
+    assert.equal(await evaluate('document.querySelector("#photo-assignment-room").value'), 'F2-L');
+    await click('#photo-assignment-reload');
+    await until('!photoAssignments.saving&&document.querySelector("#photo-assignment-status").textContent.includes("reloaded")', 'assignment revision reloaded');
+    assert.equal(await evaluate('document.querySelector("#photo-assignment-room").value'), 'F2-L', 'reload retains destination choice');
+    for(let i=0;i<3;i++){
+      await click('#photo-assignment-undo');
+      await until('!photoAssignments.saving&&document.querySelector("#photo-assignment-status").textContent.includes("restored")', 'undo room assignment');
+    }
+    assert.equal(await countText(), `${floor1Photos} photos without camera position`);
+    reassigned = await evaluate(`state.photographs.find(p=>p.image_id===${JSON.stringify(reassignedId)})`);
+    assert.deepEqual(reassigned, originalPhoto, 'undo restores original room and collection metadata');
+    await selectValue('#photo-assignment-room', 'F1-UNLABELLED-001');
+    await click('#photo-assignment-save');
+    await until('!photoAssignments.saving&&document.querySelector("#photo-assignment-status").textContent.startsWith("Reassigned")', 'physical-space assignment saved');
+    await evaluate("selectSpace('F1-UNLABELLED-001')");
+    assert.ok(await evaluate(`annotationEditor.visiblePhotos.includes(${JSON.stringify(reassignedId)})`), 'unlettered-space gallery shows its directly assigned photo');
+    assert.match(await evaluate('document.querySelector("#gallery-title").textContent'), /F1-UNLABELLED-001/);
+    const assignmentPreviews=path.join(root,'.asset-work/browser-previews');await fs.mkdir(assignmentPreviews,{recursive:true});
+    await fs.writeFile(path.join(assignmentPreviews,'photo-room-reassignment.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    await click('#photo-assignment-undo');
+    await until('!photoAssignments.saving&&document.querySelector("#photo-assignment-status").textContent.includes("restored")', 'physical-space move undone');
+    await evaluate("selectSpace('F1-A')");
+    assert.deepEqual((await snapshot()).cameras, [], 'reassignments create no camera records');
+    assert.deepEqual((await snapshot()).furnishings, [], 'reassignments create no object records');
+    await click('#annotation-close');
+    if(process.argv.includes('--photo-assignments-only')){
+      console.log('Photo reassignment browser passed: same/cross-floor moves, original queue, live galleries/counts, unlettered spaces, Undo and stale-tab recovery.');
+      return;
+    }
     assert.equal(await evaluate('document.querySelector("#fit").previousElementSibling.id'), 'unpositioned-photo-count', 'count is immediately left of Fit plan');
     assert.ok(await evaluate('document.querySelector("#plan-orientation-reminder").textContent.includes("East 71st Street is at the bottom of every floorplan")'),'street orientation reminder is always available above the plan');
     for(const floorKey of await evaluate('state.floors.map(f=>f.key)')){
@@ -96,13 +157,53 @@ const {spawn} = require('node:child_process');
     assert.ok(await evaluate('document.querySelector("#plan-orientation-layer").textContent.includes("NE · 040°")'),'labels use configurable project bearing');
     assert.equal(await evaluate('document.querySelector("[data-north-bearing]").getAttribute("transform")'),'rotate(-40)','north arrow uses configurable project bearing');
     await evaluate('state.building.rear_true_bearing_deg=30');
+    await selectValue('#floor', 'floor5');
+    await click('#unpositioned-photo-count');
+    assert.equal(await evaluate('document.querySelector("#remaining-photos-panel").hidden'), false);
+    assert.equal(await evaluate('document.querySelector("#show-remaining-photos").checked'), true);
+    assert.equal(await evaluate('document.querySelectorAll("#remaining-gallery figure").length'), await assignedPhotos('F5'), 'floor list covers every assigned photograph, regardless of room gallery');
+    assert.ok(await evaluate('document.querySelectorAll("#remaining-photos-layer .remaining-room").length>0'), 'rooms with remaining photos are highlighted');
+    const relevancePhoto = await evaluate('document.querySelector("#remaining-gallery figure").dataset.imageId');
+    const beforeIrrelevant = parseInt(await countText());
+    await click('#remaining-gallery .photo-relevance');
+    await until(`photoIsIrrelevant(${JSON.stringify(relevancePhoto)})&&!annotationEditor.relevanceSaving.size`, 'irrelevant saved');
+    assert.equal(parseInt(await countText()), beforeIrrelevant-1);
+    assert.equal(await evaluate(`!!document.querySelector('#remaining-gallery figure[data-image-id="${relevancePhoto}"]')`), false, 'excluded photo leaves remaining list');
+    await navigate();
+    await until('typeof annotationEditor!=="undefined"&&annotationEditor.initialized', 'relevance reload');
+    assert.equal(parseInt(await countText()), beforeIrrelevant-1, 'relevance exclusion survives page reload');
+    await click('#unpositioned-photo-count');
+    await selectValue('#remaining-scope', 'irrelevant');
+    assert.equal(await evaluate('document.querySelectorAll("#remaining-gallery figure").length'), 1);
+    await click('#remaining-gallery .photo-relevance');
+    await until(`!photoIsIrrelevant(${JSON.stringify(relevancePhoto)})&&!annotationEditor.relevanceSaving.size`, 'relevance restored');
+    assert.equal(parseInt(await countText()), beforeIrrelevant);
+    await selectValue('#remaining-scope', 'outside');
+    assert.equal(await evaluate('document.querySelectorAll("#remaining-gallery figure").length'), await evaluate('remainingPhotoInventory().outside.length'), 'shared and unlocated photos remain discoverable outside floor totals');
+    assert.ok(await evaluate('remainingPhotoInventory().outside.length>0'));
+    await selectValue('#remaining-scope', 'floor');
+    await click('#remaining-gallery .remaining-open');
+    assert.equal(await evaluate('annotationEditor.photoId'), relevancePhoto);
+    assert.equal(await evaluate('annotationEditor.photoQueue.length'), beforeIrrelevant, 'review queue spans the selected remaining scope');
+    await click('#show-remaining-photos');
+    assert.equal(await evaluate('document.querySelector("#remaining-photos-layer").childElementCount'), 0, 'overlay can be disabled without editing camera data');
     await selectValue('#floor','floor1');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"','first floor restored');
     const previews = path.join(root, '.asset-work/browser-previews'); await fs.mkdir(previews, {recursive: true});
+    await click('#unpositioned-photo-count');
+    assert.ok(await evaluate('document.querySelector("#remaining-gallery figure").getBoundingClientRect().height>150'), 'review cards retain readable thumbnails and captions in a long scrolling list');
+    await fs.writeFile(path.join(previews,'remaining-photos-overlay.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    await cdp('Emulation.setDeviceMetricsOverride', {width: 760, height: 900, deviceScaleFactor: 1, mobile: false});
+    assert.equal(await evaluate('document.documentElement.scrollWidth>innerWidth+1'), false, 'remaining review fits compact screens');
+    assert.ok(await evaluate('document.querySelector("#remaining-gallery figure").getBoundingClientRect().height>150'), 'compact review cards stay readable');
+    await cdp('Emulation.setDeviceMetricsOverride', {width: 1540, height: 1150, deviceScaleFactor: 1, mobile: false});
+    await click('#show-remaining-photos');
+    await click('#annotation-close');
     const layout = () => evaluate(`(()=>{
       const rect=id=>document.querySelector(id).getBoundingClientRect();
       return {header:rect('header').height,tools:rect('#annotation-tools').height,
         canvasTop:rect('#viewport').top+scrollY,canvasHeight:rect('#viewport').height,
+        markupHeight:rect('#markup-toolbar').height+rect('#markup-properties').height,
         overflow:document.documentElement.scrollWidth>innerWidth+1,
         viewingAidAbovePlan:rect('#enhancement').bottom<rect('#viewport').top};
     })()`);
@@ -110,7 +211,7 @@ const {spawn} = require('node:child_process');
     assert.ok(desktopLayout.header<=54, 'desktop header fits one line');
     assert.ok(desktopLayout.tools<=34, 'desktop annotation actions, visibility and viewing aid fit one line');
     assert.ok(desktopLayout.canvasTop<250, 'compact controls, room names, orientation reminder and collapsed boundary editor leave the plan near the top of the page: '+JSON.stringify(desktopLayout));
-    assert.ok(desktopLayout.canvasHeight>800, 'tall desktop uses recovered space for a larger plan');
+    assert.ok(desktopLayout.canvasHeight>740 && desktopLayout.canvasHeight+desktopLayout.markupHeight>800, 'tall desktop retains a large plan alongside the new markup toolbar');
     assert.ok(desktopLayout.viewingAidAbovePlan, 'viewing aid is available above the plan');
     assert.equal(desktopLayout.overflow,false);
     assert.ok(await evaluate(`Array.from(document.querySelectorAll('#plan-panel .icon-button')).every(b=>b.getAttribute('aria-label')&&b.title&&b.querySelector('svg[aria-hidden="true"]'))`), 'icon controls retain accessible names and tooltips');
@@ -199,7 +300,9 @@ const {spawn} = require('node:child_process');
     assert.ok(Math.abs(withNotes.planHeight-withNotes.editorHeight)<2,'opening details retains equal panel heights');
     await evaluate('document.querySelector("#annotation-notes").closest("details").open=false');
     await cdp('Emulation.setDeviceMetricsOverride',{width:1540,height:1150,deviceScaleFactor:1,mobile:false});
-    await until('document.querySelector("#selected-photo").getBoundingClientRect().height<=document.querySelector(".photo-view").clientHeight+1','photo refits after window resize');
+    await until(`(()=>{const image=document.querySelector('#selected-photo'),viewport=image.parentElement;
+      const fit=Math.min((viewport.clientWidth-2)/image.naturalWidth,(viewport.clientHeight-2)/image.naturalHeight);
+      return Math.abs(image.getBoundingClientRect().width-image.naturalWidth*fit)<2;})()`,'photo refits after window resize');
     const fittedPhoto=await photoLayout();
     await evaluate('document.querySelector("#photo-zoom").value="400";document.querySelector("#photo-zoom").dispatchEvent(new Event("input"))');
     const zoomedPhoto=await photoLayout();
@@ -557,7 +660,7 @@ const {spawn} = require('node:child_process');
     assert.deepEqual((await snapshot()).furnishings.find(r=>r.annotation_id===wallId),savedWall,'wall classification and geometry survive restart');
     assert.equal((await snapshot()).furnishings.find(r=>r.annotation_id===doorId).data.door_leaves,2,'door swing survives restart');
     assert.equal((await snapshot()).furnishings.find(r=>r.annotation_id===windowId).data.shape_type,'window','window survives restart');
-    assert.equal((await snapshot()).schema_version,'1.5.0');
+    assert.equal((await snapshot()).schema_version,'1.7.0');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"', 'restarted source plan ready');
     await evaluate('document.querySelector("#plan").focus()');await key('Enter',false,undefined,2);
     await until('annotationEditor.photoId===' + JSON.stringify(image2), 'save and next selects the next shown photo');

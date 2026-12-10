@@ -1,0 +1,1213 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 13,
+  "basis_sha256": "d1bfb3952ccadd8ac9b2e5ac486afe8a65ee1f260b3eda08927b1234531e4fdf",
+  "added_spaces": {
+    "ROOF-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:39:26.621115+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              162.55,
+              947.43
+            ],
+            [
+              789.11,
+              946.41
+            ],
+            [
+              790.13,
+              1410.71
+            ],
+            [
+              161.53,
+              1403.57
+            ],
+            [
+              162.55,
+              947.43
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-02": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:40:48.197092+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              162.14,
+              386.07
+            ],
+            [
+              909.39,
+              394.76
+            ],
+            [
+              906.49,
+              786.73
+            ],
+            [
+              161.18,
+              786.73
+            ],
+            [
+              162.14,
+              386.07
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-03": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:41:09.435594+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              917.4,
+              393.52
+            ],
+            [
+              918.53,
+              786.51
+            ],
+            [
+              1204.75,
+              791.05
+            ],
+            [
+              1211.57,
+              391.25
+            ],
+            [
+              917.4,
+              393.52
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-04": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:41:47.129503+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              881.01,
+              798.21
+            ],
+            [
+              1205.35,
+              800.89
+            ],
+            [
+              1201.33,
+              1044.81
+            ],
+            [
+              881.01,
+              1039.45
+            ],
+            [
+              881.01,
+              798.21
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-05": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:42:54.210233+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              887.71,
+              1046.69
+            ],
+            [
+              1201.19,
+              1048.96
+            ],
+            [
+              1200.05,
+              1326.1
+            ],
+            [
+              887.71,
+              1319.28
+            ],
+            [
+              887.71,
+              1046.69
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-06": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:44:08.907910+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              874.62,
+              1331.06
+            ],
+            [
+              1201.15,
+              1331.81
+            ],
+            [
+              1198.78,
+              1628.9
+            ],
+            [
+              872.8,
+              1626.89
+            ],
+            [
+              874.62,
+              1331.06
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-07": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:46:16.156597+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              158.96,
+              1412.53
+            ],
+            [
+              863.65,
+              1412.53
+            ],
+            [
+              864.94,
+              1753.84
+            ],
+            [
+              155.07,
+              1749.94
+            ],
+            [
+              158.96,
+              1412.53
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-08": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:46:38.910056+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              160.07,
+              945.01
+            ],
+            [
+              162.46,
+              788.8
+            ],
+            [
+              878.15,
+              791.19
+            ],
+            [
+              879.75,
+              944.22
+            ],
+            [
+              160.07,
+              945.01
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-09": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:47:11.723407+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              791.16,
+              945.95
+            ],
+            [
+              876.44,
+              945.95
+            ],
+            [
+              875.64,
+              1046.37
+            ],
+            [
+              882.81,
+              1048.76
+            ],
+            [
+              882.81,
+              1326.11
+            ],
+            [
+              871.66,
+              1325.32
+            ],
+            [
+              871.66,
+              1411.39
+            ],
+            [
+              792.76,
+              1408.2
+            ],
+            [
+              791.16,
+              945.95
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-10": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:47:34.996683+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              875.38,
+              1629.87
+            ],
+            [
+              870.8,
+              1750.49
+            ],
+            [
+              1192.95,
+              1768.81
+            ],
+            [
+              1199.05,
+              1632.93
+            ],
+            [
+              875.38,
+              1629.87
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-11": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:55:41.250836+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              218.26,
+              1753.03
+            ],
+            [
+              1137.93,
+              1768.49
+            ],
+            [
+              1137.12,
+              1826.28
+            ],
+            [
+              219.07,
+              1818.95
+            ],
+            [
+              218.26,
+              1753.03
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-12": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:56:19.369768+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              220.03,
+              1935.91
+            ],
+            [
+              217.82,
+              1823.4
+            ],
+            [
+              1131.19,
+              1831.12
+            ],
+            [
+              1133.39,
+              1943.64
+            ],
+            [
+              220.03,
+              1935.91
+            ]
+          ]
+        ]
+      }
+    },
+    "ROOF-ADDED-13": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:57:12.051153+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              155.76,
+              1941.56
+            ],
+            [
+              1195.5,
+              1952.25
+            ],
+            [
+              1195.5,
+              2155.31
+            ],
+            [
+              154.24,
+              2149.2
+            ],
+            [
+              155.76,
+              1941.56
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "room_assignments": {
+    "ROOF-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:39:26.621115+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-02": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:40:48.197092+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-03": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:41:09.435594+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-04": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:41:47.129503+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-05": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:42:54.210233+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-06": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T11:44:08.907910+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-07": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:46:16.156597+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-08": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:46:38.910056+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-09": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:47:11.723407+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-10": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:47:34.996683+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-11": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:55:41.250836+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-12": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:56:19.369768+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "ROOF-ADDED-13": {
+      "reviewer": "MABO",
+      "notes": "EFTA-roof",
+      "evidence": "EFTA-roof",
+      "recorded_at": "2026-12-09T11:57:12.051153+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    }
+  },
+  "history": [
+    {
+      "revision": 1,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-01",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:39:26.621115+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:39:26.621115+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                162.55,
+                947.43
+              ],
+              [
+                789.11,
+                946.41
+              ],
+              [
+                790.13,
+                1410.71
+              ],
+              [
+                161.53,
+                1403.57
+              ],
+              [
+                162.55,
+                947.43
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-02",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:40:48.197092+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:40:48.197092+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                162.14,
+                386.07
+              ],
+              [
+                909.39,
+                394.76
+              ],
+              [
+                906.49,
+                786.73
+              ],
+              [
+                161.18,
+                786.73
+              ],
+              [
+                162.14,
+                386.07
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 3,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-03",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:41:09.435594+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:41:09.435594+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                917.4,
+                393.52
+              ],
+              [
+                918.53,
+                786.51
+              ],
+              [
+                1204.75,
+                791.05
+              ],
+              [
+                1211.57,
+                391.25
+              ],
+              [
+                917.4,
+                393.52
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-04",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:41:47.129503+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:41:47.129503+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                881.01,
+                798.21
+              ],
+              [
+                1205.35,
+                800.89
+              ],
+              [
+                1201.33,
+                1044.81
+              ],
+              [
+                881.01,
+                1039.45
+              ],
+              [
+                881.01,
+                798.21
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 5,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-05",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:42:54.210233+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:42:54.210233+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                887.71,
+                1046.69
+              ],
+              [
+                1201.19,
+                1048.96
+              ],
+              [
+                1200.05,
+                1326.1
+              ],
+              [
+                887.71,
+                1319.28
+              ],
+              [
+                887.71,
+                1046.69
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 6,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-06",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:44:08.907910+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T11:44:08.907910+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                874.62,
+                1331.06
+              ],
+              [
+                1201.15,
+                1331.81
+              ],
+              [
+                1198.78,
+                1628.9
+              ],
+              [
+                872.8,
+                1626.89
+              ],
+              [
+                874.62,
+                1331.06
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 7,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-07",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:46:16.156597+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:46:16.156597+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                158.96,
+                1412.53
+              ],
+              [
+                863.65,
+                1412.53
+              ],
+              [
+                864.94,
+                1753.84
+              ],
+              [
+                155.07,
+                1749.94
+              ],
+              [
+                158.96,
+                1412.53
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 8,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-08",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:46:38.910056+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:46:38.910056+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                160.07,
+                945.01
+              ],
+              [
+                162.46,
+                788.8
+              ],
+              [
+                878.15,
+                791.19
+              ],
+              [
+                879.75,
+                944.22
+              ],
+              [
+                160.07,
+                945.01
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 9,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-09",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:47:11.723407+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:47:11.723407+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                791.16,
+                945.95
+              ],
+              [
+                876.44,
+                945.95
+              ],
+              [
+                875.64,
+                1046.37
+              ],
+              [
+                882.81,
+                1048.76
+              ],
+              [
+                882.81,
+                1326.11
+              ],
+              [
+                871.66,
+                1325.32
+              ],
+              [
+                871.66,
+                1411.39
+              ],
+              [
+                792.76,
+                1408.2
+              ],
+              [
+                791.16,
+                945.95
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 10,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-10",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:47:34.996683+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:47:34.996683+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                875.38,
+                1629.87
+              ],
+              [
+                870.8,
+                1750.49
+              ],
+              [
+                1192.95,
+                1768.81
+              ],
+              [
+                1199.05,
+                1632.93
+              ],
+              [
+                875.38,
+                1629.87
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 11,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-11",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:55:41.250836+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:55:41.250836+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                218.26,
+                1753.03
+              ],
+              [
+                1137.93,
+                1768.49
+              ],
+              [
+                1137.12,
+                1826.28
+              ],
+              [
+                219.07,
+                1818.95
+              ],
+              [
+                218.26,
+                1753.03
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 12,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-12",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:56:19.369768+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:56:19.369768+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                220.03,
+                1935.91
+              ],
+              [
+                217.82,
+                1823.4
+              ],
+              [
+                1131.19,
+                1831.12
+              ],
+              [
+                1133.39,
+                1943.64
+              ],
+              [
+                220.03,
+                1935.91
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 13,
+      "operation": "add",
+      "space_id": "ROOF-ADDED-13",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:57:12.051153+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-roof",
+        "evidence": "EFTA-roof",
+        "recorded_at": "2026-12-09T11:57:12.051153+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                155.76,
+                1941.56
+              ],
+              [
+                1195.5,
+                1952.25
+              ],
+              [
+                1195.5,
+                2155.31
+              ],
+              [
+                154.24,
+                2149.2
+              ],
+              [
+                155.76,
+                1941.56
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

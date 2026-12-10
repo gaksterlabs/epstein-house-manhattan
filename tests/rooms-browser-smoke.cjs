@@ -338,7 +338,8 @@ const {spawn}=require('node:child_process');
       assert.ok(await evaluate('document.querySelector("#collection-panel").hidden===false'));
     }
     assert.ok(await evaluate('document.querySelector("#collection-links").textContent.includes("F6 ↔ ROOF")'),'roof retains its service-stair connection');
-    assert.ok(await evaluate('state.floors.some(f=>f.key==="roof"&&f.floor_id==="ROOF"&&f.entities.length===0)'),'roof has its supplied reference plan without inferred regions');
+    const roofEntities=JSON.parse(await fs.readFile(path.join(root,'house-plan/_room-extracts/roof/rooms.json'),'utf8')).entities;
+    assert.deepEqual(await evaluate('state.floors.find(f=>f.key==="roof"&&f.floor_id==="ROOF").entities.map(e=>e.entity_id)'),roofEntities.map(e=>e.entity_id),'roof retains its supplied reference plan and authored regions');
     assert.ok(await evaluate('!state.photo_collections.levels.some(l=>l.level_id==="ROOF")'),'roof is no longer duplicated as an unplanned level');
     await chooseCollection('SERVICE-F1-F2');
     assert.equal(await evaluate('document.querySelectorAll("#gallery figure").length'),15);

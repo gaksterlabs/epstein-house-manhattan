@@ -33,6 +33,74 @@
       "review_status": "manually_corrected",
       "reviewer": "MABO",
       "notes": "EFTA00025135 updated"
+    },
+    "F6-UNLABELLED-003": {
+      "basis_sha256": "945100ef0f1977ebaa92b91672b3c14982280eebfe667b4d98848f61f53d00f8",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1067.6457291704198,
+              960.0211998789246
+            ],
+            [
+              1237.9780888249843,
+              960.0211998789246
+            ],
+            [
+              1238.32,
+              745.05
+            ],
+            [
+              1072.43,
+              747.9
+            ],
+            [
+              1067.6457291704198,
+              960.0211998789246
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Making room for corridor",
+      "history": [
+        {
+          "basis_sha256": "945100ef0f1977ebaa92b91672b3c14982280eebfe667b4d98848f61f53d00f8",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1067.6457291704198,
+                  960.0211998789246
+                ],
+                [
+                  1237.9780888249843,
+                  960.0211998789246
+                ],
+                [
+                  1237.95,
+                  749
+                ],
+                [
+                  1070.15,
+                  751.12
+                ],
+                [
+                  1067.6457291704198,
+                  960.0211998789246
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Making room for corridor"
+        }
+      ]
     }
   }
 }

@@ -35,3 +35,6 @@ house-plan/_review-data/
 # CLI run records and private transactional staging are local generated data.
 .efta-runs/
 .efta-stage-*/
+# Local auction download originals, page captures and live development probes.
+/auction-downloads/
+/tmp/auction-probe/

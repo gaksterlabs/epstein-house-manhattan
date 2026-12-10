@@ -1,0 +1,28 @@
+Best-effort transcription of photo entries from the seven supplied photographic logs.
+
+photographic-log-entries.csv contains one row per handwritten log entry (232
+entries), preserving grouped photo ranges rather than expanding them. The photo
+numbers cover 1-838. The source PDFs have not been changed.
+
+Columns:
+- log_sheet: handwritten sheet number, 1 through 7.
+- source_file: exact supplied PDF filename.
+- pdf_page: page within that file (all are single-page PDFs).
+- entry_row: photo-entry row counted from 1 below the table headings.
+- photo_numbers: transcribed photo field, including an unfinished trailing dash.
+- photo_start / photo_end: numeric endpoints for filtering. For the unfinished
+  fields "408-" and "432-", both endpoints use the visible number. These are
+  interpretations for indexing, not silently completed ranges.
+- description: best reading of the final, uncrossed-out description, with spacing,
+  capitalization and punctuation lightly regularized. Times written beside an
+  entry are retained. [REDACTED] means blacked-out source text.
+- review_flag: REVIEW identifies a correction, redaction, ambiguous reading or
+  other source feature explained in transcription_notes. Blank does not mean
+  independently verified; the entire transcription is awaiting owner review.
+- transcription_notes: uncertain alternatives, crossed-out text and source marks.
+
+The CSV uses UTF-8 with a byte-order mark and Windows line endings for Excel.
+When importing into Excel, set photo_numbers to Text to retain photo ranges
+exactly; photo_start and photo_end are provided as separate numeric columns.
+Header/general-information fields and the final "No more photos 7/7/19" notation
+are outside the requested photo-entry table and are not separate CSV entries.

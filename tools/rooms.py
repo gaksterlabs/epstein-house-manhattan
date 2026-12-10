@@ -24,7 +24,7 @@ from room_collections import (read_definitions, assign_memberships, validate_mem
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "house-plan/_room-extracts"
 VERSION = "1.0.0"
-APP_VERSION = "2.16.0"
+APP_VERSION = "2.17.0"
 PIPELINE_VERSION = "1.3.0"
 REVIEW = {"unreviewed", "automatically_extracted", "needs_correction", "manually_corrected", "verified"}
 FRAME_KEYS=("key","floor_id","svg","trace_image","svg_to_source","source_to_floor",
@@ -137,7 +137,7 @@ def inventory(root, floors):
     return rows
 
 
-def build_photos(root, floor_inventory):
+def build_photos(root, floor_inventory, overrides=None):
     """Import owner folder placements, without image recognition or forced camera-room labels."""
     catalogue = read_json(root/"assets/efta-catalog.json")
     definitions = read_definitions(root, floor_inventory)
@@ -145,7 +145,8 @@ def build_photos(root, floor_inventory):
     known = {f["floor_id"]: set(f.get("labels", {})) for f in floor_inventory}
     signs = {"EFTA00000670-000":"F2-J", "EFTA00000348-000":"F6-HH",
              "EFTA00000291-000":"F5-BB", "EFTA00000179-000":"F3-R"}
-    overrides = read_json(root/"house-plan/_room-evidence/photograph-overrides.json")["photographs"]
+    if overrides is None:
+        overrides = read_json(root/"house-plan/_room-evidence/photograph-overrides.json")["photographs"]
     acquisition_path=root/"assets/reference-manifest.json"
     acquisition=read_json(acquisition_path) if acquisition_path.exists() else {"documents":[]}
     source_pages={};source_urls={}
@@ -739,6 +740,7 @@ def main():
     review.add_argument("--annotations-db",type=Path,help="Optional SQLite annotation file; defaults to house-plan/_review-data/annotations.sqlite3")
     review.add_argument("--floor-coverings-dir",type=Path,help="Optional isolated floor-covering directory; defaults to house-plan/_floor-coverings")
     review.add_argument("--room-names-file",type=Path,help="Optional isolated room-name JSON file; defaults to house-plan/_room-names.json")
+    review.add_argument("--photo-overrides-file",type=Path,help="Optional isolated photograph override JSON file for review/testing")
     review.add_argument("--test-shutdown",action="store_true",help=argparse.SUPPRESS)
     commands.add_parser("annotations-validate")
     migration=commands.add_parser("migrate-correction-basis",help="Explicitly migrate legacy reviews before editing floors.json")
@@ -762,7 +764,7 @@ def main():
             migrate_correction_basis(root,args.floor,args.legacy_floors)
         else:
             from room_review import serve
-            serve(root,args.port,args.annotations_db,args.test_shutdown,args.floor_coverings_dir,args.room_names_file)
+            serve(root,args.port,args.annotations_db,args.test_shutdown,args.floor_coverings_dir,args.room_names_file,args.photo_overrides_file)
     except Exception as exc:
         print(json.dumps({"event":"error","type":type(exc).__name__,"message":str(exc)}),file=sys.stderr)
         return 1

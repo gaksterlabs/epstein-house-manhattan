@@ -49,9 +49,9 @@ def read_annotations(database):
         db.execute('PRAGMA query_only=ON')
         db.execute('BEGIN')
         version = db.execute('PRAGMA user_version').fetchone()[0]
-        if version not in (1, 2):
+        if version not in (1, 2, 3, 4):
             raise ValueError('Unsupported annotation database schema')
-        object_ids = {r['annotation_id']: f"Object_{r['sequence']:04d}" for r in db.execute('SELECT * FROM object_ids')} if version == 2 else {}
+        object_ids = {r['annotation_id']: f"Object_{r['sequence']:04d}" for r in db.execute('SELECT * FROM object_ids')} if version >= 2 else {}
         def record(r):
             data = json.loads(r['payload'])
             if r['kind'] == 'furnishing' and r['annotation_id'] in object_ids:
@@ -60,8 +60,9 @@ def read_annotations(database):
                     'deleted': bool(r['deleted']), 'updated_at': r['updated_at'], 'data': data}
         rows = db.execute('SELECT * FROM annotations ORDER BY kind,annotation_id').fetchall()
         history = [{**record(r), 'operation': r['operation']} for r in db.execute('SELECT * FROM revisions ORDER BY event_id')]
-        return {'schema_version': '1.5.0' if version == 2 else '1.4.0', 'cameras': [record(r) for r in rows if r['kind'] == 'camera'],
-                'furnishings': [record(r) for r in rows if r['kind'] == 'furnishing'], 'history': history}
+        return {'schema_version': {1: '1.4.0', 2: '1.5.0', 3: '1.6.0', 4: '1.7.0'}[version], 'cameras': [record(r) for r in rows if r['kind'] == 'camera'],
+                'furnishings': [record(r) for r in rows if r['kind'] == 'furnishing'],
+                'markups': [record(r) for r in rows if r['kind'] == 'markup'], 'history': history}
 
 
 def legacy_model(viewer):
@@ -102,7 +103,7 @@ def finite(values):
 
 
 def validate(bundle, root):
-    if bundle['schema_version'] != '1.0.0' or bundle['annotations']['schema_version'] not in ('1.3.0', '1.4.0', '1.5.0'):
+    if bundle['schema_version'] != '1.0.0' or bundle['annotations']['schema_version'] not in ('1.3.0', '1.4.0', '1.5.0', '1.6.0', '1.7.0'):
         raise ValueError('Unsupported reconstruction or annotation snapshot schema')
     config, floor = bundle['config'], bundle['floor']
     warnings, checked = [], {}

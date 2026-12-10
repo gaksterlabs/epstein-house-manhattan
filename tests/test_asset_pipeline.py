@@ -257,6 +257,10 @@ class PipelineTests(unittest.TestCase):
                          'house-plan/_room-evidence/collections.json',
                          'house-plan/_room-evidence/owner-annotations/cellar-service-stairs.png',
                          'docs/room-shared-spaces.md','tests/test_room_collections.py'} <= paths)
+        self.assertTrue({'tools/photo_assignments.py','tools/plan-markups.js',
+                         'docs/specifications/plan-markups.md'} <= paths)
+        scripts = set(re.findall(r'<script src="/([^"]+)"', (ROOT/'tools/room-review.html').read_text(encoding='utf-8')))
+        self.assertTrue(scripts <= paths, f'Editor scripts missing from staged checkout: {scripts - paths}')
         for floor in ['cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6']:
             for suffix in ['plan.svg', 'trace_check.jpg']:
                 self.assertIn(f'house-plan/_base-floorplans/{floor}_{suffix}', paths)

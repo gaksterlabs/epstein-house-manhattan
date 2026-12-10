@@ -1,4 +1,39 @@
 {
   "schema_version": "1.0.0",
-  "photographs": {}
+  "photographs": {
+    "EFTA00001359-000": {
+      "candidate_floor": "F4",
+      "candidate_rooms": ["F4-Y"],
+      "associations": [
+        {
+          "room_id": "F4-Y",
+          "method": "project_owner_confirmed",
+          "source": "Project owner, 2026-12-09",
+          "rationale": "Owner suggests this photograph belongs to Room Y on F4 rather than its original 5th-somewhere folder. Tentative association; not independently reviewed.",
+          "confidence": "possible",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ],
+      "collection_memberships": [],
+      "confidence": "possible"
+    },
+    "EFTA00001360-000": {
+      "candidate_floor": "F4",
+      "candidate_rooms": ["F4-Y"],
+      "associations": [
+        {
+          "room_id": "F4-Y",
+          "method": "project_owner_confirmed",
+          "source": "Project owner, 2026-12-09",
+          "rationale": "Owner suggests this photograph belongs to Room Y on F4 rather than its original 5th-somewhere folder. Tentative association; not independently reviewed.",
+          "confidence": "possible",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ],
+      "collection_memberships": [],
+      "confidence": "possible"
+    }
+  }
 }

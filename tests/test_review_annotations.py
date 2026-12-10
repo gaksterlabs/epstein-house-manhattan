@@ -41,12 +41,125 @@ class AnnotationStoreTests(unittest.TestCase):
         data.update(updates)
         return {'kind':'camera','annotation_id':'EFTA00000001-000','expected_revision':revision,'data':data}
 
+    def markup(self, shape='arrow', revision=0, **updates):
+        data = {'floor_key':'floor1', 'frame_sha256':self.checksum, 'shape_type':shape,
+                'points_px':[[-50, -20], [300, 200]], 'text':'Finding\nSecond line',
+                'target_px':[400,-90], 'notes':'Research hypothesis', 'efta_refs':['EFTA00258226, page 1'],
+                'rotation_deg':35, 'style':{'color':'#00aaff', 'dash':'dotted', 'stroke_width':4,
+                    'font_size':30, 'bold':True, 'fill':'#112233', 'background':'#ffffff',
+                    'opacity':.6, 'arrowhead':'open'}}
+        data.update(updates)
+        return {'kind':'markup', 'annotation_id':'MARK-'+'A'*32, 'expected_revision':revision, 'data':data}
+
+    def test_markup_types_save_reload_export_and_delete_restore_without_changing_research(self):
+        self.store.write(self.camera()); self.store.write(self.object())
+        before = self.store.snapshot(history=True)
+        for index, shape in enumerate(('arrow','text','callout','line','rectangle','ellipse')):
+            body = self.markup(shape); body['annotation_id'] = 'MARK-' + str(index).zfill(32)
+            saved = self.store.write(body)['saved']
+            self.assertEqual(saved['data']['shape_type'], shape)
+            self.assertEqual(saved['data']['points_px'], [[-50,-20],[300,200]])
+            self.assertNotIn('object_id',saved['data'])
+            self.assertEqual(saved['data']['efta_refs'],body['data']['efta_refs'])
+            self.assertEqual(saved['data']['style'],body['data']['style'])
+        after = AnnotationStore(self.root).snapshot(history=True)
+        self.assertEqual(len(after['markups']),6)
+        for key in ('cameras','furnishings','reference_images'):
+            self.assertEqual(before[key],after[key])
+        self.assertEqual(before['history'],[r for r in after['history'] if r['kind']!='markup'])
+        exported = json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
+        self.assertEqual(exported['markups'],after['markups'])
+        record = after['markups'][0]
+        request = {'kind':'markup','annotation_id':record['annotation_id'],'expected_revision':1}
+        self.store.write(request,'delete')
+        self.assertTrue(self.store.write({**request,'expected_revision':2,'target_revision':1},'restore')['saved']['data'])
+        with self.assertRaises(AnnotationConflict):
+            self.store.write({**self.markup(), 'annotation_id':record['annotation_id']})
+
+    def test_markup_validation_rejects_invalid_geometry_styles_and_stale_frames(self):
+        cases = [{'shape_type':'wall'},{'points_px':[[0,0]]},{'points_px':[[0,0],[float('nan'),2]]},
+                 {'points_px':[[0,0],[0,0]]},{'style':{'opacity':2}}, {'style':{'color':'url(evil)'}},
+                 {'style':{'dash':'other'}},{'style':{'stroke_width':0}}, {'style':{'bold':1}},
+                 {'target_px':[1]}, {'efta_refs':'EFTA0001'}, {'efta_refs':[1]}]
+        for updates in cases:
+            with self.subTest(updates=updates), self.assertRaises(ValueError):
+                self.store.write(self.markup(**updates))
+        with self.assertRaises(AnnotationConflict): self.store.write(self.markup(frame_sha256='stale'))
+        for shape in ('text','callout','rectangle','ellipse'):
+            with self.assertRaises(ValueError): self.store.write(self.markup(shape,points_px=[[4,4],[1,1]]))
+        self.assertEqual(self.store.snapshot()['markups'],[])
+
+    def test_markup_text_preserves_whitespace_and_newlines(self):
+        text = '\n  observation\n  indented detail\n'
+        self.store.write(self.markup('text',text=text))
+        self.assertEqual(AnnotationStore(self.root).snapshot()['markups'][0]['data']['text'],text)
+
+    def test_version_three_upgrade_keeps_payloads_history_and_preupgrade_backup(self):
+        self.store.write(self.camera()); self.store.write(self.object())
+        before = self.store.snapshot(history=True)
+        with self.store.connect() as db:
+            rows = [tuple(r) for r in db.execute('SELECT * FROM annotations ORDER BY kind')]
+            db.execute('PRAGMA user_version=3')
+        upgraded = AnnotationStore(self.root)
+        after = upgraded.snapshot(history=True)
+        for key in ('cameras','furnishings','history','reference_images'): self.assertEqual(before[key],after[key])
+        self.assertEqual(after['markups'],[])
+        with upgraded.connect() as db:
+            self.assertEqual(rows,[tuple(r) for r in db.execute('SELECT * FROM annotations ORDER BY kind')])
+        backup = next((self.store.path.parent/'backups').glob('manual-*.sqlite3'))
+        with closing(sqlite3.connect(backup)) as db: self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],3)
+        upgraded.write(self.markup())
+
     def object(self,revision=0,**updates):
         data={'floor_key':'floor1','frame_sha256':self.checksum,'label':'Sofa_01','shape_type':'rectangle',
               'points_px':[[10,10],[50,10],[50,30],[10,30]],'photo_ids':['EFTA00000001-000'],
               'confidence':'possible','notes':'Estimated from overview','annotator':'Owner'}
         data.update(updates)
         return {'kind':'furnishing','annotation_id':'OBJ-0123456789AB','expected_revision':revision,'data':data}
+
+    def test_photo_relevance_persists_restores_exports_and_preserves_annotations(self):
+        self.store.write(self.camera()); self.store.write(self.object())
+        before = self.store.snapshot(history=True)
+        body = {'image_id': 'EFTA00000002-000', 'irrelevant': True, 'expected_revision': 0}
+        saved = self.store.set_photo_relevance(body)['saved']
+        self.assertTrue(saved['irrelevant']); self.assertEqual(saved['revision'], 1)
+        fresh = AnnotationStore(self.root).snapshot(history=True)
+        self.assertEqual(fresh['photo_relevance'], [saved])
+        for key in ('cameras', 'furnishings', 'history'):
+            self.assertEqual(before[key], fresh[key])
+        self.assertEqual(self.store.set_photo_relevance({**body, 'expected_revision': 1})['saved'], saved)
+        with self.assertRaises(AnnotationConflict): self.store.set_photo_relevance(body)
+        result = self.store.set_photo_relevance({**body, 'irrelevant': False, 'expected_revision': 1})
+        self.assertEqual(result['saved']['revision'], 2); self.assertFalse(result['saved']['irrelevant'])
+        exported = json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
+        self.assertEqual(exported['photo_relevance'], [result['saved']])
+        backup = self.store.backup()
+        with closing(sqlite3.connect(self.root/backup)) as db:
+            self.assertEqual(db.execute('SELECT irrelevant,revision FROM photo_relevance').fetchone(), (0, 2))
+
+    def test_photo_relevance_rejects_invalid_requests_without_changes(self):
+        body = {'image_id': 'EFTA00000001-000', 'irrelevant': True, 'expected_revision': 0}
+        for update in ({'image_id':'unknown'}, {'image_id':[]}, {'irrelevant':1}, {'irrelevant':'false'},
+                       {'expected_revision':True}, {'expected_revision':-1}):
+            with self.assertRaises(ValueError): self.store.set_photo_relevance({**body, **update})
+        self.assertEqual(self.store.snapshot()['photo_relevance'], [])
+
+    def test_version_two_upgrade_backs_up_without_changing_annotations(self):
+        self.store.write(self.camera()); self.store.write(self.object())
+        before = self.store.snapshot(history=True)
+        with self.store.connect() as db:
+            db.execute('DROP TABLE photo_relevance'); db.execute('PRAGMA user_version=2')
+        upgraded = AnnotationStore(self.root)
+        after = upgraded.snapshot(history=True)
+        for key in ('cameras', 'furnishings', 'history', 'reference_images'):
+            self.assertEqual(before[key], after[key])
+        self.assertEqual(after['photo_relevance'], [])
+        backups = list((upgraded.path.parent/'backups').glob('manual-*.sqlite3'))
+        self.assertEqual(len(backups), 1)
+        with closing(sqlite3.connect(backups[0])) as db:
+            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0], 2)
+        with upgraded.connect() as db:
+            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0], 4)
 
     def test_camera_survives_new_store_and_does_not_require_a_room(self):
         result=self.store.write(self.camera(x_px=-15))
@@ -147,7 +260,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.store.write(self.opening(hinge_side='right',swing_side='out',door_leaves=2))
         self.store.write(self.opening('window'))
         restored=AnnotationStore(self.root).snapshot()
-        self.assertEqual(restored['schema_version'],'1.5.0')
+        self.assertEqual(restored['schema_version'],'1.7.0')
         door=next(r for r in restored['furnishings'] if r['data']['shape_type']=='door')['data']
         self.assertEqual((door['hinge_side'],door['swing_side'],door['door_leaves']),('right','out',2))
         self.assertEqual(door['photo_ids'],['EFTA00000001-000'])
@@ -176,7 +289,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['cameras'],after['cameras'])
         old=next(r for r in after['furnishings'] if r['annotation_id']==before['furnishings'][0]['annotation_id'])
         self.assertEqual(before['furnishings'][0],old)
-        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],2)
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],4)
 
     def test_wall_roundtrip_export_history_and_existing_records(self):
         self.store.write(self.camera());self.store.write(self.object())
@@ -191,7 +304,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['cameras'],after['cameras'])
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id']!=wall['annotation_id']])
         exported=json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
-        self.assertEqual(exported['schema_version'],'1.5.0')
+        self.assertEqual(exported['schema_version'],'1.7.0')
         self.assertEqual(next(r for r in exported['furnishings'] if r['annotation_id']==wall['annotation_id']),saved)
         wall['expected_revision']=1
         wall['data']['points_px']=[[10,10],[50,50],[40,60],[0,20]]
@@ -200,7 +313,7 @@ class AnnotationStoreTests(unittest.TestCase):
         restored=self.store.write({**wall,'expected_revision':3,'target_revision':1},'restore')['saved']
         self.assertEqual(restored['data'],saved['data'])
         self.assertFalse(restored['deleted']);self.assertEqual(restored['revision'],4)
-        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],2)
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],4)
 
     def test_wall_requires_a_valid_rectangle(self):
         for points in [[[0,0],[20,0],[20,20]],[[0,0],[40,0],[30,20],[0,20]],
@@ -232,8 +345,8 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id'] in old_ids])
         exported=json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
         self.assertEqual(exported,after)
-        self.assertEqual(exported['schema_version'],'1.5.0')
-        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],2)
+        self.assertEqual(exported['schema_version'],'1.7.0')
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],4)
 
     def test_plan_symbols_require_rectangular_footprints(self):
         for shape in ['toilet','sink','bidet','stairs','open_space']:
@@ -257,11 +370,11 @@ class AnnotationStoreTests(unittest.TestCase):
         restored=self.store.write({**body,'expected_revision':3,'target_revision':1},'restore')['saved']
         self.assertEqual(restored['data'],saved['data']);self.assertEqual(restored['revision'],4)
         after=AnnotationStore(self.root).snapshot(history=True)
-        self.assertEqual(after['schema_version'],'1.5.0')
+        self.assertEqual(after['schema_version'],'1.7.0')
         self.assertEqual(before['cameras'],after['cameras'])
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id']!=body['annotation_id']])
         self.assertEqual(json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8')),after)
-        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],2)
+        with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],4)
 
     def test_public_object_ids_survive_rename_delete_restore_and_restart(self):
         first = self.store.write(self.object())['saved']

@@ -100,7 +100,7 @@ function renderPhotoGallery() {
     title = photoCollection.label + ' · photographic references';
     scope = 'Owner-associated collection. Stair-system and connection references can span multiple levels; camera location, exact flight and viewing bearing remain unresolved.';
   } else {
-    photos = state.photographs.filter(p => (rid && p.associations.some(a => a.room_id === rid)) ||
+    photos = state.photographs.filter(p => p.associations.some(a => a.room_id === rid || a.room_id === entity?.entity_id) ||
       (entity && (p.collection_memberships || []).some(m => m.space_ids.includes(entity.entity_id))));
     const memberships = photos.flatMap(p => p.collection_memberships || []).filter(m => m.space_ids.includes(entity?.entity_id));
     if (memberships.length) {
@@ -109,6 +109,9 @@ function renderPhotoGallery() {
     } else if (rid) {
       title = rid + ' · photographic references';
       scope = `Imported photographs are associated with logical group ${rid}; physical component and camera location remain unresolved in those records. Saved camera estimates are recorded separately.`;
+    } else if (entity && photos.length) {
+      title = entity.entity_id + ' · photographic references';
+      scope = 'Owner-associated physical-space references. Camera estimates are recorded separately.';
     } else {
       const general = photoCollections().find(c => c.collection_id === floor.floor_id + '-OTHER');
       const ids = new Set(general?.photograph_ids || []);

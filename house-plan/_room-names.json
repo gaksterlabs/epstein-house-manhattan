@@ -296,10 +296,10 @@
       "updated_at": "2026-12-06T05:18:35.996946+00:00"
     },
     "F5-UNLABELLED-005": {
-      "name": "EFTA00025135",
+      "name": "Service Stairs",
       "floor": "floor5",
-      "revision": 2,
-      "updated_at": "2026-12-06T05:21:31.453429+00:00"
+      "revision": 3,
+      "updated_at": "2026-12-09T00:52:21.065539+00:00"
     },
     "F5-UNLABELLED-004": {
       "name": "Master Bath Court Roof",
@@ -458,10 +458,10 @@
       "updated_at": "2026-12-06T05:59:44.094533+00:00"
     },
     "CELLAR-ADDED-03": {
-      "name": "Service Stair",
+      "name": "Service Stairs",
       "floor": "cellar",
-      "revision": 1,
-      "updated_at": "2026-12-06T05:59:54.249344+00:00"
+      "revision": 2,
+      "updated_at": "2026-12-10T12:24:14.928339+00:00"
     },
     "CELLAR-ADDED-01": {
       "name": "Storage Room",
@@ -546,6 +546,18 @@
       "floor": "floor5",
       "revision": 1,
       "updated_at": "2026-12-08T07:26:22.307971+00:00"
+    },
+    "F6-ADDED-04": {
+      "name": "Service Corridor",
+      "floor": "floor6",
+      "revision": 1,
+      "updated_at": "2026-12-09T10:18:51.997930+00:00"
+    },
+    "F7-ADDED-01": {
+      "name": "Service Stairs",
+      "floor": "floor7",
+      "revision": 1,
+      "updated_at": "2026-12-09T10:24:15.802458+00:00"
     }
   }
 }

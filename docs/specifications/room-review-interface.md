@@ -1,8 +1,55 @@
 # Room review interface contract
 
-Version: 1.4.0. Application: 2.16.0. Updated: 2026-12-09.
+Version: 1.7.0. Application: 2.17.0. Updated: 2026-12-11.
+
+The separate [Independent floor plan annotations contract](plan-markups.md)
+specifies the research-graphics toolbar, properties disclosure and independent
+Annotations display/lock controls. It reuses this workspace's plan transforms
+and save pipeline without changing camera or architectural-object editing.
 
 The supplied photo-editor and thumbnail mockups specify a compact review workspace that reduces page scrolling. Routine help moves out of the primary flow; action buttons use icons, including combined icons where needed. Hover labels and accessible names identify every action.
+
+**Reassign room** is a disclosure beneath the selected photograph. Its floor
+defaults to the photo's candidate floor, falling back to the current reference
+plan. Destinations list logical rooms and unlettered physical spaces, including
+saved room names. Reassign replaces room/collection associations and updates
+galleries, collection indexes, room photo IDs and remaining counts immediately.
+It retains the open image, plan view, camera/object drafts, source identity,
+sign observations, camera estimates and object links. Reassign & next follows
+the captured photo queue even after the moved image leaves its source gallery.
+
+`/api/photo-assignments/save` and `/undo` use the existing loopback origin/token
+checks, catalogue image validation, destination validation and expected revisions.
+Only success changes the client catalogue; failures retain destination choices.
+Reload saved assignment refreshes assignment data without resetting annotation
+drafts. Concurrent mutation controls are disabled while saving. A revisioned
+undo stack and history are stored alongside existing authored photo overrides;
+undo restores the exact previous override or original imported associations.
+Existing overrides need no migration. Regeneration applies the same overrides;
+exported room artifacts are regenerated separately from the live editor view.
+
+**Remaining photos** is an optional passive plan overlay and a fourth reference
+view. Clicking the floor's remaining count opens this view and enables the
+overlay. Group review lists partition unique catalogue image IDs; room/collection
+associations select matching physical shapes for badges. A group-level badge can
+repeat across physical components and never asserts a camera location. General
+references, missing room shapes and missing source images remain reviewable in
+the list. Floor totals use `candidate_floor`, exclude irrelevant photos and count
+only those without live camera data on any floor; drafts override saved records,
+including removal/undo. Object photo links and gallery filters do not affect it.
+The **Outside floor counts** scope lists remaining photos whose candidate floor
+is absent or not in the current floor catalogue. **Marked irrelevant** lists all
+project exclusions, including those with saved cameras. Opening a thumbnail uses
+the displayed group's photo queue. Turning off the overlay changes no authored
+data; badges cannot intercept plan gestures.
+
+Photo relevance saves independently via `/api/editor/photo-relevance`, with
+image-ID validation and expected-revision conflict checks. Only a successful
+response updates the UI/counts. Repeated clicks during a request are ignored;
+failure retains the previous value and reports the error. Mark relevant reverses
+the exclusion without altering source images, cameras or object links. Annotation
+export schema 1.7.0 / SQLite schema 4 preserve relevance in exports/backups;
+upgrades back up older databases and retain annotation history.
 
 Plan view controls include left/right rotation in 15-degree steps, an exact clockwise angle in degrees and reset to 0 degrees. One shared SVG layer rotates the source image and every overlay, including cameras, object footprints, room labels, coverings, boundaries, handles and orientation markers. Rotation retains the viewed source centre and zoom; Fit encloses the rotated plan and orientation margins. Pan and wheel zoom operate in display coordinates, while placement/drawing/dragging map pointer positions back into the original source frame. W/A/S/D nudges follow screen directions. Object Index navigation centres rotated footprints. The angle persists across floor and reference-view switches in the current page and resets on reload. Rotation changes no authored geometry, camera headings, database revisions or frame hashes. Orientation text describes the plan at 0 degrees. The layout browser suite verifies rotated drawing, saving, dragging, nudging, undo, Object Index focus, fit, pan, pointer-anchored zoom and reset.
 

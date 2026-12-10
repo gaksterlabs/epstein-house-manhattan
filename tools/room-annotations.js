@@ -4,6 +4,8 @@ const annotationEditor = {
   referenceView: 'thumbnails', objectIndexSort: 'name', objectIndexDescending: false,
   savingAll: false, saveAllStatus: '', saveAllErrors: [],
   referenceImports: new Set(), referenceErrors: new Map(),
+  photoRelevance: new Map(), relevanceSaving: new Set(), relevanceStatus: '',
+  remainingScope: 'floor', remainingGroup: '', remainingSignature: '',
   photoId: null, objectId: null, activeKind: null, mode: 'select', gesture: null,
   polygon: [], hover: null, visiblePhotos: [], photoQueue: [], lastFloor: null
 };
@@ -48,6 +50,7 @@ function annotationDraft(kind, id) {
   return annotationEditor.drafts.get(key);
 }
 function activeAnnotation() {
+  if (!['camera', 'furnishing'].includes(annotationEditor.activeKind)) return null;
   const e = annotationEditor, id = e.activeKind === 'camera' ? e.photoId : e.objectId;
   return id ? annotationDraft(e.activeKind, id) : null;
 }
@@ -397,24 +400,162 @@ function renderAnnotationOverlays() {
   }
 }
 
-function countUnpositionedFloorPhotos() {
+function photoIsIrrelevant(id) {
+  return annotationEditor.photoRelevance.get(id)?.irrelevant === true;
+}
+function syncPhotoRelevanceButton(button, id) {
+  const irrelevant = photoIsIrrelevant(id);
+  button.textContent = irrelevant ? 'Mark relevant' : 'Mark irrelevant';
+  button.title = irrelevant ? 'Include this photo in the remaining-to-place count' : 'Exclude this photo from the remaining-to-place count';
+  button.setAttribute('aria-pressed', String(irrelevant));
+  button.disabled = !id || annotationEditor.relevanceSaving.has(id);
+}
+async function togglePhotoRelevance(id) {
   const e = annotationEditor;
-  const ids = new Set(state.photographs.filter(p => p.candidate_floor === floor.floor_id).map(p => p.image_id));
-  let count = 0;
-  for (const id of ids) {
-    const key = annotationKey('camera', id), record = e.records.get(key);
-    const data = e.drafts.has(key) ? e.drafts.get(key).data : record && !record.deleted ? record.data : null;
-    if (!data) count++;
+  if (!id || e.relevanceSaving.has(id)) return;
+  const previous = e.photoRelevance.get(id);
+  e.relevanceSaving.add(id); e.relevanceStatus = 'Saving photo relevance…'; syncAnnotationUI();
+  try {
+    const result = await post('/api/editor/photo-relevance', {
+      image_id: id, irrelevant: !photoIsIrrelevant(id), expected_revision: previous?.revision || 0
+    });
+    e.photoRelevance.set(id, result.saved);
+    e.relevanceStatus = `${id}: ${result.saved.irrelevant ? 'Marked irrelevant; excluded from remaining photos to place.' : 'Marked relevant; included when no camera is placed.'}`;
+    if (result.warnings?.length) e.relevanceStatus += ' ' + result.warnings.join(' ');
+  } catch (error) {
+    e.relevanceStatus = 'Photo relevance not saved: ' + error.message;
+  } finally {
+    e.relevanceSaving.delete(id); syncAnnotationUI();
   }
-  return count;
+}
+
+function photoHasCamera(id) {
+  const e = annotationEditor;
+  const key = annotationKey('camera', id), record = e.records.get(key);
+  return !!(e.drafts.has(key) ? e.drafts.get(key).data : record && !record.deleted ? record.data : null);
+}
+function remainingPhotoInventory() {
+  const unique = [...new Map(state.photographs.map(p => [p.image_id, p])).values()];
+  const floors = new Set((state.floors || [floor]).map(f => f.floor_id));
+  const relevant = unique.filter(p => !photoIsIrrelevant(p.image_id) && !photoHasCamera(p.image_id));
+  return {
+    floor: relevant.filter(p => p.candidate_floor === floor.floor_id),
+    outside: relevant.filter(p => !floors.has(p.candidate_floor)),
+    irrelevant: unique.filter(p => photoIsIrrelevant(p.image_id))
+  };
+}
+function countUnpositionedFloorPhotos() {
+  return remainingPhotoInventory().floor.length;
+}
+
+function remainingPhotoGroups(photos) {
+  const groups = new Map(), collections = state.photo_collections?.collections || [];
+  for (const photo of photos) {
+    const roomIds = [...new Set((photo.associations || []).map(a => a.room_id).filter(Boolean))].sort();
+    const memberships = photo.collection_memberships || [];
+    const spaceIds = new Set(memberships.flatMap(m => m.space_ids || []));
+    const spaces = floor.entities.filter(r => r.entity_type === 'physical_space' &&
+      (roomIds.includes(r.logical_room_id) || roomIds.includes(r.entity_id) || spaceIds.has(r.entity_id)));
+    const roomLabels = roomIds.map(id => {
+      const room = floor.entities.find(r => r.entity_id === id) || spaces.find(r => r.logical_room_id === id);
+      const name = room && displayedRoomName(room);
+      return id + (name ? ' · ' + name : '');
+    });
+    const collectionLabels = [...new Set(memberships.map(m =>
+      collections.find(c => c.collection_id === m.collection_id)?.label || m.collection_id).filter(Boolean))].sort();
+    const label = roomLabels.join(' / ') || collectionLabels.join(' / ') ||
+      `${photo.candidate_floor || 'No floor'} · General / room unresolved`;
+    const key = JSON.stringify([roomIds, roomIds.length ? [] : collectionLabels, roomIds.length || collectionLabels.length ? '' : photo.candidate_floor]);
+    if (!groups.has(key)) groups.set(key, {key, label, photos: [], spaceIds: new Set()});
+    const group = groups.get(key); group.photos.push(photo);
+    for (const space of spaces) group.spaceIds.add(space.entity_id);
+  }
+  return [...groups.values()].sort((a, b) => a.label.localeCompare(b.label, undefined, {numeric: true}));
+}
+function openRemainingPhotos(group = '') {
+  const e = annotationEditor;
+  e.referenceView = 'remaining'; e.remainingScope = 'floor'; e.remainingGroup = group;
+  $('remaining-scope').value = 'floor'; $('show-remaining-photos').checked = true;
+  syncAnnotationUI();
+}
+function openRemainingPhoto(id, ids) {
+  selectEditorPhoto(id);
+  annotationEditor.photoQueue = ids;
+  syncAnnotationUI();
+}
+function renderRemainingPhotos() {
+  const e = annotationEditor, inventory = remainingPhotoInventory();
+  const floorGroups = remainingPhotoGroups(inventory.floor);
+  const layer = $('remaining-photos-layer'); layer.replaceChildren();
+  if ($('show-remaining-photos').checked) {
+    const unit = (floor.dimensions_px?.[0] || 1344) / 1344;
+    for (const space of floor.entities.filter(r => r.entity_type === 'physical_space')) {
+      const ids = new Set(floorGroups.filter(g => g.spaceIds.has(space.entity_id)).flatMap(g => g.photos.map(p => p.image_id)));
+      if (!ids.size) continue;
+      annotationSvg('path', {d: pathData(space.geometry_px), 'fill-rule': 'evenodd', class: 'remaining-room'}, layer);
+      const polygons = space.geometry_px.type === 'Polygon' ? [space.geometry_px.coordinates] : space.geometry_px.coordinates;
+      const point = polygons.map(roomLabelPosition).sort((a, b) => b.radius - a.radius)[0];
+      if (!(point?.radius > 0)) continue;
+      const badge = annotationSvg('g', {transform: `translate(${point.x} ${point.y}) scale(${unit})`}, layer);
+      annotationSvg('title', {}, badge).textContent = `${space.entity_id}: ${ids.size} photos remaining in its associated room/collections; camera locations unresolved`;
+      annotationSvg('rect', {x: -58, y: -23, width: 116, height: 46, rx: 12, class: 'remaining-badge'}, badge);
+      annotationSvg('text', {'text-anchor': 'middle', y: 10, class: 'remaining-badge-text'}, badge).textContent = `${ids.size} left`;
+    }
+  }
+  if (e.referenceView !== 'remaining') return;
+  const groups = e.remainingScope === 'floor' ? floorGroups : remainingPhotoGroups(inventory[e.remainingScope]);
+  if (!groups.some(g => g.key === e.remainingGroup)) e.remainingGroup = '';
+  const photos = groups.filter(g => !e.remainingGroup || g.key === e.remainingGroup).flatMap(g => g.photos);
+  const unmapped = new Set(floorGroups.filter(g => !g.spaceIds.size).flatMap(g => g.photos.map(p => p.image_id))).size;
+  $('remaining-summary').textContent = `${floor.floor_id}: ${inventory.floor.length} remaining · ${unmapped} without a mapped room/space. Outside floor counts: ${inventory.outside.length} remaining. Marked irrelevant: ${inventory.irrelevant.length} across the project.`;
+  // Keep controls, scroll position and focus stable during pointer moves or unrelated edits.
+  const signature = JSON.stringify([floor.key, e.remainingScope, e.remainingGroup,
+    groups.map(g => [g.key, g.label, [...g.spaceIds], g.photos.map(p => [p.image_id, p.missing_source])]), [...e.relevanceSaving]]);
+  if (signature === e.remainingSignature) return;
+  e.remainingSignature = signature;
+  $('remaining-scope').value = e.remainingScope;
+  const controls = $('remaining-groups'); controls.replaceChildren();
+  for (const group of [{key: '', label: 'All', photos: inventory[e.remainingScope]}, ...groups]) {
+    const button = document.createElement('button'); button.type = 'button';
+    button.textContent = `${group.label} (${group.photos.length})`;
+    button.setAttribute('aria-pressed', String(e.remainingGroup === group.key));
+    button.onclick = () => { e.remainingGroup = group.key; syncAnnotationUI(); };
+    controls.append(button);
+  }
+  const gallery = $('remaining-gallery'); gallery.replaceChildren();
+  if (!photos.length) {
+    const empty = document.createElement('p'); empty.className = 'muted';
+    empty.textContent = e.remainingScope === 'irrelevant' ? 'No photographs marked irrelevant.' : 'No remaining photographs in this scope.';
+    gallery.append(empty);
+  }
+  const ids = photos.map(p => p.image_id);
+  for (const group of groups.filter(g => !e.remainingGroup || g.key === e.remainingGroup)) for (const photo of group.photos) {
+    const figure = document.createElement('figure'); figure.dataset.imageId = photo.image_id;
+    const open = document.createElement('button'); open.type = 'button'; open.className = 'remaining-open';
+    open.title = 'Review ' + photo.image_id;
+    const image = new Image(); image.loading = 'lazy'; image.src = url(photo.source_path); image.alt = photo.source_filename;
+    open.append(image); open.onclick = () => openRemainingPhoto(photo.image_id, ids);
+    const caption = document.createElement('figcaption');
+    caption.textContent = `${photo.image_id}\n${group.label}\n${group.spaceIds.size ? 'Associated room/space on this plan' : 'No mapped room/space on this plan'}\n${photo.original_folder || ''}${photo.missing_source ? '\nSource image missing' : ''}`;
+    const relevance = document.createElement('button'); relevance.type = 'button'; relevance.className = 'photo-relevance';
+    syncPhotoRelevanceButton(relevance, photo.image_id);
+    relevance.onclick = () => togglePhotoRelevance(photo.image_id);
+    figure.append(open, caption, relevance); gallery.append(figure);
+  }
 }
 
 function syncAnnotationUI() {
+  if (typeof syncMarkupUI === 'function') syncMarkupUI();
   const e = annotationEditor;
   if (!e.initialized) return;
+  if (typeof syncPhotoAssignmentControls === 'function') syncPhotoAssignmentControls();
+  syncPhotoRelevanceButton($('photo-relevance'), e.photoId);
+  $('photo-relevance-state').textContent = e.photoId && photoIsIrrelevant(e.photoId) ? 'Irrelevant · excluded from remaining photos to place' : '';
+  $('photo-relevance-status').textContent = e.relevanceStatus;
   if (floor) {
     const count = countUnpositionedFloorPhotos();
     $('unpositioned-photo-count').textContent = `${count} ${count === 1 ? 'photo' : 'photos'} without camera position`;
+    renderRemainingPhotos();
   }
   const draft = activeAnnotation(), d = draft?.data;
   const opened = e.referenceView === 'photo';
@@ -423,6 +564,8 @@ function syncAnnotationUI() {
   const indexed = e.referenceView === 'objects';
   $('reference-thumbnails').setAttribute('aria-pressed', String(e.referenceView === 'thumbnails'));
   $('reference-objects').setAttribute('aria-pressed', String(indexed));
+  $('reference-remaining').setAttribute('aria-pressed', String(e.referenceView === 'remaining'));
+  $('remaining-photos-panel').hidden = e.referenceView !== 'remaining';
   $('gallery-panel').hidden = e.referenceView !== 'thumbnails';
   $('object-index-panel').hidden = !indexed;
   if (indexed) renderObjectIndex();
@@ -537,6 +680,8 @@ function syncAnnotationUI() {
   for (const figure of $('gallery').querySelectorAll('figure[data-image-id]')) {
     const p = annotationDraft('camera', figure.dataset.imageId), button = figure.querySelector('.annotate-photo');
     figure.classList.toggle('selected-photo', e.photoId === p.id);
+    const relevanceButton = figure.querySelector('.photo-relevance');
+    if (relevanceButton) syncPhotoRelevanceButton(relevanceButton, p.id);
     if (button) setReviewAction(button, annotationDirty(p) ? 'Unsaved camera draft' : p.data ? 'Edit saved camera' : 'Place camera', p.data ? 'camera edit' : 'camera');
   }
   renderAnnotationOverlays();
@@ -581,6 +726,8 @@ function decorateAnnotationGallery(photos) {
     });
     const button = document.createElement('button'); button.type = 'button'; button.className = 'annotate-photo';
     button.onclick = () => selectEditorPhoto(photo.image_id); figure.insertBefore(button, figure.firstChild);
+    const relevance = document.createElement('button'); relevance.type = 'button'; relevance.className = 'photo-relevance';
+    relevance.onclick = () => togglePhotoRelevance(photo.image_id); figure.append(relevance);
   });
   syncAnnotationUI();
 }
@@ -588,6 +735,7 @@ function annotationFloorChanged() {
   const e = annotationEditor;
   if (!e.initialized) return;
   if (e.lastFloor !== floor.key) {
+    markupFloorChanged();
     e.lastFloor = floor.key; e.gesture = null; e.polygon = []; e.mode = e.photoId ? 'camera' : 'select';
     if (e.activeKind === 'furnishing' && activeAnnotation()?.data?.floor_key !== floor.key) {
       e.objectId = null; e.activeKind = e.photoId ? 'camera' : null;
@@ -716,7 +864,7 @@ async function commitEditorDraft(draft, queued = null) {
 
 async function saveAllEditorAnnotations() {
   const e = annotationEditor;
-  if (e.savingAll || e.saving.size || e.gesture || e.polygon.length || e.referenceImports.size) return;
+  if (e.savingAll || e.saving.size || e.gesture || e.polygon.length || e.referenceImports.size || (typeof markupEditor !== 'undefined' && markupEditor.gesture)) return;
   // Capture the whole queue now. Edits/new annotations made during saving remain drafts.
   const queue = [...e.drafts.values()].filter(annotationDirty).map(draft => ({
     draft, data: cloneAnnotation(draft.data), revision: draft.revision,
@@ -887,7 +1035,7 @@ function syncSaveAllAnnotationsUI() {
   const dirty = [...e.drafts.values()].filter(annotationDirty).length;
   for (const id of ['annotation-save-all', 'annotation-save-all-editor']) {
     const button = $(id); if (!button) continue;
-    button.disabled = !dirty || e.savingAll || e.saving.size > 0 || !!e.gesture || e.polygon.length > 0 || e.referenceImports.size > 0;
+    button.disabled = !dirty || e.savingAll || e.saving.size > 0 || !!e.gesture || e.polygon.length > 0 || e.referenceImports.size > 0 || (typeof markupEditor !== 'undefined' && !!markupEditor.gesture);
     const label = e.savingAll ? 'Saving all…' : `Save all annotations${dirty ? ' (' + dirty + ')' : ''}`;
     setReviewAction(button, label, 'save copy');
     if (dirty) button.dataset.count = String(dirty); else delete button.dataset.count;
@@ -997,7 +1145,8 @@ function annotationKeyDown(event) {
 
 function initializeAnnotationEditor(saved) {
   const e = annotationEditor;
-  for (const record of [...saved.cameras, ...saved.furnishings]) {
+  e.photoRelevance = new Map((saved.photo_relevance || []).map(record => [record.image_id, record]));
+  for (const record of [...saved.cameras, ...saved.furnishings, ...(saved.markups || [])]) {
     const key = annotationKey(record.kind, record.annotation_id);
     e.records.set(key, record);
     if (e.drafts.has(key) && !annotationDirty(e.drafts.get(key))) e.drafts.delete(key);
@@ -1005,6 +1154,15 @@ function initializeAnnotationEditor(saved) {
   $('annotation-storage').textContent = saved.database;
   if (e.initialized) { syncAnnotationUI(); return; }
   e.initialized = true;
+  initializeMarkups();
+  $('photo-relevance').onclick = () => togglePhotoRelevance(e.photoId);
+  $('unpositioned-photo-count').onclick = () => openRemainingPhotos();
+  $('show-remaining-photos').onchange = () => {
+    if ($('show-remaining-photos').checked) openRemainingPhotos(); else syncAnnotationUI();
+  };
+  $('remaining-scope').onchange = () => {
+    e.remainingScope = $('remaining-scope').value; e.remainingGroup = ''; syncAnnotationUI();
+  };
   initializeObjectReferences();
   initializeToolbarShortcuts();
   $('plan').addEventListener('pointerdown', annotationPointerDown, true);
@@ -1044,11 +1202,12 @@ function initializeAnnotationEditor(saved) {
     if (e.savingAll || e.saving.size) return;
     try { const response = await fetch('/api/editor'); const data = await response.json(); if (!response.ok) throw Error(data.error);
       const d = activeAnnotation(); if (d) { const fresh = [...data.cameras, ...data.furnishings].find(r => r.kind === d.kind && r.annotation_id === d.id); d.revision = fresh?.revision || 0; d.baseline = fresh && !fresh.deleted ? cloneAnnotation(fresh.data) : null; }
+      reloadMarkupBaseline(data);
       initializeAnnotationEditor(data); $('annotation-status').textContent += ' · Saved state reloaded; differing draft retained. Inspect before saving.';
     } catch (error) { $('annotation-status').textContent = error.message; }
   };
   $('annotation-backup').onclick = async () => { try { const result = await post('/api/editor/backup', {}); $('annotation-backup-result').textContent = 'Backup saved: ' + result.backup; } catch (error) { $('annotation-backup-result').textContent = 'Backup failed: ' + error.message; } };
-  for (const [id, view] of [['reference-photo', 'photo'], ['reference-thumbnails', 'thumbnails'], ['reference-objects', 'objects']]) $(id).onclick = () => {
+  for (const [id, view] of [['reference-photo', 'photo'], ['reference-thumbnails', 'thumbnails'], ['reference-objects', 'objects'], ['reference-remaining', 'remaining']]) $(id).onclick = () => {
     e.referenceView = view; syncAnnotationUI();
     if (view === 'objects') revealSelectedObjectIndex();
     if (view === 'photo') fitSelectedPhoto();

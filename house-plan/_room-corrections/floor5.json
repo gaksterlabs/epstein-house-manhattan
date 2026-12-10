@@ -141,6 +141,107 @@
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
       "notes": "separated bathroom"
+    },
+    "F5-UNLABELLED-005": {
+      "basis_sha256": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1053.6,
+              992.22
+            ],
+            [
+              1279.24,
+              991.26
+            ],
+            [
+              1280.33,
+              757.96
+            ],
+            [
+              1057.18,
+              771.27
+            ],
+            [
+              1053.6,
+              992.22
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "Expanded to cover all stairs",
+      "history": [
+        {
+          "basis_sha256": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1053.6,
+                  992.22
+                ],
+                [
+                  1279.24,
+                  991.26
+                ],
+                [
+                  1279.72,
+                  751.22
+                ],
+                [
+                  1057.44,
+                  752.66
+                ],
+                [
+                  1053.6,
+                  992.22
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Expanded to cover all stairs"
+        },
+        {
+          "basis_sha256": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1053.6,
+                  992.22
+                ],
+                [
+                  1279.24,
+                  991.26
+                ],
+                [
+                  1279.72,
+                  751.22
+                ],
+                [
+                  1057.44,
+                  752.66
+                ],
+                [
+                  1053.6,
+                  992.22
+                ]
+              ]
+            ]
+          },
+          "review_status": "manually_corrected",
+          "reviewer": "MABO",
+          "notes": "Expanded to cover all stairs"
+        }
+      ]
     }
   }
 }

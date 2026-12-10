@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 1,
+  "basis_sha256": "1e553af782663cc227201252aca4d1a2c01e5a5e5d01f26f6c9fbc4ce45766bb",
+  "added_spaces": {
+    "F7-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T10:23:43.343580+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              652.73,
+              426.33
+            ],
+            [
+              651.18,
+              529.02
+            ],
+            [
+              746.61,
+              527.73
+            ],
+            [
+              745.06,
+              423.99
+            ],
+            [
+              652.73,
+              426.33
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "room_assignments": {
+    "F7-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "EFTA000258226",
+      "evidence": "EFTA00258226",
+      "recorded_at": "2026-12-09T10:23:43.343580+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    }
+  },
+  "history": [
+    {
+      "revision": 1,
+      "operation": "add",
+      "space_id": "F7-ADDED-01",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T10:23:43.343580+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA000258226",
+        "evidence": "EFTA00258226",
+        "recorded_at": "2026-12-09T10:23:43.343580+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                652.73,
+                426.33
+              ],
+              [
+                651.18,
+                529.02
+              ],
+              [
+                746.61,
+                527.73
+              ],
+              [
+                745.06,
+                423.99
+              ],
+              [
+                652.73,
+                426.33
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

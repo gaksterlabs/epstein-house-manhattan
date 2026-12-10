@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 5,
   "basis_sha256": "945100ef0f1977ebaa92b91672b3c14982280eebfe667b4d98848f61f53d00f8",
   "added_spaces": {
     "F6-ADDED-01": {
@@ -104,6 +104,40 @@
           ]
         ]
       }
+    },
+    "F6-ADDED-04": {
+      "reviewer": "MABO",
+      "notes": "EFTA00000777",
+      "evidence": "EFTA00000777",
+      "recorded_at": "2026-12-09T10:18:26.461933+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              908.54,
+              749.38
+            ],
+            [
+              906.53,
+              660.51
+            ],
+            [
+              1240.94,
+              654.98
+            ],
+            [
+              1237.92,
+              740.34
+            ],
+            [
+              908.54,
+              749.38
+            ]
+          ]
+        ]
+      }
     }
   },
   "room_assignments": {
@@ -128,6 +162,14 @@
       "notes": "EFTA00025136",
       "evidence": "EFTA00025136",
       "recorded_at": "2026-12-06T05:38:08.013687+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "F6-ADDED-04": {
+      "reviewer": "MABO",
+      "notes": "EFTA00000777",
+      "evidence": "EFTA00000777",
+      "recorded_at": "2026-12-09T10:18:26.461933+00:00",
       "review_status": "manually_corrected",
       "room_label": null
     }
@@ -293,6 +335,54 @@
               [
                 911.96,
                 1376.53
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 5,
+      "operation": "add",
+      "space_id": "F6-ADDED-04",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA00000777",
+        "evidence": "EFTA00000777",
+        "recorded_at": "2026-12-09T10:18:26.461933+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA00000777",
+        "evidence": "EFTA00000777",
+        "recorded_at": "2026-12-09T10:18:26.461933+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                908.54,
+                749.38
+              ],
+              [
+                906.53,
+                660.51
+              ],
+              [
+                1240.94,
+                654.98
+              ],
+              [
+                1237.92,
+                740.34
+              ],
+              [
+                908.54,
+                749.38
               ]
             ]
           ]

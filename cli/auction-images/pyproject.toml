@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auction-images"
+version = "0.2.0"
+description = "Resumable auction-lot gallery downloader with explicit site adapters"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["Pillow>=12,<14"]
+
+[project.optional-dependencies]
+browser = ["playwright>=1.56,<2"]
+
+[project.scripts]
+auction-images = "auction_images.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

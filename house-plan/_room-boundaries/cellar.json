@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 3,
+  "revision": 4,
   "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
   "added_spaces": {
     "CELLAR-ADDED-01": {
@@ -104,6 +104,40 @@
           ]
         ]
       }
+    },
+    "CELLAR-ADDED-04": {
+      "reviewer": "MABO",
+      "notes": "EFTA-cellar",
+      "evidence": "EFTA-cellar",
+      "recorded_at": "2026-12-10T10:43:50.545474+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              684.45,
+              743.17
+            ],
+            [
+              867.0,
+              741.01
+            ],
+            [
+              874.19,
+              2124.15
+            ],
+            [
+              695.09,
+              2129.78
+            ],
+            [
+              684.45,
+              743.17
+            ]
+          ]
+        ]
+      }
     }
   },
   "room_assignments": {
@@ -130,6 +164,14 @@
       "recorded_at": "2026-12-06T05:52:09.573398+00:00",
       "review_status": "manually_corrected",
       "room_label": null
+    },
+    "CELLAR-ADDED-04": {
+      "reviewer": "MABO",
+      "notes": "EFTA-cellar",
+      "evidence": "EFTA-cellar",
+      "recorded_at": "2026-12-10T10:43:50.545474+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "JJ"
     }
   },
   "history": [
@@ -271,6 +313,54 @@
               [
                 1164.9,
                 839.56
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "operation": "add",
+      "space_id": "CELLAR-ADDED-04",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-cellar",
+        "evidence": "EFTA-cellar",
+        "recorded_at": "2026-12-10T10:43:50.545474+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "JJ"
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-cellar",
+        "evidence": "EFTA-cellar",
+        "recorded_at": "2026-12-10T10:43:50.545474+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                684.45,
+                743.17
+              ],
+              [
+                867.0,
+                741.01
+              ],
+              [
+                874.19,
+                2124.15
+              ],
+              [
+                695.09,
+                2129.78
+              ],
+              [
+                684.45,
+                743.17
               ]
             ]
           ]
