@@ -65,6 +65,16 @@ The cropped EFTA00258226 image defines an independent 860 x 1260 pixel frame.
 It has no verified metric scale, elevation or inter-floor registration. See the
 [reference and rebuild details](room-floor7-report.md).
 
+F1 uses the native image extracted from the supplied `EFTA00171107 652.pdf`,
+rotated 90 degrees clockwise and provisionally registered to the existing
+1344 x 2400 trace frame. Saved coordinates, trace bytes, SVG and transforms remain
+unchanged; local scan distortion remains. Save drafts, restart the review server
+and refresh to load it. Rebuild with `.venv\Scripts\python tools\prepare_floor1_reference.py`
+from the local `docs/_other-floorplans/F1--EFTA00171107-652.pdf` after installing
+`requirements-contact-sheet.txt`. Source/frame hashes and the replayable matrix
+are in `house-plan/_spatial-reference/floor1-editor-reference.json`. The supplied
+filename differs from the visible footer ID EFTA00171758; both are recorded.
+
 CELLAR uses the native EFTA00025137 PDF image as a registered editor background in the existing 1400 x 2450 trace frame. Rotation matches the existing display; building orientation, scale and elevation remain unresolved. Saved coordinates, boundaries, coverings and frame hashes are unchanged; local scan distortion remains and registration is provisional. Save drafts, restart the review server and refresh to load it. Rebuild from the local `docs/_other-floorplans/Cellar--EFTA00025137.pdf` with `.venv\Scripts\python tools\prepare_cellar_reference.py` after installing `requirements-contact-sheet.txt`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/cellar-editor-reference.json`.
 
 F4 uses the native EFTA00025134 PDF image, rotated 90 degrees clockwise and

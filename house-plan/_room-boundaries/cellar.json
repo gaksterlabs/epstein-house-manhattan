@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 4,
+  "revision": 7,
   "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
   "added_spaces": {
     "CELLAR-ADDED-01": {
@@ -138,6 +138,240 @@
           ]
         ]
       }
+    },
+    "CELLAR-ADDED-05": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F7",
+      "evidence": "EFTA-F7",
+      "recorded_at": "2026-12-12T08:14:52.546311+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.81,
+              2394.26
+            ],
+            [
+              43.64,
+              2303.07
+            ],
+            [
+              84.08,
+              2303.07
+            ],
+            [
+              82.49,
+              2286.41
+            ],
+            [
+              168.92,
+              2287.21
+            ],
+            [
+              169.72,
+              2301.48
+            ],
+            [
+              207.78,
+              2300.69
+            ],
+            [
+              209.37,
+              2391.88
+            ],
+            [
+              46.81,
+              2394.26
+            ]
+          ]
+        ]
+      }
+    },
+    "CELLAR-ADDED-06": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F7",
+      "evidence": "EFTA-F7",
+      "recorded_at": "2026-12-12T08:16:33.678806+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              226.49,
+              2397.18
+            ],
+            [
+              224.68,
+              2299.34
+            ],
+            [
+              234.82,
+              2301.15
+            ],
+            [
+              233.38,
+              2277.96
+            ],
+            [
+              342.44,
+              2275.79
+            ],
+            [
+              340.63,
+              2297.89
+            ],
+            [
+              697.03,
+              2296.06
+            ],
+            [
+              692.65,
+              2150.26
+            ],
+            [
+              882.2,
+              2147.09
+            ],
+            [
+              875.97,
+              2391.4
+            ],
+            [
+              696.45,
+              2396.9
+            ],
+            [
+              691.9,
+              2392.35
+            ],
+            [
+              350.53,
+              2394.89
+            ],
+            [
+              226.49,
+              2397.18
+            ]
+          ]
+        ]
+      }
+    },
+    "CELLAR-ADDED-07": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F7",
+      "evidence": "EFTA-F7",
+      "recorded_at": "2026-12-12T08:35:23.368672+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              869.21,
+              774.51
+            ],
+            [
+              920.71,
+              776.09
+            ],
+            [
+              920.71,
+              751.72
+            ],
+            [
+              1061.03,
+              751.32
+            ],
+            [
+              1060.74,
+              831.08
+            ],
+            [
+              1000.12,
+              832.03
+            ],
+            [
+              1000.12,
+              853.81
+            ],
+            [
+              1017.92,
+              854.94
+            ],
+            [
+              1018.71,
+              928.45
+            ],
+            [
+              999.31,
+              926.69
+            ],
+            [
+              999.89,
+              940.21
+            ],
+            [
+              978.14,
+              940.8
+            ],
+            [
+              978.72,
+              956.09
+            ],
+            [
+              988.87,
+              957.57
+            ],
+            [
+              988.87,
+              969.24
+            ],
+            [
+              1000.54,
+              971.13
+            ],
+            [
+              1000.92,
+              1024.61
+            ],
+            [
+              921.45,
+              1023.1
+            ],
+            [
+              920.7,
+              993.72
+            ],
+            [
+              909.4,
+              993.72
+            ],
+            [
+              909.4,
+              958.7
+            ],
+            [
+              913.92,
+              958.7
+            ],
+            [
+              915.05,
+              941.75
+            ],
+            [
+              870.98,
+              942.5
+            ],
+            [
+              869.21,
+              774.51
+            ]
+          ]
+        ]
+      }
     }
   },
   "room_assignments": {
@@ -172,6 +406,30 @@
       "recorded_at": "2026-12-10T10:43:50.545474+00:00",
       "review_status": "manually_corrected",
       "room_label": "JJ"
+    },
+    "CELLAR-ADDED-05": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F7",
+      "evidence": "EFTA-F7",
+      "recorded_at": "2026-12-12T08:14:52.546311+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "CELLAR-ADDED-06": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F7",
+      "evidence": "EFTA-F7",
+      "recorded_at": "2026-12-12T08:16:33.678806+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "CELLAR-ADDED-07": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F7",
+      "evidence": "EFTA-F7",
+      "recorded_at": "2026-12-12T08:35:23.368672+00:00",
+      "review_status": "manually_corrected",
+      "room_label": "NN"
     }
   },
   "history": [
@@ -361,6 +619,282 @@
               [
                 684.45,
                 743.17
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 5,
+      "operation": "add",
+      "space_id": "CELLAR-ADDED-05",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F7",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-12T08:14:52.546311+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F7",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-12T08:14:52.546311+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                46.81,
+                2394.26
+              ],
+              [
+                43.64,
+                2303.07
+              ],
+              [
+                84.08,
+                2303.07
+              ],
+              [
+                82.49,
+                2286.41
+              ],
+              [
+                168.92,
+                2287.21
+              ],
+              [
+                169.72,
+                2301.48
+              ],
+              [
+                207.78,
+                2300.69
+              ],
+              [
+                209.37,
+                2391.88
+              ],
+              [
+                46.81,
+                2394.26
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 6,
+      "operation": "add",
+      "space_id": "CELLAR-ADDED-06",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F7",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-12T08:16:33.678806+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F7",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-12T08:16:33.678806+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                226.49,
+                2397.18
+              ],
+              [
+                224.68,
+                2299.34
+              ],
+              [
+                234.82,
+                2301.15
+              ],
+              [
+                233.38,
+                2277.96
+              ],
+              [
+                342.44,
+                2275.79
+              ],
+              [
+                340.63,
+                2297.89
+              ],
+              [
+                697.03,
+                2296.06
+              ],
+              [
+                692.65,
+                2150.26
+              ],
+              [
+                882.2,
+                2147.09
+              ],
+              [
+                875.97,
+                2391.4
+              ],
+              [
+                696.45,
+                2396.9
+              ],
+              [
+                691.9,
+                2392.35
+              ],
+              [
+                350.53,
+                2394.89
+              ],
+              [
+                226.49,
+                2397.18
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 7,
+      "operation": "add",
+      "space_id": "CELLAR-ADDED-07",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F7",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-12T08:35:23.368672+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "NN"
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F7",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-12T08:35:23.368672+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                869.21,
+                774.51
+              ],
+              [
+                920.71,
+                776.09
+              ],
+              [
+                920.71,
+                751.72
+              ],
+              [
+                1061.03,
+                751.32
+              ],
+              [
+                1060.74,
+                831.08
+              ],
+              [
+                1000.12,
+                832.03
+              ],
+              [
+                1000.12,
+                853.81
+              ],
+              [
+                1017.92,
+                854.94
+              ],
+              [
+                1018.71,
+                928.45
+              ],
+              [
+                999.31,
+                926.69
+              ],
+              [
+                999.89,
+                940.21
+              ],
+              [
+                978.14,
+                940.8
+              ],
+              [
+                978.72,
+                956.09
+              ],
+              [
+                988.87,
+                957.57
+              ],
+              [
+                988.87,
+                969.24
+              ],
+              [
+                1000.54,
+                971.13
+              ],
+              [
+                1000.92,
+                1024.61
+              ],
+              [
+                921.45,
+                1023.1
+              ],
+              [
+                920.7,
+                993.72
+              ],
+              [
+                909.4,
+                993.72
+              ],
+              [
+                909.4,
+                958.7
+              ],
+              [
+                913.92,
+                958.7
+              ],
+              [
+                915.05,
+                941.75
+              ],
+              [
+                870.98,
+                942.5
+              ],
+              [
+                869.21,
+                774.51
               ]
             ]
           ]

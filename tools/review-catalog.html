@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 East 71st Street — Saved review catalog</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#20303d;background:#f4f6f8}body{margin:0}header,main{padding:24px 3vw}header{background:#142c3d;color:white}h1{margin:0}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:inherit}section,aside{background:white;padding:20px;margin:20px 0;border:1px solid #d4dce2;border-radius:8px}aside,.missing{color:#833a13}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px;text-align:left;vertical-align:top;border:1px solid #d4dce2;min-width:100px;white-space:pre-wrap;overflow-wrap:anywhere}th{background:#e9eef3}td:nth-child(6){min-width:180px}figure{margin:0 0 12px;width:180px}figure img{display:block;width:100%;height:150px;object-fit:contain;background:#f4f6f8}figcaption{font-size:12px;overflow-wrap:anywhere}.image{padding:0;border:1px solid #a7b7c3;cursor:zoom-in;width:100%;background:white}button{font:inherit}details{margin:10px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:500px;overflow:auto}dialog{max-width:94vw;max-height:94vh;padding:12px;border:1px solid #738b9c}dialog::backdrop{background:#000b}dialog img{display:block;max-width:88vw;max-height:78vh;object-fit:contain}dialog p{margin:8px 0}noscript{color:#833a13}
+@media print{header{background:white;color:black}nav,button#print{display:none}main,header{padding:0}section{border:0;padding:0}th{background:#eee}figure{width:120px}figure img{height:100px}.scroll{overflow:visible}table{font-size:10px}th,td{min-width:0;padding:4px}tr,figure{break-inside:avoid}pre{max-height:none}}
+</style></head><body>
+<header><h1>Saved review catalog</h1><p>9 East 71st Street · @@COUNT@@ objects · App @@VERSION@@<br>Exported @@CREATED@@ (UTC)</p>
+<p>Saved items across all floors. Browser drafts are excluded. Associated image viewing copies are embedded for offline viewing (up to 1600 pixels); select an image to enlarge. Original source files remain separate.</p>
+<nav aria-label="Catalog sections"><a href="#objects">Objects</a><a href="#cameras">Cameras</a><a href="#markups">Annotations</a><a href="#coverings">Floor coverings</a><a href="#saved-data">Saved data and history</a><button id="print" type="button">Print catalog</button></nav></header>
+<main><noscript>Enable JavaScript to display embedded images and enlarge them. Tables and saved records remain readable.</noscript>@@WARNINGS@@@@SECTIONS@@</main>
+<dialog id="image-viewer" aria-label="Enlarged catalog image"><form method="dialog"><button>Close</button></form><p id="image-caption"></p><img id="large-image" alt=""></dialog>
+<script id="catalog-assets" type="application/json">@@ASSETS@@</script>
+<script>
+'use strict';
+const assets = JSON.parse(document.getElementById('catalog-assets').textContent);
+const viewer = document.getElementById('image-viewer');
+for (const img of document.querySelectorAll('img[data-asset]')) img.src = assets[img.dataset.asset];
+for (const button of document.querySelectorAll('button[data-asset]')) button.addEventListener('click', () => {
+  const image = document.getElementById('large-image'), caption = button.querySelector('img').alt;
+  image.src = assets[button.dataset.asset]; image.alt = caption;
+  document.getElementById('image-caption').textContent = caption;
+  viewer.showModal();
+});
+document.getElementById('print').addEventListener('click', () => window.print());
+</script></body></html>

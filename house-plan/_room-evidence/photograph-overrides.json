@@ -3,7 +3,9 @@
   "photographs": {
     "EFTA00001359-000": {
       "candidate_floor": "F4",
-      "candidate_rooms": ["F4-Y"],
+      "candidate_rooms": [
+        "F4-Y"
+      ],
       "associations": [
         {
           "room_id": "F4-Y",
@@ -20,7 +22,9 @@
     },
     "EFTA00001360-000": {
       "candidate_floor": "F4",
-      "candidate_rooms": ["F4-Y"],
+      "candidate_rooms": [
+        "F4-Y"
+      ],
       "associations": [
         {
           "room_id": "F4-Y",
@@ -34,6 +38,1377 @@
       ],
       "collection_memberships": [],
       "confidence": "possible"
+    },
+    "EFTA00001446-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-G"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-G",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00001447-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-G"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-G",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00000069-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-G"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-G",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00000040-000": {
+      "candidate_floor": "F6",
+      "candidate_rooms": [
+        "F6-HH"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F6-HH",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00000041-000": {
+      "candidate_floor": "F6",
+      "candidate_rooms": [
+        "F6-HH"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F6-HH",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00000077-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-UNLABELLED-002"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-UNLABELLED-002",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000078-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-UNLABELLED-001"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-UNLABELLED-001",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000051-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-UNLABELLED-001"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-UNLABELLED-001",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000969-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-UNLABELLED-001"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-UNLABELLED-001",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00001341-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-A"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-A",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00001339-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-A"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-A",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00001337-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-A"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-A",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00001336-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-A"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-A",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00001335-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-A"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-A",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00001334-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-UNLABELLED-006"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-UNLABELLED-006",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00001333-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-UNLABELLED-006"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-UNLABELLED-006",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000470-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-A"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-A",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00001483-000": {
+      "candidate_floor": "F1",
+      "candidate_rooms": [
+        "F1-A"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F1-A",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "svg_label_present"
+        }
+      ]
+    },
+    "EFTA00000455-000": {
+      "candidate_floor": "F2",
+      "candidate_rooms": [
+        "F2-UNLABELLED-002"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F2-UNLABELLED-002",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000456-000": {
+      "candidate_floor": "F2",
+      "candidate_rooms": [
+        "F2-UNLABELLED-002"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F2-UNLABELLED-002",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000457-000": {
+      "candidate_floor": "F2",
+      "candidate_rooms": [
+        "F2-UNLABELLED-002"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F2-UNLABELLED-002",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000458-000": {
+      "candidate_floor": "F2",
+      "candidate_rooms": [
+        "F2-UNLABELLED-002"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F2-UNLABELLED-002",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000459-000": {
+      "candidate_floor": "F2",
+      "candidate_rooms": [
+        "F2-UNLABELLED-002"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F2-UNLABELLED-002",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000460-000": {
+      "candidate_floor": "F2",
+      "candidate_rooms": [
+        "F2-UNLABELLED-002"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F2-UNLABELLED-002",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000461-000": {
+      "candidate_floor": "F2",
+      "candidate_rooms": [
+        "F2-UNLABELLED-002"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F2-UNLABELLED-002",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    },
+    "EFTA00000462-000": {
+      "candidate_floor": "F2",
+      "candidate_rooms": [
+        "F2-UNLABELLED-002"
+      ],
+      "confirmed_room_id": null,
+      "collection_memberships": [],
+      "associations": [
+        {
+          "room_id": "F2-UNLABELLED-002",
+          "method": "project_owner_confirmed",
+          "source": "Project owner via room-review editor",
+          "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+          "confidence": "confirmed",
+          "review_status": "unreviewed",
+          "floorplan_link_status": "physical_space_present"
+        }
+      ]
+    }
+  },
+  "room_assignments": {
+    "EFTA00001446-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T02:47:40.800543+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-G"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-G",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00001447-000": {
+      "revision": 2,
+      "undo_stack": [
+        0,
+        1
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T02:48:05.849590+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-G"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-G",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        },
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T02:48:15.556266+00:00",
+          "previous_override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-G"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-G",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          },
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-G"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-G",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000069-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T03:04:45.568424+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-G"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-G",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000040-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T03:39:27.345977+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F6",
+            "candidate_rooms": [
+              "F6-HH"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F6-HH",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000041-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T03:39:37.316891+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F6",
+            "candidate_rooms": [
+              "F6-HH"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F6-HH",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000077-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:14:09.828827+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-UNLABELLED-002"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-UNLABELLED-002",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000078-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:15:47.227429+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-UNLABELLED-001"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-UNLABELLED-001",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000051-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:39:19.888508+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-UNLABELLED-001"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-UNLABELLED-001",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000969-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:41:37.404810+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-UNLABELLED-001"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-UNLABELLED-001",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00001341-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:43:57.556858+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-A"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-A",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00001339-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:44:44.810636+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-A"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-A",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00001337-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:44:50.244889+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-A"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-A",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00001336-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:44:55.890296+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-A"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-A",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00001335-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:45:01.408900+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-A"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-A",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00001334-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:45:13.548233+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-UNLABELLED-006"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-UNLABELLED-006",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00001333-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T05:45:18.749245+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-UNLABELLED-006"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-UNLABELLED-006",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000470-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T06:46:52.204646+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-A"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-A",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00001483-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T06:50:37.692127+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F1",
+            "candidate_rooms": [
+              "F1-A"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F1-A",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "svg_label_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000455-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T06:51:07.874701+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F2",
+            "candidate_rooms": [
+              "F2-UNLABELLED-002"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F2-UNLABELLED-002",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000456-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T06:51:14.942232+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F2",
+            "candidate_rooms": [
+              "F2-UNLABELLED-002"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F2-UNLABELLED-002",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000457-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T06:51:20.878024+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F2",
+            "candidate_rooms": [
+              "F2-UNLABELLED-002"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F2-UNLABELLED-002",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000458-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T06:51:26.326013+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F2",
+            "candidate_rooms": [
+              "F2-UNLABELLED-002"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F2-UNLABELLED-002",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000459-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T06:51:40.240042+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F2",
+            "candidate_rooms": [
+              "F2-UNLABELLED-002"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F2-UNLABELLED-002",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000460-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T06:51:50.984700+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F2",
+            "candidate_rooms": [
+              "F2-UNLABELLED-002"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F2-UNLABELLED-002",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000461-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T06:51:57.325369+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F2",
+            "candidate_rooms": [
+              "F2-UNLABELLED-002"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F2-UNLABELLED-002",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "EFTA00000462-000": {
+      "revision": 1,
+      "undo_stack": [
+        0
+      ],
+      "history": [
+        {
+          "operation": "save",
+          "updated_at": "2026-12-12T06:52:04.994494+00:00",
+          "previous_override": null,
+          "override": {
+            "candidate_floor": "F2",
+            "candidate_rooms": [
+              "F2-UNLABELLED-002"
+            ],
+            "confirmed_room_id": null,
+            "collection_memberships": [],
+            "associations": [
+              {
+                "room_id": "F2-UNLABELLED-002",
+                "method": "project_owner_confirmed",
+                "source": "Project owner via room-review editor",
+                "rationale": "Owner reassigned this photographic reference; camera location and visible rooms remain separate.",
+                "confidence": "confirmed",
+                "review_status": "unreviewed",
+                "floorplan_link_status": "physical_space_present"
+              }
+            ]
+          }
+        }
+      ]
     }
   }
 }

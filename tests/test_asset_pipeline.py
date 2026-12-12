@@ -261,6 +261,8 @@ class PipelineTests(unittest.TestCase):
                          'docs/specifications/plan-markups.md'} <= paths)
         scripts = set(re.findall(r'<script src="/([^"]+)"', (ROOT/'tools/room-review.html').read_text(encoding='utf-8')))
         self.assertTrue(scripts <= paths, f'Editor scripts missing from staged checkout: {scripts - paths}')
+        corrections = {p.relative_to(ROOT).as_posix() for p in (ROOT/'house-plan/_room-corrections').glob('*.json')}
+        self.assertTrue(corrections <= paths, f'Authored corrections missing from staged checkout: {corrections - paths}')
         for floor in ['cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6']:
             for suffix in ['plan.svg', 'trace_check.jpg']:
                 self.assertIn(f'house-plan/_base-floorplans/{floor}_{suffix}', paths)

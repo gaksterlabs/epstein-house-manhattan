@@ -1,4 +1,20 @@
-# Saved review work — release 2.8.0
+# Saved review work
+
+## Latest snapshot — release 2.18.0
+
+`2.18.0/` preserves saved editor state captured on 2026-12-12 with SQLite's
+backup API. `PRAGMA integrity_check` passed. The database and JSON export use
+Git LFS; run `git lfs pull` before restoring. `2.18.0/snapshot.json` records
+capture time, checksums, file sizes and counts.
+
+The snapshot contains 813 camera records, 1,117 object records (1,081 current,
+36 removed), three plan annotations, 2,480 history revisions, 49 photo relevance
+records and 203 original object reference images. `annotations.json` was exported
+from that exact database snapshot with full history and original image bytes.
+It captures saved state; browser drafts are outside its scope. Room boundaries,
+corrections, names, photo assignments and floor coverings are tracked separately.
+
+## Historical snapshot — release 2.8.0
 
 This directory preserves the owner's committed editor state for the 2026-12-04 release. Both open in-app editor tabs reported **No unsaved edits** before capture.
 
@@ -15,7 +31,7 @@ Stop the review server before restoring. From the checkout root, the following C
 
 ```cmd
 if not exist house-plan\_review-data mkdir house-plan\_review-data
-if not exist house-plan\_review-data\annotations.sqlite3 copy /b house-plan\_review-snapshots\annotations.sqlite3 house-plan\_review-data\annotations.sqlite3
+if not exist house-plan\_review-data\annotations.sqlite3 copy /b house-plan\_review-snapshots\2.18.0\annotations.sqlite3 house-plan\_review-data\annotations.sqlite3
 .venv\Scripts\python tools\rooms.py review
 ```
 

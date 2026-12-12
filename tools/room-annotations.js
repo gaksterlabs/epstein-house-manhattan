@@ -567,6 +567,7 @@ function syncAnnotationUI() {
   $('reference-remaining').setAttribute('aria-pressed', String(e.referenceView === 'remaining'));
   $('remaining-photos-panel').hidden = e.referenceView !== 'remaining';
   $('gallery-panel').hidden = e.referenceView !== 'thumbnails';
+  $('thumbnail-size-controls').hidden = !['thumbnails', 'remaining'].includes(e.referenceView);
   $('object-index-panel').hidden = !indexed;
   if (indexed) renderObjectIndex();
   $('annotation-empty').hidden = !!(e.photoId || e.objectId || e.mode.startsWith('draw'));

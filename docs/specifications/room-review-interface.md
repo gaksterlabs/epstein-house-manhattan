@@ -9,6 +9,17 @@ and save pipeline without changing camera or architectural-object editing.
 
 The supplied photo-editor and thumbnail mockups specify a compact review workspace that reduces page scrolling. Routine help moves out of the primary flow; action buttons use icons, including combined icons where needed. Hover labels and accessible names identify every action.
 
+The **Thumbnail size** range control appears in Thumbnails and Remaining photos.
+It adjusts the target tile width from 100 to 600 px in 25 px steps (default 125),
+reflowing both grids immediately without recreating photos or changing selections,
+filters, queues, drafts or plan coordinates. Tiles fit the available pane width,
+including narrow screens. Image areas scale at 4:3 with `object-fit: contain` so
+the complete source image remains visible. Both grids load the original sources.
+The shared preference persists in browser local storage; unavailable storage or
+invalid saved values fall back safely to the default. Native keyboard range input
+and a labelled pixel readout are available. The control hides in photo/Object Index
+views. This is an additive change for the next minor application release.
+
 **Reassign room** is a disclosure beneath the selected photograph. Its floor
 defaults to the photo's candidate floor, falling back to the current reference
 plan. Destinations list logical rooms and unlettered physical spaces, including
@@ -60,6 +71,18 @@ visibility gating as other references. Continue using `trace_image`, its hash,
 dimensions and transforms for saved coordinates, boundary reviews, coverings and
 extraction. Floors without the override retain their trace background. F5 uses
 the clockwise-rotated, registered EFTA00025135 scan in this way.
+
+Optional `editor_layers` in current floor configuration supply named alternative
+display images registered to the same trace rectangle. The API reads these
+without regenerating extracts; this display metadata is excluded from frame
+checksums. Show **Plan layer** only on floors with alternatives. The default is
+**Current plan** (`editor_image` or trace fallback); remember the choice per floor
+within the current page. Switching changes only the bitmap, its source link and
+reference note, using the existing asynchronous load guard. It preserves plan
+pan/zoom/rotation, room selection, drafts and all saved coordinates. Provide a
+**Full drawing** link when the uncropped source is supplied. CELLAR's labelled
+alternative has an always-visible approximation notice while selected; its
+schematic differences do not authorize retracing or moving authored geometry.
 
 Correction Reviewer/Review note and boundary Reviewer/Evidence reference/Note fields are labelled required and expose the HTML `required` attribute. Before a correction, boundary addition or assignment request, reject trimmed-empty values, mark every missing field with `aria-invalid="true"` and a red border/background, reveal and focus the first missing field, and show an explanatory message. Clear each invalid highlight as its value is completed. Correction save success/failure messages also appear locally beside its save controls. Optional room assignments and unrelated annotation notes remain optional. Server validation remains authoritative.
 

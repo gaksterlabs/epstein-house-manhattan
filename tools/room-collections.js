@@ -1,6 +1,26 @@
 'use strict';
 let photoCollection = null;
 
+function initializeThumbnailSize() {
+  const slider = $('thumbnail-size'), output = $('thumbnail-size-value');
+  const key = '9e71-thumbnail-size';
+  const apply = () => {
+    const size = Number(slider.value);
+    $('reference-panel').style.setProperty('--thumbnail-size', size + 'px');
+    output.value = size + ' px';
+    slider.setAttribute('aria-valuetext', size + ' pixels');
+  };
+  try {
+    const saved = Number(localStorage.getItem(key));
+    if (Number.isFinite(saved) && saved >= 100 && saved <= 600) slider.value = String(saved);
+  } catch {}
+  apply();
+  slider.addEventListener('input', () => {
+    apply();
+    try { localStorage.setItem(key, slider.value); } catch {}
+  });
+}
+
 function photoCollections() { return state.photo_collections?.collections || []; }
 function initializePhotoCollections() {
   const select = $('collection');

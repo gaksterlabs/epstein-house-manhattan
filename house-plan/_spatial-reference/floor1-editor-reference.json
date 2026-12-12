@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "F1",
+  "source_pdf": "docs/_other-floorplans/F1--EFTA00171107-652.pdf",
+  "source_pdf_sha256": "d47ed95b0e49002688761ca83f85f7e7cd1eed899e854806ecdbf416417c9f98",
+  "page_number": 1,
+  "embedded_image_index": 0,
+  "embedded_dimensions_px": [
+    1905,
+    1272
+  ],
+  "rotation_clockwise_deg": 90,
+  "editor_image": "house-plan/_base-floorplans/floor1_editor_base.png",
+  "coordinate_frame": {
+    "trace_sha256": "f5e8304754969fe8c86be93d6d41260f5a45ff9bccd7880c50796a1c7213c240",
+    "dimensions_px": [
+      1344,
+      2400
+    ],
+    "basis_sha256": "7c319313547d67093b88936cb1f76d7d42a23cb817fa3dd7156a8161bc1b5ead",
+    "trace_image": "house-plan/_base-floorplans/floor1_trace_check.jpg"
+  },
+  "control_points": [
+    {
+      "landmark": "F rear-left wall",
+      "trace_px": [
+        157.44,
+        167.04
+      ],
+      "upright_px": [
+        463.906,
+        549.205
+      ]
+    },
+    {
+      "landmark": "F rear notch",
+      "trace_px": [
+        261.12,
+        105.6
+      ],
+      "upright_px": [
+        516.282,
+        526.758
+      ]
+    },
+    {
+      "landmark": "F front-right wall",
+      "trace_px": [
+        781.44,
+        666.24
+      ],
+      "upright_px": [
+        746.739,
+        793.129
+      ]
+    },
+    {
+      "landmark": "G rear-right wall",
+      "trace_px": [
+        1228.8,
+        138.24
+      ],
+      "upright_px": [
+        948.762,
+        573.148
+      ]
+    },
+    {
+      "landmark": "G front-right wall",
+      "trace_px": [
+        1228.8,
+        714.24
+      ],
+      "upright_px": [
+        939.784,
+        820.066
+      ]
+    },
+    {
+      "landmark": "E rear-left wall",
+      "trace_px": [
+        124.8,
+        744.96
+      ],
+      "upright_px": [
+        447.445,
+        820.066
+      ]
+    },
+    {
+      "landmark": "D rear-left wall",
+      "trace_px": [
+        119.04,
+        948.48
+      ],
+      "upright_px": [
+        439.962,
+        915.84
+      ]
+    },
+    {
+      "landmark": "D front-right wall",
+      "trace_px": [
+        792.96,
+        1418.88
+      ],
+      "upright_px": [
+        743.746,
+        1129.835
+      ]
+    },
+    {
+      "landmark": "A rear-left wall",
+      "trace_px": [
+        816.0,
+        1683.84
+      ],
+      "upright_px": [
+        748.235,
+        1245.064
+      ]
+    },
+    {
+      "landmark": "A front-right wall",
+      "trace_px": [
+        1201.92,
+        2225.28
+      ],
+      "upright_px": [
+        923.322,
+        1487.492
+      ]
+    },
+    {
+      "landmark": "B left wall",
+      "trace_px": [
+        126.72,
+        1885.44
+      ],
+      "upright_px": [
+        445.948,
+        1339.341
+      ]
+    },
+    {
+      "landmark": "Lift rear-left wall",
+      "trace_px": [
+        1008.0,
+        1029.12
+      ],
+      "upright_px": [
+        835.031,
+        956.245
+      ]
+    }
+  ],
+  "trace_to_upright_homography": [
+    [
+      0.48685040451370026,
+      -0.004149459276466761,
+      392.20419951171607
+    ],
+    [
+      0.04239807985949567,
+      0.47303901795663483,
+      470.17593207634707
+    ],
+    [
+      3.8284708824891524e-05,
+      6.657208756650798e-06,
+      1.0
+    ]
+  ],
+  "status": "provisional",
+  "method": "Distributed architectural-landmark initialization followed by local-contrast refinement against the unchanged trace, excluding strongly colored trace pixels. Full-plan, rear/front corners, central hall, lift and circular front room overlays visually checked.",
+  "notes": [
+    "Display-only replacement. Original PDF, trace image, SVG, transforms and saved annotation frame remain unchanged.",
+    "One projective resampling from the native 1905 x 1272 embedded image after a lossless 90-degree clockwise rotation, using bicubic interpolation. Output dimensions preserve the frame, not additional source detail.",
+    "Local scan distortion remains; alignment is provisional and does not validate room boundaries or building measurements.",
+    "Supplied filename is EFTA00171107 652.pdf; the visible page footer reads EFTA00171758 and the drawing is A-102. No source-ID substitution made.",
+    "Control points are approximate initialization; the stored homography is the visually reviewed refined result."
+  ],
+  "rebuild_command": ".venv\\Scripts\\python tools\\prepare_floor1_reference.py",
+  "editor_image_sha256": "aa5523996ddd8fcb1acddaa4abcfc0fe09996da7ffabbce9bc36d9b90d72c5ed"
+}

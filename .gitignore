@@ -5,6 +5,8 @@ __pycache__/
 .asset-work/
 .asset-cache/
 .uv-cache/
+# Machine-specific IDE configuration.
+/.idea/
 # Generated PDF embeds local reference images; rebuild after fetching.
 output/pdf/
 asset-errors.jsonl

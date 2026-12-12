@@ -1,10 +1,30 @@
 # 9 East 71st Street model viewer
 
-Version **2.17.0** adds independent floor-plan annotations, saved photo room reassignment and remaining-photo review with reversible relevance flags. It also includes the independently packaged auction image CLI **0.2.0**, FBI photographic-log research and the latest authored floor-plan updates. Registered editor backgrounds, plan-view rotation, permanent **Object_####** IDs, reference images, room names, boundaries and floor coverings remain available. The EFTA CLI **0.2.0** combines PDF renaming/splitting with optional PNG page exports and terminal image previews. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.18.0** adds an offline saved-review HTML catalog, adjustable photo thumbnails, a labelled historic Cellar comparison layer and a registered F1 editor background. It preserves the latest authored room data, floor coverings and research sources. Independent plan annotations, photo reassignment, remaining-photo review, plan-view rotation and permanent **Object_####** IDs remain available. The independently packaged auction image CLI and EFTA CLI remain at **0.2.0**. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
 
-The owner's `house.zip` archive and the large furniture-discovery EFTA batch ZIP use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve it. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.8.0 review snapshot](house-plan/_review-snapshots/README.md) includes the saved cameras/objects and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
+The owner's `house.zip` archive, large furniture-discovery EFTA batch ZIP, working plan scans/archive, staircase PSDs and latest review snapshot use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve them. See the [working-source notes](docs/research/working-plan-sources.md) for archive validation and the incomplete cellar copy. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.18.0 review snapshot](house-plan/_review-snapshots/README.md) includes saved cameras, objects, plan annotations, reference images, relevance flags and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
+
+F1 uses the native image extracted from the supplied `EFTA00171107 652.pdf`,
+rotated 90 degrees clockwise and provisionally registered to the existing
+1344 x 2400 trace frame. Saved coordinates, trace bytes, SVG and transforms remain
+unchanged; local scan distortion remains. Save drafts, restart the review server
+and refresh to load it. Rebuild with `.venv\Scripts\python tools\prepare_floor1_reference.py`
+from the local `docs/_other-floorplans/F1--EFTA00171107-652.pdf` after installing
+`requirements-contact-sheet.txt`. Source/frame hashes and the replayable matrix
+are in `house-plan/_spatial-reference/floor1-editor-reference.json`. The supplied
+filename differs from the visible footer ID EFTA00171758; both are recorded.
 
 CELLAR uses the native EFTA00025137 PDF image as a registered editor background in the existing 1400 x 2450 trace frame. Rotation matches the existing display; building orientation, scale and elevation remain unresolved. Saved coordinates, boundaries, coverings and frame hashes are unchanged; local scan distortion remains and registration is provisional. Save drafts, restart the review server and refresh to load it. Rebuild from the local `docs/_other-floorplans/Cellar--EFTA00025137.pdf` with `.venv\Scripts\python tools\prepare_cellar_reference.py` after installing `requirements-contact-sheet.txt`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/cellar-editor-reference.json`.
+
+CELLAR also offers **Plan layer → Labelled historic plan (approx.)**, using the
+owner-supplied drawing labelled “Basement Floor Plan”. Switch back with **Current
+plan**; **Full drawing** opens the complete supplied image. The alternative is
+approximately aligned: room proportions, partitions and stairs differ from the
+current plan. It is a comparison reference; saved coordinates remain in the
+current trace frame. The choice survives floor switches in the current page.
+Save drafts, restart the review server and refresh after updating. Rebuild with
+`.venv\Scripts\python tools\prepare_cellar_alternative.py`; registration and
+provenance are in `house-plan/_spatial-reference/cellar-historic-reference.json`.
 
 F5 in the room-review editor uses the clearer EFTA00025135 scan, rotated 90 degrees clockwise and aligned to the existing saved coordinates. Restart the review server and refresh the page to load it. The registered background is included in the checkout; the original trace remains the annotation frame. To rebuild the background from the local `house-plan/_Other-floorplans/F5--EFTA00025135.pdf`, install `requirements-contact-sheet.txt` into the room environment and run `.venv\Scripts\python tools\prepare_floor5_reference.py`. Source hashes and registration are recorded in `house-plan/_spatial-reference/floor5-editor-reference.json`.
 
@@ -35,6 +55,25 @@ The new 1340 x 2260 pixel frame preserves the existing Roof collection/stair
 identifiers; scale, elevation and building alignment remain unresolved. See the
 [roof reference](docs/room-roof-report.md). Rebuild from the supplied local PNG
 with `.venv\Scripts\python tools\prepare_roof_reference.py`.
+
+## Review catalog and editor controls (2.18.0)
+
+In **Object Index**, select **Export saved catalog (HTML)** to download a single
+offline summary of saved items across all floors. Save drafts first, then open
+`9E71-saved-catalog.html` in a browser. Objects are sorted by numeric Object ID;
+reference images and linked EFTA photographs are embedded as viewing copies up to 1600 pixels
+and can be enlarged. The catalog also includes cameras, annotations, covering
+samples, room names, boundaries/corrections, photo associations and revision
+history. Missing images are listed as warnings. Large photo collections can
+produce large HTML files. See the [catalog contract](docs/specifications/review-catalog.md).
+Verify with `.venv\Scripts\python -m unittest discover -s tests -p test_review_catalog.py`.
+
+In the room-review editor, use the **Thumbnail size** slider above **Thumbnails**
+or **Remaining photos** to switch between a compact grid and large images for
+comparing details. Sizes range from 100 to 600 pixels and adapt to the available
+pane width. Both views share the setting, which is remembered in this browser.
+Refresh the editor after updating to load the control. Verify with
+`node tests/review-layout-browser.cjs`.
 
 ## Independent floor plan annotations (2.17.0)
 

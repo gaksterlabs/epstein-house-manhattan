@@ -4,6 +4,46 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.18.0] - 2026-12-12
+
+### Fixed
+
+- Include authored corrections on every floor in clean-checkout staging, and let
+  browser checks accept the current authored room and photo counts and account
+  for scrollbar space at high photo zoom.
+
+### Changed
+
+- Replace F1's editor background with the native image extracted from the
+  supplied EFTA00171107 652 PDF, rotated and provisionally registered to the
+  unchanged trace frame. Saved room, object, camera and covering coordinates
+  remain intact; include source provenance and a reproducible rebuild.
+
+### Added
+
+- Consistent 2.18.0 saved-review database and portable JSON snapshots, including
+  813 cameras, 1,117 object records (1,081 current), three plan annotations,
+  2,480 revisions, 49 photo relevance records and 203 original reference images.
+  Verified database integrity; snapshot files use Git LFS and include checksums
+  and restore instructions. Browser drafts are outside the saved-state snapshot.
+- Preserve the latest authored room boundaries, corrections, names, photograph
+  associations and floor-covering samples, plus staircase PSDs, cellar references,
+  furniture/security research and the working plan scans. Large working images,
+  their complete archive and staircase PSDs use Git LFS. The incomplete cellar
+  archive is retained with a source note pointing to the complete working archive.
+- Offline HTML summary catalog export from the Object Index, with saved objects
+  sorted numerically by permanent Object ID, embedded reference image viewing copies
+  and linked photographs, saved cameras, plan annotations, floor coverings,
+  room names, boundaries, corrections, photo associations and revision history.
+  Missing images are reported in the catalog; browser drafts are excluded.
+- Selectable labelled Cellar reference drawing, approximately registered to the
+  existing plan, with the complete supplied source, registration/rebuild record
+  and an explicit schematic-alignment notice. Layer switching preserves saved
+  coordinates, drafts and the current view.
+- Adjustable photo thumbnail size (100–600 px) in the room-review editor's
+  Thumbnails and Remaining photos views, with live grid reflow, proportional
+  image previews and a shared size preference remembered in the browser.
+
 ## [2.17.0] - 2026-12-11
 
 ### Fixed

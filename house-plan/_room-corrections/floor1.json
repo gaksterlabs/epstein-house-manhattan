@@ -1,6 +1,138 @@
 {
   "schema_version": "1.0.0",
-  "corrections": {},
+  "corrections": {
+    "F1-I-01": {
+      "basis_sha256": "7c319313547d67093b88936cb1f76d7d42a23cb817fa3dd7156a8161bc1b5ead",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1011.99,
+              1400.23
+            ],
+            [
+              1164.58,
+              1397.57
+            ],
+            [
+              1165.02,
+              1342.73
+            ],
+            [
+              1220.74,
+              1344.06
+            ],
+            [
+              1219.02,
+              1251.5
+            ],
+            [
+              1166.09,
+              1251.5
+            ],
+            [
+              1164.01,
+              1201.83
+            ],
+            [
+              1009.37,
+              1199.16
+            ],
+            [
+              1011.99,
+              1400.23
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Expanded a bit"
+    },
+    "F1-UNLABELLED-001": {
+      "basis_sha256": "7c319313547d67093b88936cb1f76d7d42a23cb817fa3dd7156a8161bc1b5ead",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              814.75,
+              1646.91
+            ],
+            [
+              990.8,
+              1645.75
+            ],
+            [
+              986.67,
+              718.5
+            ],
+            [
+              813.01,
+              716.87
+            ],
+            [
+              813.5999999999999,
+              1089.6000000000001
+            ],
+            [
+              854.3999999999999,
+              1089.6000000000001
+            ],
+            [
+              854.3999999999999,
+              1262.4
+            ],
+            [
+              813.5999999999999,
+              1262.4
+            ],
+            [
+              814.75,
+              1646.91
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Extending the corridor"
+    },
+    "F1-UNLABELLED-003": {
+      "basis_sha256": "7c319313547d67093b88936cb1f76d7d42a23cb817fa3dd7156a8161bc1b5ead",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1070.3999999999999,
+              993.6000000000001
+            ],
+            [
+              1239.29,
+              994.32
+            ],
+            [
+              1237.88,
+              820.84
+            ],
+            [
+              1073.56,
+              823.66
+            ],
+            [
+              1070.3999999999999,
+              993.6000000000001
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Extending the corridor"
+    }
+  },
   "basis_migrations": [
     {
       "floor": "floor1",

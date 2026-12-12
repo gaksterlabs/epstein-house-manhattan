@@ -1,0 +1,657 @@
+{
+  "schema_version": "1.0.0",
+  "revision": 5,
+  "basis_sha256": "7c319313547d67093b88936cb1f76d7d42a23cb817fa3dd7156a8161bc1b5ead",
+  "added_spaces": {
+    "F1-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F1",
+      "evidence": "EFTA-F1",
+      "recorded_at": "2026-12-12T05:22:56.908030+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              989.19,
+              848.3
+            ],
+            [
+              1048.29,
+              845.49
+            ],
+            [
+              1049.98,
+              956.37
+            ],
+            [
+              989.19,
+              956.37
+            ],
+            [
+              989.19,
+              848.3
+            ]
+          ]
+        ]
+      }
+    },
+    "F1-ADDED-02": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F1",
+      "evidence": "EFTA-F1",
+      "recorded_at": "2026-12-12T05:24:48.362740+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              484.07,
+              788.23
+            ],
+            [
+              481.77,
+              864.58
+            ],
+            [
+              530.98,
+              866.88
+            ],
+            [
+              535.58,
+              901.37
+            ],
+            [
+              593.99,
+              904.59
+            ],
+            [
+              596.29,
+              943.68
+            ],
+            [
+              739.31,
+              945.98
+            ],
+            [
+              740.23,
+              903.67
+            ],
+            [
+              797.26,
+              904.13
+            ],
+            [
+              797.72,
+              861.82
+            ],
+            [
+              810.13,
+              861.36
+            ],
+            [
+              810.59,
+              789.61
+            ],
+            [
+              798.64,
+              790.07
+            ],
+            [
+              800.02,
+              758.8
+            ],
+            [
+              728.27,
+              758.8
+            ],
+            [
+              725.22,
+              668.3
+            ],
+            [
+              597.48,
+              666.7
+            ],
+            [
+              597.48,
+              758.91
+            ],
+            [
+              532.41,
+              756.92
+            ],
+            [
+              535.2,
+              790.45
+            ],
+            [
+              484.07,
+              788.23
+            ]
+          ]
+        ]
+      }
+    },
+    "F1-ADDED-03": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F1",
+      "evidence": "EFTA-F1",
+      "recorded_at": "2026-12-12T05:25:19.441418+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              990.15,
+              741.96
+            ],
+            [
+              991.61,
+              821.53
+            ],
+            [
+              1234.69,
+              812.77
+            ],
+            [
+              1233.96,
+              741.23
+            ],
+            [
+              990.15,
+              741.96
+            ]
+          ]
+        ]
+      }
+    },
+    "F1-ADDED-04": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F1",
+      "evidence": "EFTA-F1",
+      "recorded_at": "2026-12-12T05:26:27.094089+00:00",
+      "review_status": "manually_corrected",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              487.99,
+              1513.06
+            ],
+            [
+              488.52,
+              1582.68
+            ],
+            [
+              534.93,
+              1584.26
+            ],
+            [
+              536.52,
+              1621.18
+            ],
+            [
+              536.52,
+              1621.18
+            ],
+            [
+              599.28,
+              1620.13
+            ],
+            [
+              600.27,
+              1677.02
+            ],
+            [
+              741.99,
+              1674.83
+            ],
+            [
+              740.9,
+              1620.33
+            ],
+            [
+              801.4,
+              1621.42
+            ],
+            [
+              802.49,
+              1597.43
+            ],
+            [
+              811.22,
+              1596.89
+            ],
+            [
+              811.22,
+              1498.23
+            ],
+            [
+              800.86,
+              1497.14
+            ],
+            [
+              801.95,
+              1473.7
+            ],
+            [
+              738.36,
+              1472.77
+            ],
+            [
+              741.62,
+              1423.13
+            ],
+            [
+              595.02,
+              1422.71
+            ],
+            [
+              595.23,
+              1473.06
+            ],
+            [
+              538.08,
+              1471.58
+            ],
+            [
+              538.33,
+              1514.21
+            ],
+            [
+              487.99,
+              1513.06
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "room_assignments": {
+    "F1-ADDED-01": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F1",
+      "evidence": "EFTA-F1",
+      "recorded_at": "2026-12-12T05:23:16.523062+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "F1-ADDED-02": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F1",
+      "evidence": "EFTA-F1",
+      "recorded_at": "2026-12-12T05:24:48.362740+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "F1-ADDED-03": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F1",
+      "evidence": "EFTA-F1",
+      "recorded_at": "2026-12-12T05:25:19.441418+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    },
+    "F1-ADDED-04": {
+      "reviewer": "MABO",
+      "notes": "EFTA-F1",
+      "evidence": "EFTA-F1",
+      "recorded_at": "2026-12-12T05:26:27.094089+00:00",
+      "review_status": "manually_corrected",
+      "room_label": null
+    }
+  },
+  "history": [
+    {
+      "revision": 1,
+      "operation": "add",
+      "space_id": "F1-ADDED-01",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F1",
+        "evidence": "EFTA-F1",
+        "recorded_at": "2026-12-12T05:22:56.908030+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F1",
+        "evidence": "EFTA-F1",
+        "recorded_at": "2026-12-12T05:22:56.908030+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                989.19,
+                848.3
+              ],
+              [
+                1048.29,
+                845.49
+              ],
+              [
+                1049.98,
+                956.37
+              ],
+              [
+                989.19,
+                956.37
+              ],
+              [
+                989.19,
+                848.3
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 2,
+      "operation": "assign",
+      "space_id": "F1-ADDED-01",
+      "previous_assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F1",
+        "evidence": "EFTA-F1",
+        "recorded_at": "2026-12-12T05:22:56.908030+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F1",
+        "evidence": "EFTA-F1",
+        "recorded_at": "2026-12-12T05:23:16.523062+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 3,
+      "operation": "add",
+      "space_id": "F1-ADDED-02",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F1",
+        "evidence": "EFTA-F1",
+        "recorded_at": "2026-12-12T05:24:48.362740+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F1",
+        "evidence": "EFTA-F1",
+        "recorded_at": "2026-12-12T05:24:48.362740+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                484.07,
+                788.23
+              ],
+              [
+                481.77,
+                864.58
+              ],
+              [
+                530.98,
+                866.88
+              ],
+              [
+                535.58,
+                901.37
+              ],
+              [
+                593.99,
+                904.59
+              ],
+              [
+                596.29,
+                943.68
+              ],
+              [
+                739.31,
+                945.98
+              ],
+              [
+                740.23,
+                903.67
+              ],
+              [
+                797.26,
+                904.13
+              ],
+              [
+                797.72,
+                861.82
+              ],
+              [
+                810.13,
+                861.36
+              ],
+              [
+                810.59,
+                789.61
+              ],
+              [
+                798.64,
+                790.07
+              ],
+              [
+                800.02,
+                758.8
+              ],
+              [
+                728.27,
+                758.8
+              ],
+              [
+                725.22,
+                668.3
+              ],
+              [
+                597.48,
+                666.7
+              ],
+              [
+                597.48,
+                758.91
+              ],
+              [
+                532.41,
+                756.92
+              ],
+              [
+                535.2,
+                790.45
+              ],
+              [
+                484.07,
+                788.23
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 4,
+      "operation": "add",
+      "space_id": "F1-ADDED-03",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F1",
+        "evidence": "EFTA-F1",
+        "recorded_at": "2026-12-12T05:25:19.441418+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F1",
+        "evidence": "EFTA-F1",
+        "recorded_at": "2026-12-12T05:25:19.441418+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                990.15,
+                741.96
+              ],
+              [
+                991.61,
+                821.53
+              ],
+              [
+                1234.69,
+                812.77
+              ],
+              [
+                1233.96,
+                741.23
+              ],
+              [
+                990.15,
+                741.96
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "revision": 5,
+      "operation": "add",
+      "space_id": "F1-ADDED-04",
+      "previous_assignment": null,
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F1",
+        "evidence": "EFTA-F1",
+        "recorded_at": "2026-12-12T05:26:27.094089+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "added_boundary": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F1",
+        "evidence": "EFTA-F1",
+        "recorded_at": "2026-12-12T05:26:27.094089+00:00",
+        "review_status": "manually_corrected",
+        "geometry_px": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                487.99,
+                1513.06
+              ],
+              [
+                488.52,
+                1582.68
+              ],
+              [
+                534.93,
+                1584.26
+              ],
+              [
+                536.52,
+                1621.18
+              ],
+              [
+                536.52,
+                1621.18
+              ],
+              [
+                599.28,
+                1620.13
+              ],
+              [
+                600.27,
+                1677.02
+              ],
+              [
+                741.99,
+                1674.83
+              ],
+              [
+                740.9,
+                1620.33
+              ],
+              [
+                801.4,
+                1621.42
+              ],
+              [
+                802.49,
+                1597.43
+              ],
+              [
+                811.22,
+                1596.89
+              ],
+              [
+                811.22,
+                1498.23
+              ],
+              [
+                800.86,
+                1497.14
+              ],
+              [
+                801.95,
+                1473.7
+              ],
+              [
+                738.36,
+                1472.77
+              ],
+              [
+                741.62,
+                1423.13
+              ],
+              [
+                595.02,
+                1422.71
+              ],
+              [
+                595.23,
+                1473.06
+              ],
+              [
+                538.08,
+                1471.58
+              ],
+              [
+                538.33,
+                1514.21
+              ],
+              [
+                487.99,
+                1513.06
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

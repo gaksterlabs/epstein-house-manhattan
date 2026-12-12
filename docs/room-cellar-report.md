@@ -4,6 +4,20 @@ Date: 2026-12-01. Status: approved by the owner for source publication in releas
 
 ## Editor background replacement
 
+An optional **Plan layer → Labelled historic plan (approx.)** displays the
+owner-supplied “Basement Floor Plan” image. Its original author/date are unknown.
+The complete image is preserved as `cellar_historic_source.png`; a single
+projective resampling maps distributed landmarks into the current 1400 × 2450
+trace frame. The courtyard and caption fall outside that frame and remain
+accessible through **Full drawing**. This is a schematic comparison with visible
+differences in room proportions, pantry/serving partitions and stairs; the
+alignment remains provisional. The active layer displays that limitation.
+Switching layers retains saved data and the current view. See
+`house-plan/_spatial-reference/cellar-historic-reference.json` for landmark
+correspondences, source/output hashes and the replayable matrix. Rebuild with
+`.venv\Scripts\python tools\prepare_cellar_alternative.py`. The original trace
+hash and floor-scoped basis remain unchanged.
+
 The editor displays the native EFTA00025137 scan, rotated clockwise to match the
 existing display and registered into the unchanged 1400 x 2450 trace rectangle.
 The fit remains provisional, with local distortion around lower room edges and

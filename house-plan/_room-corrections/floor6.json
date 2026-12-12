@@ -101,6 +101,72 @@
           "notes": "Making room for corridor"
         }
       ]
+    },
+    "F6-II-01": {
+      "basis_sha256": "945100ef0f1977ebaa92b91672b3c14982280eebfe667b4d98848f61f53d00f8",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              144.01251132524544,
+              1932.0823592862662
+            ],
+            [
+              974.6,
+              1932.24
+            ],
+            [
+              968.53,
+              1470.67
+            ],
+            [
+              139.89,
+              1474.34
+            ],
+            [
+              144.01251132524544,
+              1932.0823592862662
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "F6-ADDED-02": {
+      "basis_sha256": "945100ef0f1977ebaa92b91672b3c14982280eebfe667b4d98848f61f53d00f8",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              924.89,
+              774.36
+            ],
+            [
+              925.47,
+              932.26
+            ],
+            [
+              1063.12,
+              933.35
+            ],
+            [
+              1063.3,
+              774.09
+            ],
+            [
+              924.89,
+              774.36
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "Corrected"
     }
   }
 }

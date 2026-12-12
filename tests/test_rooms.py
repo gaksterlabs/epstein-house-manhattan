@@ -114,6 +114,9 @@ class PipelineTests(unittest.TestCase):
         save_json(self.root/'house-plan/_room-evidence/collections.json',{'schema_version':'1.0.0',
             'levels':[],'collections':[],'folder_bindings':[],'fallback_collection_id':None})
         floor=config(self.root)[1][1]
+        # Synthetic floors own their display assets; do not inherit live overrides.
+        floor.pop('editor_image',None)
+        floor.pop('editor_layers',None)
         floor.update(svg_to_source=[1,0,0,1,0,0],source_to_floor=None,floor_to_building=None,metric_status='unresolved',original_image=None)
         self.floor=floor
         save_json(self.root/'house-plan/_spatial-reference/floors.json',{'schema_version':'1.0.0','floors':[floor]})
@@ -765,6 +768,8 @@ class PipelineTests(unittest.TestCase):
         Image.new('RGB',(200,200),'white').save(self.root/display)
         definitions=read_json(self.root/'house-plan/_spatial-reference/floors.json')
         definitions['floors'][0]['editor_image']=display
+        layers=[{'id':'comparison','label':'Alternative comparison','image':display}]
+        definitions['floors'][0]['editor_layers']=layers
         save_json(self.root/'house-plan/_spatial-reference/floors.json',definitions)
         self.assertEqual(source_basis(self.root,config(self.root)[1][0]),basis)
         server=ThreadingHTTPServer(('127.0.0.1',0),handler(self.root,'test-token',0))
@@ -780,9 +785,11 @@ class PipelineTests(unittest.TestCase):
             first=next(f for f in state['floors'] if f['key']=='floor1')
             second_floor=next(f for f in state['floors'] if f['key']=='floor2')
             self.assertEqual(first['editor_image'],display)
+            self.assertEqual(first['editor_layers'],layers)
             self.assertEqual(first['dimensions_px'],[100,100])
             self.assertEqual(first['trace_sha256'],sha(self.root/self.floor['trace_image']))
             self.assertEqual(second_floor['editor_image'],second_floor['trace_image'])
+            self.assertEqual(second_floor['editor_layers'],[])
         with urlopen(origin+'/'+display) as response:
             self.assertEqual(response.headers['Content-Type'],'image/png')
         with urlopen(origin+'/tools/room-collections.js') as response:
@@ -836,6 +843,15 @@ class PipelineTests(unittest.TestCase):
         with urlopen(origin+'/api/editor/export') as response:
             self.assertIn('attachment',response.headers['Content-Disposition'])
             self.assertEqual(len(json.load(response)['history']),1)
+        with urlopen(origin+'/api/editor/catalog') as response:
+            self.assertEqual(response.headers['Content-Type'],'text/html; charset=utf-8')
+            self.assertIn('9E71-saved-catalog.html',response.headers['Content-Disposition'])
+            self.assertEqual(response.headers['Cache-Control'],'no-store')
+            catalog=response.read().decode('utf-8')
+            self.assertIn('Saved review catalog',catalog)
+            self.assertIn('Master Bedroom',catalog)
+            self.assertIn('EFTA00000014-000',catalog)
+            self.assertIn('data:image/png;base64,',catalog)
         with urlopen(origin+'/api/editor/history?kind=camera&id=EFTA00000014-000') as response:
             self.assertEqual(len(json.load(response)['history']),1)
         with urlopen(Request(origin+'/api/editor/backup',data=b'{}',headers=headers)) as response:

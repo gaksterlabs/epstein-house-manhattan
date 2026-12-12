@@ -1,4 +1,413 @@
 {
   "schema_version": "1.0.0",
-  "corrections": {}
+  "corrections": {
+    "CELLAR-UNLABELLED-001": {
+      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.77,
+              1930.86
+            ],
+            [
+              661.37,
+              1931.66
+            ],
+            [
+              666.19,
+              2271.75
+            ],
+            [
+              45.09,
+              2268.87
+            ],
+            [
+              47.77,
+              1930.86
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "CELLAR-MM-01": {
+      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              61.67,
+              1087.14
+            ],
+            [
+              670.17,
+              1088.15
+            ],
+            [
+              668.52,
+              1912.65
+            ],
+            [
+              60.86,
+              1910.78
+            ],
+            [
+              61.67,
+              1087.14
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  79.40883247892697,
+                  1104.0522369332632
+                ],
+                [
+                  625.6159596979155,
+                  1104.0522369332632
+                ],
+                [
+                  637.6205119444867,
+                  1885.9021402551969
+                ],
+                [
+                  83.41034989445069,
+                  1885.9021402551969
+                ],
+                [
+                  79.40883247892697,
+                  1104.0522369332632
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        },
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  79.40883247892697,
+                  1104.0522369332632
+                ],
+                [
+                  625.6159596979155,
+                  1104.0522369332632
+                ],
+                [
+                  668.52,
+                  1912.65
+                ],
+                [
+                  60.86,
+                  1910.78
+                ],
+                [
+                  79.40883247892697,
+                  1104.0522369332632
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ]
+    },
+    "CELLAR-LL-01": {
+      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              50.5,
+              738.9
+            ],
+            [
+              672.51,
+              740.21
+            ],
+            [
+              671.12,
+              1061.48
+            ],
+            [
+              54.4,
+              1068.83
+            ],
+            [
+              50.5,
+              738.9
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "CELLAR-ADDED-01": {
+      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              889.21,
+              1038.81
+            ],
+            [
+              1356.49,
+              1037.25
+            ],
+            [
+              1360.26,
+              1274.48
+            ],
+            [
+              887.88,
+              1271.56
+            ],
+            [
+              889.21,
+              1038.81
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "CELLAR-JJ-03": {
+      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1240.93,
+              565.41
+            ],
+            [
+              1359.14,
+              562.42
+            ],
+            [
+              1359.8944054465192,
+              706.1286288486983
+            ],
+            [
+              1240.18,
+              707.19
+            ],
+            [
+              1240.93,
+              565.41
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "CELLAR-JJ-02": {
+      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1085.11,
+              567.39
+            ],
+            [
+              1227.11,
+              567.84
+            ],
+            [
+              1233.3,
+              815.35
+            ],
+            [
+              1079.64,
+              813.29
+            ],
+            [
+              1085.11,
+              567.39
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1085.11,
+                  567.39
+                ],
+                [
+                  1224.02,
+                  568.01
+                ],
+                [
+                  1219.8412959031887,
+                  796.1113542949568
+                ],
+                [
+                  1095.7942560219535,
+                  796.1113542949568
+                ],
+                [
+                  1085.11,
+                  567.39
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ]
+    },
+    "CELLAR-NN-02": {
+      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              890.78,
+              1737.23
+            ],
+            [
+              1353.58,
+              1743.35
+            ],
+            [
+              1357.73,
+              2376.19
+            ],
+            [
+              894.27,
+              2381.09
+            ],
+            [
+              890.78,
+              1737.23
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "CELLAR-OO-01": {
+      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              879.62,
+              1398.34
+            ],
+            [
+              1161.67,
+              1398.34
+            ],
+            [
+              1162.99,
+              1725.81
+            ],
+            [
+              886.08,
+              1723.09
+            ],
+            [
+              879.62,
+              1398.34
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "CELLAR-NN-01": {
+      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              873.65,
+              1287.39
+            ],
+            [
+              1359.37,
+              1285.09
+            ],
+            [
+              1363.16,
+              1729.96
+            ],
+            [
+              1173.09,
+              1728.46
+            ],
+            [
+              1171.81,
+              1377.84
+            ],
+            [
+              873.65,
+              1377.62
+            ],
+            [
+              873.65,
+              1287.39
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    }
+  }
 }

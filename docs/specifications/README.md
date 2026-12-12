@@ -1,5 +1,9 @@
 # Room reference specifications
 
+The [Saved review HTML catalog contract](review-catalog.md), version 1.0.0,
+defines the portable saved-item summary, numeric Object ID ordering, embedded
+images and related records/history.
+
 The [Independent floor plan annotations contract](plan-markups.md), version 1.0.0,
 defines floor-scoped research graphics, manipulation, styling, metadata,
 visibility/locking and shared persistence without architectural membership.

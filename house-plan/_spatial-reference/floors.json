@@ -352,13 +352,23 @@
         ],
         "check_rms_error_px": 0.7559239703368478,
         "check_max_error_px": 1.0298136570761862
-      }
+      },
+      "editor_layers": [
+        {
+          "id": "historic-labelled",
+          "label": "Labelled historic plan (approx.)",
+          "image": "house-plan/_base-floorplans/cellar_historic_aligned.png",
+          "original_image": "house-plan/_base-floorplans/cellar_historic_source.png",
+          "note": "Approximate schematic comparison: room proportions and partitions differ from the current plan. Saved positions retain the current plan coordinates."
+        }
+      ]
     },
     {
       "key": "floor1",
       "floor_id": "F1",
       "svg": "house-plan/_base-floorplans/floor1_plan.svg",
       "trace_image": "house-plan/_base-floorplans/floor1_trace_check.jpg",
+      "editor_image": "house-plan/_base-floorplans/floor1_editor_base.png",
       "original_image": "house-plan/1st/EFTA00000772-000.png",
       "efta_document_id": "EFTA00000772",
       "extraction_enabled": true,

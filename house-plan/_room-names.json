@@ -44,10 +44,10 @@
       "updated_at": "2026-12-05T23:36:11.182669+00:00"
     },
     "F3-UNLABELLED-014": {
-      "name": "Bedroom Stair",
+      "name": "Spiral-H",
       "floor": "floor3",
-      "revision": 1,
-      "updated_at": "2026-12-05T23:36:31.852480+00:00"
+      "revision": 3,
+      "updated_at": "2026-12-12T10:46:05.619337+00:00"
     },
     "F3-UNLABELLED-003": {
       "name": "Service Vestibule",
@@ -146,10 +146,10 @@
       "updated_at": "2026-12-05T23:41:12.280602+00:00"
     },
     "F3-UNLABELLED-016": {
-      "name": "Service Stair",
+      "name": "Service Stairs",
       "floor": "floor3",
-      "revision": 1,
-      "updated_at": "2026-12-05T23:42:02.559588+00:00"
+      "revision": 2,
+      "updated_at": "2026-12-12T07:17:22.870311+00:00"
     },
     "F2-J-01": {
       "name": "Warming Kitchen",
@@ -392,10 +392,10 @@
       "updated_at": "2026-12-06T05:34:40.838047+00:00"
     },
     "F6-UNLABELLED-005": {
-      "name": "Roofing",
+      "name": "Terrace",
       "floor": "floor6",
-      "revision": 1,
-      "updated_at": "2026-12-06T05:41:01.944303+00:00"
+      "revision": 2,
+      "updated_at": "2026-12-11T09:01:31.170528+00:00"
     },
     "F6-ADDED-03": {
       "name": "Mechanical Closet",
@@ -558,6 +558,78 @@
       "floor": "floor7",
       "revision": 1,
       "updated_at": "2026-12-09T10:24:15.802458+00:00"
+    },
+    "F1-UNLABELLED-003": {
+      "name": "Service Stairs",
+      "floor": "floor1",
+      "revision": 1,
+      "updated_at": "2026-12-12T05:27:28.176022+00:00"
+    },
+    "F1-ADDED-03": {
+      "name": "Service Corridor",
+      "floor": "floor1",
+      "revision": 1,
+      "updated_at": "2026-12-12T05:27:33.237283+00:00"
+    },
+    "F1-UNLABELLED-001": {
+      "name": "Corridor",
+      "floor": "floor1",
+      "revision": 1,
+      "updated_at": "2026-12-12T05:27:35.657992+00:00"
+    },
+    "F1-ADDED-02": {
+      "name": "Vestibule 1",
+      "floor": "floor1",
+      "revision": 2,
+      "updated_at": "2026-12-12T05:28:46.622854+00:00"
+    },
+    "F1-ADDED-04": {
+      "name": "Vestibule 2",
+      "floor": "floor1",
+      "revision": 2,
+      "updated_at": "2026-12-12T05:28:50.978928+00:00"
+    },
+    "F1-ADDED-01": {
+      "name": "Lift",
+      "floor": "floor1",
+      "revision": 1,
+      "updated_at": "2026-12-12T05:27:43.958728+00:00"
+    },
+    "F1-UNLABELLED-004": {
+      "name": "Entry Hallway",
+      "floor": "floor1",
+      "revision": 1,
+      "updated_at": "2026-12-12T05:28:05.369663+00:00"
+    },
+    "F1-UNLABELLED-006": {
+      "name": "B Storage",
+      "floor": "floor1",
+      "revision": 1,
+      "updated_at": "2026-12-12T05:40:30.670741+00:00"
+    },
+    "F1-UNLABELLED-005": {
+      "name": "B Bathroom",
+      "floor": "floor1",
+      "revision": 1,
+      "updated_at": "2026-12-12T05:40:33.351934+00:00"
+    },
+    "F4-ADDED-03": {
+      "name": "Service Corridor",
+      "floor": "floor4",
+      "revision": 1,
+      "updated_at": "2026-12-12T07:51:42.837556+00:00"
+    },
+    "F3-ADDED-07": {
+      "name": "Spiral-K",
+      "floor": "floor3",
+      "revision": 1,
+      "updated_at": "2026-12-12T10:55:11.306164+00:00"
+    },
+    "F3-ADDED-08": {
+      "name": "Spiral-L",
+      "floor": "floor3",
+      "revision": 1,
+      "updated_at": "2026-12-12T10:58:31.394054+00:00"
     }
   }
 }

@@ -1,0 +1,28 @@
+{
+  "release": "2.18.0",
+  "release_date": "2026-12-12",
+  "captured_at_utc": "2026-12-12T11:00:40.675551+00:00",
+  "source": "house-plan/_review-data/annotations.sqlite3",
+  "last_revision_event_id": 2480,
+  "integrity_check": "ok",
+  "counts": {
+    "cameras": 813,
+    "furnishings": 1117,
+    "markups": 3,
+    "history": 2480,
+    "photo_relevance": 49,
+    "reference_images": 203
+  },
+  "active_objects": 1081,
+  "files": {
+    "annotations.sqlite3": {
+      "size_bytes": 61554688,
+      "sha256": "5fe4f486d87e8976043917dc9198ab0b24d9944a8425baea9a5dd7e5a5dfb811"
+    },
+    "annotations.json": {
+      "size_bytes": 49587316,
+      "sha256": "97e46c0018ae489306a483a8babf255a56027a85559916d1ad86f2733f943b84"
+    }
+  },
+  "scope": "Saved state only; browser drafts are not included. Original object reference images and all revision history are included."
+}

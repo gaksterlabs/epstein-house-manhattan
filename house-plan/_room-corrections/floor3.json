@@ -1,4 +1,792 @@
 {
   "schema_version": "1.0.0",
-  "corrections": {}
+  "corrections": {
+    "F3-ADDED-02": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              976.12,
+              848.93
+            ],
+            [
+              977.38,
+              968.88
+            ],
+            [
+              1044.96,
+              968.31
+            ],
+            [
+              1046.12,
+              849.32
+            ],
+            [
+              976.12,
+              848.93
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "F3-UNLABELLED-016": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1050.04,
+              1020.06
+            ],
+            [
+              1238,
+              1016.74
+            ],
+            [
+              1239.31,
+              831.56
+            ],
+            [
+              1048.78,
+              831.86
+            ],
+            [
+              1050.04,
+              1020.06
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1050.8,
+                  1028.57
+                ],
+                [
+                  1225.31,
+                  1022.52
+                ],
+                [
+                  1229.35,
+                  827.83
+                ],
+                [
+                  1048.78,
+                  831.86
+                ],
+                [
+                  1050.8,
+                  1028.57
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ]
+    },
+    "F3-UNLABELLED-001": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              400.39,
+              733.13
+            ],
+            [
+              889.23,
+              735.87
+            ],
+            [
+              887.8343626353122,
+              599.9714194808779
+            ],
+            [
+              400.93,
+              599.02
+            ],
+            [
+              400.39,
+              733.13
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "F3-P-02": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              907.55,
+              722.1
+            ],
+            [
+              1194.21,
+              721.48
+            ],
+            [
+              1198.18,
+              453.21
+            ],
+            [
+              911.25,
+              453.21
+            ],
+            [
+              907.55,
+              722.1
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "F3-UNLABELLED-008": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              107.54789387549454,
+              1735.275807333215
+            ],
+            [
+              783.42,
+              1735.77
+            ],
+            [
+              782.16,
+              1659.89
+            ],
+            [
+              111.13,
+              1661.98
+            ],
+            [
+              107.54789387549454,
+              1735.275807333215
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "F3-UNLABELLED-014": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1102.6,
+              1268.44
+            ],
+            [
+              1094.1,
+              1250.07
+            ],
+            [
+              1088.62,
+              1241.38
+            ],
+            [
+              1050.01,
+              1241.21
+            ],
+            [
+              1042.82,
+              1252
+            ],
+            [
+              1005.03,
+              1344.49
+            ],
+            [
+              1019.2,
+              1345.28
+            ],
+            [
+              1019.09,
+              1362.91
+            ],
+            [
+              1117.29,
+              1361.67
+            ],
+            [
+              1118,
+              1346.24
+            ],
+            [
+              1137.86,
+              1345.53
+            ],
+            [
+              1113.86,
+              1290.71
+            ],
+            [
+              1102.6,
+              1268.44
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1210.24,
+                  1137.76
+                ],
+                [
+                  1130.51,
+                  1053.8
+                ],
+                [
+                  1006.95,
+                  1053.28
+                ],
+                [
+                  925.5282012800172,
+                  1131.140258871411
+                ],
+                [
+                  929.88,
+                  1249.46
+                ],
+                [
+                  1006.19,
+                  1334.53
+                ],
+                [
+                  1130.4,
+                  1335.44
+                ],
+                [
+                  1214.28,
+                  1253.4
+                ],
+                [
+                  1210.24,
+                  1137.76
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        },
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1210.24,
+                  1137.76
+                ],
+                [
+                  1130.51,
+                  1053.8
+                ],
+                [
+                  1006.95,
+                  1053.28
+                ],
+                [
+                  925.5282012800172,
+                  1131.140258871411
+                ],
+                [
+                  929.88,
+                  1249.46
+                ],
+                [
+                  1006.19,
+                  1334.53
+                ],
+                [
+                  1130.4,
+                  1335.44
+                ],
+                [
+                  1214.28,
+                  1253.4
+                ],
+                [
+                  1231.38,
+                  1283.81
+                ],
+                [
+                  1213.41,
+                  1308.96
+                ],
+                [
+                  1257.96,
+                  1351.36
+                ],
+                [
+                  1309.06,
+                  1135.36
+                ],
+                [
+                  1210.24,
+                  1137.76
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        },
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1210.24,
+                  1137.76
+                ],
+                [
+                  1130.51,
+                  1053.8
+                ],
+                [
+                  1006.95,
+                  1053.28
+                ],
+                [
+                  925.5282012800172,
+                  1131.140258871411
+                ],
+                [
+                  1009.47,
+                  1173.6
+                ],
+                [
+                  1011.37,
+                  1212.11
+                ],
+                [
+                  926.16,
+                  1256.29
+                ],
+                [
+                  1005.69,
+                  1335.19
+                ],
+                [
+                  1129.4,
+                  1334.56
+                ],
+                [
+                  1154.02,
+                  1322.57
+                ],
+                [
+                  1207.04,
+                  1272.7
+                ],
+                [
+                  1217.14,
+                  1253.14
+                ],
+                [
+                  1210.24,
+                  1137.76
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        },
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1102.6,
+                  1268.44
+                ],
+                [
+                  1094.1,
+                  1250.07
+                ],
+                [
+                  1088.62,
+                  1241.38
+                ],
+                [
+                  1050.01,
+                  1241.21
+                ],
+                [
+                  1041.99,
+                  1234.65
+                ],
+                [
+                  1033.25,
+                  1245.58
+                ],
+                [
+                  985.97,
+                  1314.99
+                ],
+                [
+                  1005.24,
+                  1334.26
+                ],
+                [
+                  1125.38,
+                  1334.51
+                ],
+                [
+                  1131.63,
+                  1332.26
+                ],
+                [
+                  1128.88,
+                  1325.25
+                ],
+                [
+                  1113.86,
+                  1290.71
+                ],
+                [
+                  1102.6,
+                  1268.44
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ]
+    },
+    "F3-ADDED-05": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              963.86,
+              830.46
+            ],
+            [
+              1235.45,
+              825.7
+            ],
+            [
+              1237.82,
+              740.81
+            ],
+            [
+              963.35,
+              744.43
+            ],
+            [
+              963.86,
+              830.46
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "F3-Q-01": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              508.1,
+              544.2
+            ],
+            [
+              622.2,
+              542.39
+            ],
+            [
+              621.75,
+              591.93
+            ],
+            [
+              710.84,
+              592.84
+            ],
+            [
+              711.3,
+              541.02
+            ],
+            [
+              779.52,
+              540.06
+            ],
+            [
+              782.87,
+              141.77
+            ],
+            [
+              505.47,
+              136.73
+            ],
+            [
+              508.1,
+              544.2
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  508.4950947459239,
+                  539.9659021525302
+                ],
+                [
+                  635,
+                  539.9659021525302
+                ],
+                [
+                  635,
+                  580
+                ],
+                [
+                  705,
+                  580
+                ],
+                [
+                  705,
+                  539.9659021525302
+                ],
+                [
+                  755.7858833067277,
+                  539.9659021525302
+                ],
+                [
+                  755.7858833067277,
+                  155.93059125110545
+                ],
+                [
+                  508.4950947459239,
+                  155.93059125110545
+                ],
+                [
+                  508.4950947459239,
+                  539.9659021525302
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ]
+    },
+    "F3-UNLABELLED-007": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5,
+              1097.37
+            ],
+            [
+              193.15,
+              1098.77
+            ],
+            [
+              191.57874435732106,
+              984.0067303823027
+            ],
+            [
+              100.34524954848087,
+              984.0067303823027
+            ],
+            [
+              100.5,
+              1097.37
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "F3-ADDED-04": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              917.54,
+              1260.91
+            ],
+            [
+              1022.43,
+              1209.98
+            ],
+            [
+              1021.28,
+              1174.21
+            ],
+            [
+              923.9,
+              1134.74
+            ],
+            [
+              916.78,
+              1140.08
+            ],
+            [
+              916.81,
+              1146.44
+            ],
+            [
+              911.11,
+              1146.08
+            ],
+            [
+              901.49,
+              1146.62
+            ],
+            [
+              901,
+              1237.91
+            ],
+            [
+              917.89,
+              1243.51
+            ],
+            [
+              917.54,
+              1260.91
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "F3-ADDED-08": {
+      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1003.79,
+              1042.92
+            ],
+            [
+              1050.95,
+              1147.86
+            ],
+            [
+              1087.56,
+              1147.16
+            ],
+            [
+              1138.44,
+              1047.35
+            ],
+            [
+              1135.09,
+              1040.25
+            ],
+            [
+              1118.41,
+              1039.75
+            ],
+            [
+              1118.41,
+              1027.74
+            ],
+            [
+              1021.98,
+              1028.91
+            ],
+            [
+              1022.48,
+              1042.09
+            ],
+            [
+              1003.79,
+              1042.92
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    }
+  }
 }

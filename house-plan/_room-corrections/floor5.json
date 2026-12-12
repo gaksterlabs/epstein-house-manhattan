@@ -157,12 +157,12 @@
               991.26
             ],
             [
-              1280.33,
-              757.96
+              1279.21,
+              772.51
             ],
             [
-              1057.18,
-              771.27
+              1054.83,
+              775.36
             ],
             [
               1053.6,
@@ -173,7 +173,7 @@
       },
       "review_status": "manually_corrected",
       "reviewer": "MABO",
-      "notes": "Expanded to cover all stairs",
+      "notes": "Corrected",
       "history": [
         {
           "basis_sha256": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
@@ -240,8 +240,188 @@
           "review_status": "manually_corrected",
           "reviewer": "MABO",
           "notes": "Expanded to cover all stairs"
+        },
+        {
+          "basis_sha256": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1053.6,
+                  992.22
+                ],
+                [
+                  1279.24,
+                  991.26
+                ],
+                [
+                  1280.33,
+                  757.96
+                ],
+                [
+                  1057.18,
+                  771.27
+                ],
+                [
+                  1053.6,
+                  992.22
+                ]
+              ]
+            ]
+          },
+          "review_status": "manually_corrected",
+          "reviewer": "MABO",
+          "notes": "Expanded to cover all stairs"
         }
       ]
+    },
+    "F5-UNLABELLED-003": {
+      "basis_sha256": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              792.62,
+              2154.47
+            ],
+            [
+              972.75,
+              2153.55
+            ],
+            [
+              972.45,
+              2211.67
+            ],
+            [
+              1058.86,
+              2211.06
+            ],
+            [
+              1058.56,
+              2154.47
+            ],
+            [
+              1200.96,
+              2155.07
+            ],
+            [
+              1193.19,
+              1692.85
+            ],
+            [
+              792.0453665686715,
+              1696.5108508443172
+            ],
+            [
+              792.62,
+              2154.47
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "F5-FF-01": {
+      "basis_sha256": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              228.03258149281885,
+              2128.452236732465
+            ],
+            [
+              288,
+              2128.452236732465
+            ],
+            [
+              288,
+              2220
+            ],
+            [
+              381,
+              2220
+            ],
+            [
+              381,
+              2128.452236732465
+            ],
+            [
+              625,
+              2128.452236732465
+            ],
+            [
+              625,
+              2220
+            ],
+            [
+              720.0437344313286,
+              2220
+            ],
+            [
+              720.0437344313286,
+              2128.452236732465
+            ],
+            [
+              720.0437344313286,
+              1811.69522041449
+            ],
+            [
+              228.03258149281885,
+              1811.69522041449
+            ],
+            [
+              228.03258149281885,
+              2128.452236732465
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Corrected"
+    },
+    "F5-ADDED-06": {
+      "basis_sha256": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              886.71,
+              770.35
+            ],
+            [
+              1055.37,
+              767.57
+            ],
+            [
+              1282.07,
+              768.71
+            ],
+            [
+              1280.08,
+              681.06
+            ],
+            [
+              885.63,
+              681.78
+            ],
+            [
+              886.71,
+              770.35
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "Corrected"
     }
   }
 }

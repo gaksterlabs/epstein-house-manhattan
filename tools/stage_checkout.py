@@ -24,6 +24,8 @@ SUPPORT = [
     'docs/decisions/0003-complete-reference-acquisition.md',
     'requirements-rooms.txt', 'schemas/room.schema.json', 'schemas/evidence.schema.json',
     'tools/rooms.py', 'tools/room_geometry.py', 'tools/room_review.py',
+    'tools/review_catalog.py', 'tools/review-catalog.html', 'tests/test_review_catalog.py',
+    'docs/specifications/review-catalog.md', 'docs/decisions/0025-html-review-catalog.md',
     'tools/room_boundaries.py', 'tools/room-boundaries.js', 'docs/base-boundaries.md',
     'tools/room-labels.js',
     'tools/room_names.py', 'docs/specifications/room-names.md',
@@ -35,6 +37,8 @@ SUPPORT = [
     'docs/specifications/addendum-01.md', 'docs/specifications/addendum-02.md',
     'house-plan/_spatial-reference/building.json', 'house-plan/_spatial-reference/floors.json',
     'house-plan/_spatial-reference/floor1-spaces.json', 'house-plan/_spatial-reference/coordinate-system.md',
+    'house-plan/_spatial-reference/floor1-editor-reference.json',
+    'house-plan/_base-floorplans/floor1_editor_base.png', 'tools/prepare_floor1_reference.py',
     'house-plan/_room-corrections/floor1.json', 'house-plan/_room-evidence/features.json',
     'house-plan/_room-evidence/photograph-overrides.json',
     'house-plan/_spatial-reference/floor2-spaces.json',
@@ -97,6 +101,7 @@ SUPPORT = [
     'house-plan/_base-floorplans/floor6_editor_base.png', 'tools/prepare_floor6_reference.py',
     'house-plan/_room-corrections/floor6.json', 'docs/room-floor6-report.md',
     'house-plan/_spatial-reference/floor7-spaces.json',
+    'house-plan/_room-corrections/floor7.json',
     'house-plan/_spatial-reference/floor7-editor-reference.json',
     'house-plan/_base-floorplans/floor7_editor_base.png',
     'house-plan/_base-floorplans/floor7_plan.svg', 'tools/prepare_floor7_reference.py',
@@ -110,6 +115,10 @@ SUPPORT = [
     'house-plan/_spatial-reference/cellar-registration.json',
     'house-plan/_spatial-reference/cellar-editor-reference.json',
     'house-plan/_base-floorplans/cellar_editor_base.png', 'tools/prepare_cellar_reference.py',
+    'house-plan/_base-floorplans/cellar_historic_source.png',
+    'house-plan/_base-floorplans/cellar_historic_aligned.png',
+    'house-plan/_spatial-reference/cellar-historic-reference.json',
+    'tools/prepare_cellar_alternative.py',
     'house-plan/_room-corrections/cellar.json', 'docs/room-cellar-report.md',
 ]
 SUPPORT += [f'house-plan/_base-floorplans/{floor}_{suffix}'
@@ -123,10 +132,12 @@ def plan(root):
     for name in SUPPORT:
         p = safe_path(root, name)
         rows.append({'target': name, 'sha256': sha256(p), 'size_bytes': p.stat().st_size})
-    # Owner-authored additions/assignments are rebuild inputs, like room corrections.
-    for p in sorted((root/'house-plan/_room-boundaries').glob('*.json')):
-        name=p.relative_to(root).as_posix()
-        rows.append({'target':name,'sha256':sha256(p),'size_bytes':p.stat().st_size})
+    # Preserve authored additions and corrections on every floor, including new levels.
+    for directory in ('_room-boundaries', '_room-corrections'):
+        for p in sorted((root/'house-plan'/directory).glob('*.json')):
+            name=p.relative_to(root).as_posix()
+            if name not in SUPPORT:
+                rows.append({'target':name,'sha256':sha256(p),'size_bytes':p.stat().st_size})
     names=root/'house-plan/_room-names.json'
     if names.exists():
         rows.append({'target':names.relative_to(root).as_posix(),'sha256':sha256(names),'size_bytes':names.stat().st_size})

@@ -12,6 +12,7 @@ from room_boundaries import boundary_snapshot, save_boundary
 from room_names import RoomNameStore
 from photo_assignments import PhotoAssignmentStore
 from room_collections import related_photographs
+from review_catalog import build_catalog
 
 from rooms import (APP_VERSION, OUTPUT, read_json, save_json, config, source_basis, load_spaces,
                    validate_correction, safe, extract, annotations)
@@ -120,6 +121,15 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                     if path=='/api/editor':return self.reply(200,annotation_store.snapshot())
                     if path=='/api/editor/export':
                         return self.reply(200,annotation_store.snapshot(history=True),'9E71-annotations.json')
+                    if path=='/api/editor/catalog':
+                        with mutation_lock:
+                            data=build_catalog(root,annotation_store,covering_store,name_store,photo_store)
+                        self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8')
+                        self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store')
+                        self.send_header('Content-Disposition','attachment; filename="9E71-saved-catalog.html"')
+                        self.send_header('X-Content-Type-Options','nosniff')
+                        self.end_headers();self.wfile.write(data)
+                        return
                     if path=='/api/editor/history':
                         query=parse_qs(urlsplit(self.path).query)
                         return self.reply(200,{'history':annotation_store.history(query.get('kind',[''])[0],query.get('id',[''])[0])})
@@ -140,6 +150,7 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                                 entity['photograph_ids']=[p['image_id'] for p in related_photographs(
                                     photo_state['photographs'],entity['entity_id'],entity['logical_room_id'])]
                             floors.append({**f,"editor_image":definition.get('editor_image',f['trace_image']),
+                                "editor_layers":definition.get('editor_layers',[]),
                                 "entities":entities,
                                 'boundary_edits':boundary_data})
                         return self.reply(200,{"token":token,"app_version":APP_VERSION,"room_names":name_store.snapshot(),"building":config(root)[0],"floors":floors,

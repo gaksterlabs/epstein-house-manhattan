@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "CELLAR",
+  "source_image": "house-plan/_base-floorplans/cellar_historic_source.png",
+  "source_image_sha256": "2c2d699f685eb123e852e4187f0c260ef850d0cee4fe7af3e96b0898b4bf4658",
+  "source_dimensions_px": [
+    1780,
+    3973
+  ],
+  "rotation_clockwise_deg": 0,
+  "editor_image": "house-plan/_base-floorplans/cellar_historic_aligned.png",
+  "coordinate_frame": {
+    "trace_image": "house-plan/_base-floorplans/cellar_trace_check.jpg",
+    "trace_sha256": "7a8fab49f4bdae077e334132d8e56ac045dc180ec69811b5dac212e4ac15304b",
+    "dimensions_px": [
+      1400,
+      2450
+    ],
+    "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426"
+  },
+  "trace_to_source_homography": [
+    [
+      1.0380837751405496,
+      -0.044125898923247114,
+      110.26224946932085
+    ],
+    [
+      -0.09471106869982035,
+      1.1785117034979735,
+      416.9496301561466
+    ],
+    [
+      -4.102291074067205e-05,
+      -4.172966664384159e-05,
+      1.0
+    ]
+  ],
+  "control_points": [
+    {
+      "landmark": "Main block upper-left wall",
+      "trace_px": [
+        32,
+        35
+      ],
+      "source_px": [
+        105,
+        420
+      ]
+    },
+    {
+      "landmark": "Main block upper-right wall",
+      "trace_px": [
+        1390,
+        52
+      ],
+      "source_px": [
+        1670,
+        420
+      ]
+    },
+    {
+      "landmark": "Dining / kitchen dividing wall top",
+      "trace_px": [
+        505,
+        65
+      ],
+      "source_px": [
+        670,
+        435
+      ]
+    },
+    {
+      "landmark": "Dining / kitchen dividing wall bottom",
+      "trace_px": [
+        510,
+        720
+      ],
+      "source_px": [
+        650,
+        1225
+      ]
+    },
+    {
+      "landmark": "Kitchen lower-right junction",
+      "trace_px": [
+        1075,
+        725
+      ],
+      "source_px": [
+        1290,
+        1225
+      ]
+    },
+    {
+      "landmark": "Left stores upper wall",
+      "trace_px": [
+        45,
+        740
+      ],
+      "source_px": [
+        105,
+        1465
+      ]
+    },
+    {
+      "landmark": "Left store/trunk band bottom",
+      "trace_px": [
+        650,
+        1910
+      ],
+      "source_px": [
+        830,
+        2900
+      ]
+    },
+    {
+      "landmark": "Receiving room upper-left",
+      "trace_px": [
+        55,
+        1930
+      ],
+      "source_px": [
+        100,
+        2910
+      ]
+    },
+    {
+      "landmark": "Sitting room upper-left",
+      "trace_px": [
+        880,
+        1740
+      ],
+      "source_px": [
+        1060,
+        2650
+      ]
+    },
+    {
+      "landmark": "Sitting room upper-right",
+      "trace_px": [
+        1370,
+        1740
+      ],
+      "source_px": [
+        1650,
+        2650
+      ]
+    },
+    {
+      "landmark": "Sitting room lower-left",
+      "trace_px": [
+        880,
+        2325
+      ],
+      "source_px": [
+        1040,
+        3620
+      ]
+    },
+    {
+      "landmark": "Sitting room lower-right",
+      "trace_px": [
+        1370,
+        2325
+      ],
+      "source_px": [
+        1650,
+        3620
+      ]
+    },
+    {
+      "landmark": "Receiving room lower-right",
+      "trace_px": [
+        655,
+        2290
+      ],
+      "source_px": [
+        820,
+        3420
+      ]
+    }
+  ],
+  "method": "Least-squares projective fit of distributed architectural landmarks; no local warping",
+  "status": "provisional schematic comparison only",
+  "notes": [
+    "Owner-supplied clipboard image labelled Basement Floor Plan; author, date and original publication unverified.",
+    "Room geometry and proportions differ from the current cellar drawing, including the pantry/serving area, stairs and store partitions. The fit is approximate and must not be used to retrace or relocate saved annotations.",
+    "The upper courtyard and lower caption are outside the existing trace frame and are cropped by registration. The complete source image is preserved.",
+    "Orientation follows the current independent cellar frame; building registration, scale and elevation remain unresolved."
+  ],
+  "rebuild_command": ".venv\\Scripts\\python tools\\prepare_cellar_alternative.py",
+  "editor_image_sha256": "0b5585daf95138465671e06d614bdd3276605ab6c5ece46d9c6b91b89338816d",
+  "supplied_date": "2026-12-11",
+  "source_description": "Owner-supplied clipboard raster labelled Basement Floor Plan; original author, publication and date unverified."
+}
