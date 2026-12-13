@@ -224,10 +224,10 @@
       "updated_at": "2026-12-06T05:09:25.622248+00:00"
     },
     "F4-UNLABELLED-004": {
-      "name": "Spiral Stairs",
+      "name": "Spiral-P",
       "floor": "floor4",
-      "revision": 1,
-      "updated_at": "2026-12-06T05:09:27.800979+00:00"
+      "revision": 2,
+      "updated_at": "2026-12-12T11:09:43.557295+00:00"
     },
     "F4-UNLABELLED-003": {
       "name": "Vestibule",
@@ -470,10 +470,10 @@
       "updated_at": "2026-12-06T06:27:21.017336+00:00"
     },
     "F2-UNLABELLED-002": {
-      "name": "Spiral Stairs",
+      "name": "Spiral-A",
       "floor": "floor2",
-      "revision": 1,
-      "updated_at": "2026-12-06T07:35:14.776353+00:00"
+      "revision": 2,
+      "updated_at": "2026-12-12T11:26:27.655554+00:00"
     },
     "F2-UNLABELLED-003": {
       "name": "Elevator",
@@ -590,10 +590,10 @@
       "updated_at": "2026-12-12T05:28:50.978928+00:00"
     },
     "F1-ADDED-01": {
-      "name": "Lift",
+      "name": "Service Lift",
       "floor": "floor1",
-      "revision": 1,
-      "updated_at": "2026-12-12T05:27:43.958728+00:00"
+      "revision": 2,
+      "updated_at": "2026-12-13T09:07:53.056849+00:00"
     },
     "F1-UNLABELLED-004": {
       "name": "Entry Hallway",
@@ -630,6 +630,78 @@
       "floor": "floor3",
       "revision": 1,
       "updated_at": "2026-12-12T10:58:31.394054+00:00"
+    },
+    "F3-ADDED-09": {
+      "name": "Spiral-M",
+      "floor": "floor3",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:05:57.339235+00:00"
+    },
+    "F3-ADDED-10": {
+      "name": "Spiral-N",
+      "floor": "floor3",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:06:09.462331+00:00"
+    },
+    "F4-ADDED-02": {
+      "name": "Spiral-S",
+      "floor": "floor4",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:23:01.881415+00:00"
+    },
+    "F3-ADDED-11": {
+      "name": "Spiral-O",
+      "floor": "floor3",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:24:59.921804+00:00"
+    },
+    "F2-ADDED-14": {
+      "name": "Spiral-G",
+      "floor": "floor2",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:25:24.922961+00:00"
+    },
+    "F2-ADDED-13": {
+      "name": "Spiral-F",
+      "floor": "floor2",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:25:33.211571+00:00"
+    },
+    "F2-ADDED-12": {
+      "name": "Spiral-E",
+      "floor": "floor2",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:25:38.708574+00:00"
+    },
+    "F2-ADDED-11": {
+      "name": "Spiral-D",
+      "floor": "floor2",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:25:44.595863+00:00"
+    },
+    "F2-ADDED-10": {
+      "name": "Spiral-C",
+      "floor": "floor2",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:25:49.958853+00:00"
+    },
+    "F2-ADDED-09": {
+      "name": "Spiral-B",
+      "floor": "floor2",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:25:59.235672+00:00"
+    },
+    "F4-ADDED-05": {
+      "name": "Spiral-R",
+      "floor": "floor4",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:29:06.885220+00:00"
+    },
+    "F4-ADDED-04": {
+      "name": "Spiral-Q",
+      "floor": "floor4",
+      "revision": 1,
+      "updated_at": "2026-12-12T11:29:09.872164+00:00"
     }
   }
 }

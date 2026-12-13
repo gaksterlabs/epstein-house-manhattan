@@ -13,7 +13,7 @@ function editor(shape = 'rectangle', saved = true) {
       if (!elements.has(id)) elements.set(id, {replaceChildren() {}, focus() {this.focused = true;}});
       return elements.get(id);
     }});
-  vm.runInContext(source + '\nsyncAnnotationUI=()=>{};globalThis.api={e:annotationEditor,duplicate:duplicateEditorObject,active:activeAnnotation,dirty:annotationDirty};', context);
+  vm.runInContext(source + '\nsyncAnnotationUI=()=>{};globalThis.api={e:annotationEditor,duplicate:duplicateEditorObject,convert:convertFootprintType,active:activeAnnotation,dirty:annotationDirty};', context);
   const a = context.api, id = 'OBJ-AAAAAAAAAAAA';
   const data = {feature_id: id, floor_key: 'floor1', frame: {trace_sha256: 'current'},
     object_id: 'Object_0042', reference_image_id: 'a'.repeat(64), label: 'Desk_01', shape_type: shape,
@@ -27,7 +27,7 @@ function editor(shape = 'rectangle', saved = true) {
   return {a, elements, original: a.active()};
 }
 
-for (const shape of ['rectangle', 'polygon', 'wall', 'open_space', 'door', 'window', 'toilet', 'sink', 'bidet', 'stairs']) {
+for (const shape of ['rectangle', 'polygon', 'wall', 'open_space', 'door', 'window', 'toilet', 'sink', 'bidet', 'stairs', 'closet']) {
   test(`duplicates a rotated ${shape} as an independent draft, preserving its details`, () => {
     const {a, elements, original} = editor(shape), before = structuredClone(original);
     a.duplicate();
@@ -57,6 +57,32 @@ test('duplicates current unsaved edits and generates distinct names for repeated
   a.duplicate(); assert.equal(a.active().data.label, 'Chair_02');
   a.e.objectId = original.id; a.duplicate(); assert.equal(a.active().data.label, 'Chair_03');
   assert.equal(original.revision, 0); assert.equal(original.data.label, 'Chair');
+});
+
+test('converts an existing rectangle to a closet in place with reversible metadata-preserving edits', () => {
+  const {a, original} = editor(), before = structuredClone(original);
+  a.convert('closet');
+  assert.equal(a.active(), original);
+  assert.equal(original.id, before.id); assert.equal(original.revision, before.revision);
+  assert.deepEqual(structuredClone(original.data), {...before.data, shape_type:'closet'});
+  assert.deepEqual(structuredClone(original.baseline), before.baseline);
+  assert.equal(a.dirty(original), true);
+  a.convert('closet'); assert.equal(original.undo.length, 1, 'same classification is a no-op');
+  original.data = original.undo.pop(); assert.deepEqual(structuredClone(original.data), before.data);
+  a.convert('closet'); a.convert('rectangle');
+  assert.deepEqual(structuredClone(original.data), before.data);
+});
+
+test('does not convert incompatible objects, stale frames or while saving/drawing', () => {
+  for (const type of ['door','window','polygon','wall','open_space','toilet']) {
+    const {a, original} = editor(type), before = structuredClone(original);
+    a.convert('closet'); assert.deepEqual(original, before);
+  }
+  for (const block of [a=>a.e.savingAll=true, a=>a.e.saving.add('other'), a=>a.e.mode='draw_rectangle',
+    a=>a.e.gesture={}, a=>a.active().data.frame.trace_sha256='stale']) {
+    const {a, original} = editor(); block(a); const before=structuredClone(original);
+    a.convert('closet'); assert.deepEqual(original, before);
+  }
 });
 
 test('copy names respect case-insensitive floor uniqueness and the 100-character limit', () => {

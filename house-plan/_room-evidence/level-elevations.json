@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.1.0",
+  "recorded_on": "2026-12-13",
+  "status": "recorded_not_applied_to_model",
+  "source": {
+    "path": "house-plan/_blueprints/EFTA00258225.pdf",
+    "sha256": "668ca820014229dc81ba978a14467574270508554b35607c3aa28b730d42998a",
+    "transcription_method": "Owner-supplied elevation schedule, PDF attribution and per-level stamped EFTA page references, 2026-12-13.",
+    "verification": "Ground through sixth agree with the previously visually checked readings in vertical-dimensions.json. All owner-supplied page references are matched to one-based PDF positions and page images in blueprints-inventory.json; this locator check does not independently re-read the additional elevations."
+  },
+  "conversion": {
+    "metres_per_inch": 0.0254,
+    "elevation_m_formula": "elevation_inches * 0.0254",
+    "ground_relative_m_formula": "(elevation_inches - 60) * 0.0254",
+    "negative_notation": "The leading minus applies to the entire feet-and-inches measurement."
+  },
+  "datum": {
+    "description": "Common source elevation datum, retained as supplied. The previously reviewed section identifies sidewalk EL 0 and ground main finish EL 5 ft.",
+    "ground_elevation_inches": 60,
+    "ground_elevation_m": 1.524,
+    "ground_relative_status": "Calculated offsets for future modelling; project floor mappings and active spatial adapters are unchanged."
+  },
+  "levels": [
+    {
+      "level_id": "top_chimney",
+      "label": "Top Chimney",
+      "label_imperial": "108'-0\"",
+      "elevation_inches": 1296,
+      "elevation_m": 32.9184,
+      "ground_relative_m": 31.3944,
+      "pdf_page": 3,
+      "stamped_page_id": "EFTA00258227",
+      "page_image": "house-plan/_blueprints/EFTA00258227.png"
+    },
+    {
+      "level_id": "roof",
+      "label": "Roof",
+      "label_imperial": "105'-3 3/8\"",
+      "elevation_inches": 1263.375,
+      "elevation_m": 32.089725,
+      "ground_relative_m": 30.565725,
+      "pdf_page": 3,
+      "stamped_page_id": "EFTA00258227",
+      "page_image": "house-plan/_blueprints/EFTA00258227.png"
+    },
+    {
+      "level_id": "seventh",
+      "label": "7th",
+      "label_imperial": "94'-4\"",
+      "elevation_inches": 1132,
+      "elevation_m": 28.7528,
+      "ground_relative_m": 27.2288,
+      "pdf_page": 2,
+      "stamped_page_id": "EFTA00258226",
+      "page_image": "house-plan/_blueprints/EFTA00258226.png"
+    },
+    {
+      "level_id": "sixth",
+      "label": "6th",
+      "label_imperial": "82'-1 1/8\"",
+      "elevation_inches": 985.125,
+      "elevation_m": 25.022175,
+      "ground_relative_m": 23.498175,
+      "pdf_page": 5,
+      "stamped_page_id": "EFTA00258229",
+      "page_image": "house-plan/_blueprints/EFTA00258229.png"
+    },
+    {
+      "level_id": "fifth",
+      "label": "5th",
+      "label_imperial": "70'-7\"",
+      "elevation_inches": 847,
+      "elevation_m": 21.5138,
+      "ground_relative_m": 19.9898,
+      "pdf_page": 5,
+      "stamped_page_id": "EFTA00258229",
+      "page_image": "house-plan/_blueprints/EFTA00258229.png"
+    },
+    {
+      "level_id": "fourth",
+      "label": "4th",
+      "label_imperial": "57'-11 1/2\"",
+      "elevation_inches": 695.5,
+      "elevation_m": 17.6657,
+      "ground_relative_m": 16.1417,
+      "pdf_page": 5,
+      "stamped_page_id": "EFTA00258229",
+      "page_image": "house-plan/_blueprints/EFTA00258229.png"
+    },
+    {
+      "level_id": "third",
+      "label": "3rd",
+      "label_imperial": "40'-11 3/4\"",
+      "elevation_inches": 491.75,
+      "elevation_m": 12.49045,
+      "ground_relative_m": 10.96645,
+      "pdf_page": 5,
+      "stamped_page_id": "EFTA00258229",
+      "page_image": "house-plan/_blueprints/EFTA00258229.png"
+    },
+    {
+      "level_id": "second",
+      "label": "2nd",
+      "label_imperial": "21'-11 5/8\"",
+      "elevation_inches": 263.625,
+      "elevation_m": 6.696075,
+      "ground_relative_m": 5.172075,
+      "pdf_page": 4,
+      "stamped_page_id": "EFTA00258228",
+      "page_image": "house-plan/_blueprints/EFTA00258228.png"
+    },
+    {
+      "level_id": "ground",
+      "label": "1st/Ground",
+      "label_imperial": "5'-0\"",
+      "elevation_inches": 60,
+      "elevation_m": 1.524,
+      "ground_relative_m": 0,
+      "pdf_page": 4,
+      "stamped_page_id": "EFTA00258228",
+      "page_image": "house-plan/_blueprints/EFTA00258228.png"
+    },
+    {
+      "level_id": "cellar",
+      "label": "Cellar",
+      "label_imperial": "-7'-6 3/8\"",
+      "elevation_inches": -90.375,
+      "elevation_m": -2.295525,
+      "ground_relative_m": -3.819525,
+      "pdf_page": 11,
+      "stamped_page_id": "EFTA00258235",
+      "page_image": "house-plan/_blueprints/EFTA00258235.png"
+    },
+    {
+      "level_id": "subcellar",
+      "label": "Subcellar",
+      "label_imperial": "-17'-5 5/8\"",
+      "elevation_inches": -209.625,
+      "elevation_m": -5.324475,
+      "ground_relative_m": -6.848475,
+      "pdf_page": 11,
+      "stamped_page_id": "EFTA00258235",
+      "page_image": "house-plan/_blueprints/EFTA00258235.png"
+    }
+  ],
+  "notes": [
+    "Exact metric conversions are retained; decimal precision is not a claim about drawing or construction accuracy.",
+    "These are level elevations, not clear ceiling heights. Roof and chimney are retained as separate levels.",
+    "This complete schedule supplements vertical-dimensions.json without replacing its structural slab, ceiling or page provenance records."
+  ]
+}

@@ -113,7 +113,7 @@ class PipelineTests(unittest.TestCase):
             {'schema_version':'1.0.0','photographs':{}})
         save_json(self.root/'house-plan/_room-evidence/collections.json',{'schema_version':'1.0.0',
             'levels':[],'collections':[],'folder_bindings':[],'fallback_collection_id':None})
-        floor=config(self.root)[1][1]
+        floor=next(f for f in config(self.root)[1] if f['key']=='floor1')
         # Synthetic floors own their display assets; do not inherit live overrides.
         floor.pop('editor_image',None)
         floor.pop('editor_layers',None)
@@ -147,7 +147,8 @@ class PipelineTests(unittest.TestCase):
     def test_new_reference_levels_start_empty_and_accept_first_owner_region(self):
         from room_boundaries import save_boundary, boundary_snapshot
         from rooms import load_spaces
-        for key, prefix, expected_dimensions in [('floor7','F7',[860,1260]),('roof','ROOF',[1340,2260])]:
+        for key, prefix, expected_dimensions in [('subcellar','SUBCELLAR',[1490,810]),
+                                                  ('floor7','F7',[860,1260]),('roof','ROOF',[1340,2260])]:
             with self.subTest(floor=key):
                 level=next(copy.deepcopy(f) for f in config(PROJECT)[1] if f['key']==key)
                 for name in {level['svg'],level['trace_image']}:
@@ -768,6 +769,8 @@ class PipelineTests(unittest.TestCase):
         Image.new('RGB',(200,200),'white').save(self.root/display)
         definitions=read_json(self.root/'house-plan/_spatial-reference/floors.json')
         definitions['floors'][0]['editor_image']=display
+        definitions['floors'][0]['building_orientation_status']='unresolved'
+        definitions['floors'][0]['display_rotation_clockwise_deg']=90
         layers=[{'id':'comparison','label':'Alternative comparison','image':display}]
         definitions['floors'][0]['editor_layers']=layers
         save_json(self.root/'house-plan/_spatial-reference/floors.json',definitions)
@@ -785,6 +788,8 @@ class PipelineTests(unittest.TestCase):
             first=next(f for f in state['floors'] if f['key']=='floor1')
             second_floor=next(f for f in state['floors'] if f['key']=='floor2')
             self.assertEqual(first['editor_image'],display)
+            self.assertEqual(first['building_orientation_status'],'unresolved')
+            self.assertEqual(first['display_rotation_clockwise_deg'],90)
             self.assertEqual(first['editor_layers'],layers)
             self.assertEqual(first['dimensions_px'],[100,100])
             self.assertEqual(first['trace_sha256'],sha(self.root/self.floor['trace_image']))

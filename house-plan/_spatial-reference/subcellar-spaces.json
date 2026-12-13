@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "svg_sha256": "843d910130be3cacce292ad8f0978406831019a17ced50f15421de140b838363",
+  "spaces": [],
+  "notes": [
+    "Intentionally empty; the owner can draw physical regions using Base boundaries and room assignments. Mechanical equipment labels are not room codes."
+  ]
+}

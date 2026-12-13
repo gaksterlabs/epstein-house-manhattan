@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0.0",
+  "floor_id": "SUBCELLAR",
+  "source_pdf": "docs/_other-floorplans/EFTA01223697.pdf",
+  "source_pdf_sha256": "0aa1e44e4f5d643f60d52d6092ae6ead3a3028b2f7642d8bbea61fdcbdb6cdd7",
+  "page_number": 1,
+  "embedded_image_index": 0,
+  "embedded_dimensions_px": [
+    1908,
+    1280
+  ],
+  "rotation_clockwise_deg": 0,
+  "editor_image": "house-plan/_base-floorplans/subcellar_piping_aligned.png",
+  "coordinate_frame": {
+    "trace_image": "house-plan/_base-floorplans/subcellar_editor_base.png",
+    "trace_sha256": "64f53a69892a83ce7441f0766e8ffd1b58c9e9586ffd363e4206d71bfa35e66c",
+    "dimensions_px": [
+      1490,
+      810
+    ]
+  },
+  "control_points": [
+    {
+      "landmark": "Outer upper-left corner",
+      "trace_px": [
+        24,
+        76
+      ],
+      "upright_px": [
+        195,
+        366
+      ]
+    },
+    {
+      "landmark": "Outer upper-right corner",
+      "trace_px": [
+        1388,
+        67
+      ],
+      "upright_px": [
+        1559,
+        368
+      ]
+    },
+    {
+      "landmark": "Outer lower-right corner",
+      "trace_px": [
+        1393,
+        731
+      ],
+      "upright_px": [
+        1559,
+        1033
+      ]
+    },
+    {
+      "landmark": "Outer lower-left corner",
+      "trace_px": [
+        29,
+        742
+      ],
+      "upright_px": [
+        194,
+        1031
+      ]
+    },
+    {
+      "landmark": "Stair enclosure left turn",
+      "trace_px": [
+        96,
+        376
+      ],
+      "upright_px": [
+        262,
+        667
+      ]
+    },
+    {
+      "landmark": "Stair enclosure upper turn",
+      "trace_px": [
+        162,
+        339
+      ],
+      "upright_px": [
+        328,
+        632
+      ]
+    },
+    {
+      "landmark": "Upper central column",
+      "trace_px": [
+        533,
+        313
+      ],
+      "upright_px": [
+        698,
+        608
+      ]
+    },
+    {
+      "landmark": "Lower right column",
+      "trace_px": [
+        920,
+        490
+      ],
+      "upright_px": [
+        1084,
+        790
+      ]
+    }
+  ],
+  "trace_to_upright_homography": [
+    [
+      0.9917621234440834,
+      -0.007406738609965292,
+      170.30104149530925
+    ],
+    [
+      0.004525481252237075,
+      0.9967552293268205,
+      291.71770257538697
+    ],
+    [
+      -5.872321367906812e-06,
+      7.517345781315344e-07,
+      1.0
+    ]
+  ],
+  "status": "provisional",
+  "efta_document_id": "EFTA01223697",
+  "drawing": "M-100",
+  "drawing_title": "SUBCELLAR PIPING PLAN",
+  "source_image": "house-plan/_base-floorplans/subcellar_piping_source.png",
+  "source_image_sha256": "fe73bcbdc13beaa110f9d1a396ae8a98be4838b07b9b360b041ae105bb3bcea6",
+  "editor_image_sha256": "fc092d6060d22f84ef11ff7b48ceafd11bb226def2187e159212d4a6fd84b9aa",
+  "method": "Projective fit of eight distributed architectural corners and columns; no contrast refinement because the mechanical overlays differ. One bicubic resampling from the native raster.",
+  "notes": [
+    "Approximate comparison only. Both drawings show the same architectural footprint with different mechanical overlays; linework and small scan offsets remain.",
+    "The matrix maps primary-frame output pixels to the native piping scan. It does not change the annotation frame or establish a metric or inter-floor registration.",
+    "Source orientation retained; no rotation or mirroring. The full redacted native piping drawing is retained for comparison."
+  ],
+  "rebuild_command": ".venv\\Scripts\\python tools\\prepare_subcellar_reference.py"
+}

@@ -1,0 +1,1095 @@
+{
+  "schema_version": "1.0.0",
+  "reviewed_on": "2026-12-12",
+  "source_directory": "house-plan/_blueprints",
+  "review_scope": "All pages visually reviewed at contact-sheet overview scale. Page count, PDF text Bates identifiers, PNG uniqueness/integrity and source hashes checked. This inventory does not transcribe or verify every drawing dimension.",
+  "pdf_count": 5,
+  "page_count": 95,
+  "sources": [
+    {
+      "path": "house-plan/_blueprints/EFTA00257881.pdf",
+      "sha256": "064717e459eea532ea998e7c9098ed2f7f963e3fc6ad23a98f6ee7312d9e5d31",
+      "size_bytes": 5307575,
+      "page_count": 7,
+      "pages": [
+        {
+          "pdf_page": 1,
+          "stamped_page_id": "EFTA00257881",
+          "page_image": "house-plan/_blueprints/EFTA00257881.png",
+          "image_sha256": "fc598ca214671e8464ef3e8a6bc4a311a1349a588c98dd6d7a4f9045c85e875a",
+          "dimensions_px": [
+            1436,
+            2866
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 2,
+          "stamped_page_id": "EFTA00257882",
+          "page_image": "house-plan/_blueprints/EFTA00257882.png",
+          "image_sha256": "a87620e5b80eaee4ad3911730ed378bf8d29a4f6066688c47fcea08fad29d5f0",
+          "dimensions_px": [
+            2191,
+            1399
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 3,
+          "stamped_page_id": "EFTA00257883",
+          "page_image": "house-plan/_blueprints/EFTA00257883.png",
+          "image_sha256": "cfb544a85d3beabcbf0700a72a0c77ee2d9b4d0fee0081f5fb881eec24df38d2",
+          "dimensions_px": [
+            2196,
+            1461
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 4,
+          "stamped_page_id": "EFTA00257884",
+          "page_image": "house-plan/_blueprints/EFTA00257884.png",
+          "image_sha256": "ee50d168fceb9179fb38503e80fd3a673667902f93bdd79a9a2e23980442bbd5",
+          "dimensions_px": [
+            2202,
+            1385
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 5,
+          "stamped_page_id": "EFTA00257885",
+          "page_image": "house-plan/_blueprints/EFTA00257885.png",
+          "image_sha256": "a906fbd7a0de324075313af944472ff84459ece1e659fa2ff5a42505ddf95ecf",
+          "dimensions_px": [
+            2218,
+            1385
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 6,
+          "stamped_page_id": "EFTA00257886",
+          "page_image": "house-plan/_blueprints/EFTA00257886.png",
+          "image_sha256": "ef5563bf0ed36d2dd0d4190973e17dce090735070da5523d4f9a5205717123cd",
+          "dimensions_px": [
+            2200,
+            1318
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 7,
+          "stamped_page_id": "EFTA00257887",
+          "page_image": "house-plan/_blueprints/EFTA00257887.png",
+          "image_sha256": "631616c2221beb89c1f46741d2fc28c15e69d3346b0191f108d64872fa0feeb0",
+          "dimensions_px": [
+            2191,
+            1411
+          ],
+          "bates_found_in_pdf_text": true
+        }
+      ]
+    },
+    {
+      "path": "house-plan/_blueprints/EFTA00258220.pdf",
+      "sha256": "cc70a30c48b08f79028d1e873245afce44c3ca5f016b4278367e2f9c5cbf1d96",
+      "size_bytes": 3545076,
+      "page_count": 5,
+      "pages": [
+        {
+          "pdf_page": 1,
+          "stamped_page_id": "EFTA00258220",
+          "page_image": "house-plan/_blueprints/EFTA00258220.png",
+          "image_sha256": "7e74301dc6b1c0a89ab2f3d9ed86b86aa4da61f5378b88ffa950a0d15b45cc8f",
+          "dimensions_px": [
+            2977,
+            1936
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 2,
+          "stamped_page_id": "EFTA00258221",
+          "page_image": "house-plan/_blueprints/EFTA00258221.png",
+          "image_sha256": "3800ea946f9605a0dec26e218adf76c75aaaa18e9ca4e9c9a70e7c5f2a0fd344",
+          "dimensions_px": [
+            2980,
+            1944
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 3,
+          "stamped_page_id": "EFTA00258222",
+          "page_image": "house-plan/_blueprints/EFTA00258222.png",
+          "image_sha256": "916c5b9fdb979d70392309ab356d220e78678198f73f7123e91a00f6b113b419",
+          "dimensions_px": [
+            2975,
+            1945
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 4,
+          "stamped_page_id": "EFTA00258223",
+          "page_image": "house-plan/_blueprints/EFTA00258223.png",
+          "image_sha256": "d558e34574be571c0358ed2ad3e5cdf903919d9b737eacf1b68a807a5d7951b1",
+          "dimensions_px": [
+            2975,
+            1937
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 5,
+          "stamped_page_id": "EFTA00258224",
+          "page_image": "house-plan/_blueprints/EFTA00258224.png",
+          "image_sha256": "88afa7fb8a3b0ddde21cd0c406f62c6e933e40463b62384170f21b100ae4f3ab",
+          "dimensions_px": [
+            2979,
+            1942
+          ],
+          "bates_found_in_pdf_text": true
+        }
+      ]
+    },
+    {
+      "path": "house-plan/_blueprints/EFTA00258225.pdf",
+      "sha256": "668ca820014229dc81ba978a14467574270508554b35607c3aa28b730d42998a",
+      "size_bytes": 18172842,
+      "page_count": 26,
+      "pages": [
+        {
+          "pdf_page": 1,
+          "stamped_page_id": "EFTA00258225",
+          "page_image": "house-plan/_blueprints/EFTA00258225.png",
+          "image_sha256": "30ee739863f1421862e0d185fa63ccebda7671d7e93f7c079b690c815980c312",
+          "dimensions_px": [
+            2999,
+            2092
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 2,
+          "stamped_page_id": "EFTA00258226",
+          "page_image": "house-plan/_blueprints/EFTA00258226.png",
+          "image_sha256": "0a89de02188e188ca7436078cb68b0dade7c10728e1d5b1fed907abe55a4867f",
+          "dimensions_px": [
+            2979,
+            2052
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 3,
+          "stamped_page_id": "EFTA00258227",
+          "page_image": "house-plan/_blueprints/EFTA00258227.png",
+          "image_sha256": "f9f20f597aedbb0d4ac0792f9e663629c14b793bfc5433bbdf49cc5351339d67",
+          "dimensions_px": [
+            2979,
+            2068
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 4,
+          "stamped_page_id": "EFTA00258228",
+          "page_image": "house-plan/_blueprints/EFTA00258228.png",
+          "image_sha256": "aeed81e3eebef8e060fe88f60639a21a55228e89432559a8f018bec40ad80d00",
+          "dimensions_px": [
+            1405,
+            3048
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 5,
+          "stamped_page_id": "EFTA00258229",
+          "page_image": "house-plan/_blueprints/EFTA00258229.png",
+          "image_sha256": "0e4024fbf46d2a2f3ac997314012c0de7c9924a345af3b3875c7169b33fd65a4",
+          "dimensions_px": [
+            2977,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 6,
+          "stamped_page_id": "EFTA00258230",
+          "page_image": "house-plan/_blueprints/EFTA00258230.png",
+          "image_sha256": "99bd61096acba61bcfe5d2c10c74180ad8eacd88210ecbb87e48ab8e6f9f27d8",
+          "dimensions_px": [
+            2977,
+            2064
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 7,
+          "stamped_page_id": "EFTA00258231",
+          "page_image": "house-plan/_blueprints/EFTA00258231.png",
+          "image_sha256": "652965c20d9c5ba6a0e378a50815fded41a64e34d5f240592c20d3c42ed61249",
+          "dimensions_px": [
+            2979,
+            2076
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 8,
+          "stamped_page_id": "EFTA00258232",
+          "page_image": "house-plan/_blueprints/EFTA00258232.png",
+          "image_sha256": "2d964d40e9c2c7f43a335e54233ea7529d8ad7428454e9033f21f01c37691a20",
+          "dimensions_px": [
+            2977,
+            2064
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 9,
+          "stamped_page_id": "EFTA00258233",
+          "page_image": "house-plan/_blueprints/EFTA00258233.png",
+          "image_sha256": "1fd3c313a016ad899851ecb1845a9802c75ea76f9c993c2ae2632d3dc6d731da",
+          "dimensions_px": [
+            2977,
+            2071
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 10,
+          "stamped_page_id": "EFTA00258234",
+          "page_image": "house-plan/_blueprints/EFTA00258234.png",
+          "image_sha256": "bec4a4f88407e05ada9910a3197646236f7f4b9d1f12515cca5642130e220188",
+          "dimensions_px": [
+            2979,
+            2068
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 11,
+          "stamped_page_id": "EFTA00258235",
+          "page_image": "house-plan/_blueprints/EFTA00258235.png",
+          "image_sha256": "86950b2b8ba98518600cbc9709daca1ec2f1e633ecedb8f8a06c4faa813563af",
+          "dimensions_px": [
+            2979,
+            2070
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 12,
+          "stamped_page_id": "EFTA00258236",
+          "page_image": "house-plan/_blueprints/EFTA00258236.png",
+          "image_sha256": "d876ba934c29c431e8459785c728a10a0d9dafe385588308997364c436e8f9b9",
+          "dimensions_px": [
+            2065,
+            2979
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 13,
+          "stamped_page_id": "EFTA00258237",
+          "page_image": "house-plan/_blueprints/EFTA00258237.png",
+          "image_sha256": "b235d63b2b6531b35f74b8d30b3955203ff6653e55ad45feebd91b65fce81ee8",
+          "dimensions_px": [
+            2979,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 14,
+          "stamped_page_id": "EFTA00258238",
+          "page_image": "house-plan/_blueprints/EFTA00258238.png",
+          "image_sha256": "d11a0f1481ac20ef2fa70a178b1c4983169905a96f070970ec7a36fe1616468f",
+          "dimensions_px": [
+            2060,
+            2979
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 15,
+          "stamped_page_id": "EFTA00258239",
+          "page_image": "house-plan/_blueprints/EFTA00258239.png",
+          "image_sha256": "1771d1024d111d3fa207faa508c0145db2cf3469117444f7aa7ce428691495ff",
+          "dimensions_px": [
+            2979,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 16,
+          "stamped_page_id": "EFTA00258240",
+          "page_image": "house-plan/_blueprints/EFTA00258240.png",
+          "image_sha256": "2a3562f99ece080500b6a29cd51182ec3ab7fc47dd333fd7a0a677d7b97ea1ed",
+          "dimensions_px": [
+            2070,
+            2975
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 17,
+          "stamped_page_id": "EFTA00258241",
+          "page_image": "house-plan/_blueprints/EFTA00258241.png",
+          "image_sha256": "9f285d0274fb8945094aaef7717633e3a909eee22fd98a79401b149c89dcd5fc",
+          "dimensions_px": [
+            2070,
+            2974
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 18,
+          "stamped_page_id": "EFTA00258242",
+          "page_image": "house-plan/_blueprints/EFTA00258242.png",
+          "image_sha256": "fb02017203f328335784460d210cab1f1934526a4df97e2bba2887982e3ec1b4",
+          "dimensions_px": [
+            2979,
+            2057
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 19,
+          "stamped_page_id": "EFTA00258243",
+          "page_image": "house-plan/_blueprints/EFTA00258243.png",
+          "image_sha256": "4954d8f03fb2e750291b826bc8bfb5027781a08c5b4657cc76a4304459f812dd",
+          "dimensions_px": [
+            2078,
+            2974
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 20,
+          "stamped_page_id": "EFTA00258244",
+          "page_image": "house-plan/_blueprints/EFTA00258244.png",
+          "image_sha256": "46b07adf70ba324b223814924265793a0c3db2567b64dbc7d9d51b64d3b53ea9",
+          "dimensions_px": [
+            2975,
+            2057
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 21,
+          "stamped_page_id": "EFTA00258245",
+          "page_image": "house-plan/_blueprints/EFTA00258245.png",
+          "image_sha256": "3af760bfc8f4de2bdec4a6c638f6bb3ecb3f9fa85b312ae8c166f544feecb1f8",
+          "dimensions_px": [
+            2975,
+            2065
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 22,
+          "stamped_page_id": "EFTA00258246",
+          "page_image": "house-plan/_blueprints/EFTA00258246.png",
+          "image_sha256": "21ddc0955375aeb9d2e8087a94ea4b2c35093e2fc12347db4be1ffc96d8205ce",
+          "dimensions_px": [
+            2980,
+            2070
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 23,
+          "stamped_page_id": "EFTA00258247",
+          "page_image": "house-plan/_blueprints/EFTA00258247.png",
+          "image_sha256": "074fc394aaccc3dfa1280c5d4d5e70f1cda5e811ac543dc3eafc8e88edaa2b1d",
+          "dimensions_px": [
+            2980,
+            2076
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 24,
+          "stamped_page_id": "EFTA00258248",
+          "page_image": "house-plan/_blueprints/EFTA00258248.png",
+          "image_sha256": "bda36b05656bcde877c2310630d0c7e07417c121dc3f641f83761e58a929a17a",
+          "dimensions_px": [
+            2980,
+            2060
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 25,
+          "stamped_page_id": "EFTA00258249",
+          "page_image": "house-plan/_blueprints/EFTA00258249.png",
+          "image_sha256": "340bc4b5a482623cdb2c2015724b3caad8afcb26643d612f7415acf11407dce9",
+          "dimensions_px": [
+            2980,
+            2064
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 26,
+          "stamped_page_id": "EFTA00258250",
+          "page_image": "house-plan/_blueprints/EFTA00258250.png",
+          "image_sha256": "20af23599ad2057b88ee369c0c409efb8d82a3321da61d556616c4d952a6c709",
+          "dimensions_px": [
+            2980,
+            2064
+          ],
+          "bates_found_in_pdf_text": true
+        }
+      ]
+    },
+    {
+      "path": "house-plan/_blueprints/EFTA00258251.pdf",
+      "sha256": "7ec7c95307fff7ada491dfe8e84e0c53080a771e550af5c939ea39e041a214f5",
+      "size_bytes": 10785432,
+      "page_count": 26,
+      "pages": [
+        {
+          "pdf_page": 1,
+          "stamped_page_id": "EFTA00258251",
+          "page_image": "house-plan/_blueprints/EFTA00258251.png",
+          "image_sha256": "83f07adecccf4a032b4c94bad58da0f1ba8eaa9333a0ed52da1f356100ff4413",
+          "dimensions_px": [
+            2986,
+            2058
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 2,
+          "stamped_page_id": "EFTA00258252",
+          "page_image": "house-plan/_blueprints/EFTA00258252.png",
+          "image_sha256": "c3013c05f0570c7b8a9e7edbd6bcf69cb472f5bb0091b400b5af718c85d6f5ed",
+          "dimensions_px": [
+            2977,
+            2074
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 3,
+          "stamped_page_id": "EFTA00258253",
+          "page_image": "house-plan/_blueprints/EFTA00258253.png",
+          "image_sha256": "46dbd9527543f89dba6395c66ddd9a543c91d8230234a0a32366582440472bc1",
+          "dimensions_px": [
+            2982,
+            2052
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 4,
+          "stamped_page_id": "EFTA00258254",
+          "page_image": "house-plan/_blueprints/EFTA00258254-Master Bathroom Area - Bathtub and Shower Elevation.png",
+          "image_sha256": "da3dc4272f3c3adc8e3533f31b32b6050b84874a6fafdc9520371c01376b2c75",
+          "dimensions_px": [
+            2980,
+            2065
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 5,
+          "stamped_page_id": "EFTA00258255",
+          "page_image": "house-plan/_blueprints/EFTA00258255-Master Bathroom - Shower Interior Elevation.png",
+          "image_sha256": "6cc37b1318cd3cb3195fd537adb04fbf91c70ec4c06fd7d3c7ab65a65ab0463c",
+          "dimensions_px": [
+            2971,
+            2022
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 6,
+          "stamped_page_id": "EFTA00258256",
+          "page_image": "house-plan/_blueprints/EFTA00258256.png",
+          "image_sha256": "b345c5986d6e76e431019655350cce08a595b46c084489b0c7efb297d269a300",
+          "dimensions_px": [
+            2980,
+            2076
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 7,
+          "stamped_page_id": "EFTA00258257",
+          "page_image": "house-plan/_blueprints/EFTA00258257.png",
+          "image_sha256": "1f712376df0506d7e92c8df61875c59ca0467161722154f0a82b8553040dbae8",
+          "dimensions_px": [
+            2980,
+            2052
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 8,
+          "stamped_page_id": "EFTA00258258",
+          "page_image": "house-plan/_blueprints/EFTA00258258.png",
+          "image_sha256": "b82f6ff7624e85f4e302e886820962b1484b051ceb07a9d8618f4e0e2b3647c0",
+          "dimensions_px": [
+            2980,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 9,
+          "stamped_page_id": "EFTA00258259",
+          "page_image": "house-plan/_blueprints/EFTA00258259.png",
+          "image_sha256": "d3858fd7cdac4efbd51a319bfc832d6e73f7332dfa1d8833a4a46a676dbb10c6",
+          "dimensions_px": [
+            1705,
+            3053
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 10,
+          "stamped_page_id": "EFTA00258260",
+          "page_image": "house-plan/_blueprints/EFTA00258260.png",
+          "image_sha256": "030878b5928762649275e2ed556bc8e863880c105f41275b4f7718c33c56e14d",
+          "dimensions_px": [
+            1813,
+            3055
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 11,
+          "stamped_page_id": "EFTA00258261",
+          "page_image": "house-plan/_blueprints/EFTA00258261.png",
+          "image_sha256": "08a1d04bd36968b9ca5e0260c23a4611a2aeb920d99331c60063981ca9367010",
+          "dimensions_px": [
+            2982,
+            2054
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 12,
+          "stamped_page_id": "EFTA00258262",
+          "page_image": "house-plan/_blueprints/EFTA00258262.png",
+          "image_sha256": "4c440fee442687b47e70a9d1eec6d8fa8f7202fa6d6e65b1aa97133f27476d96",
+          "dimensions_px": [
+            2979,
+            2085
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 13,
+          "stamped_page_id": "EFTA00258263",
+          "page_image": "house-plan/_blueprints/EFTA00258263.png",
+          "image_sha256": "ae466c32192083810b65bdfae54f37cc3b2d53df359f6204402efae1297d4f92",
+          "dimensions_px": [
+            2990,
+            2084
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 14,
+          "stamped_page_id": "EFTA00258264",
+          "page_image": "house-plan/_blueprints/EFTA00258264.png",
+          "image_sha256": "36084202d9b7208221fb52626757aedc0f26f5393aecb8fdc9044436ff613bea",
+          "dimensions_px": [
+            2982,
+            2065
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 15,
+          "stamped_page_id": "EFTA00258265",
+          "page_image": "house-plan/_blueprints/EFTA00258265.png",
+          "image_sha256": "fcf669783ad4f75bf11d433f62a8731ae16ae51cc3d2e3692a11ee2783e72386",
+          "dimensions_px": [
+            2980,
+            2070
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 16,
+          "stamped_page_id": "EFTA00258266",
+          "page_image": "house-plan/_blueprints/EFTA00258266.png",
+          "image_sha256": "86f18320ae635795283bf06af3fa8ee19df81772cfe1d50a17518a404f390554",
+          "dimensions_px": [
+            2982,
+            2076
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 17,
+          "stamped_page_id": "EFTA00258267",
+          "page_image": "house-plan/_blueprints/EFTA00258267.png",
+          "image_sha256": "af8374cdf89d48073e107cbb0edf0779ea7079d163894a1c1e193933f52d99f9",
+          "dimensions_px": [
+            2982,
+            2071
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 18,
+          "stamped_page_id": "EFTA00258268",
+          "page_image": "house-plan/_blueprints/EFTA00258268.png",
+          "image_sha256": "693f570766980bc64b68077871e796db55a5f93b6ef1f487eec55b15358d3024",
+          "dimensions_px": [
+            2985,
+            2058
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 19,
+          "stamped_page_id": "EFTA00258269",
+          "page_image": "house-plan/_blueprints/EFTA00258269.png",
+          "image_sha256": "0131f9f53ebea963b98520655c0a1028f7388cb3c6714c34352340ca36a375aa",
+          "dimensions_px": [
+            2982,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 20,
+          "stamped_page_id": "EFTA00258270",
+          "page_image": "house-plan/_blueprints/EFTA00258270.png",
+          "image_sha256": "0054df7c004c481fde23304000df10bf0e1eadf4676e35c2fb60a0a6f3bba777",
+          "dimensions_px": [
+            2985,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 21,
+          "stamped_page_id": "EFTA00258271",
+          "page_image": "house-plan/_blueprints/EFTA00258271.png",
+          "image_sha256": "0759cc2c068749e753b3c759941585ba403f0f73202fd213fcb6406ba2201561",
+          "dimensions_px": [
+            2982,
+            2074
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 22,
+          "stamped_page_id": "EFTA00258272",
+          "page_image": "house-plan/_blueprints/EFTA00258272.png",
+          "image_sha256": "e53280404334f66d282f1d0e82e25cce962506c61bd22ac1619c399681daa9e9",
+          "dimensions_px": [
+            2982,
+            2073
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 23,
+          "stamped_page_id": "EFTA00258273",
+          "page_image": "house-plan/_blueprints/EFTA00258273.png",
+          "image_sha256": "dde8f1f16fb67438aa29e64cae14e71b57d549c066026fa651e35242a54ca210",
+          "dimensions_px": [
+            2985,
+            2050
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 24,
+          "stamped_page_id": "EFTA00258274",
+          "page_image": "house-plan/_blueprints/EFTA00258274.png",
+          "image_sha256": "ae619c85aa3f1c803e590bedbfecb9142079911bd25c8ed23d12e8b73566a4c0",
+          "dimensions_px": [
+            2982,
+            2076
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 25,
+          "stamped_page_id": "EFTA00258275",
+          "page_image": "house-plan/_blueprints/EFTA00258275.png",
+          "image_sha256": "e530e008749e6ae35b0a14271b43d6121b856d81d310f0f9891cb071b74eb030",
+          "dimensions_px": [
+            2982,
+            2074
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 26,
+          "stamped_page_id": "EFTA00258276",
+          "page_image": "house-plan/_blueprints/EFTA00258276.png",
+          "image_sha256": "c4434457d7be659d081739d403fc6483a98384db416785eab3566fe3cd3412d8",
+          "dimensions_px": [
+            2979,
+            2081
+          ],
+          "bates_found_in_pdf_text": true
+        }
+      ]
+    },
+    {
+      "path": "house-plan/_blueprints/EFTA00258277.pdf",
+      "sha256": "58c016f993d34fac50189a5e0a7f5f6afe3461342b16ad1cab0928471cc2c9ad",
+      "size_bytes": 9816481,
+      "page_count": 31,
+      "pages": [
+        {
+          "pdf_page": 1,
+          "stamped_page_id": "EFTA00258277",
+          "page_image": "house-plan/_blueprints/EFTA00258277.png",
+          "image_sha256": "4fbb7867521a8c26494d5cb25b2199b7680ebc2b9d6628ad4f467289cf8afda0",
+          "dimensions_px": [
+            1651,
+            1321
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 2,
+          "stamped_page_id": "EFTA00258278",
+          "page_image": "house-plan/_blueprints/EFTA00258278.png",
+          "image_sha256": "3599b82b7ef3c4e528f2e75c311ea665f93bab2d7df5180257340c72e63543e9",
+          "dimensions_px": [
+            1651,
+            1278
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 3,
+          "stamped_page_id": "EFTA00258279",
+          "page_image": "house-plan/_blueprints/EFTA00258279.png",
+          "image_sha256": "9878cc2306cbbf1aa4325198b1101ae8d50f9e738f72aaf313ce522c0fbf094a",
+          "dimensions_px": [
+            2983,
+            2076
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 4,
+          "stamped_page_id": "EFTA00258280",
+          "page_image": "house-plan/_blueprints/EFTA00258280.png",
+          "image_sha256": "ed3de6b52e294d6ab62df36dcbf244fa8fe527e76463cc9682586464adb28f23",
+          "dimensions_px": [
+            2982,
+            2076
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 5,
+          "stamped_page_id": "EFTA00258281",
+          "page_image": "house-plan/_blueprints/EFTA00258281.png",
+          "image_sha256": "1ad591fa6f32802e2f2c7a077a43737a311d298f7d5ab9d392ec441d4d35ca86",
+          "dimensions_px": [
+            2983,
+            2065
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 6,
+          "stamped_page_id": "EFTA00258282",
+          "page_image": "house-plan/_blueprints/EFTA00258282.png",
+          "image_sha256": "b34edba2137696fefc9f728b902f085e604a605deb5cf44dd55af34c54a77c95",
+          "dimensions_px": [
+            2983,
+            2071
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 7,
+          "stamped_page_id": "EFTA00258283",
+          "page_image": "house-plan/_blueprints/EFTA00258283.png",
+          "image_sha256": "08ac9144254d3a8f7b4253bc8362f68277779f990f56e7850f2e05bcadf7eb06",
+          "dimensions_px": [
+            2979,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 8,
+          "stamped_page_id": "EFTA00258284",
+          "page_image": "house-plan/_blueprints/EFTA00258284.png",
+          "image_sha256": "ebda57d2c0a8264c512ab161177b5550f7312b54b74f107c754723fdacfe1570",
+          "dimensions_px": [
+            2983,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 9,
+          "stamped_page_id": "EFTA00258285",
+          "page_image": "house-plan/_blueprints/EFTA00258285.png",
+          "image_sha256": "965204998f7d301673fa65eb48b3742c884264603f12d9d981ba497baa3c60e3",
+          "dimensions_px": [
+            2999,
+            2124
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 10,
+          "stamped_page_id": "EFTA00258286",
+          "page_image": "house-plan/_blueprints/EFTA00258286.png",
+          "image_sha256": "ca337a728e4054daa4762f045ca3468022bc749946b87550ef0d6ff4ed230556",
+          "dimensions_px": [
+            2983,
+            2058
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 11,
+          "stamped_page_id": "EFTA00258287",
+          "page_image": "house-plan/_blueprints/EFTA00258287.png",
+          "image_sha256": "a68451c0e042596b33738739aea9622522e4d0235b268ec9237442eae83477ef",
+          "dimensions_px": [
+            2985,
+            2082
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 12,
+          "stamped_page_id": "EFTA00258288",
+          "page_image": "house-plan/_blueprints/EFTA00258288.png",
+          "image_sha256": "aa882fcf2a7304280b1002deb405cbae8302be230ee5beb8cac4233ab26bf900",
+          "dimensions_px": [
+            2983,
+            2068
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 13,
+          "stamped_page_id": "EFTA00258289",
+          "page_image": "house-plan/_blueprints/EFTA00258289.png",
+          "image_sha256": "9109c00a938c6eb2a776e761db0b0e4102e8841a6bff78c63b848d03e3cbf290",
+          "dimensions_px": [
+            2983,
+            2070
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 14,
+          "stamped_page_id": "EFTA00258290",
+          "page_image": "house-plan/_blueprints/EFTA00258290.png",
+          "image_sha256": "b9e1c88a2f87a613df138f92eea08f640d250517ddc0a088b4a1d383b19b92b9",
+          "dimensions_px": [
+            2983,
+            2057
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 15,
+          "stamped_page_id": "EFTA00258291",
+          "page_image": "house-plan/_blueprints/EFTA00258291.png",
+          "image_sha256": "a6171492d2c298e932d27f24777e8e3322f320bcb2b789c3abfed548f92c1782",
+          "dimensions_px": [
+            2985,
+            2085
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 16,
+          "stamped_page_id": "EFTA00258292",
+          "page_image": "house-plan/_blueprints/EFTA00258292.png",
+          "image_sha256": "ec0bb642b58ca1e4b7b6d42c4056328cd1dad6278d6fe0b503bd368fcf7e0b55",
+          "dimensions_px": [
+            2982,
+            2074
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 17,
+          "stamped_page_id": "EFTA00258293",
+          "page_image": "house-plan/_blueprints/EFTA00258293.png",
+          "image_sha256": "f95d0f7aa4cb103be89e53d2904027db12b3b57afa241d08ed253e681d51f4a7",
+          "dimensions_px": [
+            2982,
+            2078
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 18,
+          "stamped_page_id": "EFTA00258294",
+          "page_image": "house-plan/_blueprints/EFTA00258294.png",
+          "image_sha256": "e6efb985068d7cc939ea512e6ef678490c21e814aa2c04aaf026550c3166cbe4",
+          "dimensions_px": [
+            2985,
+            2068
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 19,
+          "stamped_page_id": "EFTA00258295",
+          "page_image": "house-plan/_blueprints/EFTA00258295.png",
+          "image_sha256": "6e6dc287329bc81a6849cc761bb37a68569acd9c27c10ebe01f64068ad1011ea",
+          "dimensions_px": [
+            2983,
+            2064
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 20,
+          "stamped_page_id": "EFTA00258296",
+          "page_image": "house-plan/_blueprints/EFTA00258296.png",
+          "image_sha256": "8b9183a144347b2452d79668ba3c886713cfa125750984e4e1592c0d7cd440aa",
+          "dimensions_px": [
+            2982,
+            2073
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 21,
+          "stamped_page_id": "EFTA00258297",
+          "page_image": "house-plan/_blueprints/EFTA00258297.png",
+          "image_sha256": "fe25d7123f0e60eff5d12283afeb15338f3adc09c3fc033c0e9f93a0879a1f1b",
+          "dimensions_px": [
+            2985,
+            2068
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 22,
+          "stamped_page_id": "EFTA00258298",
+          "page_image": "house-plan/_blueprints/EFTA00258298.png",
+          "image_sha256": "73492f1f411a5a780c870f85e44e27b66faafb474d42f6966a7513461becf1a2",
+          "dimensions_px": [
+            2985,
+            2074
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 23,
+          "stamped_page_id": "EFTA00258299",
+          "page_image": "house-plan/_blueprints/EFTA00258299.png",
+          "image_sha256": "68f9eb568261fbb9c1e5659f89e6dc0f4577e17e413ecdc1311add7a59fc9084",
+          "dimensions_px": [
+            2982,
+            2065
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 24,
+          "stamped_page_id": "EFTA00258300",
+          "page_image": "house-plan/_blueprints/EFTA00258300.png",
+          "image_sha256": "760e8d6f533483a5ca1423cc08ca4e1d921b1434dc98da56f9da38ca9c1b2f82",
+          "dimensions_px": [
+            2980,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 25,
+          "stamped_page_id": "EFTA00258301",
+          "page_image": "house-plan/_blueprints/EFTA00258301.png",
+          "image_sha256": "a72c41bee97299d6a7e64a69ae8dc3de4a13d912ec982b13806f310afb8980f9",
+          "dimensions_px": [
+            2983,
+            2070
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 26,
+          "stamped_page_id": "EFTA00258302",
+          "page_image": "house-plan/_blueprints/EFTA00258302.png",
+          "image_sha256": "2f6ce93f4c7151b438fbac3ba548b6da99f2fb6646bff4a9ea9632fc4fd45016",
+          "dimensions_px": [
+            2985,
+            2065
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 27,
+          "stamped_page_id": "EFTA00258303",
+          "page_image": "house-plan/_blueprints/EFTA00258303.png",
+          "image_sha256": "4872d0d5747f66c0b5bba681c7154520c3f639fb102ec62f16ccf837c8ed221c",
+          "dimensions_px": [
+            2985,
+            2074
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 28,
+          "stamped_page_id": "EFTA00258304",
+          "page_image": "house-plan/_blueprints/EFTA00258304.png",
+          "image_sha256": "08a491ea3dec6b229115cb172c2274028c10f508577caf7c31f3e05ce9dfde0c",
+          "dimensions_px": [
+            2983,
+            2073
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 29,
+          "stamped_page_id": "EFTA00258305",
+          "page_image": "house-plan/_blueprints/EFTA00258305.png",
+          "image_sha256": "92ba5c1af9a8c30cbd96cf967a6d5f03892208ac2a85a9f403a9d50a34227dbd",
+          "dimensions_px": [
+            2983,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 30,
+          "stamped_page_id": "EFTA00258306",
+          "page_image": "house-plan/_blueprints/EFTA00258306.png",
+          "image_sha256": "69bc86435676271c79de2e13d84568fbccf08829e8f77180f4fefe7c4fb8f326",
+          "dimensions_px": [
+            2979,
+            2067
+          ],
+          "bates_found_in_pdf_text": true
+        },
+        {
+          "pdf_page": 31,
+          "stamped_page_id": "EFTA00258307",
+          "page_image": "house-plan/_blueprints/EFTA00258307.png",
+          "image_sha256": "7c65d39adc0e0b098118981201cff712e26a43e074a88759ce8a83b9c5cc6535",
+          "dimensions_px": [
+            2982,
+            2070
+          ],
+          "bates_found_in_pdf_text": true
+        }
+      ]
+    }
+  ]
+}

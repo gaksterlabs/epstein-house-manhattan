@@ -4,6 +4,84 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+### Fixed
+
+- Include Open Space markers in Arch objects visibility instead of Plan objects.
+- Restore the previous F1 editor background and registration after the alternate
+  EFTA00304514 scan did not align satisfactorily. Saved annotations, boundaries,
+  coverings and coordinates are preserved.
+- Orient both Subcellar plan layers 90 degrees clockwise against the F1
+  service-stair/elevator core and restore compass/cardinal and East 71st Street
+  markers. Rotation/reset, drawing and preview plan views retain the existing
+  native pixels, frame hashes and saved coordinates. Cellar/B1 is not used as
+  the reference or changed.
+- Building-preview exports accept an empty reference level using finite image
+  bounds without inventing a room or floor surface.
+- Correct vertical-dimension documentation and evidence paths to the current
+  `house-plan/_blueprints/` directory, with direct Bates-page image links.
+
+### Added
+
+- Preserve the master floorplan PSD, floorplan contact sheets and Millea Bros
+  auction catalogs, using Git LFS for the master PSD and large catalog PDFs.
+  Retain renamed floorplan PDFs and staircase PSDs at their current paths.
+- Room B's local 3D review from saved annotations: curved perimeter, two doors,
+  window, explicit entrance passage, schematic furnishings and 39 saved camera
+  estimates. Includes a Windows rebuild/open launcher, room-specific labels,
+  replayable read-only snapshots and curved-wall/passage regression coverage.
+- Dedicated Closet / built-in cupboard drawing and rectangle conversion, retaining
+  object IDs, footprint geometry, photos, notes, reference images and history.
+  Typed closets generate hollow shells and candidate door openings with open
+  leaves in the building preview; ambiguous associations remain flagged.
+  Annotation exports advance to 1.8.0 without a database-layout migration.
+- Refresh Room A's selected closet records and door bindings from the owner's
+  replacements. The dedicated study supports multiple selected typed closets
+  and clears overlapping panel corners within each closet's bound door opening.
+- Complete owner-supplied Subcellar-to-Top-Chimney elevation schedule from
+  EFTA00258225.pdf, preserving original measurements, exact metric conversions
+  and ground-relative offsets in a documented JSON evidence record, with per-level
+  stamped page references, PDF page positions and linked blueprint images.
+- Collapse or restore the entire Room Evidence Review reference panel with an
+  edge chevron or **P**, giving the desktop plan the full workspace width.
+  Remember the choice per browser while retaining reference selection and drafts.
+- Separate editable Subcellar level from the native EFTA01223698 M-101 plan,
+  with an approximately aligned EFTA01223697 M-100 piping layer, reproducible
+  source/frame records and first-region support. Existing photos, stair links
+  and all other floor frames are retained. Scale, elevation and metric building
+  alignment remain unresolved.
+- Estate Manual PDF pages 18-19 evidence for B2/second basement/mechanical,
+  B1/first basement, floors 1-6 and Zone 7/Roof, with the separate F7 drawing
+  relationship recorded as unresolved rather than merging saved levels.
+- Global wall fill/outline colour and opacity controls in Room Evidence Review's
+  Plan object settings, remembered per browser and shared across floors/previews.
+- Alt+physical-Numpad direction alignment for cameras, architectural objects,
+  furnishings, fixtures and research graphics, with screen directions retained
+  when the plan is rotated, Num Lock support and the existing undo/save workflow.
+- Independent Arch objects (walls, doors, windows, open-space markers) and Plan objects visibility.
+- Walls, doors and windows lock immediately after placement and on existing
+  records: hold Ctrl throughout a drag to move or resize; ordinary drags pan.
+  Furniture remains freely movable; explicit keyboard/numeric edits still work.
+- **F** toggles canvas-only fullscreen in the building structural preview,
+  hiding all panels/navigation/overlays while preserving the camera view. **F**
+  again or **Escape** restores the interface; a toolbar button exposes the action.
+- Next-stage 3D plan separating the owner's door/passage, targeted wall and window
+  review from modelling work on wall associations, heights, stairs and furnishings.
+- Local building structural preview from current saved boundaries, corrections,
+  walls, doors, windows and open-space markers. F1-F6 share an estimated 3D
+  frame with drawing-derived floor spacing, candidate opening cuts and nine
+  estimated stair cavities; Cellar/F7/Roof remain plan-only. Includes exploded
+  floors, cutaway, linked photo evidence, source plans, read-only snapshots/replay,
+  a Windows rebuild/open launcher and geometry/browser verification.
+- Stair reconstruction reference guide preserving the owner's three continuous
+  stair systems, spiral/service photo-assignment sheets and the requirement for
+  slab/ceiling openings in the next building model.
+- Blueprint source review and checksum inventory covering all five local PDFs
+  and their 95 Bates-named page images, with references for future 3D work.
+- Ctrl+click (Cmd+click on Mac) a selected room boundary to insert a draggable
+  vertex while **Show draggable vertices** is enabled. Points snap onto the
+  clicked segment, including holes and disconnected parts, at any plan zoom or
+  rotation. Save through the existing authored-correction workflow.
+
 ## [2.18.0] - 2026-12-12
 
 ### Fixed

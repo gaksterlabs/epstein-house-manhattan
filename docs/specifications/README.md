@@ -1,5 +1,13 @@
 # Room reference specifications
 
+The [Building structural study](building-reconstruction.md), version 1.2.0,
+defines the local six-floor preview, current evidence capture, candidate wall
+cuts and stair cavities, independent unregistered plans and snapshot replay.
+
+The [Closet annotation contract](closets.md), version 1.0.0, defines explicit
+rectangular hollow fixtures, reversible rectangle conversion, preserved evidence,
+candidate door associations and estimated shell/door geometry.
+
 The [Saved review HTML catalog contract](review-catalog.md), version 1.0.0,
 defines the portable saved-item summary, numeric Object ID ordering, embedded
 images and related records/history.
@@ -13,7 +21,7 @@ EFTA tools 0.2.0 package: canonical-stamp filename correction, transactional pag
 splitting, combined processing, PNG page exports, terminal previews, review
 reports and checked rename undo.
 
-The [Room review interface contract](room-review-interface.md), version 1.7.0, defines the compact two-pane workspace, Object Index, Remaining photos, saved photo reassignment and independent annotation controls.
+The [Room review interface contract](room-review-interface.md), version 1.11.0, defines the compact two-pane workspace, Object Index, Remaining photos, saved photo reassignment, closet conversion and independent annotation controls.
 
 The [Permanent object identities and reference images contract](object-references.md), version 1.0.0, defines immutable `Object_####` citations, clipboard image previews, table thumbnails, migration and backups requested 2026-12-08.
 

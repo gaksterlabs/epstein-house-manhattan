@@ -143,7 +143,11 @@ class CollectionTests(unittest.TestCase):
             'F3-UNLABELLED-016', 'F4-UNLABELLED-006', 'F5-UNLABELLED-005', 'F6-UNLABELLED-003'])
         self.assertEqual(sum(b['scope'] == 'connection' for b in d['folder_bindings']), 13)
         self.assertEqual(sum(c['kind'] == 'connection' for c in d['collections']), 11)
-        self.assertEqual({l['level_id'] for l in d['levels']}, {'SUBCELLAR'})
+        self.assertEqual(d['levels'], [])
+        self.assertIn('SUBCELLAR', {f['floor_id'] for f in config(PROJECT)[1]})
+        self.assertEqual(by_id['SUBCELLAR-REFERENCES']['level_ids'], ['SUBCELLAR'])
+        self.assertEqual(by_id['SERVICE-SUBCELLAR-CELLAR']['connection'],
+                         {'lower_level':'SUBCELLAR','upper_level':'CELLAR'})
         self.assertIn('ROOF', {f['floor_id'] for f in config(PROJECT)[1]})
         self.assertEqual(by_id['ROOF-REFERENCES']['level_ids'], ['ROOF'])
         self.assertEqual(by_id['SERVICE-F6-ROOF']['connection'], {'lower_level':'F6','upper_level':'ROOF'})

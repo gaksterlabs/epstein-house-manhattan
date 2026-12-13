@@ -1,6 +1,68 @@
 # Room review interface contract
 
-Version: 1.7.0. Application: 2.17.0. Updated: 2026-12-11.
+Version: 1.11.0. Application: next minor after 2.18.0. Updated: 2026-12-13.
+
+**Draw closet** adds an explicit rectangular hollow fixture. Existing furnishing
+rectangles expose **Footprint type**, allowing an undoable in-place conversion
+to Closet / built-in cupboard and back with identity and evidence preserved.
+Separate ordinary door markers remain editable on its perimeter. Closets use
+Plan objects visibility and unlocked fixture manipulation. See [Closets](closets.md)
+for annotation schema 1.8.0, reconstruction assumptions and verification.
+
+The chevron at the right edge of Floor context and the **P** workspace shortcut
+toggle the complete reference panel. Desktop collapse removes its grid column;
+small screens hide the stacked panel. Keep the toggle visible in both states,
+with an action-specific accessible name, `aria-controls`, `aria-expanded` and
+shortcut tooltip/reference. Hidden controls leave the tab order; move focus to
+the toggle if it would otherwise be hidden. Remember the boolean preference in
+browser local storage, defaulting to expanded if unavailable or invalid. Preserve
+the selected reference, photo zoom, plan viewBox and all drafts. **P** follows
+existing workspace, typing, modal and active-gesture shortcut guards.
+
+**Arch objects** independently displays `wall`, `door`, `window` and `open_space` annotations;
+**Plan objects** displays every other furnishing shape. Both start enabled.
+Object selection/creation reveals its own category without changing the other.
+The O shortcut operates on Plan objects. Hidden layers cannot intercept gestures.
+
+**Plan object settings** supplies global wall fill/outline colour and overall
+opacity (0–100%), a labelled percentage and reset. Persist validated values in
+browser local storage with safe defaults if storage is disabled or malformed.
+Render existing walls and new drawing previews with the same style; preserve
+wall-first stacking. This changes no authored geometry or annotation revisions.
+
+Wall, door and window pointer movement/resizing requires Ctrl throughout the
+gesture immediately after creation, including unsaved and existing objects.
+Unmodified pointer-down selects the object and allows the ordinary plan pan
+handler to operate, without adding undo entries. Releasing Ctrl cancels the
+gesture and restores its original geometry. Other furnishing shapes remain
+unlocked. Explicit keyboard/numeric controls and deletion keep their behavior.
+
+Alt plus physical `KeyboardEvent.code` Numpad 7/8/9, 4/6, 1/2/3 aligns the selected
+orientable object NW/N/NE, W/E, SW/S/SE in screen coordinates. Subtract view
+rotation before updating native geometry; never use top-row digit `key` values
+or infer alignment from Num Lock navigation names. Preserve centres, lengths,
+angles, metadata and undo/save semantics. Camera headings and fixture/furniture
+local tops follow the direction; architectural spans use first→second vertex.
+Polygon orientation uses its first edge as local right. Research graphics use
+their independent lock and undo history, preserving callout anchors; line/arrow
+start→end points follow the direction. Ignore typing, extra modifiers, repeat,
+active drawings/gestures, busy saves, hidden selections, stale frames and other
+floors. Numpad 5 has no action. Existing shortcuts and boundary gestures remain.
+Decision: [0027](../decisions/0027-plan-object-editing-controls.md).
+
+With **Show draggable vertices** enabled for a selected physical space,
+Ctrl+primary-click or Cmd+primary-click within eight screen pixels of its
+boundary inserts a vertex projected onto the closest segment. Search all rings
+of Polygon/MultiPolygon geometry, including holes and closing segments, in
+screen coordinates so hit tolerance survives zoom and plan rotation. Insert in
+perimeter order, retain ring closure and suppress duplicates near existing
+vertices. Update the outline, draggable handles and GeoJSON immediately without
+panning, reselecting the space or saving. The new point uses the existing vertex
+drag and authored-correction save/regeneration workflow. Unmodified clicks,
+disabled vertex editing and logical groups do not insert points. Existing
+drawing tools retain gesture priority. Inline help explains the modifier and save
+step. Browser checks cover insertion, projection, ring preservation, drag,
+modifier/gating behavior, zoom and rotation without writing authored corrections.
 
 The separate [Independent floor plan annotations contract](plan-markups.md)
 specifies the research-graphics toolbar, properties disclosure and independent
@@ -59,7 +121,7 @@ image-ID validation and expected-revision conflict checks. Only a successful
 response updates the UI/counts. Repeated clicks during a request are ignored;
 failure retains the previous value and reports the error. Mark relevant reverses
 the exclusion without altering source images, cameras or object links. Annotation
-export schema 1.7.0 / SQLite schema 4 preserve relevance in exports/backups;
+export schema 1.8.0 / SQLite schema 4 preserve relevance in exports/backups;
 upgrades back up older databases and retain annotation history.
 
 Plan view controls include left/right rotation in 15-degree steps, an exact clockwise angle in degrees and reset to 0 degrees. One shared SVG layer rotates the source image and every overlay, including cameras, object footprints, room labels, coverings, boundaries, handles and orientation markers. Rotation retains the viewed source centre and zoom; Fit encloses the rotated plan and orientation margins. Pan and wheel zoom operate in display coordinates, while placement/drawing/dragging map pointer positions back into the original source frame. W/A/S/D nudges follow screen directions. Object Index navigation centres rotated footprints. The angle persists across floor and reference-view switches in the current page and resets on reload. Rotation changes no authored geometry, camera headings, database revisions or frame hashes. Orientation text describes the plan at 0 degrees. The layout browser suite verifies rotated drawing, saving, dragging, nudging, undo, Object Index focus, fit, pan, pointer-anchored zoom and reset.
@@ -107,3 +169,18 @@ Immediately after the Object ID field, an accessible **Open linked photo** image
 Object Index also has a searchable/sortable **EFTA** column derived from each object's current `photo_ids`, including unsaved edits. Extract each linked EFTA document number, remove the `EFTA` prefix, leading zeros and image suffix, deduplicate documents and list them in numeric order separated by semicolons. For example, `EFTA00000014-000` displays as `14`. Missing/non-EFTA links contribute no number; show a dash when none remain. Search accepts shortened numbers and original photo IDs. Formatting never modifies stored links.
 
 Validation: `node tests\review-layout-browser.cjs` checks viewport containment at 1540 × 1150, 1216 × 944 and 1024 × 768, internal gallery scrolling, view/state preservation, empty results, accessible icons and compact-screen overflow. It also checks index search/sorting, duplicate names, cross-floor navigation, linked/unlinked photos, draft retention, permanent IDs, clipboard image import, upload/replacement/removal/undo, fixed previews, thumbnails/enlargement, backup export and restart. `node --test tests\object-index.test.cjs` covers saved/draft merging, deletion, geometric room lookup, natural sorting, EFTA formatting/search/sort and navigation. Existing annotation and floor-covering browser suites cover authoring and persistence.
+
+
+Subcellar uses a separate cropped M-101 native pixel frame. Its M-100 piping
+comparison changes only the background, preserving camera/object coordinates,
+boundaries and trace hashes. `building_orientation_status: "unresolved"` in the
+floor configuration can suppress compass/street labels when orientation is not
+known. Subcellar now uses `building_orientation_status: "landmark_aligned"` and
+`display_rotation_clockwise_deg: 90`, based only on F1 ground-floor landmarks.
+The shared display transform preserves the native frame and all saved geometry;
+rotation input/reset are relative to the aligned default. Compass/cardinal and
+East 71st Street labels use the aligned rectangle. Other floors retain their
+current orientation convention. See the [display-orientation decision](../decisions/0028-floor-display-orientation.md).
+Its first owner-drawn region is `SUBCELLAR-ADDED-01`. Existing Subcellar collections and
+service-stair links retain their IDs; the catalogue contains no duplicate
+unplanned Subcellar level. See [source details](../room-subcellar-report.md).

@@ -4,15 +4,71 @@ Version **2.18.0** adds an offline saved-review HTML catalog, adjustable photo t
 
 The owner's `house.zip` archive, large furniture-discovery EFTA batch ZIP, working plan scans/archive, staircase PSDs and latest review snapshot use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve them. See the [working-source notes](docs/research/working-plan-sources.md) for archive validation and the incomplete cellar copy. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.18.0 review snapshot](house-plan/_review-snapshots/README.md) includes saved cameras, objects, plan annotations, reference images, relevance flags and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
 
-F1 uses the native image extracted from the supplied `EFTA00171107 652.pdf`,
-rotated 90 degrees clockwise and provisionally registered to the existing
-1344 x 2400 trace frame. Saved coordinates, trace bytes, SVG and transforms remain
-unchanged; local scan distortion remains. Save drafts, restart the review server
-and refresh to load it. Rebuild with `.venv\Scripts\python tools\prepare_floor1_reference.py`
-from the local `docs/_other-floorplans/F1--EFTA00171107-652.pdf` after installing
-`requirements-contact-sheet.txt`. Source/frame hashes and the replayable matrix
-are in `house-plan/_spatial-reference/floor1-editor-reference.json`. The supplied
-filename differs from the visible footer ID EFTA00171758; both are recorded.
+The master floorplan PSD (`docs/MASTER-FLOORPLANS.psd`) and the large PDFs in
+`docs/research/millea-bros-catalogs/` also use Git LFS. Staircase PSDs now live in
+`docs/stairs-reconstruction/spiral-staircase/` and retain their Git LFS storage.
+
+## Current building structural preview (unreleased)
+
+For the dedicated **Room B 3D review**, double-click
+`3d-models\preview-room-b.cmd`, or open the built
+`.asset-work\room-b-reconstruction\index.html` in Chrome or Edge. It uses saved
+plan annotations and camera positions, with 38 selected objects, 39 reference
+views and four supported openings. No further photograph analysis is required
+to rebuild. See [Room B build and test instructions](docs/room-b-reconstruction.md).
+
+Double-click `3d-models\preview-current.cmd`, or run
+`.venv\Scripts\python tools\reconstruct_building.py` and open
+`.asset-work\building-reconstruction\index.html` in Chrome or Edge. Install the
+existing room environment from `requirements-rooms.txt` first. Save editor drafts
+before rebuilding. The study reads current boundaries/corrections and saved
+annotations without modifying them, and requires no server or network.
+
+Inspect F1-F6 together or separately, with exploded floors, cutaway/full walls,
+candidate door/window/passage cuts and estimated stair cavities. Select rooms
+and object markers for details and original linked photos. Subcellar, Cellar, F7 and Roof
+remain separate source-plan views while their building alignment is unresolved.
+The original viewer and GLB/DAE exports remain available. Heights, inferred walls
+and stair cores are preview estimates; service-stair photo counts do not set
+flight geometry. See the [build, replay and test instructions](docs/specifications/building-reconstruction.md).
+
+Press **F** for a canvas-only fullscreen view, hiding all panels, navigation and
+overlays. Press **F** again or **Escape** to restore them; the current camera view
+is preserved. Rebuild and refresh an already-open preview to load this control.
+
+Verify with `.venv\Scripts\python -m unittest discover -s tests -p test_building_reconstruction.py`
+and `node tests\building-reconstruction-browser.cjs` after building the study.
+
+The [next-stage plan](docs/3d-next-stage-plan.md) prioritises a first-floor
+door/passage and targeted internal-wall pass, followed by windows. It separates
+owner curation from generator fixes, vertical/stair research and later furnishings.
+
+## Editor reference plans
+
+**Subcellar (SUBCELLAR)** is a separate editable level with the M-101 mechanical
+plan from EFTA01223698 and an approximately aligned M-100 piping comparison from
+EFTA01223697. Its native 1490 x 810 saved frame is displayed 90 degrees clockwise,
+with East 71st Street at the bottom, using the service-stair/elevator core on
+**F1 (ground floor)** as the orientation reference. Cardinal/compass and street
+markers are shown. Metric scale, alignment and elevation remain unresolved.
+Existing photos and Cellar service-stair links are retained. Draw regions using
+**Base boundaries and room assignments**; no rooms are predefined. Run
+`.venv\Scripts\python tools\rooms.py extract --floor subcellar`, then open
+[the Subcellar review](http://127.0.0.1:8765/?floor=subcellar&collection=SUBCELLAR-REFERENCES).
+See [source, rebuild and test details](docs/room-subcellar-report.md) and the
+[Estate Manual floor terminology](docs/estate-manual-levels.md), which supports
+B2/Subcellar and B1/Cellar while identifying Zone 7 as Roof.
+
+F1 uses the restored A-102 plan from
+`docs/_other-floorplans/F1--EFTA00171107-652.pdf`, with its previous registration
+in the existing 1344 x 2400 trace frame. The alternate EFTA00304514 background
+was withdrawn because it did not align satisfactorily. Saved coordinates,
+boundaries and coverings are preserved. Refresh the review page to load the
+restored image. Rebuild with
+`.venv\Scripts\python tools\prepare_floor1_reference.py` after installing
+`requirements-contact-sheet.txt`. Source/frame hashes and
+the replayable matrix are in
+`house-plan/_spatial-reference/floor1-editor-reference.json`.
 
 CELLAR uses the native EFTA00025137 PDF image as a registered editor background in the existing 1400 x 2450 trace frame. Rotation matches the existing display; building orientation, scale and elevation remain unresolved. Saved coordinates, boundaries, coverings and frame hashes are unchanged; local scan distortion remains and registration is provisional. Save drafts, restart the review server and refresh to load it. Rebuild from the local `docs/_other-floorplans/Cellar--EFTA00025137.pdf` with `.venv\Scripts\python tools\prepare_cellar_reference.py` after installing `requirements-contact-sheet.txt`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/cellar-editor-reference.json`.
 
@@ -55,6 +111,35 @@ The new 1340 x 2260 pixel frame preserves the existing Roof collection/stair
 identifiers; scale, elevation and building alignment remain unresolved. See the
 [roof reference](docs/room-roof-report.md). Rebuild from the supplied local PNG
 with `.venv\Scripts\python tools\prepare_roof_reference.py`.
+
+## Plan object controls (unreleased)
+
+Room Evidence Review now has separate **Arch objects** (walls, doors, windows,
+open-space markers) and **Plan objects** (furniture, fixtures, stairs) visibility
+checkboxes. Open **Plan object settings** (gear at the plan's top right) to set wall
+fill colour, outline colour and opacity; this browser remembers the preference.
+Walls, doors and windows lock immediately after drawing, including existing saved
+objects: drag them to pan, or hold **Ctrl** throughout a drag to move or resize.
+Furniture remains freely movable. Selection, numeric controls and keyboard editing
+remain available. Focus the plan and press **Alt+Numpad** to align the selected
+object to screen directions: **7/8/9 = NW/N/NE**, **4/6 = W/E**, **1/2/3 = SW/S/SE**.
+This follows the keypad even when the plan is rotated and works with Num Lock
+on or off; top-row numbers keep their existing tool shortcuts. Undo and save
+work as usual. See the [editor guide](docs/room-annotation-editor.md).
+Verify with `node --test tests/plan-object-controls.test.cjs` and
+`node tests/review-annotations-browser.cjs`.
+For focused Open Space visibility coverage, run
+`node tests/review-annotations-browser.cjs --open-space-visibility-only`.
+
+## Boundary vertex insertion (unreleased)
+
+With **Show draggable vertices** enabled for a physical space, Ctrl+click
+(Cmd+click on Mac) near its outline to add a vertex on that segment, then drag
+the new handle to reshape it. This also works on holes and disconnected parts,
+including while zoomed or rotated. Enter the reviewer and review note, then
+**Save authored correction** and **Regenerate selected floor** to refresh the
+extracts. See the [boundary editing guide](docs/base-boundaries.md#reshape-an-existing-boundary).
+Verify with `node tests/rooms-browser-smoke.cjs`.
 
 ## Review catalog and editor controls (2.18.0)
 
@@ -288,6 +373,18 @@ The [Room A reconstruction trial](docs/room-reconstruction-pilot.md) turns saved
 
 New [architectural floor and ceiling findings](docs/vertical-dimensions.md) record drawing elevations, exact derived storey heights and room-specific ceiling examples from the two additional PDFs. The source readings and checksums are saved separately from active model settings; plan annotation can continue while the vertical datum and room mappings are reconciled.
 
+The [complete elevation schedule](docs/vertical-dimensions.md#complete-owner-supplied-elevation-schedule)
+from `EFTA00258225.pdf` covers Subcellar through Top Chimney, with original
+feet/inches, exact metre conversions and ground-relative offsets saved in
+[`level-elevations.json`](house-plan/_room-evidence/level-elevations.json).
+Recorded on 2026-12-13; adoption into model elevations remains a separate step.
+
+The complete local architectural collection now lives in `house-plan/_blueprints/`:
+five PDFs and 95 Bates-named page PNGs. The [blueprint source review](docs/blueprint-source-review.md)
+indexes all pages and identifies floor plans, sections, stairs and interior details
+for the next 3D phase. The [machine-readable inventory](house-plan/_room-evidence/blueprints-inventory.json)
+preserves exact page paths, PDF positions, image dimensions and checksums.
+
 The [visual annotation editor](docs/room-annotation-editor.md) lets you select a photograph, place/aim an outline camera cone anywhere on a registered plan, and draw named rectangle/polygon furnishing footprints with photo links. Saves go to `house-plan/_review-data/annotations.sqlite3` through the existing server, with revisions, conflict checks, JSON export and backups. These estimates stay separate from original room boundaries and photographic calibration. **Save & next photo** supports gradual F1-A/B curation without spreadsheet entry. Save, undo and remove controls sit directly below photo navigation, with the photo count beside the navigation buttons; the rows wrap on smaller screens.
 
 Enable **Remaining photos** above the plan, or click the count beside **Fit plan**,
@@ -325,7 +422,9 @@ Select any plan object and click **Duplicate object** or press **Ctrl+D** (Cmd+D
 
 **Draw open space** (shortcut **0**) marks an open passage or clear area where the source plan appears solid. Drag a rectangle: its pale fill and dashed teal border distinguish it from walls and furnishings. Rename it immediately, link supporting photos, then save. Move, rotate, resize, duplicate and history work as for other objects. Save current edits and restart the review server after upgrading, then refresh the page to enable saving the new type.
 
-Dedicated **Toilet**, **Sink**, **Bidet** and **Stairs** toolbar buttons draw distinct plan symbols. Drag opposite corners to set their footprint, then move, resize or rotate them using the existing controls. Stairs show illustrative treads and an arrow pointing up the flight; the arrow rotates with the symbol. Save current edits and restart the review server after upgrading to enable these new saved annotation types, then refresh the page.
+Dedicated **Toilet**, **Sink**, **Bidet**, **Stairs** and **Closet** toolbar buttons draw distinct plan symbols. Drag opposite corners to set their footprint, then move, resize or rotate them using the existing controls. Stairs show illustrative treads and an arrow pointing up the flight; the arrow rotates with the symbol. Save current edits and restart the review server after upgrading to enable these new saved annotation types, then refresh the page.
+
+For an existing rectangular closet, select its footprint, choose **Footprint type → Closet / built-in cupboard**, then **Save annotation**. This retains its ID, geometry, name, notes, photos and reference image; Undo/history can reverse the conversion. Keep doors as separate opening markers on the closet perimeter. Rebuild with `.venv\Scripts\python tools\reconstruct_building.py` (or `3d-models\preview-current.cmd`) to see hollow shells and candidate door cuts/open leaves. Heights, panel thickness and door poses are estimates; no extra descriptive text is required to establish the type. Exports use annotation schema **1.8.0**, with SQLite schema 4 unchanged. See the [closet contract and checks](docs/specifications/closets.md).
 
 The compact floor toolbar uses icon buttons with hover labels and an active-tool highlight. **Viewing aid** sits above the plan with the drawing controls, and the floor-context canvas grows with the window height for more annotation space.
 
@@ -333,13 +432,15 @@ Use the plan **Rotate left/right** buttons for 15° steps, or enter an exact clo
 
 On desktop, the photograph/annotation panel matches the floor-context panel height, with spare height given to the reference photo. Images retain their aspect ratio; photo zoom scrolls inside the image area. Smaller screens keep the stacked layout.
 
+Click the chevron on the floor-context panel's right edge, or press **P**, to hide or restore the entire photograph/annotation panel. Hiding it gives the plan the full workspace width on desktop; the same control hides the stacked panel on smaller screens. Your choice is remembered in this browser. The selected reference, photo zoom and unsaved edits are retained. **P** follows the workspace shortcut rules below and appears in the **?** reference.
+
 Toolbar shortcuts include **C/G** for camera placement/aim, **1–9** for the shape tools in toolbar order, **V** for pan, **F** for fit, **+/−** for zoom, **[ / ]** for previous/next photo, **Ctrl+S** for save, **Ctrl+Enter** for save-and-next and **Ctrl+Z** for undo (Cmd on macOS). Tooltips show each key; the **?** button opens the full reference. They work in the review workspace and stay inactive in text fields, selectors and sliders.
 
 Select a saved annotation on the plan and press **Delete** to remove it. The plan must have keyboard focus; typing in fields remains unaffected. Removed annotations can be restored through saved history.
 
 Use **Previous photo** and **Next photo / skip** beside the enlarged reference to browse the current photo queue. Both preserve unsaved drafts; Previous is disabled at the first photo.
 
-The [shared-space catalogue](docs/room-shared-spaces.md) adds **Photo collection** and **Source folder** controls for general floor references, Outside, Entryway, grand stairs/mezzanine, service stairs and the spiral staircase. It records 27 collections and 11 level-to-level connections, including Subcellar and Roof references without floorplans. Existing physical-space IDs are retained; connection membership does not locate the camera or supply walkable stair geometry. [Review the service stairs](http://127.0.0.1:8765/?floor=floor1&collection=SERVICE-STAIRS) or [spiral staircase](http://127.0.0.1:8765/?floor=floor3&collection=SPIRAL-STAIR) after regeneration/startup below.
+The [shared-space catalogue](docs/room-shared-spaces.md) adds **Photo collection** and **Source folder** controls for general floor references, Outside, Entryway, grand stairs/mezzanine, service stairs and the spiral staircase. It records 27 collections and 11 level-to-level connections, including Subcellar and Roof plan references. Existing physical-space IDs are retained; connection membership does not locate the camera or supply walkable stair geometry. [Review the service stairs](http://127.0.0.1:8765/?floor=floor1&collection=SERVICE-STAIRS) or [spiral staircase](http://127.0.0.1:8765/?floor=floor3&collection=SPIRAL-STAIR) after regeneration/startup below.
 
 The first-floor pilot follows the [room framework and addenda](docs/specifications/README.md). It reuses SVG identifiers and boundaries, preserves the existing photograph organization, and keeps architectural uncertainty explicit. It produces **nine logical groups A–I and fifteen physical spaces**, including six unlabelled spaces. All seven floor catalogues are released, including floors 5-6 and cellar in version 2.5.0. All seven catalogue floors have independent image registration; uncertain metric alignment remains explicit.
 
@@ -372,6 +473,8 @@ The [additional-floor continuation plan](docs/room-continuation-plan.md) sequenc
 
 ```cmd
 .venv\Scripts\python -m unittest discover -s tests -p "test_room*.py"
+.venv\Scripts\python -m unittest discover -s tests -p "test_prepare_floor1_reference.py"
+.venv\Scripts\python -m unittest discover -s tests -p "test_prepare_subcellar_reference.py"
 node tests\rooms-browser-smoke.cjs
 node tests\review-annotations-browser.cjs
 node tests\plan-markups-browser.cjs

@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "floor_key": "subcellar",
+  "status": "owner-confirmed landmark orientation; metric alignment unresolved",
+  "reference_floor_key": "floor1",
+  "reference_floor_id": "F1",
+  "reference_image": "house-plan/_base-floorplans/floor1_editor_base.png",
+  "reference_image_sha256": "27e2d03138038b22cb2f5d1146f39119b30107a1374258c14728a90ed062f39d",
+  "reference_source_pdf": "docs/_other-floorplans/EFTA00304514.pdf",
+  "reference_source_pdf_sha256": "bfe6f2d8a4b1898bf3040ff98d30ae4af5193976d903b14b97e9466b0265bddc",
+  "native_frame_image": "house-plan/_base-floorplans/subcellar_editor_base.png",
+  "native_frame_sha256": "64f53a69892a83ce7441f0766e8ffd1b58c9e9586ffd363e4206d71bfa35e66c",
+  "native_frame_dimensions_px": [
+    1490,
+    810
+  ],
+  "display_rotation_clockwise_deg": 90,
+  "aligned_display_dimensions_px": [
+    810,
+    1490
+  ],
+  "native_to_aligned_display_affine": [
+    0,
+    1,
+    -1,
+    0,
+    810,
+    0
+  ],
+  "landmarks": [
+    {
+      "feature": "Service-stair core",
+      "subcellar_native_approx_center_px": [
+        600,
+        155
+      ],
+      "F1_editor_approx_center_px": [
+        1140,
+        890
+      ],
+      "relationship": "Rearward of elevator, on building-right side in the aligned view."
+    },
+    {
+      "feature": "Elevator shaft/core",
+      "subcellar_native_approx_center_px": [
+        955,
+        155
+      ],
+      "F1_editor_approx_center_px": [
+        1135,
+        1515
+      ],
+      "relationship": "Forward of service stairs, on the same side of the plan."
+    }
+  ],
+  "evidence": [
+    "Owner supplied a Subcellar core detail and identified service stairs/elevator as the orientation landmarks, 2026-12-13.",
+    "Owner explicitly directs use of ground floor F1, not Cellar/B1, whose correctness is uncertain.",
+    "A 90-degree clockwise turn maps the source upper side to building-right and the source right end to the East 71st Street/front end. Handedness is preserved."
+  ],
+  "limitations": [
+    "Landmark centers are approximate visual identification only, not control points for a metric fit.",
+    "Source pixels, SVG, annotation/covering frames, saved geometry and hashes remain unchanged. No resampling or annotation migration.",
+    "Scale, metric inter-floor registration, elevations and stair geometry remain unresolved. The Cellar plan is not validated or modified."
+  ]
+}

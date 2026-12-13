@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "wall_thickness_m": 0.18,
+  "wall_height_m": 3.0,
+  "slab_thickness_m": 0.18,
+  "door_height_m": 2.1,
+  "window_sill_m": 0.8,
+  "window_head_m": 2.3,
+  "opening_tolerance_m": 0.3,
+  "opening_angle_deg": 18,
+  "stair_core_scale": 0.68,
+  "stairs": {
+    "grand": {"label": "Grand stairwell", "color": "#b48241", "spaces": {"floor1": "F1-D-01", "floor2": "F2-UNLABELLED-001"}, "opening_floors": ["floor2"]},
+    "spiral": {"label": "Spiral staircase", "color": "#8771a4", "spaces": {"floor2": "F2-UNLABELLED-002", "floor3": "F3-UNLABELLED-014", "floor4": "F4-UNLABELLED-004"}, "opening_floors": ["floor3", "floor4"]},
+    "service": {"label": "Service stairs", "color": "#397f82", "spaces": {"cellar": "CELLAR-ADDED-03", "floor1": "F1-UNLABELLED-003", "floor2": "F2-UNLABELLED-004", "floor3": "F3-UNLABELLED-016", "floor4": "F4-UNLABELLED-006", "floor5": "F5-UNLABELLED-005", "floor6": "F6-UNLABELLED-003", "floor7": "F7-ADDED-01"}, "opening_floors": ["floor1", "floor2", "floor3", "floor4", "floor5", "floor6"]}
+  },
+  "candidate_void_spaces": {"floor4": ["F4-UNLABELLED-002"], "floor6": ["F6-UNLABELLED-004"]},
+  "notes": [
+    "All wall, slab, ceiling and opening dimensions are preview estimates; room boundaries suggest partitions rather than measured wall faces.",
+    "F1-F6 use the existing estimated plan transforms and candidate drawing elevations rebased to the main ground floor. This does not adopt a new active spatial adapter.",
+    "Door/window cuts are geometric reconstruction candidates. Unsupported markers remain visible for review. Open-space rectangles remove wall volume at full preview height and never remove floor slabs.",
+    "Stair cavities use an explicitly estimated inner core of each configured stair region, retaining perimeter landing coverage. Coloured connectors show system continuity, not measured flights or traversable routes. The owner's service-stair flight counts were guesses from photo counts and wall features; they are not used to generate flights.",
+    "Cellar, F7 and Roof are plan-only until metric/building registration is resolved. Service-stair continuation to Roof is retained in the source catalogue; its precise upper route remains unresolved."
+  ]
+}

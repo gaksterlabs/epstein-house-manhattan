@@ -92,6 +92,34 @@ class OpeningTests(unittest.TestCase):
         layers=wall_layers(hosts,[{'binding':binding,'bottom_m':0,'top_m':2}],{'wall_height_m':3})
         self.assertTrue(layers[0]['geometry'].covers(Point(5,0)))
 
+    def test_curved_wall_group_cuts_both_sides_of_join_and_keeps_lintel(self):
+        hosts={'left':self.host('left',(0,0),(5,.5)), 'right':self.host('right',(5,.5),(10,0))}
+        record=self.door(((3,.3),(7,.3)))
+        binding,error=bind_opening(record,hosts,['left','right'],.25)
+        self.assertIsNone(error)
+        self.assertEqual(list(binding['line'].coords),[(3,.3),(7,.3)])
+        layers=wall_layers(hosts,[{'binding':binding,'bottom_m':0,'top_m':2}],{'wall_height_m':3})
+        for p in [(4,.4),(5,.5),(6,.4)]:
+            self.assertFalse(layers[0]['geometry'].covers(Point(p)))
+            self.assertTrue(layers[1]['geometry'].covers(Point(p)))
+        self.assertTrue(layers[0]['geometry'].covers(Point(2,.2)))
+        for ids in [['left','missing'],['left','left']]:
+            self.assertIsNone(bind_opening(record,hosts,ids,.25)[0])
+        self.assertIsNone(bind_opening(self.door(((3,2),(7,2))),hosts,['left','right'],.25)[0])
+
+    def test_closet_opening_clears_its_overlapping_corner_without_cutting_other_closets(self):
+        hosts={'front':self.host(a=(0,0),b=(2,0)), 'side':self.host(a=(0,0),b=(0,2)),
+               'back':self.host(a=(0,2),b=(2,2)), 'other':self.host(a=(0,3),b=(2,3))}
+        for hid in ('front','side','back'): hosts[hid]['closet_id']='closet-one'
+        hosts['other']['closet_id']='closet-two'
+        binding,_=bind_opening(self.door(((.1,0),(1.8,0))),hosts,'front',.01)
+        result=wall_layers(hosts,[{'binding':binding,'bottom_m':0,'top_m':2}],{'wall_height_m':3})
+        self.assertFalse(result[0]['geometry'].covers(Point(.15,0)))
+        self.assertTrue(result[0]['geometry'].covers(Point(0,1)))
+        self.assertTrue(result[0]['geometry'].covers(Point(1,2)))
+        self.assertTrue(result[0]['geometry'].covers(Point(1,3)))
+        self.assertTrue(result[-1]['geometry'].covers(Point(1,0)))
+
     def test_leaf_hinges_swings_and_paired_widths(self):
         d=self.door()['data'];line=LineString([(0,0),(4,0)])
         left=door_leaves(d,line,90,.02)[0]
@@ -155,7 +183,7 @@ class SnapshotTests(unittest.TestCase):
                     'points_px':[[-50,-50],[200,300]],'text':'Hypothesis'}})
         before = self.store.path.read_bytes()
         bundle = capture(self.root,self.config,self.store.path)
-        self.assertEqual(bundle['annotations']['schema_version'],'1.7.0')
+        self.assertEqual(bundle['annotations']['schema_version'],'1.8.0')
         self.assertEqual(bundle['annotations']['markups'],self.store.snapshot()['markups'])
         self.assertEqual(build_scene(bundle,self.root)[0],build_scene(self.bundle,self.root)[0])
         self.assertEqual(before,self.store.path.read_bytes())
@@ -181,6 +209,28 @@ class SnapshotTests(unittest.TestCase):
         older=copy.deepcopy(self.bundle);older['annotations']['schema_version']='1.3.0'
         self.assertEqual(build_scene(older,self.root)[0],build_scene(self.bundle,self.root)[0])
 
+    def test_typed_closet_keeps_the_pilots_reviewed_shell_and_old_snapshots(self):
+        original=copy.deepcopy(self.bundle)
+        original['config']['closet_id']=self.obj_id
+        original['annotations']['schema_version']='1.7.0'
+        expected=build_scene(original,self.root)[0]
+        typed=copy.deepcopy(original)
+        typed['annotations']['schema_version']='1.8.0'
+        typed['annotations']['furnishings'][0]['data']['shape_type']='closet'
+        actual=build_scene(typed,self.root)[0]
+        self.assertEqual(actual['walls'],expected['walls'])
+        self.assertEqual(actual['wall_footprints_px'],expected['wall_footprints_px'])
+        self.assertEqual(actual['objects'][0]['style'],'closet')
+        self.assertEqual(actual['objects'][0]['type'],'closet')
+
+    def test_selected_additional_typed_closet_gets_its_own_shell_and_display_role(self):
+        typed=copy.deepcopy(self.bundle)
+        typed['annotations']['furnishings'][0]['data']['shape_type']='closet'
+        actual, report=build_scene(typed,self.root)
+        self.assertEqual(actual['objects'][0]['style'],'closet')
+        self.assertEqual(actual['objects'][0]['height_m'],2.4)
+        self.assertEqual(len([h for h in report['wall_hosts'] if h['id'].startswith('closet-'+self.obj_id)]),4)
+
     def test_open_space_stays_plan_evidence_even_with_a_solid_display_role(self):
         b=copy.deepcopy(self.bundle)
         b['annotations']['furnishings'][0]['data'].update(shape_type='open_space',label='Clear passage')
@@ -191,6 +241,26 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(scene['annotation_objects'][0]['type'],'open_space')
         self.assertEqual(scene['walls'],build_scene(self.bundle,self.root)[0]['walls'])
         self.assertEqual(before,json_bytes(b))
+
+    def test_explicit_passage_cuts_only_bound_hosts_and_keeps_source_footprint(self):
+        b=copy.deepcopy(self.bundle)
+        b['config']['room_id']='F1-B'
+        b['annotations']['furnishings'][0]['data'].update(shape_type='open_space',label='Entrance',
+            points_px=[[3,-1],[7,-1],[7,1],[3,1]])
+        b['config']['passage_bindings']={self.obj_id:['perimeter-3']}
+        before=json_bytes(b)
+        scene,report=build_scene(b,self.root)
+        self.assertEqual(scene['title'],'Room B')
+        self.assertEqual(scene['objects'],[])
+        self.assertEqual(scene['openings'][0]['type'],'open_space')
+        self.assertIsNone(scene['openings'][0]['unresolved'])
+        layers=[(l,Polygon(p['e'],p['h'])) for l in scene['walls'] for p in l['polygons']]
+        midpoint=Point(5,10)
+        self.assertFalse(any(p.covers(midpoint) for l,p in layers if l['bottom_m']==0))
+        self.assertTrue(any(p.covers(midpoint) for l,p in layers if l['bottom_m']==2.1))
+        self.assertEqual(json_bytes(b),before)
+        b['config']['passage_bindings'][self.obj_id]=['perimeter-1']
+        with self.assertRaisesRegex(ValueError,'no longer intersects'):build_scene(b,self.root)
 
     def test_deleted_selected_records_remain_deleted(self):
         b=copy.deepcopy(self.bundle);b['annotations']['furnishings'][0]['deleted']=True

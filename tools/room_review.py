@@ -151,6 +151,8 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                                     photo_state['photographs'],entity['entity_id'],entity['logical_room_id'])]
                             floors.append({**f,"editor_image":definition.get('editor_image',f['trace_image']),
                                 "editor_layers":definition.get('editor_layers',[]),
+                                "building_orientation_status":definition.get('building_orientation_status','assumed'),
+                                "display_rotation_clockwise_deg":definition.get('display_rotation_clockwise_deg',0),
                                 "entities":entities,
                                 'boundary_edits':boundary_data})
                         return self.reply(200,{"token":token,"app_version":APP_VERSION,"room_names":name_store.snapshot(),"building":config(root)[0],"floors":floors,

@@ -26,6 +26,23 @@ The polygon must be valid, inside the reference image and clear of existing phys
 
 New boundaries and assignments require separate saves from camera/object annotations. An unfinished boundary stays as an in-memory draft when switching floors or reloading boundaries; the browser warns before leaving the page. Save it before refreshing or closing the browser. **Reload boundaries** refreshes the saved revision after another session has edited it; it retains an unsaved boundary draft.
 
+## Reshape an existing boundary
+
+Select a physical space, then expand **Room extracts and collection details →
+Review or correct a physical space** and enable **Show draggable vertices**.
+Ctrl+click (Cmd+click on Mac) within eight screen pixels of a segment on the
+selected outline to insert a vertex on that line. Drag its new handle to adjust
+the shape. Existing handles retain their drag behavior; clicking one does not
+insert a duplicate. Holes, disconnected components and the closing segment are
+editable in the same way, including in a zoomed or rotated plan view.
+
+The outline, handles and GeoJSON update immediately. Enter **Reviewer** and
+**Review note**, choose the review status and click **Save authored correction**.
+Use **Regenerate selected floor** to refresh extracts and logical group unions.
+Insertion is an unsaved correction until you save it; switching the selected
+space or refreshing discards it, as with other vertex edits. Drawing tools retain
+their own gestures while active; switch to Pan before editing a room boundary.
+
 ## F3 alternate plan
 
 `house-plan/_Other-floorplans/EFTA00257881.pdf`, PDF page 5, is the third-floor A-104 plan stamped **EFTA00257885**. It contains additional handwritten U designations. Use this as the evidence reference for reviewed assignments and missing outlines. Its orientation and scale differ from the current base image: draw on the existing reference image to retain all current coordinates. No boundaries or U assignments have been inferred automatically.

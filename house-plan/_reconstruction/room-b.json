@@ -1,0 +1,345 @@
+{
+  "closet_id": null,
+  "display_estimates": {
+    "binding_tolerance_m": 0.3,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.4,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.1,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.22,
+    "wall_height_m": 2.9,
+    "window_head_m": 2.3,
+    "window_sill_m": 0.8
+  },
+  "floor_key": "floor1",
+  "hosts": [],
+  "landmarks": [],
+  "legacy_level_key": "1",
+  "notes": [
+    "Built from saved plan annotations and camera estimates; no additional photograph analysis is required to rebuild.",
+    "The round perimeter and window bay follow the existing approximate F1-B trace, with an estimated 22 cm wall thickness.",
+    "Two saved doors bind to explicit curved-perimeter segment groups. Straight saved spans are retained; all supporting segments are cut together.",
+    "OpenSpace_03 explicitly cuts the entrance across its selected perimeter segments. OpenSpace_10 and OpenSpace_11 remain plan evidence; the traced bay already connects to the round room.",
+    "Window_01 is trimmed by 13 cm and 20 cm to clear the bay corners; its saved endpoints are unchanged.",
+    "Furniture shapes, mounting heights, 2.9 m walls, 2.1 m openings and 1.65 m camera eye height are display estimates.",
+    "Adjacent bathroom, storage and corridor photographs remain browseable; their spaces are not reconstructed as part of B.",
+    "All saved B camera positions are preserved, including estimates outside the room. None are recalibrated or moved."
+  ],
+  "object_ids": [
+    "OBJ-02DFD5C29C8E",
+    "OBJ-080F94F47E75",
+    "OBJ-0A2999761368",
+    "OBJ-19F61D15DDC3",
+    "OBJ-3D90D9868044",
+    "OBJ-420B7D246716",
+    "OBJ-480364E5AFE2",
+    "OBJ-5435516DD97C",
+    "OBJ-5923A6B334AD",
+    "OBJ-5EB34C94A1C4",
+    "OBJ-647E80219106",
+    "OBJ-651868777F88",
+    "OBJ-66B5CBFF3D27",
+    "OBJ-67F6B8EC5C0B",
+    "OBJ-6A5892FD86B8",
+    "OBJ-6D061E3B130A",
+    "OBJ-769F37A749F0",
+    "OBJ-7B2E2B612EAE",
+    "OBJ-826CF5F15AD0",
+    "OBJ-8621E93AE6DE",
+    "OBJ-86243C4ECCEA",
+    "OBJ-86612336BCF2",
+    "OBJ-8878970F902E",
+    "OBJ-8CEBFC428170",
+    "OBJ-929AB18DB4CC",
+    "OBJ-9FCEA70BC48B",
+    "OBJ-A892E8098F29",
+    "OBJ-B6744AB2630C",
+    "OBJ-BEC3D83F7E24",
+    "OBJ-C75FFFC310A1",
+    "OBJ-CB7EB61BAA2C",
+    "OBJ-CE4E079D69F8",
+    "OBJ-D31C65BE055F",
+    "OBJ-D7600DD0B092",
+    "OBJ-E18EDD9C1D25",
+    "OBJ-EB2924E400B8",
+    "OBJ-F362C7B56C94",
+    "OBJ-FDED55BE7196"
+  ],
+  "objects": {
+    "OBJ-02DFD5C29C8E": {
+      "bottom_m": 0.75,
+      "height_m": 0.5,
+      "major": true,
+      "placement": "floor",
+      "style": "monitor"
+    },
+    "OBJ-080F94F47E75": {
+      "bottom_m": 0,
+      "height_m": 0.65,
+      "major": true,
+      "placement": "floor",
+      "style": "cabinet"
+    },
+    "OBJ-0A2999761368": {
+      "bottom_m": 0,
+      "height_m": 0.65,
+      "major": false,
+      "placement": "floor",
+      "style": "box"
+    },
+    "OBJ-19F61D15DDC3": {
+      "bottom_m": 0,
+      "height_m": 0.015,
+      "major": true,
+      "placement": "floor",
+      "style": "rug"
+    },
+    "OBJ-3D90D9868044": {
+      "bottom_m": 0,
+      "height_m": 0.5,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-420B7D246716": {
+      "bottom_m": 0.42,
+      "height_m": 0.08,
+      "major": false,
+      "placement": "floor",
+      "style": "box"
+    },
+    "OBJ-480364E5AFE2": {
+      "bottom_m": 0,
+      "height_m": 1.5,
+      "major": true,
+      "placement": "floor",
+      "style": "cabinet"
+    },
+    "OBJ-5435516DD97C": {
+      "bottom_m": 0,
+      "height_m": 0.75,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-647E80219106": {
+      "bottom_m": 1,
+      "height_m": 0.85,
+      "major": true,
+      "placement": "floor",
+      "style": "dark"
+    },
+    "OBJ-651868777F88": {
+      "bottom_m": 0,
+      "height_m": 1.05,
+      "major": true,
+      "placement": "floor",
+      "style": "chair"
+    },
+    "OBJ-67F6B8EC5C0B": {
+      "bottom_m": 1.5,
+      "height_m": 0.18,
+      "major": false,
+      "placement": "wall",
+      "style": "plaque"
+    },
+    "OBJ-6A5892FD86B8": {
+      "bottom_m": 0.42,
+      "height_m": 0.4,
+      "major": true,
+      "placement": "floor",
+      "style": "cabinet"
+    },
+    "OBJ-769F37A749F0": {
+      "bottom_m": 0.42,
+      "height_m": 0.1,
+      "major": false,
+      "placement": "floor",
+      "style": "box"
+    },
+    "OBJ-7B2E2B612EAE": {
+      "bottom_m": 0.42,
+      "height_m": 0.08,
+      "major": false,
+      "placement": "floor",
+      "style": "box"
+    },
+    "OBJ-826CF5F15AD0": {
+      "bottom_m": 0,
+      "height_m": 1.0,
+      "major": true,
+      "placement": "floor",
+      "style": "cabinet"
+    },
+    "OBJ-8621E93AE6DE": {
+      "bottom_m": 0,
+      "height_m": 0.42,
+      "major": true,
+      "placement": "floor",
+      "style": "round-table"
+    },
+    "OBJ-86243C4ECCEA": {
+      "bottom_m": 0.5,
+      "height_m": 0.07,
+      "major": false,
+      "placement": "floor",
+      "style": "dark"
+    },
+    "OBJ-86612336BCF2": {
+      "bottom_m": 0.75,
+      "height_m": 0.07,
+      "major": false,
+      "placement": "floor",
+      "style": "dark"
+    },
+    "OBJ-8878970F902E": {
+      "bottom_m": 0.42,
+      "height_m": 0.08,
+      "major": false,
+      "placement": "floor",
+      "style": "box"
+    },
+    "OBJ-8CEBFC428170": {
+      "bottom_m": 0.65,
+      "height_m": 0.45,
+      "major": true,
+      "placement": "floor",
+      "style": "box"
+    },
+    "OBJ-929AB18DB4CC": {
+      "bottom_m": 0,
+      "height_m": 1.05,
+      "major": true,
+      "placement": "floor",
+      "style": "sofa"
+    },
+    "OBJ-9FCEA70BC48B": {
+      "bottom_m": 0.45,
+      "height_m": 0.9,
+      "major": false,
+      "placement": "wall",
+      "style": "box"
+    },
+    "OBJ-A892E8098F29": {
+      "bottom_m": 0,
+      "height_m": 0.5,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-B6744AB2630C": {
+      "bottom_m": 0,
+      "height_m": 1.05,
+      "major": true,
+      "placement": "floor",
+      "style": "sofa"
+    },
+    "OBJ-BEC3D83F7E24": {
+      "bottom_m": 1.05,
+      "height_m": 1.1,
+      "major": true,
+      "placement": "wall",
+      "style": "painting"
+    },
+    "OBJ-C75FFFC310A1": {
+      "bottom_m": 0.75,
+      "height_m": 0.07,
+      "major": false,
+      "placement": "floor",
+      "style": "dark"
+    },
+    "OBJ-D31C65BE055F": {
+      "bottom_m": 0.42,
+      "height_m": 0.08,
+      "major": false,
+      "placement": "floor",
+      "style": "box"
+    },
+    "OBJ-D7600DD0B092": {
+      "bottom_m": 0,
+      "height_m": 1.5,
+      "major": true,
+      "placement": "floor",
+      "style": "cabinet"
+    },
+    "OBJ-E18EDD9C1D25": {
+      "bottom_m": 0,
+      "height_m": 2.25,
+      "major": true,
+      "placement": "floor",
+      "style": "shelf"
+    },
+    "OBJ-EB2924E400B8": {
+      "bottom_m": 2.25,
+      "height_m": 0.6,
+      "major": true,
+      "placement": "wall",
+      "style": "painting"
+    },
+    "OBJ-F362C7B56C94": {
+      "bottom_m": 0.42,
+      "height_m": 0.08,
+      "major": false,
+      "placement": "floor",
+      "style": "box"
+    },
+    "OBJ-FDED55BE7196": {
+      "bottom_m": 1.95,
+      "height_m": 0.08,
+      "major": true,
+      "placement": "floor",
+      "style": "dark"
+    }
+  },
+  "opening_bindings": {
+    "OBJ-5EB34C94A1C4": [
+      "perimeter-76",
+      "perimeter-77",
+      "perimeter-78",
+      "perimeter-79",
+      "perimeter-80",
+      "perimeter-81",
+      "perimeter-82",
+      "perimeter-83",
+      "perimeter-84"
+    ],
+    "OBJ-66B5CBFF3D27": [
+      "perimeter-58",
+      "perimeter-59",
+      "perimeter-60",
+      "perimeter-61",
+      "perimeter-62",
+      "perimeter-63",
+      "perimeter-64",
+      "perimeter-65",
+      "perimeter-66"
+    ],
+    "OBJ-CB7EB61BAA2C": "perimeter-70"
+  },
+  "opening_trims_m": {
+    "OBJ-CB7EB61BAA2C": [
+      0.13,
+      0.2
+    ]
+  },
+  "passage_bindings": {
+    "OBJ-CE4E079D69F8": [
+      "perimeter-6",
+      "perimeter-7",
+      "perimeter-8",
+      "perimeter-9",
+      "perimeter-10",
+      "perimeter-11",
+      "perimeter-12",
+      "perimeter-13",
+      "perimeter-14",
+      "perimeter-15"
+    ]
+  },
+  "room_id": "F1-B",
+  "schema_version": "1.0.0",
+  "selection_note": "Explicit saved F1-B furnishing, fixture, entrance and perimeter marker IDs. Spatial candidates reviewed against the saved plan; adjacent bathroom, storage and stairs are outside this study.",
+  "title": "Room B"
+}

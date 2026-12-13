@@ -260,7 +260,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.store.write(self.opening(hinge_side='right',swing_side='out',door_leaves=2))
         self.store.write(self.opening('window'))
         restored=AnnotationStore(self.root).snapshot()
-        self.assertEqual(restored['schema_version'],'1.7.0')
+        self.assertEqual(restored['schema_version'],'1.8.0')
         door=next(r for r in restored['furnishings'] if r['data']['shape_type']=='door')['data']
         self.assertEqual((door['hinge_side'],door['swing_side'],door['door_leaves']),('right','out',2))
         self.assertEqual(door['photo_ids'],['EFTA00000001-000'])
@@ -304,7 +304,7 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['cameras'],after['cameras'])
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id']!=wall['annotation_id']])
         exported=json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
-        self.assertEqual(exported['schema_version'],'1.7.0')
+        self.assertEqual(exported['schema_version'],'1.8.0')
         self.assertEqual(next(r for r in exported['furnishings'] if r['annotation_id']==wall['annotation_id']),saved)
         wall['expected_revision']=1
         wall['data']['points_px']=[[10,10],[50,50],[40,60],[0,20]]
@@ -326,7 +326,7 @@ class AnnotationStoreTests(unittest.TestCase):
     def test_plan_symbols_preserve_type_evidence_history_and_existing_records(self):
         self.store.write(self.camera());self.store.write(self.object());self.store.write(self.opening())
         before=self.store.snapshot()
-        for index,shape in enumerate(['toilet','sink','bidet','stairs'],4):
+        for index,shape in enumerate(['toilet','sink','bidet','stairs','closet'],4):
             with self.subTest(shape=shape):
                 body=self.object(shape_type=shape,label=shape.title()+'_01')
                 body['annotation_id']=f'OBJ-{index:012X}'
@@ -345,11 +345,11 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id'] in old_ids])
         exported=json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8'))
         self.assertEqual(exported,after)
-        self.assertEqual(exported['schema_version'],'1.7.0')
+        self.assertEqual(exported['schema_version'],'1.8.0')
         with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],4)
 
     def test_plan_symbols_require_rectangular_footprints(self):
-        for shape in ['toilet','sink','bidet','stairs','open_space']:
+        for shape in ['toilet','sink','bidet','stairs','open_space','closet']:
             for points in [[[0,0],[20,0],[20,20]],[[0,0],[40,0],[30,20],[0,20]],
                            [[0,0],[0,0],[0,0],[0,0]],[[0,0],[float('nan'),0],[20,20],[0,20]]]:
                 with self.subTest(shape=shape,points=points):
@@ -370,7 +370,7 @@ class AnnotationStoreTests(unittest.TestCase):
         restored=self.store.write({**body,'expected_revision':3,'target_revision':1},'restore')['saved']
         self.assertEqual(restored['data'],saved['data']);self.assertEqual(restored['revision'],4)
         after=AnnotationStore(self.root).snapshot(history=True)
-        self.assertEqual(after['schema_version'],'1.7.0')
+        self.assertEqual(after['schema_version'],'1.8.0')
         self.assertEqual(before['cameras'],after['cameras'])
         self.assertEqual(before['furnishings'],[r for r in after['furnishings'] if r['annotation_id']!=body['annotation_id']])
         self.assertEqual(json.loads((self.store.path.parent/'latest-export.json').read_text(encoding='utf-8')),after)
@@ -436,6 +436,27 @@ class AnnotationStoreTests(unittest.TestCase):
         original = stream.getvalue()
         image = self.store.import_reference_image({'image_base64': base64.b64encode(original).decode('ascii')})
         return image['image_id'], original
+
+    def test_convert_rectangle_to_closet_preserves_identity_evidence_and_history(self):
+        reference, original = self.reference()
+        saved = self.store.write(self.object(reference_image_id=reference))['saved']
+        self.store.write(self.camera())
+        before_camera = self.store.snapshot()['cameras']
+        converted = self.store.write(self.object(1, shape_type='closet', reference_image_id=reference))['saved']
+        self.assertEqual(converted['annotation_id'], saved['annotation_id'])
+        self.assertEqual(converted['data'], {**saved['data'], 'shape_type': 'closet'})
+        restarted = AnnotationStore(self.root)
+        self.assertEqual(restarted.snapshot()['furnishings'], [converted])
+        self.assertEqual(restarted.snapshot()['cameras'], before_camera)
+        self.assertEqual(restarted.reference_image(reference), (original, 'image/png'))
+        exported = restarted.snapshot(history=True)
+        self.assertEqual(exported['schema_version'], '1.8.0')
+        self.assertEqual(exported['furnishings'], [converted])
+        self.assertIn(reference, exported['reference_images'])
+        restored = restarted.write({**self.object(), 'expected_revision': 2, 'target_revision': 1}, 'restore')['saved']
+        self.assertEqual(restored['data'], saved['data'])
+        restored = restarted.write({**self.object(), 'expected_revision': 3, 'target_revision': 2}, 'restore')['saved']
+        self.assertEqual(restored['data'], converted['data'])
 
     def test_reference_image_replacement_removal_history_export_and_backup(self):
         red, original = self.reference()

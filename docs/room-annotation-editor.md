@@ -1,5 +1,35 @@
 # Visual camera and furnishing editor
 
+**Arch objects** controls visibility of walls, doors, windows and open spaces.
+**Plan objects** controls furniture rectangles/polygons and toilet/sink/bidet/stair
+symbols. Each layer can be shown independently; selecting or drawing an object
+reveals only its own layer. The **O** shortcut toggles Plan objects.
+
+Open **Plan object settings** (gear at the plan's top right) for wall fill and outline
+colours and overall opacity (0–100%). Changes apply immediately to all walls and
+drawing previews on every floor and persist in this browser. Reset restores grey
+fill/outline and 40% opacity. These viewing preferences create no annotation
+drafts or database revisions; labels and selected handles stay readable.
+
+Walls, doors and windows are locked immediately after their initial drawing,
+including unsaved placements and existing records. Click to select; drag without
+Ctrl to pan. Hold **Ctrl throughout the drag** to move a body or resize a handle.
+Releasing Ctrl cancels the drag. Furniture/fixtures stay freely movable.
+The lock protects pointer gestures; arrow rotation, W/A/S/D nudges, alignment,
+numeric opening widths and other explicit editor controls remain available.
+
+Focus the plan and use **Alt+Numpad 7/8/9** for **NW/N/NE**, **4/6** for **W/E**,
+or **1/2/3** for **SW/S/SE**. Directions follow the screen, including a rotated
+view, rather than the true-north compass. Cameras aim toward the direction;
+wall spans and door/window A→B spans follow it; furniture/fixtures point their
+local top toward it (polygon top is perpendicular to its first edge). Research
+arrows/lines follow their start→end direction; other research graphics orient
+their local top, retaining callout target anchors and their separate lock/history.
+The action preserves position, size, IDs and evidence, creating an undoable draft
+to save normally. Num Lock may be on or off. Top-row numbers keep their toolbar
+shortcuts, and Numpad 5 has no alignment action. Text fields, active drawings,
+drags, hidden/stale selections and save operations do not accept alignment.
+
 Open a photo and expand **Reassign room** to move its reference to another room.
 The picker starts on its assigned floor and includes saved room names.
 **Reassign room** (save/link icon) saves immediately; **Reassign & next** advances
@@ -8,7 +38,7 @@ through the current photo queue. Change **Floor** for another level, or use
 drafts and original images are preserved. See the [reassignment workflow](room-extraction.md#reassigning-a-photograph-to-another-room-or-floor)
 for persistence, conflict recovery and exported artifacts.
 
-The room review page supports owner estimates directly on a reference plan. Annotation/export schema **1.7.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. SQLite schema 4 adds independent research graphics alongside reversible photo relevance flags, permanent object identities and reference-image storage. Automatic upgrades back up schema-1/2/3 databases and preserve existing annotation/history rows and revision numbers.
+The room review page supports owner estimates directly on a reference plan. Annotation/export schema **1.8.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. SQLite schema 4 adds independent research graphics alongside reversible photo relevance flags, permanent object identities and reference-image storage. Automatic upgrades back up schema-1/2/3 databases and preserve existing annotation/history rows and revision numbers. The additive Closet type requires no database-layout migration.
 
 Use the **Annotations** toolbar for arrows, multiline text, callouts, lines,
 rectangles and ellipses. Select enables body, endpoint, resize and rotation
@@ -56,6 +86,20 @@ independent 1340 x 2260 pixel frame has no verified metric scale, elevation or
 building registration. Existing Roof collections and stair links retain their
 identifiers. See the [reference and rebuild details](room-roof-report.md).
 
+**Subcellar (SUBCELLAR)** is a separate editable level with the M-101 mechanical
+plan from EFTA01223698 and an approximately aligned M-100 piping comparison from
+EFTA01223697. Its native 1490 x 810 saved frame is displayed 90 degrees clockwise,
+with East 71st Street at the bottom, using the service-stair/elevator core on
+**F1 (ground floor)** as the orientation reference. Cardinal/compass and street
+markers are shown. Metric scale, alignment and elevation remain unresolved.
+Existing photos and Cellar service-stair links are retained. Draw regions using
+**Base boundaries and room assignments**; no rooms are predefined. Run
+`.venv\Scripts\python tools\rooms.py extract --floor subcellar`, then open
+[the Subcellar review](http://127.0.0.1:8765/?floor=subcellar&collection=SUBCELLAR-REFERENCES).
+See [source, rebuild and test details](room-subcellar-report.md) and the
+[Estate Manual floor terminology](estate-manual-levels.md), which supports
+B2/Subcellar and B1/Cellar while identifying Zone 7 as Roof.
+
 **Seventh floor (F7)** is available as a new reference with no predefined regions.
 Run `.venv\Scripts\python tools\rooms.py extract --floor floor7` once to refresh
 the floor catalogue, then refresh the page and select F7 (or open `?floor=floor7`).
@@ -65,15 +109,16 @@ The cropped EFTA00258226 image defines an independent 860 x 1260 pixel frame.
 It has no verified metric scale, elevation or inter-floor registration. See the
 [reference and rebuild details](room-floor7-report.md).
 
-F1 uses the native image extracted from the supplied `EFTA00171107 652.pdf`,
-rotated 90 degrees clockwise and provisionally registered to the existing
-1344 x 2400 trace frame. Saved coordinates, trace bytes, SVG and transforms remain
-unchanged; local scan distortion remains. Save drafts, restart the review server
-and refresh to load it. Rebuild with `.venv\Scripts\python tools\prepare_floor1_reference.py`
-from the local `docs/_other-floorplans/F1--EFTA00171107-652.pdf` after installing
-`requirements-contact-sheet.txt`. Source/frame hashes and the replayable matrix
-are in `house-plan/_spatial-reference/floor1-editor-reference.json`. The supplied
-filename differs from the visible footer ID EFTA00171758; both are recorded.
+F1 uses the restored A-102 plan from
+`docs/_other-floorplans/F1--EFTA00171107-652.pdf`, with its previous registration
+in the existing 1344 x 2400 trace frame. The alternate EFTA00304514 background
+was withdrawn because it did not align satisfactorily. Saved coordinates,
+boundaries and coverings are preserved. Refresh the review page to load the
+restored image. Rebuild with
+`.venv\Scripts\python tools\prepare_floor1_reference.py` after installing
+`requirements-contact-sheet.txt`. Source/frame hashes and
+the replayable matrix are in
+`house-plan/_spatial-reference/floor1-editor-reference.json`.
 
 CELLAR uses the native EFTA00025137 PDF image as a registered editor background in the existing 1400 x 2450 trace frame. Rotation matches the existing display; building orientation, scale and elevation remain unresolved. Saved coordinates, boundaries, coverings and frame hashes are unchanged; local scan distortion remains and registration is provisional. Save drafts, restart the review server and refresh to load it. Rebuild from the local `docs/_other-floorplans/Cellar--EFTA00025137.pdf` with `.venv\Scripts\python tools\prepare_cellar_reference.py` after installing `requirements-contact-sheet.txt`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/cellar-editor-reference.json`.
 
@@ -130,6 +175,28 @@ Use the existing room environment and extracted catalogue:
 
 Stop an older review process on that port before starting the updated server, or choose another unused port. Open its printed loopback URL. Python already supplies SQLite; no PostgreSQL service or additional package is required. If reference extracts are absent, run `tools\rooms.py extract --all` first as described in [room extraction](room-extraction.md).
 
+## Closets / built-in cupboards
+
+Use **Draw closet** and drag opposite corners of its complete rectangular outer
+footprint. Keep its doors as separate door markers across the closed opening
+positions on its perimeter, with the appropriate hinges, swing and leaves.
+Link photos showing inside; notes can describe shelves and uncertainty without
+needing special classification wording.
+
+To convert an existing furnishing rectangle, select it, open **Photo and
+annotations** if needed, and choose **Footprint
+type → Closet / built-in cupboard**, then save. Name, identity, geometry and all
+evidence remain attached. You can undo the draft, convert back or restore saved
+history. Closets use **Plan objects** visibility and the normal unlocked
+rectangle move/resize/rotate controls. Polygon/wall/door objects do not expose
+this conversion control.
+
+Save current drafts, restart the review server and refresh the page after
+upgrading. Rebuild the building preview to render typed closets as hollow shells
+with candidate door cuts and illustrative open leaves. Shell height/panels and
+door pose remain estimates; ambiguous door associations need review. See the
+[closet contract](specifications/closets.md) for scope and checks.
+
 ## Photograph curation
 
 Immediately left of **Fit plan**, **N photos without camera position** counts unique photos assigned to the selected floor by the catalogue's `candidate_floor` field. It covers the whole floor, including photos outside the selected room or gallery filter. A camera position on any floor counts as placed. Unsaved placements and undo update the count immediately, as do saving, removal and history restore. Save drafts before refreshing the page.
@@ -138,7 +205,7 @@ Use the **Photo and annotations** image icon, **Thumbnails** grid icon and **Obj
 
 **Room Labels**, beside the display flags, overlays large white letters with black outlines inside each identified physical room area. Repeated/disconnected components each receive a label; owner room assignments are used, including newly identified U areas. Unassigned spaces stay unlabelled. The toggle is independent of boundary visibility/opacity and remembers its setting in this browser. Letters scale with the plan, fit smaller rooms, and leave plan selection and annotation gestures available.
 
-The **Floor context** reminder states that **East 71st Street is at the bottom of every floorplan at 0° view rotation**. An orientation layer around the base image shows rear/top NE 030°, right SE 120°, front/bottom SW 210°, left NW 300° and a north arrow pointing 30° left of plan-up. Directions and approximate bearings come from `house-plan/_spatial-reference/building.json`. The layer follows plan zoom/pan, and **Fit plan** includes its labels. It leaves the source image and all annotation coordinates unchanged and does not intercept clicks. Floors with unresolved building registration retain their source-alignment notice; these labels express the shared building orientation convention rather than verified registration.
+For plans using the shared building orientation convention, the **Floor context** reminder places **East 71st Street at the bottom at 0° view rotation**. Subcellar uses a 90-degree clockwise display orientation established from F1 service-stair/elevator landmarks; its compass/cardinal and street labels follow that aligned view. Its native coordinate frame stays unchanged. An orientation layer around the base image shows rear/top NE 030°, right SE 120°, front/bottom SW 210°, left NW 300° and a north arrow pointing 30° left of plan-up. Directions and approximate bearings come from `house-plan/_spatial-reference/building.json`. The layer follows plan zoom/pan, and **Fit plan** includes its labels. It leaves the source image and all annotation coordinates unchanged and does not intercept clicks. Floors with unresolved building registration retain their source-alignment notice; these labels express the shared building orientation convention rather than verified registration.
 
 Use the plan **Rotate left/right** buttons for 15° steps, or enter an exact clockwise angle in **Rotation**, to align the plan with the direction you are looking in a photograph. **Reset plan rotation** returns to 0°. The floorplan, objects, cameras, boundaries, coverings and orientation labels rotate together. **Fit plan** fits the rotated view; drawing, dragging and W/A/S/D nudges work in that view. Saved positions and camera headings stay in the original source frame. The angle stays when switching floors or reference views and resets when you reload the page.
 
@@ -155,7 +222,7 @@ The selected photo remains open when you change the reference level. Use this fo
 
 The photo queue count sits beside the photo navigation buttons. **Save annotation**, **Save & next photo**, **Undo edit**, **Remove saved annotation** and **Save all annotations** are directly below that row, above the camera/object fields, in that order. Both rows wrap on smaller screens; save controls also remain available when drawing without a selected photo.
 
-The optional **Camera space** field is a manual identification. Its default remains unresolved even when the point overlaps a room polygon. Source folder, camera-containing space and visible rooms are distinct. A point does not assign a metric camera height or solve photographic focal length/perspective. Reference levels without plans, such as Subcellar and Roof, remain unplaced.
+The optional **Camera space** field is a manual identification. Its default remains unresolved even when the point overlaps a room polygon. Source folder, camera-containing space and visible rooms are distinct. A point does not assign a metric camera height or solve photographic focal length/perspective. Subcellar and Roof cameras can use their independent plan frames; camera height and inter-floor placement remain unresolved.
 
 | Plan control | Action |
 |---|---|

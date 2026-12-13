@@ -8,7 +8,7 @@
   "sources": [
     {
       "source_id": "sections",
-      "path": "house-plan/_Other-floorplans/EFTA00258225.pdf",
+      "path": "house-plan/_blueprints/EFTA00258225.pdf",
       "sha256": "668ca820014229dc81ba978a14467574270508554b35607c3aa28b730d42998a",
       "size_bytes": 18172842,
       "page_count": 26,
@@ -16,19 +16,21 @@
         {
           "pdf_page": 4,
           "stamped_page_id": "EFTA00258228",
-          "description": "Longitudinal section fragment with ground, second and third finished floors, structural slab tops and ceiling levels."
+          "description": "Longitudinal section fragment with ground, second and third finished floors, structural slab tops and ceiling levels.",
+          "page_image": "house-plan/_blueprints/EFTA00258228.png"
         },
         {
           "pdf_page": 5,
           "stamped_page_id": "EFTA00258229",
           "drawing_sheet": "A-203",
-          "description": "Longitudinal section with third through sixth finished-floor levels and structural slab tops."
+          "description": "Longitudinal section with third through sixth finished-floor levels and structural slab tops.",
+          "page_image": "house-plan/_blueprints/EFTA00258229.png"
         }
       ]
     },
     {
       "source_id": "interiors",
-      "path": "house-plan/_Other-floorplans/EFTA00258277.pdf",
+      "path": "house-plan/_blueprints/EFTA00258277.pdf",
       "sha256": "58c016f993d34fac50189a5e0a7f5f6afe3461342b16ad1cab0928471cc2c9ad",
       "size_bytes": 9816481,
       "page_count": 31,
@@ -37,12 +39,14 @@
           "pdf_page": 8,
           "stamped_page_id": "EFTA00258284",
           "drawing_sheet": "A-275",
-          "description": "Ground floor vestibule interior elevations; ceiling EL 18 ft and floor EL 5 ft."
+          "description": "Ground floor vestibule interior elevations; ceiling EL 18 ft and floor EL 5 ft.",
+          "page_image": "house-plan/_blueprints/EFTA00258284.png"
         },
         {
           "pdf_page": 9,
           "stamped_page_id": "EFTA00258285",
-          "description": "Another ground floor vestibule elevation also showing ceiling EL 18 ft and floor EL 5 ft."
+          "description": "Another ground floor vestibule elevation also showing ceiling EL 18 ft and floor EL 5 ft.",
+          "page_image": "house-plan/_blueprints/EFTA00258285.png"
         }
       ]
     }

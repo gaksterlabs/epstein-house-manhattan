@@ -102,7 +102,7 @@ const {spawn}=require('node:child_process');
     assert.equal(await evaluate('document.querySelectorAll("#room-labels-layer text").length'),0,'Room Labels hides standalone area names');
     assert.equal(JSON.parse(await fs.readFile(path.join(temp,'room-names.json'),'utf8')).names['F1-UNLABELLED-001'].name,'Service hall','unlettered area name persists');
     await evaluate("document.querySelector('#room').value='F1-A';document.querySelector('#room').dispatchEvent(new Event('change'))");
-    assert.equal(await evaluate('document.querySelector("#floor").options.length'),9);
+    assert.equal(await evaluate('document.querySelector("#floor").options.length'),10,'Subcellar is a separate editable level');
     assert.equal(await evaluate('document.querySelectorAll("#overlays path").length'),firstFloor.entities.filter(e=>e.entity_type==='physical_space').length);
     assert.ok(await evaluate('document.querySelector("#orientation").textContent.includes("~30.0")'),'registered first-floor bearing retained');
     await until('document.querySelector("#preview").naturalWidth>0','trace preview');
@@ -133,6 +133,77 @@ const {spawn}=require('node:child_process');
     await mouse('mouseMoved',movedVertex,{button:'left',buttons:1});await mouse('mouseReleased',movedVertex,{button:'left',buttons:0,clickCount:1});
     assert.notEqual(await evaluate('document.querySelector("#geometry").value'),geometryBefore,'vertex drag still edits');
     assert.equal(await evaluate('document.querySelector("#room").value'),'F1-F-01','vertex drag preserves selection');
+    // Exercise native modifier clicks against a disposable draft, including holes
+    // and the closing segment of a disconnected component. Never save it.
+    const originalGeometry=await evaluate('structuredClone(entity.geometry_px)');
+    const fixture={type:'MultiPolygon',coordinates:[
+      [[[200,400],[900,400],[900,1200],[200,1200],[200,400]],
+       [[350,600],[350,850],[550,850],[550,600],[350,600]]],
+      [[[1000,400],[1200,400],[1200,1200],[1000,1200],[1000,400]]]
+    ]};
+    await evaluate(`geometry=${JSON.stringify(fixture)};updateEdited();rotatePlan(30);box=planDisplayBounds([100,300,1200,1100]);setBox();vertices();$('viewport').scrollIntoView({block:'center'});`);
+    const screenPoint=point=>evaluate(`(()=>{const p=new DOMPoint(${point.join(',')}).matrixTransform(planContent.getScreenCTM());return {x:p.x,y:p.y};})()`);
+    const modifierClick=async(point,modifiers=2,offset=0)=>{
+      const p=await screenPoint(point);p.y+=offset;
+      await mouse('mouseMoved',p,{modifiers});
+      await mouse('mousePressed',p,{button:'left',buttons:1,clickCount:1,modifiers});
+      await mouse('mouseReleased',p,{button:'left',buttons:0,clickCount:1,modifiers});
+    };
+    for(const [polygon,ring,index,point,modifiers] of [
+      [0,0,1,[550,400],2], [0,1,1,[350,725],4], [1,0,4,[1000,800],2]
+    ]){
+      const before=await evaluate('structuredClone(geometry)'),view=await evaluate('box.slice()');
+      await modifierClick(point,modifiers,2); // A little off the line snaps onto it.
+      const after=await evaluate('structuredClone(geometry)');
+      const inserted=after.coordinates[polygon][ring][index];
+      const expected=structuredClone(before);expected.coordinates[polygon][ring].splice(index,0,inserted);
+      assert.deepEqual(after,expected,'only the selected ring gains one vertex in perimeter order');
+      assert.ok(Math.hypot(inserted[0]-point[0],inserted[1]-point[1])<20,'click projects near the requested segment point');
+      assert.equal(inserted[polygon===0&&ring===0?1:0],point[polygon===0&&ring===0?1:0],'inserted vertex lies on the line');
+      for(const polygon of after.coordinates)for(const ring of polygon)assert.deepEqual(ring[0],ring.at(-1),'rings remain closed');
+      assert.deepEqual(await evaluate('JSON.parse($("geometry").value)'),after,'GeoJSON field updates immediately');
+      assert.equal(await evaluate('document.querySelectorAll("#vertices circle").length'),after.coordinates.flat().reduce((n,r)=>n+r.length-1,0),'new handle appears');
+      assert.deepEqual(await evaluate('box.slice()'),view,'insertion does not pan');
+      assert.equal(await evaluate('$("room").value'),'F1-F-01','insertion retains the selected space');
+    }
+    // Zoom in and insert on the same rotated geometry.
+    await evaluate('(()=>{const p=planDisplayPoint(725,400);zoom(.7,[p.x,p.y]);vertices();})()');
+    await modifierClick([725,400]);
+    assert.equal(await evaluate('geometry.coordinates[0][0].length'),7,'insertion works after zooming');
+    const stable=await evaluate('JSON.stringify(geometry)');
+    await modifierClick([200,400]);
+    assert.equal(await evaluate('JSON.stringify(geometry)'),stable,'clicking an existing handle adds no duplicate');
+    await evaluate(`(()=>{
+      const test=(point,extra={})=>{const p=new DOMPoint(...point).matrixTransform(planContent.getScreenCTM());return insertBoundaryVertex({clientX:p.x,clientY:p.y,ctrlKey:true,...extra});};
+      if(test([650,400],{ctrlKey:false}))throw Error('plain click inserted a vertex');
+      if(test([650,1000]))throw Error('distant click inserted a vertex');
+      $('edit').checked=false;if(test([650,400]))throw Error('disabled editor inserted a vertex');$('edit').checked=true;
+      const physical=entity;entity={entity_type:'logical_room'};
+      if(test([650,400]))throw Error('logical group was edited');entity=physical;
+    })()`);
+    assert.equal(await evaluate('JSON.stringify(geometry)'),stable,'guarded clicks leave the draft unchanged');
+    // The new point is an ordinary draggable handle, with source-frame coordinates.
+    const added=await screenPoint(await evaluate('geometry.coordinates[0][0][2]'));
+    assert.ok(await evaluate(`document.elementFromPoint(${added.x},${added.y})?.matches('#vertices circle')`),'inserted handle is visible and receives pointer events');
+    await mouse('mousePressed',added,{button:'left',buttons:1,clickCount:1});
+    const addedMoved={x:added.x+12,y:added.y+8};
+    await mouse('mouseMoved',addedMoved,{button:'left',buttons:1});await mouse('mouseReleased',addedMoved,{button:'left',buttons:0,clickCount:1});
+    assert.notEqual(await evaluate('JSON.stringify(geometry)'),stable,'inserted vertex can be dragged');
+    await evaluate(`geometry={type:'Polygon',coordinates:${JSON.stringify(fixture.coordinates[0])}};updateEdited();`);
+    await modifierClick([725,400]);
+    assert.deepEqual(await evaluate('geometry.coordinates[0][1]'),[725,400],'ordinary Polygon paths support insertion');
+    // Capture the existing save request without writing authored project data.
+    const savedCorrection=await evaluate(`(async()=>{
+      const originalPost=post;let saved;
+      try{
+        post=async(route,body)=>{saved={route,body};return {saved:{review_status:'manually_corrected'}};};
+        $('reviewer').value='Browser test';$('notes').value='Inserted vertex';$('review').value='manually_corrected';
+        await $('save').onclick();return saved;
+      }finally{post=originalPost;$('reviewer').value='';$('notes').value='';}
+    })()`);
+    assert.equal(savedCorrection.route,'/api/correction','insertion uses the existing correction endpoint');
+    assert.deepEqual(savedCorrection.body.geometry_px,await evaluate('structuredClone(geometry)'),'save includes the new vertex');
+    await evaluate(`geometry=${JSON.stringify(originalGeometry)};updateEdited();rotatePlan(0);fit();`);
     await evaluate('document.querySelector("#room").dispatchEvent(new Event("change"))'); // Discard unsaved test edit.
     const before=await evaluate('document.querySelector("#plan").getAttribute("viewBox")');
     await evaluate('document.querySelector("#zoom-in").click()');
@@ -387,7 +458,7 @@ const {spawn}=require('node:child_process');
     assert.ok(await evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'),'compact shared-space controls fit viewport');
     await fs.writeFile(path.join(previews,'rooms-shared-compact.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
     assert.deepEqual(exceptions,[],'no browser exceptions');
-    console.log('Room review browser smoke passed: nine plans, 27 collections, mapped mezzanine, service/spiral references, directional folder filters, Subcellar references, supplied Roof plan, owner annotation, deep links, editing and compact layout.');
+    console.log('Room review browser smoke passed: ten plans, 27 collections, mapped mezzanine, service/spiral references, directional folder filters, Subcellar references, supplied Roof plan, owner annotation, deep links, editing and compact layout.');
   }finally{
     if(closeBrowser)await closeBrowser().catch(()=>{});ws?.close();browser?.unref();
     if(server&&origin){

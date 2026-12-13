@@ -2,6 +2,53 @@
   "schema_version": "1.0.0",
   "floors": [
     {
+      "key": "subcellar",
+      "floor_id": "SUBCELLAR",
+      "svg": "house-plan/_base-floorplans/subcellar_plan.svg",
+      "trace_image": "house-plan/_base-floorplans/subcellar_editor_base.png",
+      "editor_image": "house-plan/_base-floorplans/subcellar_editor_base.png",
+      "original_image": null,
+      "efta_document_id": "EFTA01223698",
+      "extraction_enabled": true,
+      "svg_to_source": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "source_to_floor": null,
+      "floor_to_building": null,
+      "metric_status": "unresolved",
+      "floor_elevation_m": null,
+      "source_notes": [
+        "Subcellar mechanical/HVAC plan EFTA01223698, M-101; piping plan EFTA01223697, M-100, is an optional approximate comparison layer.",
+        "Independent 1490 x 810 native-pixel frame cropped from M-101; display rotated 90 degrees clockwise using the service-stair/elevator core on F1 as the orientation reference. East 71st Street is at the bottom; saved source coordinates are unchanged.",
+        "No predefined regions or room codes. Mechanical equipment and piping labels are source evidence, not room classifications.",
+        "Metric XY, elevation and inter-floor alignment remain unresolved. The existing Subcellar collection and Cellar service-stair connection do not verify camera locations or stair geometry.",
+        "Estate Manual PDF pages 18-19 (EFTA00587313-314) describe B2 as the second basement/mechanical level, supporting the Subcellar correspondence without establishing dimensions or drawing registration.",
+        "The Cellar/B1 plan is not used as an orientation reference; its correctness/alignment remains an open concern. This display orientation does not establish metric scale, elevation or a measured inter-floor fit."
+      ],
+      "registration": {
+        "method": "Identity SVG-to-cropped-native-pixel frame; no inter-floor or metric fit",
+        "status": "provisional",
+        "reference": "house-plan/_spatial-reference/subcellar-editor-reference.json"
+      },
+      "editor_layers": [
+        {
+          "id": "piping",
+          "label": "Piping plan M-100 (approx.)",
+          "image": "house-plan/_base-floorplans/subcellar_piping_aligned.png",
+          "original_image": "house-plan/_base-floorplans/subcellar_piping_source.png",
+          "note": "Approximate registered piping comparison. Mechanical overlays differ and small scan offsets remain. Saved positions use the main M-101 frame; display orientation follows F1; scale, metric alignment and elevation remain unresolved."
+        }
+      ],
+      "building_orientation_status": "landmark_aligned",
+      "display_rotation_clockwise_deg": 90,
+      "orientation_reference": "house-plan/_spatial-reference/subcellar-orientation.json"
+    },
+    {
       "key": "cellar",
       "floor_id": "CELLAR",
       "svg": "house-plan/_base-floorplans/cellar_plan.svg",

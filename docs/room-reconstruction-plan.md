@@ -8,6 +8,13 @@ Success means the saved work produces a recognisable Room A, useful photographic
 
 ## Starting position
 
+For the next building-wide structural pass, apply the owner's
+[2026-12-12 stair clarification](stairs-reconstruction/README.md): grand, spiral
+and service stairs are three continuous systems across their connected levels.
+Their source-folder separation is organisational. Include their slab/ceiling
+openings in the structural preview, even while detailed stair modelling remains
+outside the original Room A pilot below.
+
 The project is version 2.6.0 with unreleased editor improvements. Annotation exports use schema 1.3.0; SQLite remains the authoritative annotation store. On 2026-12-02 the saved data contains 52 active cameras, all associated with photographs in the A folder, and 52 active plan objects across the first floor, including 16 doors. These counts will change as curation continues.
 
 Room A has saved placements for 52 of its 56 associated photographs. An initial spatial check places the centroids of 41 active objects inside the existing A outline; 32 have photograph links. This is a selection aid, not an authored room assignment. Include relevant boundary objects and photographs taken from outside A through an explicit selection of stable IDs.

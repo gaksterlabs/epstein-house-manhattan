@@ -1,4 +1,4 @@
-"""Build a local Room A study from a consistent, read-only annotation snapshot."""
+"""Build a local room study from a consistent, read-only annotation snapshot."""
 import argparse
 from contextlib import closing
 import hashlib
@@ -20,7 +20,7 @@ from room_geometry import compose, inverse, point, transform
 ROOT = Path(__file__).resolve().parents[1]
 FT = 0.3048
 ROOT_OFFSET = [-25, 0, 46]
-TYPES = {'rectangle', 'polygon', 'wall', 'open_space', 'door', 'window', 'toilet', 'sink', 'bidet', 'stairs'}
+TYPES = {'rectangle', 'polygon', 'wall', 'open_space', 'door', 'window', 'toilet', 'sink', 'bidet', 'stairs', 'closet'}
 
 
 def json_bytes(value):
@@ -60,7 +60,7 @@ def read_annotations(database):
                     'deleted': bool(r['deleted']), 'updated_at': r['updated_at'], 'data': data}
         rows = db.execute('SELECT * FROM annotations ORDER BY kind,annotation_id').fetchall()
         history = [{**record(r), 'operation': r['operation']} for r in db.execute('SELECT * FROM revisions ORDER BY event_id')]
-        return {'schema_version': {1: '1.4.0', 2: '1.5.0', 3: '1.6.0', 4: '1.7.0'}[version], 'cameras': [record(r) for r in rows if r['kind'] == 'camera'],
+        return {'schema_version': {1: '1.4.0', 2: '1.5.0', 3: '1.6.0', 4: '1.8.0'}[version], 'cameras': [record(r) for r in rows if r['kind'] == 'camera'],
                 'furnishings': [record(r) for r in rows if r['kind'] == 'furnishing'],
                 'markups': [record(r) for r in rows if r['kind'] == 'markup'], 'history': history}
 
@@ -103,7 +103,7 @@ def finite(values):
 
 
 def validate(bundle, root):
-    if bundle['schema_version'] != '1.0.0' or bundle['annotations']['schema_version'] not in ('1.3.0', '1.4.0', '1.5.0', '1.6.0', '1.7.0'):
+    if bundle['schema_version'] != '1.0.0' or bundle['annotations']['schema_version'] not in ('1.3.0', '1.4.0', '1.5.0', '1.6.0', '1.7.0', '1.8.0'):
         raise ValueError('Unsupported reconstruction or annotation snapshot schema')
     config, floor = bundle['config'], bundle['floor']
     warnings, checked = [], {}
@@ -270,18 +270,39 @@ def wall_hosts(config, objects, boundary, adapter):
         lo, hi = min(p[long] for p in pts), max(p[long] for p in pts)
         a, b = ([mid, lo], [mid, hi]) if vertical else ([lo, mid], [hi, mid])
         add(host['id'], host['label'], a, b, sum(widths) / len(widths), host['source_ids'])
-    closet = objects.get(config['closet_id'])
-    if closet:
+    for aid, closet in objects.items():
+        if aid != config['closet_id'] and closet['data']['shape_type'] != 'closet':
+            continue
+        prefix = 'closet' if aid == config['closet_id'] else f'closet-{aid}'
         pts = closet['data']['points_px']
         for index, name in enumerate(('back', 'right', 'front', 'left')):
-            add('closet-' + name, 'Closet ' + name, pts[index], pts[(index + 1) % 4],
-                estimates['closet_panel_thickness_m'] / scale, [config['closet_id']], estimates['closet_height_m'])
+            add(prefix + '-' + name, closet['data']['label'] + ' ' + name, pts[index], pts[(index + 1) % 4],
+                estimates['closet_panel_thickness_m'] / scale, [aid], estimates['closet_height_m'])
+            hosts[prefix + '-' + name]['closet_id'] = aid
     return hosts
 
 
 def bind_opening(record, hosts, host_id, tolerance_px):
     d = record['data']
     line = LineString(d['points_px'])
+    if isinstance(host_id, list):
+        # Reviewed curved perimeter spans retain the owner's straight marker.
+        group = [hosts[i] for i in host_id if i in hosts]
+        if not group or len(group) != len(set(host_id)):
+            return None, 'Missing or duplicate supporting walls'
+        axes = unary_union([h['line'] for h in group])
+        offset = max(line.interpolate(t, normalized=True).distance(axes) for t in (0, .25, .5, .75, 1))
+        ux, uy = line.coords[-1][0] - line.coords[0][0], line.coords[-1][1] - line.coords[0][1]
+        for h in group:
+            a, b = h['line'].coords
+            cosine = abs(ux * (b[0]-a[0]) + uy * (b[1]-a[1])) / (line.length * h['line'].length)
+            if cosine < math.cos(math.radians(30)):
+                return None, 'Opening angle differs from the bound curved wall'
+        if offset > tolerance_px:
+            return None, 'Opening no longer agrees with its bound walls'
+        depth = offset + max(h['thickness_px'] for h in group) / 2 + .01
+        return {'host_id': host_id, 'line': line, 'offset_px': offset,
+                'cut': line.buffer(depth, cap_style='flat')}, None
     host = hosts.get(host_id)
     if host is None:
         return None, 'No explicit supporting wall'
@@ -306,12 +327,17 @@ def wall_layers(hosts, openings, estimates):
         heights.update([op['bottom_m'], op['top_m']])
     heights = sorted(heights)
     layers = []
+    def supports(binding, hid, host):
+        ids = binding['host_id'] if isinstance(binding['host_id'], list) else [binding['host_id']]
+        return hid in ids or (host.get('closet_id') and any(
+            hosts[i].get('closet_id') == host['closet_id'] for i in ids))
     for low, high in zip(heights, heights[1:]):
         parts = []
         for hid, host in hosts.items():
             if low >= host['height_m']:
                 continue
-            cuts = [op['binding']['cut'] for op in openings if op['binding'] and op['binding']['host_id'] == hid
+            cuts = [op['binding']['cut'] for op in openings if op['binding'] and
+                    supports(op['binding'], hid, host)
                     and low >= op['bottom_m'] - 1e-8 and high <= op['top_m'] + 1e-8]
             parts.append(host['polygon'].difference(unary_union(cuts)) if cuts else host['polygon'])
         layers.append({'bottom_m': low, 'top_m': high, 'geometry': unary_union(parts)})
@@ -349,18 +375,39 @@ def build_scene(bundle, root):
     openings = []
     for r in records:
         d = r['data']
+        if d['shape_type'] == 'open_space' and r['annotation_id'] in config.get('passage_bindings', {}):
+            if len(d['points_px']) != 4:
+                raise ValueError('Bound passage requires a rectangular footprint')
+            host_ids = config['passage_bindings'][r['annotation_id']]
+            if not host_ids or any(i not in hosts for i in host_ids):
+                raise ValueError('Passage requires explicit existing supporting walls')
+            footprint = Polygon(d['points_px'])
+            if any(not footprint.intersects(hosts[i]['polygon']) for i in host_ids):
+                raise ValueError('Passage no longer intersects its bound walls')
+            pts = d['points_px']
+            edges = [(pts[i], pts[(i+1) % len(pts)]) for i in range(len(pts))]
+            short = min(range(len(edges)), key=lambda i: math.dist(*edges[i]))
+            line = LineString([[(a+b)/2 for a,b in zip(*edges[i])] for i in (short, (short+2)%4)])
+            openings.append({'record': r, 'binding': {'host_id': host_ids, 'line': line, 'offset_px': 0,
+                             'cut': footprint}, 'bottom_m': 0, 'top_m': estimates['door_height_m'],
+                             'unresolved': None, 'trims_m': [0, 0]})
+            continue
         if d['shape_type'] not in ('door', 'window'):
             continue
         binding, reason = bind_opening(r, hosts, config['opening_bindings'].get(r['annotation_id']), estimates['binding_tolerance_m'] / scale)
         trims = config.get('opening_trims_m', {}).get(r['annotation_id'], [0, 0])
         if not len(trims) == 2 or not finite(trims) or min(trims) < 0:
             raise ValueError('Invalid explicit opening trim')
+        if binding and isinstance(binding['host_id'], list) and any(trims):
+            raise ValueError('Trims require a single straight supporting wall')
         if binding and any(trims):
             line = binding['line']
             if sum(trims) / scale >= line.length - 1:
                 raise ValueError('Explicit opening trims remove the entire span')
             binding['line'] = LineString([line.interpolate(trims[0] / scale), line.interpolate(line.length - trims[1] / scale)])
             binding['cut'] = binding['line'].buffer(hosts[binding['host_id']]['thickness_px'] / 2 + estimates['binding_tolerance_m'] / scale, cap_style='flat')
+        if binding and isinstance(binding['host_id'], str) and hosts[binding['host_id']].get('closet_id'):
+            binding['cut'] = binding['line'].buffer(hosts[binding['host_id']]['thickness_px'] / 2 + .005 / scale, cap_style='flat')
         if reason:
             warnings.append(f"{d['label']}: {reason}")
         low, high = (0, estimates['door_height_m']) if d['shape_type'] == 'door' else (estimates['window_sill_m'], estimates['window_head_m'])
@@ -391,7 +438,7 @@ def build_scene(bundle, root):
         if d['shape_type'] in ('wall', 'door', 'window', 'open_space'):
             continue
         role = config['objects'].get(aid)
-        if aid == config['closet_id']:
+        if aid == config['closet_id'] or d['shape_type'] == 'closet':
             role = {'placement': 'floor', 'style': 'closet', 'bottom_m': 0, 'height_m': estimates['closet_height_m'], 'major': True}
         if not role or role['placement'] not in ('floor', 'wall', 'ceiling'):
             warnings.append(f"No explicit display role; footprint only: {d['label']}")
@@ -440,7 +487,8 @@ def build_scene(bundle, root):
     context_slab = slab.intersection(room_plan.buffer(5))
     legacy_flat = unary_union([Polygon(p['e'], p['h']) for b in bundle['legacy_level']['bands'] for p in b['p']]).intersection(room_plan.buffer(4))
     legacy_px = transform(legacy_flat, compose(adapter.to_pixels, [FT, 0, 0, FT, 0, 0]))
-    scene = {'room_id': config['room_id'], 'title': 'Room A', 'origin_z_ft': adapter.origin_z, 'root_offset': ROOT_OFFSET,
+    title = config.get('title', 'Room ' + config['room_id'].split('-')[-1])
+    scene = {'room_id': config['room_id'], 'title': title, 'origin_z_ft': adapter.origin_z, 'root_offset': ROOT_OFFSET,
              'bounds_ft': [minx, miny, maxx, maxy], 'room': serialize_polygons(room_plan),
              'floor': serialize_polygons(context_slab), 'legacy_alignment_px': serialize_polygons(legacy_px),
              'trace_path': floor['trace_image'], 'trace_dimensions': bundle['room']['source_image_dimensions_px'],
@@ -467,7 +515,7 @@ def build_scene(bundle, root):
                             'meaning': 'Adapter consistency checks; not an independent survey'},
               'selected_records': [{'kind': r['kind'], 'id': r['annotation_id'], 'revision': r['revision']} for r in [*records, *camera_records]],
               'source_checksums': checked, 'warnings': warnings, 'display_estimates': estimates,
-              'geometry_policy': 'Generated Room A hosts replace legacy walls in this local preview; no legacy wall solids are added.',
+              'geometry_policy': f'Generated {title} hosts replace legacy walls in this local preview; no legacy wall solids are added.',
               'navigation_policy': 'Estimated camera viewpoints; no wall collision or constrained circulation.'}
     return scene, report
 
@@ -499,6 +547,7 @@ def write_preview(root, output, scene, report, bundle):
     template = (root / 'tools/reconstruction-preview.html').read_text(encoding='utf-8')
     client = (root / 'tools/reconstruction-preview.js').read_text(encoding='utf-8')
     encoded = json.dumps(display, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c')
+    template = template.replace('Room A', html.escape(scene['title'])).replace('A boundary', html.escape(scene['title']) + ' boundary')
     page = template.replace('/* EMBEDDED_LIBRARIES */', scripts[0] + '\n' + scripts[1]).replace('/* SCENE_DATA */', 'const ROOM_STUDY = ' + encoded + ';').replace('/* PREVIEW_CLIENT */', client)
     (output / 'index.html').write_text(page, encoding='utf-8')
     report.update({'input_snapshot_sha256': snapshot_hash, 'snapshot_path': f'snapshots/{snapshot_hash}.json',
@@ -506,7 +555,7 @@ def write_preview(root, output, scene, report, bundle):
                    'build_sources': {p: digest((root / p).read_bytes()) for p in ('tools/reconstruct_room.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js')}})
     (output / 'report.json').write_bytes(json_bytes(report))
     missing = '\n'.join(f'- {html.escape(w)}' for w in report['warnings']) or '- None.'
-    summary = (f"# Room A reconstruction build\n\nInput snapshot: `{snapshot_hash}`.\n\n"
+    summary = (f"# {scene['title']} reconstruction build\n\nInput snapshot: `{snapshot_hash}`.\n\n"
                f"{report['selected_objects']} selected plan objects; {report['cameras']} camera estimates; "
                f"{sum(not o['unresolved'] for o in report['openings'])}/{len(report['openings'])} supported openings.\n\n"
                f"{report['viewpoints_with_warnings']} viewpoints have placement warnings. Heights and camera perspective remain estimated.\n\n"

@@ -29,7 +29,12 @@ def rebuild():
     bitmap = page.images[record['embedded_image_index']].image.convert('RGB')
     if list(bitmap.size) != record['embedded_dimensions_px']:
         raise ValueError('Unexpected embedded image dimensions')
-    upright = bitmap.transpose(Image.Transpose.ROTATE_270)
+    angle = record['rotation_clockwise_deg']
+    rotations = {0: None, 90: Image.Transpose.ROTATE_270,
+                 180: Image.Transpose.ROTATE_180, 270: Image.Transpose.ROTATE_90}
+    if angle not in rotations:
+        raise ValueError('Rotation must be 0, 90, 180 or 270 clockwise')
+    upright = bitmap.transpose(rotations[angle]) if angle else bitmap
     # Pillow maps output pixels back to the upright input; no intermediate resize.
     coefficients = sum(record['trace_to_upright_homography'], [])[:8]
     aligned = upright.transform(tuple(record['coordinate_frame']['dimensions_px']),

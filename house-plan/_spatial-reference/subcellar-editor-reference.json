@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "floor_key": "subcellar",
+  "floor_id": "SUBCELLAR",
+  "efta_document_id": "EFTA01223698",
+  "drawing": "M-101",
+  "drawing_title": "SUBCELLAR PLAN",
+  "drawing_date": "1990-01-24",
+  "source_pdf": "docs/_other-floorplans/EFTA01223698.pdf",
+  "source_pdf_sha256": "7c4c710ea185849ba296a276f26187e42973982033f32f9034d0f1bb4fa087aa",
+  "page_number": 1,
+  "embedded_image_index": 0,
+  "embedded_dimensions_px": [
+    1908,
+    1282
+  ],
+  "native_crop_box_px": [
+    150,
+    300,
+    1640,
+    1110
+  ],
+  "rotation_clockwise_deg": 0,
+  "editor_image": "house-plan/_base-floorplans/subcellar_editor_base.png",
+  "coordinate_frame": {
+    "trace_image": "house-plan/_base-floorplans/subcellar_editor_base.png",
+    "dimensions_px": [
+      1490,
+      810
+    ],
+    "sha256": "64f53a69892a83ce7441f0766e8ffd1b58c9e9586ffd363e4206d71bfa35e66c",
+    "convention": "native_trace_pixels"
+  },
+  "native_to_frame_affine": [
+    1,
+    0,
+    0,
+    1,
+    -150,
+    -300
+  ],
+  "status": "independent pixel frame; building registration unresolved",
+  "method": "Exact native raster crop; no rotation, mirroring, resampling or upscaling. Source landscape orientation retained.",
+  "notes": [
+    "Mechanical/HVAC drawing supplied by the owner as partial Subcellar layout evidence; equipment labels and drawing instructions are evidence, not verified room classifications or implementation instructions.",
+    "Crop excludes the sheet title block, facade elevation and excess margins; full supplied PDF remains unchanged.",
+    "No room regions or camera positions inferred. The existing SUBCELLAR collection identity and service-stair links are retained.",
+    "Printed scale, metric XY, building orientation and floor elevation have not been adopted as verified measurements. Preserve these frame bytes once annotations are created."
+  ],
+  "rebuild_command": ".venv\\Scripts\\python tools\\prepare_subcellar_reference.py"
+}

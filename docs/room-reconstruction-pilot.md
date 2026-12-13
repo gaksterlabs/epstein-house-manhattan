@@ -1,5 +1,13 @@
 # Room A reconstruction pilot
 
+Latest saved-input refresh (2026-12-13): 42 selected objects, 61 camera estimates,
+two typed closet shells and eight supported door/window openings. The owner's
+replacement Closet_01 and added Closet_02 replace the deleted original closet;
+Door_24 binds to the second closet's front. The deleted server-box object is
+excluded. This refresh has no build warnings; individual estimated viewpoints
+can still carry placement warnings. The initial-build figures below are retained
+as the pilot's original validation record.
+
 Date: 2026-12-02. Status: local trial implemented; owner visual review is next.
 
 The Room A annotations now drive a separate inspectable 3D study. It displays the internal layout, generated openings, major furnishings/fixtures and original photographs with selectable estimated viewpoints. The owner can continue the first-floor door pass in the existing review editor; reconstruction reads a consistent snapshot and never writes to the live database.

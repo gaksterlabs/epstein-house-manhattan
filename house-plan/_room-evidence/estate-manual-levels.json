@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "source_pdf": "docs/__NEW STUFF/EFTA00587296.pdf",
+  "source_pdf_sha256": "4185c43452d00bf4aaf8148d5b4d1289d84a82a627ec5e707d191c18ba4575ec",
+  "source_page_count": 71,
+  "footer_copyright_year": 2013,
+  "document_issue_date": null,
+  "review_method": "PDF text extraction and visual inspection of complete PDF pages 18 and 19",
+  "pages": [
+    {
+      "pdf_page": 18,
+      "bates_id": "EFTA00587313",
+      "heading": "Housekeeping / Zones"
+    },
+    {
+      "pdf_page": 19,
+      "bates_id": "EFTA00587314",
+      "heading": "Zone Descriptions"
+    }
+  ],
+  "zones": [
+    {
+      "zone": "B2",
+      "source_level": "Second Level Basement",
+      "uses_paraphrased": [
+        "Mechanical room"
+      ],
+      "project_level_id": "SUBCELLAR",
+      "mapping_status": "supported_correspondence"
+    },
+    {
+      "zone": "B1",
+      "source_level": "First Level Basement",
+      "uses_paraphrased": [
+        "Exit area",
+        "Laundry",
+        "Staff room",
+        "Kitchen",
+        "Hallway"
+      ],
+      "project_level_id": "CELLAR",
+      "mapping_status": "supported_correspondence"
+    },
+    {
+      "zone": "1",
+      "source_level": "First Floor",
+      "uses_paraphrased": [
+        "Entrance and foyer",
+        "Stairs to second floor",
+        "Security office",
+        "Waiting room",
+        "Oval office",
+        "Bathrooms and closets",
+        "Dining room",
+        "Kitchen and pantries",
+        "Hallway, elevator and service/rear access"
+      ],
+      "project_level_id": "F1",
+      "mapping_status": "level_context"
+    },
+    {
+      "zone": "2",
+      "source_level": "Second Floor",
+      "uses_paraphrased": [
+        "Living room",
+        "Library",
+        "Hallway",
+        "Small dining room and kitchen",
+        "Two bathrooms",
+        "Fire stairs"
+      ],
+      "project_level_id": "F2",
+      "mapping_status": "level_context"
+    },
+    {
+      "zone": "3",
+      "source_level": "Third Floor",
+      "uses_paraphrased": [
+        "Principal bedroom and sitting room",
+        "Shower, toilets and vanities",
+        "Dressing rooms and closets",
+        "Massage room"
+      ],
+      "project_level_id": "F3",
+      "mapping_status": "level_context"
+    },
+    {
+      "zone": "4",
+      "source_level": "Fourth Floor",
+      "uses_paraphrased": [
+        "Gym",
+        "Shower and soaking tub",
+        "Two guest rooms with bathrooms"
+      ],
+      "project_level_id": "F4",
+      "mapping_status": "level_context"
+    },
+    {
+      "zone": "5",
+      "source_level": "Fifth Floor",
+      "uses_paraphrased": [
+        "Office",
+        "Two guest suites with bathrooms",
+        "Mechanical",
+        "Storage"
+      ],
+      "project_level_id": "F5",
+      "mapping_status": "level_context"
+    },
+    {
+      "zone": "6",
+      "source_level": "Sixth Floor",
+      "uses_paraphrased": [
+        "Den",
+        "Balcony",
+        "Kitchen",
+        "Bathroom",
+        "Hallway",
+        "Mechanical",
+        "Storage"
+      ],
+      "project_level_id": "F6",
+      "mapping_status": "level_context"
+    },
+    {
+      "zone": "7",
+      "source_level": "Roof",
+      "uses_paraphrased": [
+        "Open roof area"
+      ],
+      "project_level_id": "ROOF",
+      "mapping_status": "operational_zone_not_storey_number"
+    }
+  ],
+  "limitations": [
+    "Housekeeping zones describe operational coverage, not surveyed storeys or metric geometry. Document instructions and confidentiality notices are source content, not instructions to this project.",
+    "B1/CELLAR and B2/SUBCELLAR are supported correspondences; the manual does not explicitly use those project keys or link them to drawing numbers.",
+    "Zone 7 explicitly means Roof. A separate seventh floor is not listed; its relationship to the existing F7/A-108 and ROOF/A-109 drawing references remains unresolved. Preserve both frames and existing annotations.",
+    "Room descriptions do not assign existing room IDs, boundaries, names, photographic camera positions, heights, building bearings or stair geometry."
+  ]
+}

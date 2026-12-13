@@ -11,7 +11,7 @@ Unreleased pipeline **1.3.0**, compatible room/evidence metadata **1.0.0**. Thes
 
 Open `http://127.0.0.1:8765/`. **Photo collection** offers seven floor-context collections, Outside, Entryway, grand stairs/mezzanine, service stairs and their connections, the spiral staircase, Subcellar, Roof and remaining unlocated references. **Source folder** filters a collection without moving or copying originals. A collection hides the unrelated room-edit panel and highlights only existing linked shapes on the displayed plan. Its **View space** buttons return to the corresponding physical-space selection.
 
-Links can retain both a plan and a collection, for example `http://127.0.0.1:8765/?floor=floor3&collection=SPIRAL-STAIR`. The plan selector includes Cellar, F1-F7 and ROOF. Roof now has the owner-supplied EFTA00258227 plan, initially without regions; its existing collection and service-stair identifiers are preserved. Subcellar remains a reference collection and connected level without a plan. Neither level has a verified elevation; adding the Roof plan does not independently verify the existing stair connections.
+Links can retain both a plan and a collection, for example `http://127.0.0.1:8765/?floor=floor3&collection=SPIRAL-STAIR`. The plan selector includes Subcellar, Cellar, F1-F7 and ROOF. Subcellar now has the M-101 mechanical plan and an approximately aligned M-100 piping comparison; [reference details](room-subcellar-report.md) describe its unchanged native frame and display orientation established from the F1 service-stair/elevator core. Roof has the EFTA00258227 plan. Both retain their photo collections and service-stair identifiers; neither has a verified elevation, and the plans do not independently verify stair connections. The [Estate Manual](estate-manual-levels.md) supports B2/Subcellar and B1/Cellar and calls its Zone 7 the Roof; the separate F7 drawing remains an unresolved numbering/date relationship.
 
 ## Floor catch-alls
 
@@ -29,14 +29,14 @@ An image may retain a room reference from its filename and a floor-context colle
 | Grand stairwell mezzanine | `F2-UNLABELLED-001` | 13 |
 | Service stairs | Six upper-floor regions below | 84 |
 | Ornate wooden spiral staircase, blue carpet | `F2-UNLABELLED-002`, `F3-UNLABELLED-014`, `F4-UNLABELLED-004` | 34 |
-| Subcellar | No supplied floorplan | 38 |
-| Roof | No supplied floorplan or dedicated photo folder | 0 directly assigned |
+| Subcellar | M-101 plan and M-100 piping comparison; regions unassigned | 38 |
+| Roof | A-109 plan; no dedicated photo folder | 0 directly assigned |
 
 The grand stairwell's 59 total photographs comprise 46 in `Stair-well-(D)` and 13 in `Stair-well-2nd-Mezzanine`. The first folder additionally references `F1-D-01`; its original F1-D logical association remains. The mezzanine folder references its physical region. The entire spiral folder documents the system across three levels, without assigning each image to one flight or component. Existing SVG labels/descriptions remain unchanged.
 
 | Level | Service-stair reference |
 |---|---|
-| Subcellar | Unmapped; no floorplan |
+| Subcellar | Plan available; stair region unassigned |
 | Cellar | Owner red-box crop below JJ, beside elevator; no registered shape |
 | F1 | `F1-UNLABELLED-003` |
 | F2 | `F2-UNLABELLED-004` |
@@ -44,9 +44,16 @@ The grand stairwell's 59 total photographs comprise 46 in `Stair-well-(D)` and 1
 | F4 | `F4-UNLABELLED-006` |
 | F5 | `F5-UNLABELLED-005` |
 | F6 | `F6-UNLABELLED-003` |
-| Roof | Unmapped; no floorplan |
+| Roof | Plan available; stair region unassigned |
 
 ## Connections and directional folders
+
+The owner's [stair reconstruction references](stairs-reconstruction/README.md),
+reviewed 2026-12-12, explain the three continuous stair systems and link the
+spiral/service photo-assignment sheets. Floor/direction folder separation is an
+artefact of initial file organisation. The next building model must account for
+stairwell openings through slabs and ceilings as well as flights and landings;
+the owner reports these cavities were missing from the first model.
 
 The eight service connections run from Subcellar–Cellar through F6–Roof. Both direction folders for a pair refer to the same connection, retaining `from_level`, `to_level` and the owner's `direction_hint` independently. Existing landings can show references from either adjacent connection; that is not a per-image camera assignment.
 

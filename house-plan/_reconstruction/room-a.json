@@ -25,12 +25,13 @@
     "OBJ-77681794A663",
     "OBJ-779BF0850EC2",
     "OBJ-8354D438BBE4",
-    "OBJ-836298FCEE75",
+    "OBJ-E5DAB2B2392D",
+    "OBJ-27A4ABC2AE95",
+    "OBJ-1AEDF1FACB1E",
     "OBJ-87C3B9DE30C5",
     "OBJ-9EC4C06A2CC8",
     "OBJ-AE35E601EB85",
     "OBJ-AF19AB500D12",
-    "OBJ-B7B94555F68D",
     "OBJ-B83B32394089",
     "OBJ-BD2EB4D4590F",
     "OBJ-BE1A7BFB9F1B",
@@ -91,9 +92,10 @@
     "OBJ-779BF0850EC2": "service-partition",
     "OBJ-21493BEBE3F2": "closet-front",
     "OBJ-52091A1BE3AD": "closet-front",
+    "OBJ-1AEDF1FACB1E": "closet-OBJ-27A4ABC2AE95-front",
     "OBJ-FD1FF50BAFC9": "perimeter-3"
   },
-  "closet_id": "OBJ-836298FCEE75",
+  "closet_id": "OBJ-E5DAB2B2392D",
   "objects": {
     "OBJ-0722D28A1E43": {
       "placement": "floor",
@@ -177,13 +179,6 @@
       "style": "curtain",
       "bottom_m": 0.1,
       "height_m": 2.45,
-      "major": true
-    },
-    "OBJ-B7B94555F68D": {
-      "placement": "floor",
-      "style": "cabinet",
-      "bottom_m": 0,
-      "height_m": 1.35,
       "major": true
     },
     "OBJ-B83B32394089": {
@@ -338,6 +333,7 @@
     }
   ],
   "notes": [
+    "Current selection uses the owner's replacement Closet_01 and added Closet_02; Door_24 is explicitly bound to Closet_02's front. Deleted original closet/server objects are excluded.",
     "Vertical dimensions and object roles are reconstruction display assumptions, not additional owner measurements.",
     "Joined wall stubs are interpreted as continuous partitions with explicitly bound openings.",
     "Perimeter walls follow the existing A outline with estimated thickness; this is not an independent survey.",

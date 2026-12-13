@@ -5,15 +5,7 @@
     "source": "Owner shared-space and stair mapping, this chat, 2026-12-01",
     "independently_reviewed": false
   },
-  "levels": [
-    {
-      "level_id": "SUBCELLAR",
-      "label": "Subcellar (no floorplan)",
-      "floorplan": null,
-      "geometry_px": null,
-      "elevation_m": null
-    }
-  ],
+  "levels": [],
   "collections": [
     {
       "collection_id": "F1-OTHER",
@@ -489,7 +481,7 @@
     },
     {
       "collection_id": "SUBCELLAR-REFERENCES",
-      "label": "Subcellar · no floorplan",
+      "label": "Subcellar · plan reference",
       "kind": "level_context",
       "level_ids": [
         "SUBCELLAR"
@@ -498,8 +490,8 @@
       "parent_id": null,
       "geometry_px": null,
       "notes": [
-        "Existing owner Subcellar photographs are retained. Floorplan, dimensions, alignment and elevation remain unresolved.",
-        "The service-stair connection to Cellar is a separate collection."
+        "Existing owner Subcellar photographs are retained. Mechanical plan M-101 (EFTA01223698) and piping comparison M-100 (EFTA01223697) are available in the editor; regions, dimensions, building orientation, alignment and elevation remain unresolved.",
+        "The service-stair connection to Cellar is a separate collection; the drawings do not verify its geometry or assign camera locations."
       ]
     },
     {

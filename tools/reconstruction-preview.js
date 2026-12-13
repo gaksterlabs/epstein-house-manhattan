@@ -69,7 +69,16 @@
     if (o.style === 'closet') {const hit=material('#ffffff',0);hit.depthWrite=false;group.add(mesh(o.polygons,bottom,top,hit));return group;} // Visible sides/front are generated hosts.
     if (o.style === 'toilet' || o.style === 'sink') { group.add(fixture(o)); return group; }
     const mat = palette[o.style] || (o.style === 'desk' ? palette.white : o.style === 'painting' ? palette.wood : o.style === 'mirror' ? palette.glass : palette.cabinet);
-    if (o.style === 'desk') {
+    if (o.style === 'round-table' || o.style === 'rug') {
+      const ellipse={e:Array.from({length:64},(_,i)=>{const a=i*Math.PI/32;return[cx+width/2*Math.cos(a),-cy+depth/2*Math.sin(a)];}),h:[]};
+      group.add(mesh([ellipse],o.style==='rug'?bottom:top-.05*ft,top,o.style==='rug'?palette.seat:palette.wood));
+      if(o.style==='round-table')fixtureBox(group,cx,data.origin_z_ft+(bottom+top)/2,cy,.18,top-bottom,.18,palette.dark);
+    } else if (o.style === 'sofa') {
+      group.add(mesh(o.polygons,bottom+.12*ft,bottom+.46*ft,palette.white));
+      const p=o.points_ft,a=p[0],b=Math.hypot(p[1][0]-a[0],p[1][1]-a[1])>Math.hypot(p[3][0]-a[0],p[3][1]-a[1])?p[1]:p[3];
+      const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy),nx=-dy/length*.1*ft,ny=dx/length*.1*ft;
+      group.add(mesh([{e:[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]],h:[]}],bottom+.4*ft,top,palette.white));
+    } else if (o.style === 'desk') {
       group.add(mesh(o.polygons, top-.065*ft, top, palette.white));
       // Legs at interior samples; keep the distinctive polygonal desktop footprint.
       o.points_ft.filter((p,i)=>i%2===0).forEach(p=>{const leg=fixtureBox(group,p[0],data.origin_z_ft+(top-.065*ft)/2,-p[1],.11,(top-.065*ft),.11,palette.dark);leg.position.y+=bottom/2;});
@@ -109,7 +118,7 @@
         const pts=o.points_ft.map(p=>new THREE.Vector3(p[0],data.origin_z_ft+.07,-p[1]));
         group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:'#d67b43'})));
       }else if(o.type==='door'){if(view!=='photo')group.add(mesh(o.leaves,0,Math.min(o.top_m,cap)*ft,palette.wood));}
-      else {
+      else if(o.type==='window') {
         const [a,b]=o.points_ft,dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy),t=.025*ft,nx=-dy/length*t,ny=dx/length*t;
         const p={e:[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]],h:[]};
         const top=Math.min(o.top_m,cap);if(top>o.bottom_m)group.add(mesh([p],o.bottom_m*ft,top*ft,palette.glass));
@@ -152,7 +161,7 @@
     camera.up.set(0,1,0);
     if(top){camera.up.set(0,0,-1);camera.position.set(center.x,center.y+extent*1.65,center.z+.01);}
     else camera.position.set(center.x+extent*.84,center.y+extent*1.12,center.z+extent*.98);
-    controls.update();controls.enableDamping=true;setText('#view-name',top?'Top view':'Overview');setText('#photo-heading','Room A photographs');buildGeometry();fitOverview(new THREE.Vector3(top?0:.84,top?1:1.12,top?.0001:.98).normalize());dirty=true;
+    controls.update();controls.enableDamping=true;setText('#view-name',top?'Top view':'Overview');setText('#photo-heading',`${data.title} photographs`);buildGeometry();fitOverview(new THREE.Vector3(top?0:.84,top?1:1.12,top?.0001:.98).normalize());dirty=true;
   }
   function showMode(){
     $('#webgl-host').hidden=mode!=='room';$('#alignment').toggleAttribute('hidden',mode!=='alignment');$('#alignment-legend').hidden=mode!=='alignment';$('#stage-label').hidden=mode==='alignment';$('#compass').hidden=mode==='alignment'||view==='photo';
@@ -194,14 +203,14 @@
   function selectPhoto(id){
     const p=data.photos[id];if(!p)return;selectedPhoto=id;const c=cameras.get(id),index=data.photo_ids.indexOf(id);
     $('#photo-select').value=id;setText('#photo-id',id);$('#reference-photo').hidden=!p.available;$('#missing-photo').hidden=p.available;
-    if(p.available){$('#reference-photo').src=p.url;$('#reference-photo').alt=`Original photograph ${id} associated with Room A`;}
+    if(p.available){$('#reference-photo').src=p.url;$('#reference-photo').alt=`Original photograph ${id} associated with ${data.title}`;}
     else $('#reference-photo').removeAttribute('src');
     $('#open-original').href=p.url;$('#open-original').hidden=!p.available;
     $('#previous-photo').disabled=index<=0;$('#next-photo').disabled=index<0||index>=data.photo_ids.length-1;
     const warnings=c?c.warnings:['No saved camera placement; this photograph remains available for reference.'];
     $('#photo-warning').hidden=!warnings.length;$('#photo-warning').textContent=warnings.join(' · ');
     $('#view-estimate').disabled=!c||!!c.warnings.length||!renderer;
-    setText('#photo-description',c?`Saved camera estimate · ${c.confidence}${c.outside_room?' · positioned outside the A boundary':''}`:'Reference photograph · camera position unplaced');
+    setText('#photo-description',c?`Saved camera estimate · ${c.confidence}${c.outside_room?` · positioned outside the ${data.title} boundary`:''}`:'Reference photograph · camera position unplaced');
     document.querySelectorAll('.thumb').forEach(b=>b.setAttribute('aria-current',b.dataset.photoId===id));dirty=true;
   }
   function viewPhoto(){
@@ -225,7 +234,7 @@
   function size(){if(!renderer||mode!=='room')return;const host=$('#webgl-host'),w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;const c=cameras.get(activeViewPhoto);if(view==='photo'&&c)camera.fov=2*Math.atan(Math.tan(c.fov_deg*Math.PI/360)/camera.aspect)*180/Math.PI;camera.updateProjectionMatrix();fitOverview();dirty=true;}
   try {
     renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));renderer.setClearColor('#e9ece7');renderer.outputEncoding=THREE.sRGBEncoding;
-    $('#webgl-host').append(renderer.domElement);renderer.domElement.setAttribute('aria-label','Room A 3D reconstruction. Drag to orbit and scroll to zoom.');renderer.domElement.tabIndex=0;
+    $('#webgl-host').append(renderer.domElement);renderer.domElement.setAttribute('aria-label',`${data.title} 3D reconstruction. Drag to orbit and scroll to zoom.`);renderer.domElement.tabIndex=0;
     scene=new THREE.Scene();scene.add(new THREE.HemisphereLight('#fffaf0','#7b8b7d',.7));const light=new THREE.DirectionalLight('#fff9e7',.45);light.position.set(-15,60,20);scene.add(light);
     root=new THREE.Group();root.position.set(...data.root_offset);scene.add(root);
     camera=new THREE.PerspectiveCamera(45,1,.02,1500);controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.12;controls.minDistance=.2;controls.maxDistance=150;controls.maxPolarAngle=Math.PI*.495;controls.addEventListener('change',()=>{dirty=true;});
