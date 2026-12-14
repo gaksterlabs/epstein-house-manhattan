@@ -1,6 +1,39 @@
 # Room reconstruction input and preview contract
 
-Version 1.0.0. Implemented 2026-12-02 for the Room A local trial.
+Version 1.2.0. Initially implemented 2026-12-02 for the Room A local trial.
+
+Floor 1 extension (2026-12-14): optional `space_ids` captures current physical
+boundaries/corrections; `boundary_extensions_px` adds explicitly interpreted,
+connected shell areas without changing the source outline. Multipart geometry
+and holes remain separate. `opening_clearance_hosts` names additional existing
+return hosts to cut at that opening's height range; it never enables an implicit
+cut in unrelated hosts. Display roles may name `footprint_cutouts` using other
+selected IDs for fitted basins/appliances. `presentation` enables the optional
+schematic furnishing module and estimated material palette. `floor_navigation`
+adds local preview links. All are additive within the existing room input/config
+schema 1.0.0; older snapshots keep their existing behavior.
+
+`tools/reconstruct_floor1.py` has a separate master snapshot kind
+`floor1-room-studies`, version 1.0.0. It stores one read-only annotation/history
+transaction plus nine frozen room inputs, shared-fitting inputs and current
+physical-space geometry. The combined scene replaces structural geometry within
+dedicated rooms, retains the shared shell and elevator shaft and keeps Room D's
+stair/hall bounds local. Master replay uses this floor command; per-room replay
+continues to use the room command. See the [floor 1 guide](../floor1-reconstruction.md)
+and [decision 0031](../decisions/0031-floor1-room-studies.md).
+
+Room D extension (2026-12-14): optional `staircase` binds three explicit flight
+axes/widths/counts to selected stair IDs, joins two turning landings at matching
+heights, validates the floor 2 arrival and rejects upper slabs crossing the route.
+The generated scene adds closed step wedges, nosings, platforms, guard paths,
+an explicit upper landing and its complementary opening. Source footprints and
+active adapters remain unchanged. `additional_photo_ids` adds unplaced reference
+photos to the gallery; `reference_files` pins additional drawing/elevation assets
+in snapshot checksums. `initial_photo_id` selects the initial evidence view.
+These are additive options within the existing 1.0.0 input/config bundle; old
+snapshots do not gain stair geometry or new references. The report also pins the
+optional stair module. See [Room D](../room-d-reconstruction.md) and
+[decision 0030](../decisions/0030-room-d-grand-stair.md).
 
 Room B extension (2026-12-13): `house-plan/_reconstruction/room-b.json` uses the
 same snapshot contract. Optional `title` supplies room-specific interface labels;

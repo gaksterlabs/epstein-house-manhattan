@@ -1,14 +1,48 @@
 # 9 East 71st Street model viewer
 
-Version **2.18.0** adds an offline saved-review HTML catalog, adjustable photo thumbnails, a labelled historic Cellar comparison layer and a registered F1 editor background. It preserves the latest authored room data, floor coverings and research sources. Independent plan annotations, photo reassignment, remaining-photo review, plan-view rotation and permanent **Object_####** IDs remain available. The independently packaged auction image CLI and EFTA CLI remain at **0.2.0**. The checkout can reconstruct the complete reference collection: **1,501 source PDFs and 1,505 PNGs**. Plans and reference images live under `house-plan/`; the standalone viewer and model exports live under `3d-models/`. The model uses geometric materials and does not contain photograph textures.
+Version **2.19.0** includes ready-to-open 3D reviews of all ten building levels,
+the furnished first floor and Rooms A–I, with the grand staircase, source-plan
+comparisons, reports and frozen replay inputs. It also preserves the latest saved
+editor work, room data, floor coverings and research sources. The independently
+packaged auction image CLI and EFTA CLI remain at **0.2.0**. The checkout can
+reconstruct **1,501 source PDFs and 1,505 PNGs**. Plans and references live under
+`house-plan/`; viewers and model exports live under `3d-models/`. Models use
+geometric materials without photograph textures.
 
-The owner's `house.zip` archive, large furniture-discovery EFTA batch ZIP, working plan scans/archive, staircase PSDs and latest review snapshot use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve them. See the [working-source notes](docs/research/working-plan-sources.md) for archive validation and the incomplete cellar copy. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.18.0 review snapshot](house-plan/_review-snapshots/README.md) includes saved cameras, objects, plan annotations, reference images, relevance flags and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
+The owner's `house.zip` archive, large furniture-discovery EFTA batch ZIP, working plan scans/archive, staircase PSDs and latest review snapshot use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve them. See the [working-source notes](docs/research/working-plan-sources.md) for archive validation and the incomplete cellar copy. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.19.0 review snapshot](house-plan/_review-snapshots/README.md) includes saved cameras, objects, plan annotations, reference images, relevance flags and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
 
 The master floorplan PSD (`docs/MASTER-FLOORPLANS.psd`) and the large PDFs in
 `docs/research/millea-bros-catalogs/` also use Git LFS. Staircase PSDs now live in
 `docs/stairs-reconstruction/spiral-staircase/` and retain their Git LFS storage.
 
-## Current building structural preview (unreleased)
+## Included 3D reviews
+
+Open [the 3D review catalog](3d-models/reviews/index.html) in Chrome or Edge.
+The released HTML reviews require no Python build or server. Source-plan views
+use tracked project images; original photo links use the installed reference
+collection. Run `git lfs pull` for the compressed replay inputs and archived
+editor state. See [release bundle, replay and verification](docs/3d-review-release.md).
+
+## Rebuild the current 3D studies
+
+For **all floor 1 rooms**, double-click `3d-models\preview-floor1.cmd`, or run
+`.venv\Scripts\python tools\reconstruct_floor1.py`. Open
+`.asset-work\floor1-reconstruction\index.html` in Chrome or Edge. The furnished
+overview links to all nine room previews; C/E/F/G/H/I now have photo-guided
+powder-room, dining, kitchen, pantry and coat-room fittings. Current saved
+corridors, vestibules and service spaces are included. The elevator shaft and
+Room D's grand-stair opening remain clear. Heights and detailed fittings are
+estimates; Room I retains its corrected outline and a legacy-alignment warning.
+See [floor 1 build, evidence, replay and test instructions](docs/floor1-reconstruction.md).
+
+For the **Room D entry hall and grand staircase**, double-click
+`3d-models\preview-room-d.cmd`, or open the built
+`.asset-work\room-d-reconstruction\index.html` in Chrome or Edge. Three connected
+wooden flights and turning landings reach the floor 2 gallery beside an open
+stairwell. Inspect **At the stairs**, **From floor 2**, or hide **Floor 2 landing**
+to see the hall below. Includes 59 photo references. The 5.17 m candidate rise is
+drawing-supported; tread counts, rail details and dimensions remain estimates.
+See [Room D evidence, build and test instructions](docs/room-d-reconstruction.md).
 
 For the dedicated **Room B 3D review**, double-click
 `3d-models\preview-room-b.cmd`, or open the built
@@ -24,10 +58,13 @@ existing room environment from `requirements-rooms.txt` first. Save editor draft
 before rebuilding. The study reads current boundaries/corrections and saved
 annotations without modifying them, and requires no server or network.
 
-Inspect F1-F6 together or separately, with exploded floors, cutaway/full walls,
+Inspect **all ten levels, Subcellar through Roof**, together or separately, with exploded floors, cutaway/full walls,
 candidate door/window/passage cuts and estimated stair cavities. Select rooms
 and object markers for details and original linked photos. Subcellar, Cellar, F7 and Roof
-remain separate source-plan views while their building alignment is unresolved.
+use explicit provisional registrations in the study. Cellar's historic elevator
+has a 7.9 m alignment discrepancy, shown in the viewer and build report. Subcellar
+has a schematic mechanical shell and two core traces; your editor rooms remain
+untouched. Roof surfaces have stepped heights, capped bulkheads and an open-to-below area.
 The original viewer and GLB/DAE exports remain available. Heights, inferred walls
 and stair cores are preview estimates; service-stair photo counts do not set
 flight geometry. See the [build, replay and test instructions](docs/specifications/building-reconstruction.md).
@@ -377,7 +414,8 @@ The [complete elevation schedule](docs/vertical-dimensions.md#complete-owner-sup
 from `EFTA00258225.pdf` covers Subcellar through Top Chimney, with original
 feet/inches, exact metre conversions and ground-relative offsets saved in
 [`level-elevations.json`](house-plan/_room-evidence/level-elevations.json).
-Recorded on 2026-12-13; adoption into model elevations remains a separate step.
+Recorded on 2026-12-13; the ten-level structural preview now consumes the schedule.
+The editor adapters and original viewer/GLB/DAE elevations retain their previous settings.
 
 The complete local architectural collection now lives in `house-plan/_blueprints/`:
 five PDFs and 95 Bates-named page PNGs. The [blueprint source review](docs/blueprint-source-review.md)

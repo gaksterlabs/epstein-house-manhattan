@@ -263,6 +263,13 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(scripts <= paths, f'Editor scripts missing from staged checkout: {scripts - paths}')
         corrections = {p.relative_to(ROOT).as_posix() for p in (ROOT/'house-plan/_room-corrections').glob('*.json')}
         self.assertTrue(corrections <= paths, f'Authored corrections missing from staged checkout: {corrections - paths}')
+        self.assertTrue({'tools/reconstruct_floor1.py', 'tools/reconstruction_stairs.py',
+                         'tools/reconstruction-furnishings.js', 'tools/package_3d_reviews.py',
+                         'house-plan/_room-evidence/level-elevations.json',
+                         '3d-models/reviews/index.html',
+                         '3d-models/reviews/2.19.0/index.html',
+                         '3d-models/reviews/2.19.0/replay-inputs.zip',
+                         'house-plan/_review-snapshots/2.19.0/annotations.sqlite3'} <= paths)
         for floor in ['cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6']:
             for suffix in ['plan.svg', 'trace_check.jpg']:
                 self.assertIn(f'house-plan/_base-floorplans/{floor}_{suffix}', paths)

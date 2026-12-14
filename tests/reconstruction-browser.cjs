@@ -9,20 +9,22 @@ const {pathToFileURL} = require('node:url');
 (async () => {
   const root = path.resolve(__dirname, '..');
   const work = path.join(root, '.asset-work');
+  const previewRoot = path.resolve(process.env.RECONSTRUCTION_PREVIEW_ROOT || work);
   const study = process.argv[2] || 'room-a';
-  assert.ok(/^room-[a-z]+$/.test(study), 'Study is a room slug');
-  const expectedScene = JSON.parse(await fs.readFile(path.join(work, `${study}-reconstruction/scene.json`), 'utf8'));
+  assert.ok(/^(room-[a-z]+|floor1)$/.test(study), 'Study is a room or first-floor slug');
+  const expectedScene = JSON.parse(await fs.readFile(path.join(previewRoot, `${study}-reconstruction/scene.json`), 'utf8'));
   await fs.mkdir(work, {recursive:true});
   const pageDir = await fs.mkdtemp(path.join(work, `${study}-browser-`));
   const profileDir = await fs.mkdtemp(path.join(os.tmpdir(), `${study}-chrome-`));
   const output = path.join(work, 'browser-previews');
   let child, ws, cdp;
   try {
-    const source = path.join(work, `${study}-reconstruction`, 'index.html');
+    const source = path.join(previewRoot, `${study}-reconstruction`, 'index.html');
     let html = await fs.readFile(source, 'utf8');
     assert.ok(html.includes('// PREVIEW_READY'));
-    // This copy has the same depth as the generated study, preserving local photo links.
-    html = html.replace('// PREVIEW_READY', 'window.__studyTest = {data,camera,controls,scene,root,renderer,wallGroup,objectGroup,openingGroup,cameraGroup,selectFeature,selectPhoto,viewPhoto,overview};');
+    // Resolve links against the actual review, including deeper versioned bundles.
+    html = html.replace('<head>', `<head><base href="${new URL('./',pathToFileURL(source)).href}">`);
+    html = html.replace('// PREVIEW_READY', 'window.__studyTest = {data,camera,controls,scene,root,renderer,wallGroup,objectGroup,openingGroup,cameraGroup,stairGroup,upperGroup,labelGroup,selectFeature,selectPhoto,viewPhoto,overview};');
     const page = path.join(pageDir, 'index.html');
     await fs.writeFile(page, html);
     const candidates = [process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean);
@@ -47,10 +49,12 @@ const {pathToFileURL} = require('node:url');
     assert.equal(await evaluate('!!window.__studyTest?.renderer'),true,`${expectedScene.title} renders in WebGL`);
     assert.equal(await evaluate('document.querySelector("#webgl-error").hidden'),true);
     assert.equal(await evaluate('document.querySelector("h1").textContent'),expectedScene.title);
+    if(expectedScene.floor_navigation)assert.equal(await evaluate('document.querySelectorAll("#room-navigation a").length'),10,'All floor and room links are present');
     assert.equal(await evaluate('document.querySelector("canvas").getAttribute("aria-label")'),`${expectedScene.title} 3D reconstruction. Drag to orbit and scroll to zoom.`);
-    assert.ok(await evaluate('__studyTest.wallGroup.children.length>0 && __studyTest.objectGroup.children.length>15'));
+    assert.ok(await evaluate('__studyTest.wallGroup.children.length>0'));
+    assert.equal(await evaluate('__studyTest.objectGroup.children.length'),expectedScene.objects.filter(o=>o.major).length);
     assert.equal(await evaluate('document.querySelector("#photo-select").options.length'),expectedScene.photo_ids.length);
-    assert.equal(await evaluate('document.querySelector("#count-openings").textContent'),String(expectedScene.openings.filter(o=>!o.unresolved).length));
+    assert.equal(await evaluate('document.querySelector("#count-openings").textContent'),String(expectedScene.openings.filter(o=>!o.unresolved&&!o.plan_only).length));
     await evaluate('new Promise(resolve=>{const i=document.querySelector("#reference-photo");if(i.complete)resolve();else{i.onload=resolve;i.onerror=resolve;}})');
     assert.ok(await evaluate('document.querySelector("#reference-photo").naturalWidth>0'),'Original photograph loads from its preserved path');
     const click=async selector=>{const p=await evaluate(`(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};})()`);await cdp('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',clickCount:1});await cdp('Input.dispatchMouseEvent',{type:'mouseReleased',...p,button:'left',clickCount:1});};
@@ -65,16 +69,18 @@ const {pathToFileURL} = require('node:url');
     assert.ok((await evaluate('document.querySelectorAll("#alignment [data-feature-id]").length'))>=expectedScene.annotation_objects.length);
     await click('#show-cameras');
     assert.equal(await evaluate('document.querySelectorAll("#alignment [data-photo-id]").length'),expectedScene.annotation_cameras.length);
-    const objectId=await evaluate('__studyTest.data.objects.find(o=>o.style==="desk"&&o.photo_ids.length).id');
+    const objectId=await evaluate('__studyTest.data.objects.find(o=>o.photo_ids.length).id');
     await evaluate(`document.querySelector('[data-feature-id="${objectId}"]').focus()`);
     await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
     await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
     assert.ok(await evaluate('document.querySelector("#evidence-links button")!==null'),'Keyboard selection exposes photographic evidence');
-    const wallId=await evaluate('__studyTest.data.annotation_objects.find(o=>o.type==="wall"||o.type==="open_space").id');
-    await evaluate(`document.querySelector('[data-feature-id="${wallId}"]').focus()`);
-    await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
-    await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
-    assert.ok(await evaluate('document.querySelector("#selection-description").textContent.includes("footprint")'),'Wall selection exposes its saved annotation without requiring a furnishing role');
+    const wallId=await evaluate('__studyTest.data.annotation_objects.find(o=>o.type==="wall"||o.type==="open_space")?.id');
+    if(wallId){
+      await evaluate(`document.querySelector('[data-feature-id="${wallId}"]').focus()`);
+      await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+      assert.ok(await evaluate('document.querySelector("#selection-description").textContent.includes("footprint")'),'Wall selection exposes its saved annotation without requiring a furnishing role');
+    }
     const valid=await evaluate('__studyTest.data.cameras.find(c=>!c.warnings.length).id');
     await evaluate(`__studyTest.selectPhoto(${JSON.stringify(valid)})`);
     assert.equal(await evaluate('document.querySelector("#view-estimate").disabled'),false);
@@ -91,12 +97,36 @@ const {pathToFileURL} = require('node:url');
     const unplaced=expectedScene.photo_ids.find(id=>!expectedScene.cameras.some(c=>c.id===id));
     if(unplaced){await evaluate(`__studyTest.selectPhoto(${JSON.stringify(unplaced)})`);assert.equal(await evaluate('document.querySelector("#view-estimate").disabled'),true,'Unplaced photo remains available');}
     const detailCount=await evaluate('__studyTest.objectGroup.children.length');
-    await click('#show-details');assert.ok(await evaluate('__studyTest.objectGroup.children.length')>detailCount);
+    await click('#show-details');assert.equal(await evaluate('__studyTest.objectGroup.children.length'),expectedScene.objects.length);
     await click('#overview');
-    await evaluate(`__studyTest.selectPhoto(${JSON.stringify(expectedScene.photo_ids[0])});document.querySelector("#cutaway").click();document.querySelector("#show-cameras").click();document.querySelector("#show-details").click()`);
+    if(expectedScene.spaces){
+      assert.equal(await evaluate('__studyTest.labelGroup.children.length'),9,'All nine labelled rooms appear in 3D');
+      await click('#show-room-labels');assert.equal(await evaluate('__studyTest.labelGroup.visible'),false);
+      await click('#show-room-labels');
+      await evaluate('__studyTest.selectFeature("F1-F-01")');
+      assert.ok(await evaluate('document.querySelector("#evidence-links a").getAttribute("href").includes("room-f-reconstruction")'),'Room selection links to its larger preview');
+    }
+    await evaluate(`__studyTest.selectPhoto(${JSON.stringify(expectedScene.initial_photo_id||expectedScene.photo_ids[0])});document.querySelector("#cutaway").click();document.querySelector("#show-cameras").click();document.querySelector("#show-details").click()`);
     await fs.mkdir(output,{recursive:true});
     await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
     let screenshot=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(output,`${study}-reconstruction.png`),Buffer.from(screenshot.data,'base64'));
+    if(expectedScene.staircase){
+      assert.ok(await evaluate('__studyTest.stairGroup.children.length>100'),'Detailed flights and scroll rails render');
+      await evaluate('__studyTest.selectFeature("GRAND-STAIR")');
+      assert.ok(await evaluate('document.querySelector("#selection-description").textContent.includes("34 estimated risers")'));
+      assert.ok(await evaluate('document.querySelectorAll("#evidence-links button").length>=8'),'Stairs expose their photographic evidence');
+      await click('#show-upper-floor');assert.equal(await evaluate('__studyTest.upperGroup.visible'),false);
+      await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+      screenshot=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(output,`${study}-hall-cutaway.png`),Buffer.from(screenshot.data,'base64'));
+      await click('#show-upper-floor');assert.equal(await evaluate('__studyTest.upperGroup.visible'),true);
+      for(const [button,name] of [['#entry-view','entry'],['#landing-view','floor2']]){
+        await click(button);
+        await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+        screenshot=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(output,`${study}-${name}.png`),Buffer.from(screenshot.data,'base64'));
+        assert.equal(await evaluate('document.querySelector("#cutaway").checked'),false);
+      }
+      await click('#overview');await click('#cutaway');
+    }
     await click('#cutaway');await click('#overview');
     await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
     screenshot=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(output,`${study}-full-walls.png`),Buffer.from(screenshot.data,'base64'));

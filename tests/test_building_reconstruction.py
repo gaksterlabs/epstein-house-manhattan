@@ -10,7 +10,7 @@ from shapely.affinity import rotate, scale
 from shapely.geometry import LineString, Point, Polygon, box
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from reconstruct_building import candidate_opening, floor_scene, layers, stair_core
+from reconstruct_building import build, candidate_opening, floor_scene, layers, stair_core
 
 
 class BuildingGeometryTests(unittest.TestCase):
@@ -206,6 +206,109 @@ class BuildingGeometryTests(unittest.TestCase):
         for key in ['spaces', 'floor', 'walls', 'openings', 'stairs']:
             self.assertEqual(result[key], [])
         json.dumps(result, allow_nan=False)
+
+    def study_fixture(self):
+        entry, record, cfg = self.fixture()
+        entry['config']['source_to_floor'] = None
+        entry['config']['floor_to_building'] = None
+        cfg['level_studies'] = {'floor1': {
+            'status': 'provisional', 'method': 'Independent test registration',
+            'trace_sha256': 'hash', 'source_to_building': [0,-.5,-.5,0,12,20],
+            'landmarks': [{'label': 'Conflicting elevator', 'source_px': [0,0], 'building_m': [12,12]}],
+        }}
+        return entry, record, cfg, cfg['level_studies']['floor1']
+
+    def test_study_registration_preserves_saved_pixels_and_reports_conflicting_check(self):
+        entry, record, cfg, study = self.study_fixture()
+        before = deepcopy((entry, record, cfg))
+        result = floor_scene(entry, [record], [], cfg, -6.848475, 'hash')
+        self.assertTrue(result['metric'])
+        self.assertEqual(result['objects'][0]['points'][0], [12.1,19])
+        self.assertEqual(result['objects'][0]['points_px'], record['data']['points_px'])
+        self.assertEqual(result['spaces'][0]['source_polygons'][0]['e'][0], [0,0])
+        self.assertEqual(result['registration']['landmarks'][0]['residual_m'], 8)
+        self.assertIn('8.00 m', result['warnings'][0])
+        self.assertEqual((entry, record, cfg), before)
+
+    def test_study_rejects_stale_or_singular_registration(self):
+        entry, _, cfg, study = self.study_fixture()
+        with self.assertRaisesRegex(ValueError, 'Stale building-study'):
+            floor_scene(entry, [], [], cfg, 0, 'new-frame')
+        study['source_to_building'] = [0,0,0,0,12,20]
+        with self.assertRaisesRegex(ValueError, 'Invalid building-study'):
+            floor_scene(entry, [], [], cfg, 0, 'hash')
+
+    def test_preview_shell_never_becomes_an_authored_editor_room(self):
+        entry, _, cfg, study = self.study_fixture()
+        entry['spaces'] = []
+        study['preview_spaces'] = [{'id':'STUDY-SHELL','label':'Mechanical shell',
+            'classification':'interior','points_px':[[0,0],[6,0],[6,6],[0,6]]}]
+        result = floor_scene(entry, [], [], cfg, -6.848475, 'hash')
+        self.assertTrue(result['floor'])
+        self.assertTrue(result['walls'])
+        self.assertTrue(result['spaces'][0]['preview_only'])
+        self.assertEqual(result['counts']['added'], 0)
+        self.assertEqual(entry['spaces'], [])
+
+    def test_stepped_roof_has_no_full_height_partitions_or_slab_over_open_area(self):
+        entry, _, cfg, study = self.study_fixture()
+        study['infer_walls'] = False
+        study['space_settings'] = {'F1-A': {'classification':'exterior', 'surface_elevation_m':-2}}
+        study['preview_spaces'] = [{'id':'ROOF-VOID','label':'Open to below',
+            'classification':'open_to_below','points_px':[[2,2],[4,2],[4,4],[2,4]]}]
+        study['parapets'] = [{'points_px':[[0,0],[6,0]],'elevation_offset_m':-2,'height_m':1}]
+        result = floor_scene(entry, [], [], cfg, 30.565725, 'hash')
+        self.assertTrue(all(w['kind']=='estimated parapet' and w['top_m']==-1 for w in result['walls']))
+        self.assertTrue(any(s['top_m']==-2 and s['polygons'] for s in result['slabs']))
+        center = Point(10.5,18.5)
+        for polygons in [result['floor'], *[s['polygons'] for s in result['slabs']],
+                         *[s['surface_polygons'] for s in result['spaces']]]:
+            self.assertFalse(any(Polygon(p['e'],p['h']).covers(center) for p in polygons))
+
+    def test_schedule_rebases_basements_and_upper_levels_and_legacy_snapshot_still_builds(self):
+        entry, _, cfg = self.fixture()
+        cfg.update(schema_version='1.0.0', notes=[])
+        bundle = {'schema_version':'1.0.0', 'config':cfg, 'floors':[entry],
+            'annotations':{'furnishings':[], 'cameras':[]}, 'source_checksums':{'trace.jpg':'hash'},
+            'vertical_evidence':{'candidate_building_elevations':{'values':[
+                {'candidate_project_floor_key':'floor1','elevation_m':0}]}}, 'photos':{}}
+        self.assertEqual(build(bundle)['floors'][0]['elevation_m'], 0)
+        keys = ['subcellar','cellar','floor1','floor7','roof']
+        inches = [-209.625,-90.375,60,1132,1263.375]
+        expected = [-6.848475,-3.819525,0,27.2288,30.565725]
+        cfg.update(schema_version='1.1.0', elevation_schedule='schedule.json', elevation_level_ids={k:k for k in keys})
+        bundle.update(schema_version='1.1.0', elevation_schedule={
+            'datum':{'ground_elevation_inches':60},
+            'levels':[{'level_id':k,'elevation_inches':v} for k,v in zip(keys,inches)]})
+        bundle['floors'] = []
+        for key in keys:
+            floor = deepcopy(entry); floor['config']['key'] = key
+            bundle['floors'].append(floor)
+        for floor, height in zip(build(bundle)['floors'],expected):
+            self.assertAlmostEqual(floor['elevation_m'], height)
+
+    def test_roof_bulkhead_cap_is_not_a_stair_access_hole(self):
+        entry, _, cfg, study = self.study_fixture()
+        study['infer_walls'] = False
+        study['space_settings'] = {'F1-A': {'classification':'exterior', 'surface_elevation_m':-.073025}}
+        cfg['stairs'] = {'service': {'label':'Service core cap','color':'#397f82',
+            'spaces':{'floor1':'F1-A'},'opening_floors':[]}}
+        result = floor_scene(entry, [], [], cfg, 30.565725, 'hash')
+        center = Point(10.5,18.5)
+        self.assertFalse(result['stairs'][0]['opening'])
+        self.assertEqual(result['stairs'][0]['elevation_offset_m'], -.073025)
+        self.assertTrue(any(Polygon(p['e'],p['h']).covers(center) for s in result['slabs'] for p in s['polygons']))
+
+    def test_canonical_snapshot_key_order_does_not_change_stairs_or_void_geometry(self):
+        entry, _, cfg = self.fixture()
+        second = deepcopy(entry['spaces'][0]); second['id'] = 'F1-B'
+        second['geometry']['coordinates'] = [[[7,0],[9,0],[9,6],[7,6],[7,0]]]
+        entry['spaces'].append(second)
+        cfg['stairs'] = {key:{'label':key,'color':'#397f82','spaces':{'floor1':sid},'opening_floors':['floor1']}
+                        for key,sid in [('spiral','F1-A'),('service','F1-B')]}
+        before = floor_scene(entry, [], [], cfg, 0, 'hash')
+        frozen = json.loads(json.dumps(cfg, sort_keys=True))
+        self.assertEqual(before, floor_scene(entry, [], [], frozen, 0, 'hash'))
 
 
 if __name__ == '__main__':

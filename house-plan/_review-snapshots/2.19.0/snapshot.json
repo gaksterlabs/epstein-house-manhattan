@@ -1,0 +1,24 @@
+{
+  "release": "2.19.0",
+  "captured_at": "2026-12-14T15:29:19.627409+10:00",
+  "integrity_check": "ok",
+  "counts": {
+    "cameras": 815,
+    "furnishings": 1139,
+    "markups": 3,
+    "history": 2535,
+    "photo_relevance": 49,
+    "reference_images": 206,
+    "current_furnishings": 1094
+  },
+  "files": {
+    "annotations.json": {
+      "sha256": "27ebe249cc7ada928436f065bc98844fe64a9fb3c4895d20490e6c06b82ed002",
+      "size_bytes": 49742855
+    },
+    "annotations.sqlite3": {
+      "sha256": "cab18c724be6292b2d1b6d1d5167548799a1a66643c9c4664b919f24a03ec951",
+      "size_bytes": 62001152
+    }
+  }
+}

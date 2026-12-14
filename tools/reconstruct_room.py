@@ -12,7 +12,7 @@ import sqlite3
 from urllib.parse import quote
 
 from PIL import Image
-from shapely.geometry import LineString, Point, Polygon, box, shape
+from shapely.geometry import LineString, Point, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 from room_geometry import compose, inverse, point, transform
@@ -73,8 +73,8 @@ def legacy_model(viewer):
     return json.loads(match[1])
 
 
-def capture(root, config, database):
-    annotations = read_annotations(database)
+def capture(root, config, database, annotations=None):
+    annotations = read_annotations(database) if annotations is None else annotations
     floor = next(f for f in read_json(root / 'house-plan/_spatial-reference/floors.json')['floors']
                  if f['key'] == config['floor_key'])
     if floor['source_to_floor'] is None or floor['floor_to_building'] is None or floor['floor_elevation_m'] is None:
@@ -84,16 +84,33 @@ def capture(root, config, database):
     needed = {i for r in annotations['furnishings'] if r['annotation_id'] in config['object_ids']
               for i in r['data'].get('photo_ids', [])}
     selected = {p['image_id']: p for p in associated}
-    selected.update({p['image_id']: p for p in photos if p['image_id'] in needed})
+    extra = set(config.get('additional_photo_ids', []))
+    if extra - {p['image_id'] for p in photos}:
+        raise ValueError('Unknown additional reference photograph')
+    selected.update({p['image_id']: p for p in photos if p['image_id'] in needed | extra})
     viewer = root / '3d-models/9E71_3d_viewer_offline.html'
     level = next(l for l in legacy_model(viewer)['levels'] if l['key'] == config['legacy_level_key'])
     room = read_json(root / f"house-plan/_room-extracts/{config['floor_key']}/{config['room_id']}/room.json")
     references = {name: digest(source_path(root, name).read_bytes()) for name in (floor['trace_image'], floor['svg'])}
+    for name in config.get('reference_files', []):
+        references[name] = digest(source_path(root, name).read_bytes())
+    if config.get('space_ids'):
+        import rooms
+        spaces, _, _ = rooms.load_spaces(root, floor)
+        chosen = [s for s in spaces if s['space_id'] in config['space_ids']]
+        if {s['space_id'] for s in chosen} != set(config['space_ids']):
+            raise ValueError('Missing selected current physical space')
+        room['geometry_px'] = mapping(unary_union([s['geometry'] for s in chosen]))
+        for name in [f"house-plan/_spatial-reference/{floor['key']}-spaces.json",
+                     f"house-plan/_room-boundaries/{floor['key']}.json",
+                     f"house-plan/_room-corrections/{floor['key']}.json"]:
+            if (root / name).exists():
+                references[name] = digest(source_path(root, name).read_bytes())
     legacy_source = read_json(root / 'house-plan/9E71_all_floors_geometry.json')['levels'][config['legacy_level_key']]
-    legacy_room = next(p['polygon'] for p in legacy_source['spaces'] if (p.get('zone') or p.get('code')) == config['room_id'].split('-')[-1])
+    legacy_room = next((p['polygon'] for p in legacy_source['spaces'] if (p.get('zone') or p.get('code')) == config['room_id'].split('-')[-1]), None)
     return {'schema_version': '1.0.0', 'annotations': annotations, 'config': config, 'floor': floor,
             'building': read_json(root / 'house-plan/_spatial-reference/building.json'),
-            'room': room, 'photos': selected, 'associated_photo_ids': sorted(p['image_id'] for p in associated),
+            'room': room, 'photos': selected, 'associated_photo_ids': sorted({p['image_id'] for p in associated} | set(config.get('camera_photo_ids', []))),
             'legacy_level': level, 'legacy_room_polygon': legacy_room, 'reference_files': references,
             'viewer_source_sha256': digest(viewer.read_bytes())}
 
@@ -245,8 +262,9 @@ def wall_hosts(config, objects, boundary, adapter):
         hosts[hid] = {'id': hid, 'label': label, 'line': line, 'polygon': polygon,
                       'thickness_px': thickness, 'source_ids': sources,
                       'height_m': height or estimates['wall_height_m']}
-    ring = list(boundary.exterior.coords)
-    for n, (a, b) in enumerate(zip(ring, ring[1:])):
+    segments = [(a, b) for p in polygons(boundary) for r in [p.exterior, *p.interiors]
+                for a, b in zip(list(r.coords), list(r.coords)[1:])]
+    for n, (a, b) in enumerate(segments):
         add(f'perimeter-{n}', 'Room outline perimeter', a, b, estimates['perimeter_thickness_m'] / scale, [config['room_id']])
     for host in config['hosts']:
         if any(i not in objects for i in host['source_ids']):
@@ -329,6 +347,7 @@ def wall_layers(hosts, openings, estimates):
     layers = []
     def supports(binding, hid, host):
         ids = binding['host_id'] if isinstance(binding['host_id'], list) else [binding['host_id']]
+        ids = [*ids, *binding.get('clearance_host_ids', [])]
         return hid in ids or (host.get('closet_id') and any(
             hosts[i].get('closet_id') == host['closet_id'] for i in ids))
     for low, high in zip(heights, heights[1:]):
@@ -370,6 +389,12 @@ def build_scene(bundle, root):
     adapter = Adapter(floor, bundle['building'])
     scale = math.dist(adapter.plan([0, 0]), adapter.plan([1, 0])) * FT
     boundary = shape(bundle['room']['geometry_px'])
+    source_boundary = boundary
+    if config.get('boundary_extensions_px'):
+        additions = [Polygon(p) for p in config['boundary_extensions_px']]
+        if any(not p.is_valid or p.area <= 0 or not p.intersects(boundary) for p in additions):
+            raise ValueError('Invalid or disconnected explicit shell extension')
+        boundary = unary_union([boundary, *additions])
     objects = {r['annotation_id']: r for r in records}
     hosts = wall_hosts(config, objects, boundary, adapter)
     openings = []
@@ -408,6 +433,11 @@ def build_scene(bundle, root):
             binding['cut'] = binding['line'].buffer(hosts[binding['host_id']]['thickness_px'] / 2 + estimates['binding_tolerance_m'] / scale, cap_style='flat')
         if binding and isinstance(binding['host_id'], str) and hosts[binding['host_id']].get('closet_id'):
             binding['cut'] = binding['line'].buffer(hosts[binding['host_id']]['thickness_px'] / 2 + .005 / scale, cap_style='flat')
+        if binding:
+            clearance = config.get('opening_clearance_hosts', {}).get(r['annotation_id'], [])
+            if any(i not in hosts for i in clearance):
+                raise ValueError('Opening clearance requires explicit existing hosts')
+            binding['clearance_host_ids'] = clearance
         if reason:
             warnings.append(f"{d['label']}: {reason}")
         low, high = (0, estimates['door_height_m']) if d['shape_type'] == 'door' else (estimates['window_sill_m'], estimates['window_head_m'])
@@ -421,10 +451,11 @@ def build_scene(bundle, root):
             if obstruction:
                 op['unresolved'] = 'Another wall obstructs this opening'
                 warnings.append(f"{op['record']['data']['label']}: {op['unresolved']}")
-    room_plan = Polygon([adapter.plan(p) for p in boundary.exterior.coords])
-    legacy_boundary = Polygon(bundle['legacy_room_polygon'])
-    boundary_error_m = room_plan.hausdorff_distance(legacy_boundary) * FT
-    if boundary_error_m > .05:
+    room_plan = unary_union([Polygon(p['e'], p['h']) for p in serialize_polygons(boundary, adapter)])
+    legacy_boundary = Polygon(bundle['legacy_room_polygon']) if bundle['legacy_room_polygon'] else None
+    source_plan = unary_union([Polygon(p['e'], p['h']) for p in serialize_polygons(source_boundary, adapter)])
+    boundary_error_m = source_plan.hausdorff_distance(legacy_boundary) * FT if legacy_boundary else None
+    if boundary_error_m is not None and boundary_error_m > .05:
         warnings.append('Room boundary differs from the legacy model by more than 5 cm; inspect alignment')
     landmark_checks = []
     for landmark in config['landmarks']:
@@ -438,6 +469,8 @@ def build_scene(bundle, root):
         if d['shape_type'] in ('wall', 'door', 'window', 'open_space'):
             continue
         role = config['objects'].get(aid)
+        if d['shape_type'] == 'stairs' and aid in config.get('staircase', {}).get('source_ids', []):
+            continue  # Detailed connected flights replace schematic stair boxes.
         if aid == config['closet_id'] or d['shape_type'] == 'closet':
             role = {'placement': 'floor', 'style': 'closet', 'bottom_m': 0, 'height_m': estimates['closet_height_m'], 'major': True}
         if not role or role['placement'] not in ('floor', 'wall', 'ceiling'):
@@ -445,10 +478,16 @@ def build_scene(bundle, root):
             continue
         if not finite([role['bottom_m'], role['height_m']]) or role['bottom_m'] < 0 or role['height_m'] <= 0 or role['bottom_m'] + role['height_m'] > estimates['wall_height_m']:
             raise ValueError(f"Invalid vertical display assumption: {d['label']}")
+        footprint = Polygon(d['points_px'])
+        cutouts = role.get('footprint_cutouts', [])
+        if any(i not in objects for i in cutouts):
+            raise ValueError('Object cutout requires a selected source footprint')
+        if cutouts:
+            footprint = footprint.difference(unary_union([Polygon(objects[i]['data']['points_px']) for i in cutouts]))
         scene_objects.append({'id': aid, 'label': d['label'], 'type': d['shape_type'], 'confidence': d['confidence'],
                               'notes': d['notes'], 'photo_ids': d['photo_ids'], 'revision': r['revision'], **role,
                               'points_ft': [adapter.plan(p) for p in d['points_px']],
-                              'polygons': serialize_polygons(Polygon(d['points_px']), adapter)})
+                              'polygons': serialize_polygons(footprint, adapter)})
     scene_openings = []
     for op in openings:
         d = op['record']['data']
@@ -458,6 +497,7 @@ def build_scene(bundle, root):
                                'confidence': d['confidence'], 'photo_ids': d['photo_ids'], 'notes': d['notes'],
                                'revision': op['record']['revision'], 'unresolved': op['unresolved'],
                                'host_id': op['binding']['host_id'] if op['binding'] else None,
+                               **({'clearance_host_ids': op['binding']['clearance_host_ids']} if op['binding'] and op['binding'].get('clearance_host_ids') else {}),
                                'offset_m': op['binding']['offset_px'] * scale if op['binding'] else None,
                                'trims_m': op['trims_m'],
                                'bottom_m': op['bottom_m'], 'top_m': op['top_m'],
@@ -503,6 +543,23 @@ def build_scene(bundle, root):
              'objects': scene_objects, 'openings': scene_openings, 'cameras': camera_data,
              'photo_ids': bundle['associated_photo_ids'], 'photos': {i: {'path': p['source_path'], 'available': available[i]} for i, p in bundle['photos'].items()},
              'display_estimates': estimates, 'notes': config['notes']}
+    if config.get('presentation'):
+        scene['presentation'] = config['presentation']
+    if config.get('floor_navigation'):
+        scene['floor_navigation'] = config['floor_navigation']
+    if config.get('boundary_extensions_px'):
+        scene['source_boundary_px'] = serialize_polygons(source_boundary)
+    if config.get('initial_photo_id'):
+        if config['initial_photo_id'] not in scene['photo_ids'] and config['initial_photo_id'] not in config.get('additional_photo_ids', []):
+            raise ValueError('Initial reference must be in the photo gallery')
+        scene['initial_photo_id'] = config['initial_photo_id']
+    if config.get('additional_photo_ids'):
+        scene['photo_ids'] = list(dict.fromkeys([*scene['photo_ids'], *config['additional_photo_ids']]))
+    if 'staircase' in config:
+        from reconstruction_stairs import build_staircase
+        scene['staircase'] = build_staircase(config['staircase'], adapter, boundary, objects)
+        scene['photo_ids'] = list(dict.fromkeys([*scene['photo_ids'], *config.get('additional_photo_ids', [])]))
+        scene['initial_photo_id'] = config.get('initial_photo_id', scene['photo_ids'][0])
     report = {'room_id': config['room_id'], 'annotation_schema': bundle['annotations']['schema_version'],
               'selected_objects': len(records), 'objects_with_evidence': sum(bool(r['data']['photo_ids']) for r in records),
               'rendered_objects': len(scene_objects), 'cameras': len(camera_records), 'associated_photos': len(bundle['associated_photo_ids']),
@@ -517,6 +574,8 @@ def build_scene(bundle, root):
               'source_checksums': checked, 'warnings': warnings, 'display_estimates': estimates,
               'geometry_policy': f'Generated {title} hosts replace legacy walls in this local preview; no legacy wall solids are added.',
               'navigation_policy': 'Estimated camera viewpoints; no wall collision or constrained circulation.'}
+    if 'staircase' in scene:
+        report['staircase'] = scene['staircase']['summary']
     return scene, report
 
 
@@ -546,18 +605,25 @@ def write_preview(root, output, scene, report, bundle):
     display['report'] = report
     template = (root / 'tools/reconstruction-preview.html').read_text(encoding='utf-8')
     client = (root / 'tools/reconstruction-preview.js').read_text(encoding='utf-8')
+    if scene.get('presentation'):
+        client = (root / 'tools/reconstruction-furnishings.js').read_text(encoding='utf-8') + '\n' + client
     encoded = json.dumps(display, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c')
     template = template.replace('Room A', html.escape(scene['title'])).replace('A boundary', html.escape(scene['title']) + ' boundary')
     page = template.replace('/* EMBEDDED_LIBRARIES */', scripts[0] + '\n' + scripts[1]).replace('/* SCENE_DATA */', 'const ROOM_STUDY = ' + encoded + ';').replace('/* PREVIEW_CLIENT */', client)
     (output / 'index.html').write_text(page, encoding='utf-8')
+    build_sources = ['tools/reconstruct_room.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js']
+    if 'staircase' in scene:
+        build_sources.append('tools/reconstruction_stairs.py')
+    if scene.get('presentation'):
+        build_sources.append('tools/reconstruction-furnishings.js')
     report.update({'input_snapshot_sha256': snapshot_hash, 'snapshot_path': f'snapshots/{snapshot_hash}.json',
                    'scene_sha256': digest(json_bytes(scene)),
-                   'build_sources': {p: digest((root / p).read_bytes()) for p in ('tools/reconstruct_room.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js')}})
+                   'build_sources': {p: digest((root / p).read_bytes()) for p in build_sources}})
     (output / 'report.json').write_bytes(json_bytes(report))
     missing = '\n'.join(f'- {html.escape(w)}' for w in report['warnings']) or '- None.'
     summary = (f"# {scene['title']} reconstruction build\n\nInput snapshot: `{snapshot_hash}`.\n\n"
                f"{report['selected_objects']} selected plan objects; {report['cameras']} camera estimates; "
-               f"{sum(not o['unresolved'] for o in report['openings'])}/{len(report['openings'])} supported openings.\n\n"
+               f"{sum(not o['unresolved'] and not o.get('plan_only') for o in report['openings'])}/{len(report['openings'])} supported openings.\n\n"
                f"{report['viewpoints_with_warnings']} viewpoints have placement warnings. Heights and camera perspective remain estimated.\n\n"
                f"[Open preview](index.html) | [Validation report](report.json)\n\n## Build warnings\n\n{missing}\n")
     (output / 'README.md').write_text(summary, encoding='utf-8')

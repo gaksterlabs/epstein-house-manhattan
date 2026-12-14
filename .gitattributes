@@ -10,3 +10,7 @@
 /docs/research/millea-bros-catalogs/*.pdf filter=lfs diff=lfs merge=lfs -text
 /house-plan/_review-snapshots/2.18.0/annotations.sqlite3 filter=lfs diff=lfs merge=lfs -text
 /house-plan/_review-snapshots/2.18.0/annotations.json filter=lfs diff=lfs merge=lfs -text
+/house-plan/_review-snapshots/2.19.0/annotations.sqlite3 filter=lfs diff=lfs merge=lfs -text
+/house-plan/_review-snapshots/2.19.0/annotations.json filter=lfs diff=lfs merge=lfs -text
+/3d-models/reviews/*/replay-inputs.zip filter=lfs diff=lfs merge=lfs -text
+/3d-models/reviews/** linguist-generated=true

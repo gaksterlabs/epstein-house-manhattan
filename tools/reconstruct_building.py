@@ -123,6 +123,11 @@ def capture(root, config, database):
     floors = read_json(floor_config)['floors']
     paths = [floor_config, root / 'house-plan/_reconstruction/building.json', root / 'house-plan/_room-names.json',
              root / 'house-plan/_room-evidence/vertical-dimensions.json']
+    schedule_path = config.get('elevation_schedule')
+    if schedule_path:
+        paths.append(root / schedule_path)
+    for study in config.get('level_studies', {}).values():
+        paths.extend(root / p for p in study.get('evidence_paths', []))
     for f in floors:
         paths += [root / f['svg'], root / f['trace_image'], root / f"house-plan/_spatial-reference/{f['key']}-spaces.json"]
         paths += [root / f"house-plan/{directory}/{f['key']}.json" for directory in ['_room-boundaries', '_room-corrections']]
@@ -137,21 +142,61 @@ def capture(root, config, database):
              'room_label': s.get('room_label', s.get('source_label')), 'classification': s.get('spatial_classification', 'unknown'),
              'authored': bool(s.get('authored_boundary')), 'corrected': bool(s.get('correction')),
              'geometry': mapping(s['geometry'])} for s in spaces]})
+    vertical = read_json(root / 'house-plan/_room-evidence/vertical-dimensions.json')
+    schedule = read_json(root / schedule_path) if schedule_path else None
     if any(digest((root / p).read_bytes()) != h for p, h in hashes.items()):
         raise ValueError('Plan inputs changed during capture; run again after the save completes')
     photo_path = root / 'house-plan/_room-extracts/photographs.json'
     photos = {p['image_id']: p['source_path'] for p in read_json(photo_path)['photographs']}
-    return {'schema_version': '1.0.0', 'config': config, 'floors': captured,
+    return {'schema_version': '1.1.0' if schedule_path else '1.0.0', 'config': config, 'floors': captured,
             'annotations': {k: annotations[k] for k in ['schema_version', 'cameras', 'furnishings']},
-            'vertical_evidence': read_json(root / 'house-plan/_room-evidence/vertical-dimensions.json'),
+            'vertical_evidence': vertical, 'elevation_schedule': schedule,
             'source_checksums': hashes, 'photos': photos}
 
 
+def study_registration(study, trace_hash):
+    """A preview-only adapter; never replace the editor's native frame."""
+    if study.get('trace_sha256') != trace_hash:
+        raise ValueError('Stale building-study registration frame')
+    matrix = study['source_to_building']
+    if (len(matrix) != 6 or not all(math.isfinite(v) for v in matrix)
+            or abs(matrix[0] * matrix[3] - matrix[1] * matrix[2]) < 1e-12):
+        raise ValueError('Invalid building-study registration')
+    checks = [{**c, 'residual_m': math.dist(point(matrix, c['source_px']), c['building_m'])}
+              for c in study.get('landmarks', [])]
+    return matrix, {'status': study['status'], 'method': study['method'],
+                    'source_to_building': matrix, 'landmarks': checks,
+                    'notes': study.get('notes', [])}
+
+
 def floor_scene(entry, records, cameras, config, elevation, trace_hash):
-    f = entry['config']; metric = f['source_to_floor'] is not None and f['floor_to_building'] is not None and elevation is not None
+    f = entry['config']; study = config.get('level_studies', {}).get(f['key'], {})
+    metric = f['source_to_floor'] is not None and f['floor_to_building'] is not None and elevation is not None
     matrix = compose(f['floor_to_building'], f['source_to_floor']) if metric else [1, 0, 0, 1, 0, 0]
-    spaces = [{**s, 'g': transform(shape(s['geometry']), matrix)} for s in entry['spaces']]
-    features, annotations, warnings = [], [], []
+    registration = None
+    if study:
+        matrix, registration = study_registration(study, trace_hash)
+        metric = elevation is not None
+        if not metric:
+            matrix = [1, 0, 0, 1, 0, 0]
+    source_spaces = [dict(s) for s in entry['spaces']]
+    existing_ids = {s['id'] for s in source_spaces}
+    for s in study.get('preview_spaces', []):
+        if s['id'] in existing_ids:
+            raise ValueError(f"Duplicate preview space: {s['id']}")
+        geometry = Polygon(s['points_px'])
+        if geometry.is_empty or not geometry.is_valid:
+            raise ValueError(f"Invalid preview space: {s['id']}")
+        source_spaces.append({k: v for k, v in s.items() if k != 'points_px'} | {
+            'geometry': mapping(geometry), 'authored': False, 'corrected': False, 'preview_only': True})
+        existing_ids.add(s['id'])
+    for s in source_spaces:
+        s.update(study.get('space_settings', {}).get(s['id'], {}))
+    spaces = [{**s, 'g': transform(shape(s['geometry']), matrix)} for s in source_spaces]
+    features, annotations, warnings = [], [], list(study.get('notes', []))
+    if registration:
+        warnings.extend(f"{c['label']}: {c['residual_m']:.2f} m landmark discrepancy; registration is provisional."
+                        for c in registration['landmarks'] if c['residual_m'] > study.get('landmark_tolerance_m', 1))
     for r in records:
         if r['deleted'] or r['data']['floor_key'] != f['key']:
             continue
@@ -174,6 +219,7 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash):
         Polygon([(0, 0), (w, 0), (w, h), (0, h)]), matrix).bounds
     result = {'key': f['key'], 'label': f['floor_id'], 'metric': metric, 'elevation_m': elevation,
               'display_rotation_clockwise_deg': f.get('display_rotation_clockwise_deg', 0),
+              'registration': registration,
               'bounds': list(bounds), 'trace_path': f.get('editor_image', f['trace_image']),
               'dimensions_px': entry['dimensions_px'], 'spaces': [], 'objects': [], 'openings': [], 'stairs': [],
               'walls': [], 'floor': [], 'cameras': [], 'closets': [], 'warnings': warnings}
@@ -198,7 +244,7 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash):
     thickness, height = config['wall_thickness_m'], config['wall_height_m']
     hosts = []
     for s in spaces:
-        if s['classification'] in ('exterior', 'open_to_below', 'elevator_shaft'):
+        if not study.get('infer_walls', True) or s['classification'] in ('exterior', 'open_to_below', 'elevator_shaft'):
             continue
         for n, line in enumerate(ring_segments(s['g'])):
             hosts.append({'id': f"{s['id']}:edge-{n}", 'line': line, 'thickness': thickness})
@@ -271,9 +317,18 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash):
         if not own_cuts:
             warnings.append(f"{closet['id']}: no door associated with closet perimeter; review opening markers.")
     wall_layers = layers(walls, cuts, height)
-    result['walls'] = [{'bottom_m': x['bottom_m'], 'top_m': x['top_m'], 'polygons': serialize_polygons(x['geometry'])} for x in wall_layers]
+    result['walls'] = [{'bottom_m': x['bottom_m'], 'top_m': x['top_m'], 'polygons': serialize_polygons(x['geometry'])}
+                       for x in wall_layers if not x['geometry'].is_empty]
+    for run in study.get('parapets', []):
+        axis = transform(LineString(run['points_px']), matrix)
+        bottom = run.get('elevation_offset_m', 0)
+        result['walls'].append({'bottom_m': bottom, 'top_m': bottom + run.get('height_m', 1.05),
+                               'kind': 'estimated parapet', 'polygons': serialize_polygons(
+                                   axis.buffer(run.get('thickness_m', .18) / 2, cap_style='square'))})
     voids = []
-    for system_id, system in config['stairs'].items():
+    # Frozen JSON uses sorted keys. Keep union order and emitted arrays identical
+    # when replaying it instead of relying on the live config's insertion order.
+    for system_id, system in sorted(config['stairs'].items()):
         sid = system['spaces'].get(f['key']); s = next((s for s in spaces if s['id'] == sid), None)
         if not s:
             continue
@@ -283,20 +338,31 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash):
             voids.append(core)
         result['stairs'].append({'system': system_id, 'label': system['label'], 'space_id': sid, 'color': system['color'],
                                  'point': list(core.centroid.coords)[0], 'opening': has_cut,
+                                 'elevation_offset_m': s.get('surface_elevation_m', 0),
                                  'polygons': serialize_polygons(core), 'status': 'estimated inner core; perimeter retained'})
     for s in spaces:
         if s['classification'] == 'open_to_below' or s['id'] in config['candidate_void_spaces'].get(f['key'], []):
             voids.append(s['g'] if s['classification'] == 'open_to_below' else stair_core(s['g'], config['stair_core_scale']))
-        if s['classification'] == 'elevator_shaft':
+        if s['classification'] == 'elevator_shaft' or s['id'] in study.get('shaft_void_spaces', []):
             voids.append(s['g'].buffer(-.08))
     void = unary_union(voids)
     # Close only narrow untraced wall strips; do not fill large unclassified gaps or courtyards.
     slab = region.buffer(thickness).buffer(-thickness).difference(void)
     result['floor'] = serialize_polygons(slab)
+    if any(s.get('surface_elevation_m', 0) for s in spaces):
+        # A roof plan contains surfaces at several heights. Never place every roof
+        # patch at the roof datum or cover an explicitly open-to-below region.
+        offsets = sorted({s.get('surface_elevation_m', 0) for s in spaces})
+        result['slabs'] = [{'bottom_m': offset - config['slab_thickness_m'], 'top_m': offset,
+                           'polygons': serialize_polygons(unary_union([
+                               s['g'] for s in spaces if s.get('surface_elevation_m', 0) == offset]).intersection(slab))}
+                          for offset in offsets]
     for source, displayed in zip(spaces, result['spaces']):
         displayed['surface_polygons'] = serialize_polygons(source['g'].intersection(slab))
     result['voids'] = serialize_polygons(void)
     result['wall_height_m'] = height
+    result['vertical_bounds_m'] = [min([0, *[s.get('surface_elevation_m', 0) for s in spaces]]) - config['slab_thickness_m'],
+                                   max([height, *[w['top_m'] for w in result['walls']]])]
     result['slab_thickness_m'] = config['slab_thickness_m']
     result['counts'] = {'spaces': len(spaces), 'added': sum(s['authored'] for s in spaces),
                         'walls': len(authored), 'closets': len(closets), 'openings': len(result['openings']),
@@ -308,15 +374,20 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash):
 
 
 def build(bundle):
-    if bundle['schema_version'] != '1.0.0' or bundle['config']['schema_version'] != '1.0.0':
+    if bundle['schema_version'] not in ('1.0.0', '1.1.0') or bundle['config']['schema_version'] not in ('1.0.0', '1.1.0'):
         raise ValueError('Unsupported building snapshot/configuration')
     cfg = bundle['config']
     if not 0 < cfg['stair_core_scale'] < 1 or not 0 < cfg['window_sill_m'] < cfg['window_head_m'] <= cfg['wall_height_m'] or not 0 < cfg['door_height_m'] <= cfg['wall_height_m']:
         raise ValueError('Invalid preview dimension settings')
     elevations = {v['candidate_project_floor_key']: v['elevation_m'] for v in bundle['vertical_evidence']['candidate_building_elevations']['values']}
+    if cfg.get('elevation_schedule'):
+        schedule = bundle['elevation_schedule']
+        datum = schedule['datum']['ground_elevation_inches']
+        levels = {v['level_id']: (v['elevation_inches'] - datum) * .0254 for v in schedule['levels']}
+        elevations = {key: levels[level] for key, level in cfg['elevation_level_ids'].items()}
     floors = [floor_scene(f, bundle['annotations']['furnishings'], bundle['annotations']['cameras'], cfg,
                           elevations.get(f['config']['key']), bundle['source_checksums'][f['config']['trace_image']]) for f in bundle['floors']]
-    return {'schema_version': '1.0.0', 'units': 'metres on registered floors; native pixels on plan-only floors',
+    return {'schema_version': '1.1.0', 'units': 'metres on registered floors; native pixels on plan-only floors',
             'floors': floors, 'notes': cfg['notes'], 'photos': bundle['photos'],
             'vertical_basis': 'Drawing-derived candidate elevations; ground main finish = 0. Active adapters unchanged.'}
 
@@ -329,7 +400,7 @@ def write(root, output, bundle, scene):
     (output / 'scene.json').write_bytes(json_bytes(scene))
     report = {'snapshot_sha256': token, 'snapshot_path': f'snapshots/{token}.json',
               'scene_sha256': digest(json_bytes(scene)),
-              'floors': [{k: f[k] for k in ('key', 'metric', 'counts') if k in f} for f in scene['floors']],
+              'floors': [{k: f[k] for k in ('key', 'metric', 'elevation_m', 'registration', 'warnings', 'counts') if k in f} for f in scene['floors']],
               'opening_review': {f['key']: f['openings'] for f in scene['floors'] if f['metric']},
               'source_checksums': bundle['source_checksums'],
               'build_sources': {p: digest((root / p).read_bytes()) for p in ['tools/reconstruct_building.py', 'tools/building-preview.html', 'tools/building-preview.js']}}
@@ -348,7 +419,7 @@ def write(root, output, bundle, scene):
         '/* CLIENT */', (root / 'tools/building-preview.js').read_text(encoding='utf-8'))
     (output / 'index.html').write_bytes(page.encode('utf-8'))
     (output / 'README.md').write_bytes(('# Building structural preview\n\n[Open preview](index.html) | [Build report](report.json)\n\n'
-        'F1-F6: estimated structural model. Subcellar, Cellar, F7 and Roof: plan-only.\n\n'
+        f"{sum(f['metric'] for f in scene['floors'])} levels in the estimated structural model. See report.json for registration discrepancies.\n\n"
         'Door/passages and stair cavities are reconstruction candidates. No constrained walkthrough.\n\n'
         f'Frozen input: `snapshots/{token}.json`. Rebuild with `--snapshot` to replay this input.\n').encode('utf-8'))
     return report
@@ -364,7 +435,9 @@ def main():
     try:
         bundle = read_json(args.snapshot) if args.snapshot else capture(ROOT, read_json(ROOT / 'house-plan/_reconstruction/building.json'), ROOT / 'house-plan/_review-data/annotations.sqlite3')
         scene = build(bundle); report = write(ROOT, output, bundle, scene)
-        print(json.dumps({'preview': str(output / 'index.html'), 'snapshot': report['snapshot_sha256'], 'floors': report['floors']}, indent=2))
+        print(json.dumps({'preview': str(output / 'index.html'), 'snapshot': report['snapshot_sha256'],
+                          'floors': [{k: f[k] for k in ('key', 'metric', 'elevation_m', 'counts') if k in f}
+                                     for f in report['floors']]}, indent=2))
     except (ValueError, OSError, KeyError, sqlite3.Error) as exc:
         parser.exit(1, f'Building reconstruction failed: {exc}\n')
 

@@ -1,0 +1,311 @@
+{
+  "additional_photo_ids": [
+    "EFTA00000122-000",
+    "EFTA00000129-000",
+    "EFTA00000130-000",
+    "EFTA00000131-000",
+    "EFTA00000132-000",
+    "EFTA00000133-000",
+    "EFTA00000134-000",
+    "EFTA00000135-000",
+    "EFTA00000136-000",
+    "EFTA00000992-000",
+    "EFTA00000993-000",
+    "EFTA00000994-000",
+    "EFTA00000995-000"
+  ],
+  "closet_id": null,
+  "display_estimates": {
+    "binding_tolerance_m": 0.3,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.4,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 3.1,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.22,
+    "wall_height_m": 8.1,
+    "window_head_m": 3.5,
+    "window_sill_m": 0.8
+  },
+  "floor_key": "floor1",
+  "hosts": [],
+  "initial_photo_id": "EFTA00000053-000",
+  "landmarks": [],
+  "legacy_level_key": "1",
+  "notes": [
+    "Three connected flights, two quarter-turn landings and a floor 2 gallery are supported by the F1/F2 plans and photographs. 34 risers (12/10/12), reconciled flight extents, rail height, nosings and repeated scrollwork are estimates. The 5.172075 m rise adopts the drawing second-floor finish at 21 ft 11 5/8 in relative to ground at 5 ft only for this study. The supplied PDF is stamped EFTA00258300 (A-291) and details limestone entrance steps, not this complete wooden stair.",
+    "Saved stair rectangles are reconciled by up to 30 px to make continuous flights and level turning platforms; original coordinates and camera estimates are preserved.",
+    "Floor 2 is represented by the gallery beside the opening, not a solid cap over the stair. Toggle Floor 2 landing to see the hall below.",
+    "Dark wood treads, cream armchairs, an octagonal chess table, diamond floor insets, metal scroll rails and gold trim follow local photos. Their detailed profiles, dimensions and colours remain schematic.",
+    "The 8.1 m double-height shell, 3.1 m passage heads, fireplace, upper wall panels and mouldings are visual estimates. The roof is omitted for inspection.",
+    "Mezzanine photos are available as unplaced references. Saved first-floor camera heights remain 1.65 m even for photographs taken on stairs, so these are not calibrated stair viewpoints."
+  ],
+  "object_ids": [
+    "OBJ-29901DAD38E7",
+    "OBJ-B3487442AF6C",
+    "OBJ-E43A10B638C2",
+    "OBJ-2DF546C31E29",
+    "OBJ-5696C18F8AA5",
+    "OBJ-2213E5540B03",
+    "OBJ-23B4C2EDEBC3",
+    "OBJ-8D57C502D697",
+    "OBJ-31F8E375EDCF",
+    "OBJ-FD719DE4012C",
+    "OBJ-350F6F525C92",
+    "OBJ-7580B51B06CB",
+    "OBJ-376800424EF2",
+    "OBJ-7B2D09506982",
+    "OBJ-6214782EBCA5",
+    "OBJ-655014B53D8E",
+    "OBJ-EA4EBAF62594",
+    "OBJ-AF6055487D51",
+    "OBJ-9FEB8D8E4015",
+    "OBJ-C90E656DE642",
+    "OBJ-6CDAE258C25A",
+    "OBJ-6551AA29B1D7"
+  ],
+  "objects": {
+    "OBJ-2213E5540B03": {
+      "bottom_m": 0.73,
+      "height_m": 0.12,
+      "major": false,
+      "placement": "floor",
+      "style": "chess"
+    },
+    "OBJ-23B4C2EDEBC3": {
+      "bottom_m": 0,
+      "height_m": 0.73,
+      "major": true,
+      "placement": "floor",
+      "style": "octagon-table"
+    },
+    "OBJ-31F8E375EDCF": {
+      "bottom_m": 1.05,
+      "height_m": 1.8,
+      "major": true,
+      "placement": "wall",
+      "style": "mirror"
+    },
+    "OBJ-350F6F525C92": {
+      "bottom_m": 0.85,
+      "height_m": 0.7,
+      "major": true,
+      "placement": "floor",
+      "style": "sculpture"
+    },
+    "OBJ-376800424EF2": {
+      "bottom_m": 0,
+      "height_m": 0.82,
+      "major": true,
+      "placement": "floor",
+      "style": "armchair"
+    },
+    "OBJ-6214782EBCA5": {
+      "bottom_m": 0,
+      "height_m": 0.82,
+      "major": true,
+      "placement": "floor",
+      "style": "armchair"
+    },
+    "OBJ-655014B53D8E": {
+      "bottom_m": 0,
+      "height_m": 0.85,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-6551AA29B1D7": {
+      "bottom_m": 0,
+      "height_m": 1.18,
+      "major": true,
+      "placement": "floor",
+      "style": "chair"
+    },
+    "OBJ-6CDAE258C25A": {
+      "bottom_m": 0,
+      "height_m": 1.18,
+      "major": true,
+      "placement": "floor",
+      "style": "chair"
+    },
+    "OBJ-7580B51B06CB": {
+      "bottom_m": 0,
+      "height_m": 0.82,
+      "major": true,
+      "placement": "floor",
+      "style": "armchair"
+    },
+    "OBJ-7B2D09506982": {
+      "bottom_m": 0,
+      "height_m": 0.82,
+      "major": true,
+      "placement": "floor",
+      "style": "armchair"
+    },
+    "OBJ-8D57C502D697": {
+      "bottom_m": 1.05,
+      "height_m": 1.8,
+      "major": true,
+      "placement": "wall",
+      "style": "mirror"
+    },
+    "OBJ-9FEB8D8E4015": {
+      "bottom_m": 0.85,
+      "height_m": 0.75,
+      "major": true,
+      "placement": "floor",
+      "style": "lamp"
+    },
+    "OBJ-AF6055487D51": {
+      "bottom_m": 0.85,
+      "height_m": 0.75,
+      "major": true,
+      "placement": "floor",
+      "style": "lamp"
+    },
+    "OBJ-C90E656DE642": {
+      "bottom_m": 0,
+      "height_m": 0.85,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-EA4EBAF62594": {
+      "bottom_m": 0,
+      "height_m": 0.85,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-FD719DE4012C": {
+      "bottom_m": 0.85,
+      "height_m": 0.7,
+      "major": true,
+      "placement": "floor",
+      "style": "sculpture"
+    }
+  },
+  "opening_bindings": {},
+  "opening_trims_m": {},
+  "passage_bindings": {
+    "OBJ-2DF546C31E29": [
+      "perimeter-0"
+    ],
+    "OBJ-5696C18F8AA5": [
+      "perimeter-2"
+    ]
+  },
+  "reference_files": [
+    "docs/_other-floorplans/EFTA258284.pdf",
+    "house-plan/_blueprints/EFTA00258228.png",
+    "house-plan/_blueprints/EFTA00258229.png",
+    "house-plan/_room-evidence/level-elevations.json",
+    "house-plan/_base-floorplans/floor2_editor_base.png"
+  ],
+  "room_id": "F1-D",
+  "schema_version": "1.0.0",
+  "selection_note": "Explicit saved F1-D furnishing, entrance-passage and three grand-stair marker IDs. Flight reconciliation, turning platforms and the upper gallery are separate reconstruction interpretations; source annotations remain intact.",
+  "staircase": {
+    "arrival_px": [
+      540,
+      1013
+    ],
+    "flights": [
+      {
+        "end_px": [
+          241,
+          1351
+        ],
+        "inner_side": 1,
+        "risers": 12,
+        "source_id": "OBJ-B3487442AF6C",
+        "start_px": [
+          520,
+          1351
+        ],
+        "width_px": 112
+      },
+      {
+        "end_px": [
+          185,
+          1069
+        ],
+        "inner_side": 1,
+        "risers": 10,
+        "source_id": "OBJ-E43A10B638C2",
+        "start_px": [
+          185,
+          1295
+        ],
+        "width_px": 112
+      },
+      {
+        "end_px": [
+          520,
+          1013
+        ],
+        "inner_side": 1,
+        "risers": 12,
+        "source_id": "OBJ-29901DAD38E7",
+        "start_px": [
+          241,
+          1013
+        ],
+        "width_px": 112
+      }
+    ],
+    "footprint_tolerance_px": 30,
+    "interpretation": "Three connected flights, two quarter-turn landings and a floor 2 gallery are supported by the F1/F2 plans and photographs. 34 risers (12/10/12), reconciled flight extents, rail height, nosings and repeated scrollwork are estimates. The 5.172075 m rise adopts the drawing second-floor finish at 21 ft 11 5/8 in relative to ground at 5 ft only for this study. The supplied PDF is stamped EFTA00258300 (A-291) and details limestone entrance steps, not this complete wooden stair.",
+    "photo_ids": [
+      "EFTA00000053-000",
+      "EFTA00000054-000",
+      "EFTA00000089-000",
+      "EFTA00000090-000",
+      "EFTA00000820-000",
+      "EFTA00000826-000",
+      "EFTA00000129-000",
+      "EFTA00000130-000",
+      "EFTA00000131-000"
+    ],
+    "rail_height_m": 0.94,
+    "rise_m": 5.172075,
+    "slab_thickness_m": 0.2,
+    "source_ids": [
+      "OBJ-B3487442AF6C",
+      "OBJ-E43A10B638C2",
+      "OBJ-29901DAD38E7"
+    ],
+    "turn_landings_px": [
+      [
+        129,
+        1295,
+        241,
+        1407
+      ],
+      [
+        129,
+        957,
+        241,
+        1069
+      ]
+    ],
+    "upper_guard_px": [
+      [
+        520,
+        1069
+      ],
+      [
+        520,
+        1407
+      ]
+    ],
+    "upper_landing_px": [
+      520,
+      957,
+      787,
+      1407
+    ]
+  },
+  "title": "Room D"
+}

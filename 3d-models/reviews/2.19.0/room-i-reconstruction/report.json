@@ -1,0 +1,257 @@
+{
+  "alignment": {
+    "landmarks": [],
+    "legacy_boundary_hausdorff_m": 0.19838948819178667,
+    "meaning": "Adapter consistency checks; not an independent survey"
+  },
+  "annotation_schema": "1.8.0",
+  "associated_photos": 21,
+  "build_sources": {
+    "tools/reconstruct_room.py": "cc29a4356860b2ee35f213e8c1c880939e3e2d4c6c5db4a9b8e7bd8f60130e77",
+    "tools/reconstruction-furnishings.js": "9459d6dbd9b96de4e463b435e7afad943b1586f7fd574324fb0a994080aab90f",
+    "tools/reconstruction-preview.html": "72f4d257079d9a49fa81b2a1ccb12603b1d444a8fd62d6806409d8f0bd582c0f",
+    "tools/reconstruction-preview.js": "9ce0d53a107ce08884a543a06eb76d829b070a21b052924979f158e5a5a18e12"
+  },
+  "cameras": 17,
+  "cameras_outside_room": 2,
+  "display_estimates": {
+    "binding_tolerance_m": 0.3,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.4,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.35,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.22,
+    "wall_height_m": 3.15,
+    "window_head_m": 2.7,
+    "window_sill_m": 0.95
+  },
+  "geometry_policy": "Generated Room I hosts replace legacy walls in this local preview; no legacy wall solids are added.",
+  "input_snapshot_sha256": "4c7cdd54dfbebceec2faf85c7e9e837b6747327637fa457e5baabf73f7df65d8",
+  "navigation_policy": "Estimated camera viewpoints; no wall collision or constrained circulation.",
+  "objects_with_evidence": 3,
+  "openings": [
+    {
+      "host_id": "perimeter-7",
+      "id": "OBJ-62D4211082F8",
+      "label": "Door_09",
+      "offset_m": 0.0093608385970106,
+      "trims_m": [
+        0,
+        0
+      ],
+      "type": "door",
+      "unresolved": null
+    }
+  ],
+  "rendered_objects": 3,
+  "room_id": "F1-I",
+  "scene_sha256": "1e14879e5bbfcc5aab0609512af9390f928963ea32c25b856fe50ecdadc59c5d",
+  "selected_objects": 4,
+  "selected_records": [
+    {
+      "id": "OBJ-08DB25F847BA",
+      "kind": "furnishing",
+      "revision": 2
+    },
+    {
+      "id": "OBJ-2B44F3E4D70E",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-32825A93C19D",
+      "kind": "furnishing",
+      "revision": 2
+    },
+    {
+      "id": "OBJ-62D4211082F8",
+      "kind": "furnishing",
+      "revision": 2
+    },
+    {
+      "id": "EFTA00000082-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000083-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000084-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000085-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000086-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000087-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000793-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000794-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000795-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000796-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000797-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000976-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000977-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000978-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000983-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000984-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00001444-000",
+      "kind": "camera",
+      "revision": 2
+    }
+  ],
+  "snapshot_path": "snapshots/4c7cdd54dfbebceec2faf85c7e9e837b6747327637fa457e5baabf73f7df65d8.json",
+  "source_checksums": {
+    "house-plan/1st/I/EFTA00000082-000.png": "c7f5104b39420c531df9ddf5a4fae2c31acc66154ef55e544678075e87aa8ff3",
+    "house-plan/1st/I/EFTA00000083-000.png": "a27f890a5c7928ab5093a3f6c6ededdb85fbf547df2ad1ebc5a4b1ee75fe1a0e",
+    "house-plan/1st/I/EFTA00000084-000.png": "88824a3c36a08b80b8b3f6b0b8deac576558348d54f963e12a7396732292a7ee",
+    "house-plan/1st/I/EFTA00000085-000.png": "35cf7b90a59e6446438ab62759c309c72e989b8f31c39d1b6eaf659a1b03366a",
+    "house-plan/1st/I/EFTA00000086-000.png": "ab9e92c6e268c43b37cbf4026b14e5ddd993ca6b666925320e898dce1849509e",
+    "house-plan/1st/I/EFTA00000087-000.png": "28b701047974106b0c161406b04fb29c5a6ea4cbc122ca80c59575a39c6e571f",
+    "house-plan/1st/I/EFTA00000793-000.png": "885b4c3c347109786f3b09d91bc1a02018729d698e450d01bcfdd2150fd919a9",
+    "house-plan/1st/I/EFTA00000794-000.png": "460dae88b28c55e87fba574e7c979e1a662e0b7cce13ff41c8cb5fb225e639cc",
+    "house-plan/1st/I/EFTA00000795-000.png": "cddb0213812714aa6ecb17212dcfd3791ef848bd8dc6dadb016cac95ed9fa078",
+    "house-plan/1st/I/EFTA00000796-000.png": "5c128ee943692f307d577771456572ff0d91481b98e7f75a822f805395460d54",
+    "house-plan/1st/I/EFTA00000797-000.png": "1a3c287b0af1cc2e2a5dcc974d212c391bb114fbea551fde4f667e32e8560f7b",
+    "house-plan/1st/I/EFTA00000976-000.png": "107a73edaa07d5fab1271f5136dd0f290ce75a6b1d9d7d8d1d6d1a0470bd03c4",
+    "house-plan/1st/I/EFTA00000977-000.png": "83ce9e5fccf0871a48421517e3d62aec30e9d88f42b189e0ca249c2b5d143eec",
+    "house-plan/1st/I/EFTA00000978-000.png": "aaa9af820ab05b7125b4993bd23d2b5b5bd334e0757e8638e6c49030bcc6ac35",
+    "house-plan/1st/I/EFTA00000979-000.png": "e4b3759ff51b1393dda15bf966ec4497950559d631c9b295b4dd8a52eb56f66b",
+    "house-plan/1st/I/EFTA00000980-000.png": "8edf3f62dbcc017923497894807b5aa04db3c134a49a59c187a046b093ae65ce",
+    "house-plan/1st/I/EFTA00000981-000.png": "4f1c47e262ca6561bc9fe50293def80525829a8b74ec3885617620f6260d3b5f",
+    "house-plan/1st/I/EFTA00000982-000.png": "67c24c1ad9459858b0430919d5582d55d64a99a2002a32672d0578de27b00325",
+    "house-plan/1st/I/EFTA00000983-000.png": "975094822a2ce0730faf0f91c440069e0157c088a2f14b16aec9e97ffc2dc9ed",
+    "house-plan/1st/I/EFTA00000984-000.png": "a405dd04f228dcdf24ed55e12904fb78544ec825445812188da68681ff3364a7",
+    "house-plan/1st/I/EFTA00001444-000.png": "33d938018cf6048e67e13d340d465f3f243f5cdf5f4a8895c3fd345a6da2897d",
+    "house-plan/_base-floorplans/floor1_editor_base.png": "aa5523996ddd8fcb1acddaa4abcfc0fe09996da7ffabbce9bc36d9b90d72c5ed",
+    "house-plan/_base-floorplans/floor1_plan.svg": "01fba5c268144c54ac16fa12b063e3acb46e8f7e1bc5c7c1828ca7033ba594c8",
+    "house-plan/_base-floorplans/floor1_trace_check.jpg": "f5e8304754969fe8c86be93d6d41260f5a45ff9bccd7880c50796a1c7213c240",
+    "house-plan/_room-boundaries/floor1.json": "761b67ab90d3912020ebbadaafc47bc06fe80d4c17972d000bdc14208594223a",
+    "house-plan/_room-corrections/floor1.json": "2769e46b63969a43452304fb33e587cfc22206eb779afbf968306027234be746",
+    "house-plan/_spatial-reference/floor1-spaces.json": "bdd7933dfbbae0a5b07a67e77c61432bce1f0b02ef426d974bf204fd5e064c1b"
+  },
+  "unplaced_photos": [
+    "EFTA00000979-000",
+    "EFTA00000980-000",
+    "EFTA00000981-000",
+    "EFTA00000982-000"
+  ],
+  "viewpoints_with_warnings": 0,
+  "wall_hosts": [
+    {
+      "id": "perimeter-0",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-I"
+      ]
+    },
+    {
+      "id": "perimeter-1",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-I"
+      ]
+    },
+    {
+      "id": "perimeter-2",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-I"
+      ]
+    },
+    {
+      "id": "perimeter-3",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-I"
+      ]
+    },
+    {
+      "id": "perimeter-4",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-I"
+      ]
+    },
+    {
+      "id": "perimeter-5",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-I"
+      ]
+    },
+    {
+      "id": "perimeter-6",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-I"
+      ]
+    },
+    {
+      "id": "perimeter-7",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-I"
+      ]
+    }
+  ],
+  "warnings": [
+    "Room boundary differs from the legacy model by more than 5 cm; inspect alignment"
+  ]
+}

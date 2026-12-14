@@ -1,0 +1,322 @@
+{
+  "files": [
+    {
+      "path": "building-reconstruction/index.html",
+      "sha256": "3e040f5460fab24343dd4f1865c4107bb74ce354213ff0930cb0e6658cf553c7",
+      "size_bytes": 3363628
+    },
+    {
+      "path": "building-reconstruction/README.md",
+      "sha256": "6ab4b9f6a395c49b833169605db011364f622e51c6e5d3577b8c5e818fefe763",
+      "size_bytes": 421
+    },
+    {
+      "path": "building-reconstruction/report.json",
+      "sha256": "c36e72324b9db705fbcc93cde6a779fc636aaa5698e2ba059a351b3dd747b6a8",
+      "size_bytes": 144487
+    },
+    {
+      "path": "building-reconstruction/scene.json",
+      "sha256": "4c6b7444c9e01044f56c4980fb138e543dad2f364bca342a8b8e4365b9b80e88",
+      "size_bytes": 6667315
+    },
+    {
+      "path": "floor1-reconstruction/index.html",
+      "sha256": "5111b4075dc8ee9f3555a72f2d9e5042f42b13713f719725f02409c76fb00cc8",
+      "size_bytes": 2370785
+    },
+    {
+      "path": "floor1-reconstruction/README.md",
+      "sha256": "fd46af79614f16db763af4d278dd194e0a9f7dbbdb6ff2aebcab92038b6de278",
+      "size_bytes": 468
+    },
+    {
+      "path": "floor1-reconstruction/report.json",
+      "sha256": "b60660a1c4c754da6a5f815559534b0d2a7d55f173f46a5e1cef22c19947bd80",
+      "size_bytes": 109751
+    },
+    {
+      "path": "floor1-reconstruction/scene.json",
+      "sha256": "b4f2fdf3d0a1d13f85741befe7f7d2afca4039f516ce056037556b29366e334f",
+      "size_bytes": 3342012
+    },
+    {
+      "path": "index.html",
+      "sha256": "1629e56eab94d9233e42980f7849390e45903be14714b4bb973b6b3e3ecf050a",
+      "size_bytes": 2814
+    },
+    {
+      "path": "README.md",
+      "sha256": "a54251616c3f9a6f6a184ef85a081dcf86037282e762d40eb71062a00b9e1576",
+      "size_bytes": 1668
+    },
+    {
+      "path": "replay-inputs.zip",
+      "sha256": "c2d922fd1be36a73d8ba9ae2ea79612077b14320f03175fecc3cc953bfc0f921",
+      "size_bytes": 6476976
+    },
+    {
+      "path": "room-a-reconstruction/index.html",
+      "sha256": "656d5b60e2ffd7c71573d8c57c2bdbf512242eb4b9dd987dfd8fa1cc2f6be042",
+      "size_bytes": 810836
+    },
+    {
+      "path": "room-a-reconstruction/README.md",
+      "sha256": "4991a0deee22ada29b99eaabb6d09aabee6e1fda71038ce63d034283673d78d8",
+      "size_bytes": 379
+    },
+    {
+      "path": "room-a-reconstruction/report.json",
+      "sha256": "4edaff3992ea626563225027d8a589f98f94a47d5da0c347795c9d42e885a403",
+      "size_bytes": 24344
+    },
+    {
+      "path": "room-a-reconstruction/scene.json",
+      "sha256": "979590dc1274eb4f80bd3b9b9e061b7abb905c3a506d3f1964f6cb6e3f3f4d52",
+      "size_bytes": 192228
+    },
+    {
+      "path": "room-b-reconstruction/index.html",
+      "sha256": "9e600ef0cbec76aee817bcecf3cc15b1fa69514d7d3b4639debbf1b1ee7483f4",
+      "size_bytes": 913166
+    },
+    {
+      "path": "room-b-reconstruction/README.md",
+      "sha256": "09d4212eb1790fdb05cf1c2bf60eaef61678cf1833b2851968134d398a9d8fef",
+      "size_bytes": 379
+    },
+    {
+      "path": "room-b-reconstruction/report.json",
+      "sha256": "6111948f186ed7660100e5ddf9c8f9c40c3c9a67da6e6efeb1c2537581c4cd25",
+      "size_bytes": 26567
+    },
+    {
+      "path": "room-b-reconstruction/scene.json",
+      "sha256": "74644079548ca76dbd555a11ef9f1d6d44d9dfd0d1c7cb09df0459b19e6535f9",
+      "size_bytes": 432195
+    },
+    {
+      "path": "room-c-reconstruction/index.html",
+      "sha256": "eee48b84f759513b23ed03c0e78fdf33599cd710f9cc64fb8e1bdb10a989118c",
+      "size_bytes": 746634
+    },
+    {
+      "path": "room-c-reconstruction/README.md",
+      "sha256": "4e13576593760ebfb88f444705d8b539dc27a80e22268190f6cf3df2d4857f2c",
+      "size_bytes": 379
+    },
+    {
+      "path": "room-c-reconstruction/report.json",
+      "sha256": "42ae0d7af7215e14258d63d95c3db77942a2b4ed34bb4a536289484222dc28dc",
+      "size_bytes": 10304
+    },
+    {
+      "path": "room-c-reconstruction/scene.json",
+      "sha256": "3dd1849786da1b687ad5fad7284369a54598b568e691385868439010df0eba0d",
+      "size_bytes": 82186
+    },
+    {
+      "path": "room-d-reconstruction/index.html",
+      "sha256": "f6877fe82f0d57e255699d0010bba3894bb993d1bc7d207d698d874e5622ad3a",
+      "size_bytes": 804177
+    },
+    {
+      "path": "room-d-reconstruction/README.md",
+      "sha256": "22f97ad7c390ae8de7a23fc21ddea7b11e038282f6ede88eb43b1c86ab14065a",
+      "size_bytes": 379
+    },
+    {
+      "path": "room-d-reconstruction/report.json",
+      "sha256": "03fa0a65ed7fbb4abd99a20fec3b31ee44c46b9e3e224ce37a5d20c1fe93a844",
+      "size_bytes": 18759
+    },
+    {
+      "path": "room-d-reconstruction/scene.json",
+      "sha256": "e8a5c22abdfb5b5339a6aab322681e0e5672a030024a7bf72a43c4e9c82f55f6",
+      "size_bytes": 181787
+    },
+    {
+      "path": "room-e-reconstruction/index.html",
+      "sha256": "730e56d01f60e348bf2d77ce5ed9986012373254eca7feb84d84dbc647370c4a",
+      "size_bytes": 743564
+    },
+    {
+      "path": "room-e-reconstruction/README.md",
+      "sha256": "b13624d50ef576ac24f7b676ccc5b4f715cab24f739378ea23c95d30b9250afc",
+      "size_bytes": 379
+    },
+    {
+      "path": "room-e-reconstruction/report.json",
+      "sha256": "b78c4c767a94a4b08a7506a8ba67c22732a475992a14239ff7b3f01778564361",
+      "size_bytes": 9561
+    },
+    {
+      "path": "room-e-reconstruction/scene.json",
+      "sha256": "9630d44e3bae2b494e66fa911fc2ed05bc4538acd3fb7ab6aa1533ad0bca3ec6",
+      "size_bytes": 79487
+    },
+    {
+      "path": "room-f-reconstruction/index.html",
+      "sha256": "e4381a478e3743e4ec810c5e4bf2b713e95b7c4f7eeed47504048665fe2c3380",
+      "size_bytes": 802361
+    },
+    {
+      "path": "room-f-reconstruction/README.md",
+      "sha256": "28446da167c57adcffff8c525ab5786e4f3b4fdc04042430d3637a7f2808d522",
+      "size_bytes": 379
+    },
+    {
+      "path": "room-f-reconstruction/report.json",
+      "sha256": "a1a7af892a523fd3bb07f83f8614a3a5b8b24b7816cdb15d9b151a9cce826764",
+      "size_bytes": 17086
+    },
+    {
+      "path": "room-f-reconstruction/scene.json",
+      "sha256": "0d7065cee331d58b760db0487808a232a8cd3ca932112a22b5ad87d55e190d66",
+      "size_bytes": 180569
+    },
+    {
+      "path": "room-g-reconstruction/index.html",
+      "sha256": "d774dd955f8420c7378a84f38c1f3f6981f0edac024bb4d40ff91e7d2a547fa3",
+      "size_bytes": 787009
+    },
+    {
+      "path": "room-g-reconstruction/README.md",
+      "sha256": "9f91e80fbbb327b9caff52642b088efa400bd7933577a239bed7f37de1f9945c",
+      "size_bytes": 379
+    },
+    {
+      "path": "room-g-reconstruction/report.json",
+      "sha256": "4aef60263828ed4c55f404b4c8ea81b714ffbb9fc9bc4f30a32b9e324442f69b",
+      "size_bytes": 15561
+    },
+    {
+      "path": "room-g-reconstruction/scene.json",
+      "sha256": "90bacae69ec6b1708598d0aa822cc6301dad152578ea15796f0287eea0e6f9f2",
+      "size_bytes": 153996
+    },
+    {
+      "path": "room-h-reconstruction/index.html",
+      "sha256": "0f521bae4e16a66ddb279428e2f411de2e71d2b32879507b6df6974c7cf73d77",
+      "size_bytes": 721823
+    },
+    {
+      "path": "room-h-reconstruction/README.md",
+      "sha256": "431b84e7d58503fc5f28561874074a67ae0371e44da94672e5da1d0526e2c660",
+      "size_bytes": 378
+    },
+    {
+      "path": "room-h-reconstruction/report.json",
+      "sha256": "beef20e0c04bd500a7bfe7e941043cb9aef04ec75a0a7a4aa52b40630a4c9e24",
+      "size_bytes": 6628
+    },
+    {
+      "path": "room-h-reconstruction/scene.json",
+      "sha256": "0a9069948e20cbcd7d66847d19862873fcaab50beb141535566c52c9646b401d",
+      "size_bytes": 43207
+    },
+    {
+      "path": "room-i-reconstruction/index.html",
+      "sha256": "28b3f16615cbd58dd5aebce15038120db75407a4fa4ca3b141ab4c1e95731816",
+      "size_bytes": 733630
+    },
+    {
+      "path": "room-i-reconstruction/README.md",
+      "sha256": "f53d85c6ef53923487c15c06fb1eef55bda515eea55af33b9c161c96d58e05fc",
+      "size_bytes": 453
+    },
+    {
+      "path": "room-i-reconstruction/report.json",
+      "sha256": "d2b60c0b05400e7701a0e5b07ad16c6c4e0fd0e0d1fc669d6908f0de7b5c199d",
+      "size_bytes": 8281
+    },
+    {
+      "path": "room-i-reconstruction/scene.json",
+      "sha256": "1e14879e5bbfcc5aab0609512af9390f928963ea32c25b856fe50ecdadc59c5d",
+      "size_bytes": 63965
+    }
+  ],
+  "packager_sha256": "a548b2af5ca57249fb3fbd1d1de712979da33763d036cc49fea66563f62a9116",
+  "photo_policy": "Original photographs remain external project reference assets.",
+  "schema_version": "1.0.0",
+  "studies": [
+    {
+      "slug": "building-reconstruction",
+      "snapshot_archive_member": "building-reconstruction/snapshots/8e9a9e7e3182d295d6684855d5a7298ead7cbb3a59eef76f5281eef7ea3f477d.json",
+      "snapshot_sha256": "8e9a9e7e3182d295d6684855d5a7298ead7cbb3a59eef76f5281eef7ea3f477d",
+      "title": "Whole building · ten levels",
+      "url": "building-reconstruction/index.html"
+    },
+    {
+      "slug": "floor1-reconstruction",
+      "snapshot_archive_member": "floor1-reconstruction/snapshots/58d0281a7196c3309be2f006fa14a05c7d1fef4299a5dd0e390882a041f2d2f6.json",
+      "snapshot_sha256": "58d0281a7196c3309be2f006fa14a05c7d1fef4299a5dd0e390882a041f2d2f6",
+      "title": "Floor 1 · all rooms",
+      "url": "floor1-reconstruction/index.html"
+    },
+    {
+      "slug": "room-a-reconstruction",
+      "snapshot_archive_member": "room-a-reconstruction/snapshots/2a98be31270792b40f840c2b502a48c1f4eb1520508ad949974681d84bc01d4e.json",
+      "snapshot_sha256": "2a98be31270792b40f840c2b502a48c1f4eb1520508ad949974681d84bc01d4e",
+      "title": "Room A",
+      "url": "room-a-reconstruction/index.html"
+    },
+    {
+      "slug": "room-b-reconstruction",
+      "snapshot_archive_member": "room-b-reconstruction/snapshots/6a796d54458edc0a71f5a68cdd7e92aa7c9f55372094f83b06e06042c21a8795.json",
+      "snapshot_sha256": "6a796d54458edc0a71f5a68cdd7e92aa7c9f55372094f83b06e06042c21a8795",
+      "title": "Room B",
+      "url": "room-b-reconstruction/index.html"
+    },
+    {
+      "slug": "room-c-reconstruction",
+      "snapshot_archive_member": "room-c-reconstruction/snapshots/3420b5a81a91a0e5481d97270dc1cc34bb396b2f718b1751e320b5c4d39b49c0.json",
+      "snapshot_sha256": "3420b5a81a91a0e5481d97270dc1cc34bb396b2f718b1751e320b5c4d39b49c0",
+      "title": "Room C",
+      "url": "room-c-reconstruction/index.html"
+    },
+    {
+      "slug": "room-d-reconstruction",
+      "snapshot_archive_member": "room-d-reconstruction/snapshots/3d5fb0e5e83a2db7baae2fdbcf33a1ef8d469366dacb2be4d745358a0257b3bd.json",
+      "snapshot_sha256": "3d5fb0e5e83a2db7baae2fdbcf33a1ef8d469366dacb2be4d745358a0257b3bd",
+      "title": "Room D",
+      "url": "room-d-reconstruction/index.html"
+    },
+    {
+      "slug": "room-e-reconstruction",
+      "snapshot_archive_member": "room-e-reconstruction/snapshots/fa67158d3149b672fdecd652b8c16141d5ed69159a4c181d4851ce3effefb547.json",
+      "snapshot_sha256": "fa67158d3149b672fdecd652b8c16141d5ed69159a4c181d4851ce3effefb547",
+      "title": "Room E",
+      "url": "room-e-reconstruction/index.html"
+    },
+    {
+      "slug": "room-f-reconstruction",
+      "snapshot_archive_member": "room-f-reconstruction/snapshots/160c570011e225430542c3bdf6a7dd6cf7b3deff877f01426d1bd711fba1c7fd.json",
+      "snapshot_sha256": "160c570011e225430542c3bdf6a7dd6cf7b3deff877f01426d1bd711fba1c7fd",
+      "title": "Room F",
+      "url": "room-f-reconstruction/index.html"
+    },
+    {
+      "slug": "room-g-reconstruction",
+      "snapshot_archive_member": "room-g-reconstruction/snapshots/40d0e20e8a71783de0a3e233441e488d2c04bcb318b80ae897b327fbada3f288.json",
+      "snapshot_sha256": "40d0e20e8a71783de0a3e233441e488d2c04bcb318b80ae897b327fbada3f288",
+      "title": "Room G",
+      "url": "room-g-reconstruction/index.html"
+    },
+    {
+      "slug": "room-h-reconstruction",
+      "snapshot_archive_member": "room-h-reconstruction/snapshots/6ba4009544091fe2ed2af83a45d7969a859aaca3a96eb054aafcd66a31eab34a.json",
+      "snapshot_sha256": "6ba4009544091fe2ed2af83a45d7969a859aaca3a96eb054aafcd66a31eab34a",
+      "title": "Room H",
+      "url": "room-h-reconstruction/index.html"
+    },
+    {
+      "slug": "room-i-reconstruction",
+      "snapshot_archive_member": "room-i-reconstruction/snapshots/4c7cdd54dfbebceec2faf85c7e9e837b6747327637fa457e5baabf73f7df65d8.json",
+      "snapshot_sha256": "4c7cdd54dfbebceec2faf85c7e9e837b6747327637fa457e5baabf73f7df65d8",
+      "title": "Room I",
+      "url": "room-i-reconstruction/index.html"
+    }
+  ],
+  "version": "2.19.0"
+}

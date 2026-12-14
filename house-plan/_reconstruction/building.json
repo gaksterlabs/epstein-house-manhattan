@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "wall_thickness_m": 0.18,
   "wall_height_m": 3.0,
   "slab_thickness_m": 0.18,
@@ -10,16 +10,566 @@
   "opening_angle_deg": 18,
   "stair_core_scale": 0.68,
   "stairs": {
-    "grand": {"label": "Grand stairwell", "color": "#b48241", "spaces": {"floor1": "F1-D-01", "floor2": "F2-UNLABELLED-001"}, "opening_floors": ["floor2"]},
-    "spiral": {"label": "Spiral staircase", "color": "#8771a4", "spaces": {"floor2": "F2-UNLABELLED-002", "floor3": "F3-UNLABELLED-014", "floor4": "F4-UNLABELLED-004"}, "opening_floors": ["floor3", "floor4"]},
-    "service": {"label": "Service stairs", "color": "#397f82", "spaces": {"cellar": "CELLAR-ADDED-03", "floor1": "F1-UNLABELLED-003", "floor2": "F2-UNLABELLED-004", "floor3": "F3-UNLABELLED-016", "floor4": "F4-UNLABELLED-006", "floor5": "F5-UNLABELLED-005", "floor6": "F6-UNLABELLED-003", "floor7": "F7-ADDED-01"}, "opening_floors": ["floor1", "floor2", "floor3", "floor4", "floor5", "floor6"]}
+    "grand": {
+      "label": "Grand stairwell",
+      "color": "#b48241",
+      "spaces": {
+        "floor1": "F1-D-01",
+        "floor2": "F2-UNLABELLED-001"
+      },
+      "opening_floors": [
+        "floor2"
+      ]
+    },
+    "spiral": {
+      "label": "Spiral staircase",
+      "color": "#8771a4",
+      "spaces": {
+        "floor2": "F2-UNLABELLED-002",
+        "floor3": "F3-UNLABELLED-014",
+        "floor4": "F4-UNLABELLED-004"
+      },
+      "opening_floors": [
+        "floor3",
+        "floor4"
+      ]
+    },
+    "service": {
+      "label": "Service stairs",
+      "color": "#397f82",
+      "spaces": {
+        "cellar": "CELLAR-ADDED-03",
+        "floor1": "F1-UNLABELLED-003",
+        "floor2": "F2-UNLABELLED-004",
+        "floor3": "F3-UNLABELLED-016",
+        "floor4": "F4-UNLABELLED-006",
+        "floor5": "F5-UNLABELLED-005",
+        "floor6": "F6-UNLABELLED-003",
+        "floor7": "F7-ADDED-01",
+        "subcellar": "STUDY-SUBCELLAR-STAIR",
+        "roof": "ROOF-ADDED-04"
+      },
+      "opening_floors": [
+        "cellar",
+        "floor1",
+        "floor2",
+        "floor3",
+        "floor4",
+        "floor5",
+        "floor6",
+        "floor7"
+      ]
+    }
   },
-  "candidate_void_spaces": {"floor4": ["F4-UNLABELLED-002"], "floor6": ["F6-UNLABELLED-004"]},
+  "candidate_void_spaces": {
+    "floor4": [
+      "F4-UNLABELLED-002"
+    ],
+    "floor6": [
+      "F6-UNLABELLED-004"
+    ]
+  },
   "notes": [
     "All wall, slab, ceiling and opening dimensions are preview estimates; room boundaries suggest partitions rather than measured wall faces.",
-    "F1-F6 use the existing estimated plan transforms and candidate drawing elevations rebased to the main ground floor. This does not adopt a new active spatial adapter.",
+    "All ten levels use drawing-schedule elevations rebased to F1 main finish. F1-F6 retain their existing estimated XY transforms; the four added levels use explicit preview-only registrations, without changing active editor adapters.",
     "Door/window cuts are geometric reconstruction candidates. Unsupported markers remain visible for review. Open-space rectangles remove wall volume at full preview height and never remove floor slabs.",
     "Stair cavities use an explicitly estimated inner core of each configured stair region, retaining perimeter landing coverage. Coloured connectors show system continuity, not measured flights or traversable routes. The owner's service-stair flight counts were guesses from photo counts and wall features; they are not used to generate flights.",
-    "Cellar, F7 and Roof are plan-only until metric/building registration is resolved. Service-stair continuation to Roof is retained in the source catalogue; its precise upper route remains unresolved."
-  ]
+    "Cellar registration has a conflicting historic elevator position. Subcellar traces and all added-level registrations remain provisional. Roof surfaces are stepped estimates; roof bulkheads are capped and access routes/flights remain unresolved."
+  ],
+  "elevation_schedule": "house-plan/_room-evidence/level-elevations.json",
+  "elevation_level_ids": {
+    "subcellar": "subcellar",
+    "cellar": "cellar",
+    "floor1": "ground",
+    "floor2": "second",
+    "floor3": "third",
+    "floor4": "fourth",
+    "floor5": "fifth",
+    "floor6": "sixth",
+    "floor7": "seventh",
+    "roof": "roof"
+  },
+  "level_studies": {
+    "subcellar": {
+      "status": "provisional metric study",
+      "trace_sha256": "64f53a69892a83ce7441f0766e8ffd1b58c9e9586ffd363e4206d71bfa35e66c",
+      "source_to_building": [
+        0,
+        -0.022359154929577466,
+        -0.022359154929577466,
+        0,
+        17.22699606996284,
+        31.13837793474
+      ],
+      "method": "90-degree clockwise orientation from owner-confirmed F1 landmarks; isotropic scale from approximate 355 px stair/elevator separation versus 625 px on F1. Translation anchors the service stairs. This is an estimated fit, not a survey.",
+      "landmarks": [
+        {
+          "label": "Service-stair anchor (estimated)",
+          "source_px": [
+            600,
+            155
+          ],
+          "building_m": [
+            13.761327055878334,
+            17.72288497699352
+          ]
+        },
+        {
+          "label": "Independent elevator check (not fitted)",
+          "source_px": [
+            955,
+            155
+          ],
+          "building_m": [
+            13.182599999999995,
+            9.96696
+          ]
+        }
+      ],
+      "landmark_tolerance_m": 1,
+      "notes": [
+        "Subcellar M-101 mechanical drawing: shell and core outlines are preview-only visual traces; equipment, ducts and piping are not partitions.",
+        "Scale and landmark locations are approximate. The mechanical plan extends farther rearward than the upper-floor footprint."
+      ],
+      "evidence_paths": [
+        "house-plan/_base-floorplans/subcellar_editor_base.png",
+        "house-plan/_spatial-reference/floor1-spaces.json",
+        "house-plan/_room-boundaries/floor1.json",
+        "house-plan/_spatial-reference/subcellar-orientation.json"
+      ],
+      "preview_spaces": [
+        {
+          "id": "STUDY-SUBCELLAR-SHELL",
+          "label": "Subcellar mechanical shell (study)",
+          "classification": "interior",
+          "points_px": [
+            [
+              25,
+              80
+            ],
+            [
+              1380,
+              70
+            ],
+            [
+              1380,
+              175
+            ],
+            [
+              1440,
+              175
+            ],
+            [
+              1440,
+              250
+            ],
+            [
+              1380,
+              250
+            ],
+            [
+              1390,
+              735
+            ],
+            [
+              30,
+              740
+            ]
+          ],
+          "notes": "Approximate M-101 architectural envelope. Not a saved editor room."
+        },
+        {
+          "id": "STUDY-SUBCELLAR-STAIR",
+          "label": "Subcellar service-stair core (study)",
+          "classification": "interior",
+          "points_px": [
+            [
+              565,
+              95
+            ],
+            [
+              635,
+              95
+            ],
+            [
+              635,
+              215
+            ],
+            [
+              565,
+              215
+            ]
+          ],
+          "notes": "Approximate upper core extent around the owner-identified landmark, excluding the wider entry/landing area. No flights inferred."
+        },
+        {
+          "id": "STUDY-SUBCELLAR-LIFT",
+          "label": "Subcellar elevator core (study)",
+          "classification": "interior",
+          "points_px": [
+            [
+              880,
+              95
+            ],
+            [
+              1010,
+              95
+            ],
+            [
+              1010,
+              210
+            ],
+            [
+              880,
+              210
+            ]
+          ],
+          "notes": "Approximate owner-identified core, mechanically overlaid on M-101."
+        }
+      ],
+      "shaft_void_spaces": [
+        "STUDY-SUBCELLAR-LIFT"
+      ]
+    },
+    "cellar": {
+      "status": "provisional metric study",
+      "trace_sha256": "7a8fab49f4bdae077e334132d8e56ac045dc180ec69811b5dac212e4ac15304b",
+      "source_to_building": [
+        0.010814416027828356,
+        0,
+        0,
+        -0.010814416027828356,
+        0.03486182562096651,
+        27.857948922228097
+      ],
+      "method": "Nominal 15 ft 4 in dining-room clear width across 432.164 px; existing plan handedness retained and service-stair centroid anchored to F1. Elevator is an independent conflicting check.",
+      "landmarks": [
+        {
+          "label": "Service-stair anchor (estimated)",
+          "source_px": [
+            1269.2747527869778,
+            937.1808814414367
+          ],
+          "building_m": [
+            13.761327055878334,
+            17.72288497699352
+          ]
+        },
+        {
+          "label": "Independent elevator check (not fitted)",
+          "source_px": [
+            1093.3334342861933,
+            933.5241118506866
+          ],
+          "building_m": [
+            13.182599999999995,
+            9.96696
+          ]
+        }
+      ],
+      "landmark_tolerance_m": 1,
+      "notes": [
+        "Cellar alignment is provisional: the historic elevator is several metres from the upper-floor shaft. No vertical elevator connection is asserted for this level.",
+        "The current marked Cellar layout and older basement model have unresolved source/date differences; matching one stair anchor does not validate the historic layout."
+      ],
+      "evidence_paths": [
+        "house-plan/_base-floorplans/cellar_trace_check.jpg",
+        "house-plan/_spatial-reference/floor1-spaces.json",
+        "house-plan/_room-boundaries/floor1.json"
+      ]
+    },
+    "floor7": {
+      "status": "provisional metric study",
+      "trace_sha256": "0e742ef322979ff5bc605c4b4a86cd0c7bb2c48c743cc3fc52eaabe7ce534fcb",
+      "source_to_building": [
+        0.02288288288288288,
+        0,
+        0,
+        -0.02288288288288288,
+        -2.227506087185022,
+        28.672222790384467
+      ],
+      "method": "Estimated common 50 ft building width across outer side-wall readings x=94..760; service-stair centroid anchored to F1. Native drawing proportions retained.",
+      "landmarks": [
+        {
+          "label": "Service-stair anchor (estimated)",
+          "source_px": [
+            698.7245979842648,
+            478.49468397102163
+          ],
+          "building_m": [
+            13.761327055878334,
+            17.72288497699352
+          ]
+        },
+        {
+          "label": "Independent elevator check (not fitted)",
+          "source_px": [
+            658.8736057106978,
+            819.8950897649027
+          ],
+          "building_m": [
+            13.182599999999995,
+            9.96696
+          ]
+        }
+      ],
+      "landmark_tolerance_m": 1,
+      "notes": [
+        "F7 scale assumes the same 50 ft building width shown on A-109. Side-wall readings and core centroids are approximate; upper/lower historical layouts may differ.",
+        "Roof/terrace regions are exterior surfaces, not full-height rooms. Region labels and classifications here are study interpretations only."
+      ],
+      "evidence_paths": [
+        "house-plan/_base-floorplans/floor7_editor_base.png",
+        "house-plan/_spatial-reference/floor1-spaces.json",
+        "house-plan/_room-boundaries/floor1.json"
+      ],
+      "space_settings": {
+        "F7-ADDED-03": {
+          "classification": "exterior"
+        },
+        "F7-ADDED-08": {
+          "classification": "exterior"
+        },
+        "F7-ADDED-07": {
+          "classification": "elevator_shaft"
+        }
+      },
+      "parapets": [
+        {
+          "points_px": [
+            [
+              118,
+              385
+            ],
+            [
+              118,
+              485
+            ],
+            [
+              495,
+              485
+            ],
+            [
+              495,
+              785
+            ],
+            [
+              118,
+              785
+            ],
+            [
+              118,
+              1002
+            ],
+            [
+              743,
+              1002
+            ]
+          ],
+          "height_m": 1.05
+        }
+      ]
+    },
+    "roof": {
+      "status": "provisional metric study",
+      "trace_sha256": "5e95c003c6c829284fba2d368aff781cb2840c342c00e3608151aa87a8fd25ae",
+      "source_to_building": [
+        0.014583732057416268,
+        0,
+        0,
+        -0.014583732057416268,
+        -1.4419125099965022,
+        31.148567691190948
+      ],
+      "method": "A-109 printed 50 ft width between dimension extensions x=165..1210; isotropic scale, service bulkhead centroid anchored to F1. Elevator bulkhead is the independent check.",
+      "landmarks": [
+        {
+          "label": "Service-stair anchor (estimated)",
+          "source_px": [
+            1042.479353434331,
+            920.5930732504142
+          ],
+          "building_m": [
+            13.761327055878334,
+            17.72288497699352
+          ]
+        },
+        {
+          "label": "Independent elevator check (not fitted)",
+          "source_px": [
+            1036.9535522022165,
+            1479.6245174849093
+          ],
+          "building_m": [
+            13.182599999999995,
+            9.96696
+          ]
+        }
+      ],
+      "landmark_tolerance_m": 1,
+      "notes": [
+        "Roof patches have stepped source elevations; pitched/slate/glazed areas remain flat study surfaces, without invented slope or framing.",
+        "ROOF 5 is explicitly Open to Below and has no slab. Service-stair and elevator bulkheads are capped, not automatic access holes.",
+        "ROOF 3 height and cornice/slate geometry remain estimates. The Roof schedule datum is not a universal roof-surface height."
+      ],
+      "evidence_paths": [
+        "house-plan/_base-floorplans/roof_editor_base.png",
+        "house-plan/_spatial-reference/floor1-spaces.json",
+        "house-plan/_room-boundaries/floor1.json"
+      ],
+      "infer_walls": false,
+      "space_settings": {
+        "ROOF-ADDED-01": {
+          "classification": "exterior",
+          "surface_elevation_m": -2.263775,
+          "label": "Roof 1 \u00b7 light-court glazing (flat study)"
+        },
+        "ROOF-ADDED-07": {
+          "classification": "exterior",
+          "surface_elevation_m": -2.263775,
+          "label": "Roof 1 \u00b7 front roof area"
+        },
+        "ROOF-ADDED-08": {
+          "classification": "exterior",
+          "surface_elevation_m": -2.263775,
+          "label": "Roof 1 \u00b7 rear connecting strip"
+        },
+        "ROOF-ADDED-09": {
+          "classification": "exterior",
+          "surface_elevation_m": -2.263775,
+          "label": "Roof 1 \u00b7 side connecting strip"
+        },
+        "ROOF-ADDED-10": {
+          "classification": "exterior",
+          "surface_elevation_m": -2.263775,
+          "label": "Roof 1 \u00b7 front side strip"
+        },
+        "ROOF-ADDED-11": {
+          "classification": "exterior",
+          "surface_elevation_m": -2.263775,
+          "label": "Roof 7 \u00b7 cornice area (flat study)"
+        },
+        "ROOF-ADDED-13": {
+          "classification": "exterior",
+          "surface_elevation_m": -2.263775,
+          "label": "Roof 9 \u00b7 slate area (flat study)"
+        },
+        "ROOF-ADDED-02": {
+          "classification": "exterior",
+          "surface_elevation_m": -0.3302,
+          "label": "Roof 2 \u00b7 upper roof"
+        },
+        "ROOF-ADDED-03": {
+          "classification": "exterior",
+          "label": "Roof 3 \u00b7 height unresolved"
+        },
+        "ROOF-ADDED-04": {
+          "classification": "exterior",
+          "surface_elevation_m": -0.073025,
+          "label": "Roof 4 \u00b7 service-stair bulkhead cap"
+        },
+        "ROOF-ADDED-05": {
+          "classification": "open_to_below",
+          "label": "Roof 5 \u00b7 open to below"
+        },
+        "ROOF-ADDED-06": {
+          "classification": "exterior",
+          "surface_elevation_m": -0.073025,
+          "label": "Roof 6 \u00b7 elevator bulkhead cap"
+        },
+        "ROOF-ADDED-12": {
+          "classification": "exterior",
+          "surface_elevation_m": -2.327275,
+          "label": "Roof 8 \u00b7 slate area (flat study)"
+        }
+      },
+      "parapets": [
+        {
+          "points_px": [
+            [
+              165,
+              790
+            ],
+            [
+              165,
+              1750
+            ],
+            [
+              1200,
+              1750
+            ],
+            [
+              1200,
+              1630
+            ]
+          ],
+          "elevation_offset_m": -2.263775,
+          "height_m": 1.05
+        },
+        {
+          "points_px": [
+            [
+              165,
+              420
+            ],
+            [
+              165,
+              745
+            ],
+            [
+              879,
+              745
+            ]
+          ],
+          "elevation_offset_m": -0.3302,
+          "height_m": 0.45
+        },
+        {
+          "points_px": [
+            [
+              880,
+              790
+            ],
+            [
+              880,
+              1040
+            ],
+            [
+              1200,
+              1040
+            ],
+            [
+              1200,
+              790
+            ]
+          ],
+          "elevation_offset_m": -0.073025,
+          "height_m": 0.25
+        },
+        {
+          "points_px": [
+            [
+              880,
+              1330
+            ],
+            [
+              880,
+              1630
+            ],
+            [
+              1200,
+              1630
+            ],
+            [
+              1200,
+              1330
+            ]
+          ],
+          "elevation_offset_m": -0.073025,
+          "height_m": 0.25
+        }
+      ]
+    }
+  }
 }

@@ -8,8 +8,11 @@ owner can continue tagging while modelling progresses from frozen snapshots.
 
 Produce a coherent architectural shell: room connections, internal partitions,
 doors, windows, room-specific vertical proportions and three continuous stair
-systems. Demonstrate it on F1, then repeat the method on F2-F6. Cellar, F7 and
-Roof need metric/building alignment before joining the registered model.
+systems. Demonstrate it on F1, then repeat the method on F2-F6. As of 2026-12-14,
+Subcellar, Cellar, F7 and Roof join the structural study through explicit
+provisional registrations. Cellar's conflicting elevator position, detailed
+Subcellar partitions and roof slopes/access still need reconciliation; see
+[the ten-level contract](specifications/building-reconstruction.md).
 
 Do not require all furniture, photographs or floors to be completely tagged
 before the next useful build. Use a rebuild/review cycle after each floor pass.

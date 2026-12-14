@@ -1,0 +1,325 @@
+{
+  "boundary_extensions_px": [
+    [
+      [
+        1044,
+        81
+      ],
+      [
+        1173,
+        81
+      ],
+      [
+        1173,
+        130
+      ],
+      [
+        1044,
+        130
+      ]
+    ]
+  ],
+  "closet_id": null,
+  "display_estimates": {
+    "binding_tolerance_m": 0.3,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.4,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.35,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.22,
+    "wall_height_m": 3.55,
+    "window_head_m": 3.3,
+    "window_sill_m": 0.95
+  },
+  "floor_key": "floor1",
+  "hosts": [
+    {
+      "axis": "horizontal",
+      "id": "servery-partition",
+      "label": "Servery Partition",
+      "source_ids": [
+        "OBJ-F131EF93E5FF",
+        "OBJ-0316AAC0F633"
+      ]
+    },
+    {
+      "axis": "horizontal",
+      "id": "rear-partition",
+      "label": "Rear Partition",
+      "source_ids": [
+        "OBJ-B21D00BE7308",
+        "OBJ-AF053B5B218E"
+      ]
+    },
+    {
+      "axis": "vertical",
+      "id": "return-wall",
+      "label": "Return Wall",
+      "source_ids": [
+        "OBJ-DC71103D4052"
+      ]
+    },
+    {
+      "axis": "horizontal",
+      "id": "alcove-wall",
+      "label": "Alcove Wall",
+      "source_ids": [
+        "OBJ-A9F20BE64838"
+      ]
+    },
+    {
+      "axis": "vertical",
+      "id": "utility-return",
+      "label": "Utility Return",
+      "source_ids": [
+        "OBJ-5311DCCE6F31"
+      ]
+    }
+  ],
+  "initial_photo_id": "EFTA00000072-000",
+  "landmarks": [],
+  "legacy_level_key": "1",
+  "notes": [
+    "Kitchen and servery reconstructed from current saved physical boundaries, selected plan objects and local photographs.",
+    "Wall/ceiling, object and mounting heights, door poses and material colours are display estimates. Saved camera positions and headings are preserved.",
+    "Shell extensions represent the photographed entrance reveal or plan window bays omitted by the coarse room outline; they do not alter the authored boundary.",
+    "Detailed furniture profiles, ornaments and surfaces are schematic geometry. Original photos remain available beside the model."
+  ],
+  "object_ids": [
+    "OBJ-0316AAC0F633",
+    "OBJ-12821AE9885E",
+    "OBJ-2C0ACD56E16B",
+    "OBJ-2E3A5481DC8B",
+    "OBJ-323AF433448C",
+    "OBJ-36DB071D3BE0",
+    "OBJ-3775C054B7B4",
+    "OBJ-37B27DFE98AD",
+    "OBJ-3B7DF60C5A5A",
+    "OBJ-5311DCCE6F31",
+    "OBJ-5E8590885536",
+    "OBJ-6737FD217816",
+    "OBJ-6B24C2AA2BDD",
+    "OBJ-7906A23C0F73",
+    "OBJ-8C78295E25E0",
+    "OBJ-8F767AB0559B",
+    "OBJ-9165BB0921B2",
+    "OBJ-A125D9E18C2D",
+    "OBJ-A3CBEB7C321D",
+    "OBJ-A8D0BAB3EF5F",
+    "OBJ-A9F20BE64838",
+    "OBJ-AB25C03E160F",
+    "OBJ-AF053B5B218E",
+    "OBJ-B21D00BE7308",
+    "OBJ-B87007A6EBC3",
+    "OBJ-B9CC8E4B6D73",
+    "OBJ-CEA822D39E81",
+    "OBJ-D6971F97CB93",
+    "OBJ-D74C7549113E",
+    "OBJ-D9A962BB3F57",
+    "OBJ-DC71103D4052",
+    "OBJ-DFBA84BFF3B1",
+    "OBJ-E22A4A9ADAD5",
+    "OBJ-E3470F22A794",
+    "OBJ-F131EF93E5FF"
+  ],
+  "objects": {
+    "OBJ-12821AE9885E": {
+      "bottom_m": 0.91,
+      "height_m": 0.42,
+      "major": true,
+      "placement": "floor",
+      "style": "appliance"
+    },
+    "OBJ-2C0ACD56E16B": {
+      "bottom_m": 0,
+      "height_m": 2.15,
+      "major": true,
+      "placement": "floor",
+      "style": "fridge"
+    },
+    "OBJ-323AF433448C": {
+      "bottom_m": 0,
+      "footprint_cutouts": [
+        "OBJ-E22A4A9ADAD5",
+        "OBJ-2C0ACD56E16B",
+        "OBJ-A8D0BAB3EF5F",
+        "OBJ-36DB071D3BE0",
+        "OBJ-D74C7549113E"
+      ],
+      "height_m": 0.91,
+      "major": true,
+      "placement": "floor",
+      "style": "counter"
+    },
+    "OBJ-36DB071D3BE0": {
+      "bottom_m": 0,
+      "height_m": 0.91,
+      "major": true,
+      "placement": "floor",
+      "style": "sink"
+    },
+    "OBJ-3775C054B7B4": {
+      "bottom_m": 0.35,
+      "height_m": 1.7,
+      "major": true,
+      "placement": "floor",
+      "style": "double-oven"
+    },
+    "OBJ-37B27DFE98AD": {
+      "bottom_m": 0,
+      "height_m": 0.85,
+      "major": true,
+      "placement": "floor",
+      "style": "cabinet"
+    },
+    "OBJ-3B7DF60C5A5A": {
+      "bottom_m": 2.5,
+      "height_m": 0.6,
+      "major": true,
+      "placement": "ceiling",
+      "style": "lantern"
+    },
+    "OBJ-5E8590885536": {
+      "bottom_m": 0,
+      "height_m": 2.7,
+      "major": true,
+      "placement": "floor",
+      "style": "pantry-unit"
+    },
+    "OBJ-6737FD217816": {
+      "bottom_m": 0,
+      "height_m": 1.0,
+      "major": true,
+      "placement": "floor",
+      "style": "bar-stool"
+    },
+    "OBJ-6B24C2AA2BDD": {
+      "bottom_m": 1.35,
+      "height_m": 0.6,
+      "major": true,
+      "placement": "wall",
+      "style": "framed-art"
+    },
+    "OBJ-8C78295E25E0": {
+      "bottom_m": 0,
+      "height_m": 0.5,
+      "major": false,
+      "placement": "floor",
+      "style": "bin"
+    },
+    "OBJ-9165BB0921B2": {
+      "bottom_m": 0,
+      "height_m": 1.32,
+      "major": true,
+      "placement": "floor",
+      "style": "water-cooler"
+    },
+    "OBJ-A125D9E18C2D": {
+      "bottom_m": 0,
+      "height_m": 1.0,
+      "major": true,
+      "placement": "floor",
+      "style": "bar-stool"
+    },
+    "OBJ-A3CBEB7C321D": {
+      "bottom_m": 0,
+      "height_m": 1.0,
+      "major": true,
+      "placement": "floor",
+      "style": "bar-stool"
+    },
+    "OBJ-A8D0BAB3EF5F": {
+      "bottom_m": 1.8,
+      "height_m": 0.65,
+      "major": true,
+      "placement": "floor",
+      "style": "range-hood"
+    },
+    "OBJ-B9CC8E4B6D73": {
+      "bottom_m": 0,
+      "height_m": 0.91,
+      "major": true,
+      "placement": "floor",
+      "style": "counter"
+    },
+    "OBJ-D6971F97CB93": {
+      "bottom_m": 0,
+      "height_m": 1.0,
+      "major": true,
+      "placement": "floor",
+      "style": "bar-stool"
+    },
+    "OBJ-D74C7549113E": {
+      "bottom_m": 0,
+      "height_m": 0.91,
+      "major": true,
+      "placement": "floor",
+      "style": "sink"
+    },
+    "OBJ-D9A962BB3F57": {
+      "bottom_m": 0,
+      "height_m": 0.5,
+      "major": false,
+      "placement": "floor",
+      "style": "bin"
+    },
+    "OBJ-E22A4A9ADAD5": {
+      "bottom_m": 0,
+      "height_m": 2.15,
+      "major": true,
+      "placement": "floor",
+      "style": "fridge"
+    },
+    "OBJ-E3470F22A794": {
+      "bottom_m": 0,
+      "height_m": 0.91,
+      "major": true,
+      "placement": "floor",
+      "style": "counter"
+    }
+  },
+  "opening_bindings": {
+    "OBJ-2E3A5481DC8B": "perimeter-5",
+    "OBJ-7906A23C0F73": "rear-partition",
+    "OBJ-B87007A6EBC3": "servery-partition",
+    "OBJ-CEA822D39E81": "perimeter-0",
+    "OBJ-DFBA84BFF3B1": "perimeter-5"
+  },
+  "opening_clearance_hosts": {},
+  "opening_trims_m": {
+    "OBJ-CEA822D39E81": [
+      0.12,
+      0.12
+    ]
+  },
+  "passage_bindings": {
+    "OBJ-8F767AB0559B": [
+      "rear-partition"
+    ],
+    "OBJ-AB25C03E160F": [
+      "perimeter-6"
+    ]
+  },
+  "presentation": {
+    "accent_color": "#72806f",
+    "door_color": "#643322",
+    "floor": "wood",
+    "floor_color": "#81552f",
+    "subtitle": "Kitchen and servery",
+    "trim_color": "#dedbd0",
+    "wall_color": "#f0eee7",
+    "wood_color": "#593521"
+  },
+  "reference_files": [
+    "house-plan/_base-floorplans/floor1_editor_base.png"
+  ],
+  "room_id": "F1-G",
+  "schema_version": "1.0.0",
+  "selection_note": "Explicit saved IDs reviewed against the current plan and local photographs. Display roles and shell extensions are separate interpretations; authored annotations remain unchanged.",
+  "space_ids": [
+    "F1-G-01"
+  ],
+  "title": "Room G"
+}

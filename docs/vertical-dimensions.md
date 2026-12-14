@@ -42,9 +42,13 @@ values subtract **1.524 m**, making the main ground-floor finish zero.
 The retained decimal places express conversion precision, not survey accuracy.
 These level elevations do not establish clear ceiling heights.
 
-This schedule is saved evidence for future modelling; it does not change active
-floor transforms or preview elevations. The preview continues using the earlier
-candidate schedule in `vertical-dimensions.json`.
+From 2026-12-14 the [ten-level structural study](specifications/building-reconstruction.md)
+consumes this schedule through an explicit floor-key mapping in its configuration.
+It calculates `(elevation_inches - 60) * 0.0254` for each level. The evidence
+record's original pre-adoption status is retained as provenance. Active editor
+transforms and the original viewer/GLB/DAE remain unchanged. Roof patches use
+local slab-label offsets rather than assuming every roof surface equals the
+Roof schedule datum. Room ceiling heights remain a separate modelling task.
 
 ## First PDF floor and structural levels
 

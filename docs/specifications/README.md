@@ -1,8 +1,9 @@
 # Room reference specifications
 
-The [Building structural study](building-reconstruction.md), version 1.2.0,
-defines the local six-floor preview, current evidence capture, candidate wall
-cuts and stair cavities, independent unregistered plans and snapshot replay.
+The [Building structural study](building-reconstruction.md), version 1.3.0,
+defines the local ten-level preview, current evidence capture, candidate wall
+cuts and stair cavities, provisional added-level registration, stepped roof
+surfaces, preserved native source plans and snapshot replay.
 
 The [Closet annotation contract](closets.md), version 1.0.0, defines explicit
 rectangular hollow fixtures, reversible rectangle conversion, preserved evidence,

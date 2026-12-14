@@ -1,0 +1,81 @@
+{
+  "closet_id": null,
+  "display_estimates": {
+    "binding_tolerance_m": 0.3,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.4,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.35,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.22,
+    "wall_height_m": 3.15,
+    "window_head_m": 2.7,
+    "window_sill_m": 0.95
+  },
+  "floor_key": "floor1",
+  "hosts": [],
+  "initial_photo_id": "EFTA00000084-000",
+  "landmarks": [],
+  "legacy_level_key": "1",
+  "notes": [
+    "Coat room reconstructed from current saved physical boundaries, selected plan objects and local photographs.",
+    "Wall/ceiling, object and mounting heights, door poses and material colours are display estimates. Saved camera positions and headings are preserved.",
+    "Shell extensions represent the photographed entrance reveal or plan window bays omitted by the coarse room outline; they do not alter the authored boundary.",
+    "Detailed furniture profiles, ornaments and surfaces are schematic geometry. Original photos remain available beside the model."
+  ],
+  "object_ids": [
+    "OBJ-08DB25F847BA",
+    "OBJ-2B44F3E4D70E",
+    "OBJ-32825A93C19D",
+    "OBJ-62D4211082F8"
+  ],
+  "objects": {
+    "OBJ-08DB25F847BA": {
+      "bottom_m": 0,
+      "height_m": 2.05,
+      "major": true,
+      "placement": "floor",
+      "style": "clothes-rack"
+    },
+    "OBJ-2B44F3E4D70E": {
+      "bottom_m": 0,
+      "height_m": 2.05,
+      "major": true,
+      "placement": "floor",
+      "style": "clothes-rack"
+    },
+    "OBJ-32825A93C19D": {
+      "bottom_m": 0,
+      "height_m": 2.05,
+      "major": true,
+      "placement": "floor",
+      "style": "clothes-rack"
+    }
+  },
+  "opening_bindings": {
+    "OBJ-62D4211082F8": "perimeter-7"
+  },
+  "opening_trims_m": {},
+  "passage_bindings": {},
+  "presentation": {
+    "accent_color": "#72806f",
+    "door_color": "#ebe5d4",
+    "floor": "wood",
+    "floor_color": "#81552f",
+    "subtitle": "Coat room",
+    "trim_color": "#dedbd0",
+    "wall_color": "#b57a4f",
+    "wood_color": "#593521"
+  },
+  "reference_files": [
+    "house-plan/_base-floorplans/floor1_editor_base.png"
+  ],
+  "room_id": "F1-I",
+  "schema_version": "1.0.0",
+  "selection_note": "Explicit saved IDs reviewed against the current plan and local photographs. Display roles and shell extensions are separate interpretations; authored annotations remain unchanged.",
+  "space_ids": [
+    "F1-I-01"
+  ],
+  "title": "Room I"
+}

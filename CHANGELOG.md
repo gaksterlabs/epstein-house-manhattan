@@ -4,6 +4,8 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.19.0] - 2026-12-14
+
 ### Fixed
 
 - Include Open Space markers in Arch objects visibility instead of Plan objects.
@@ -22,6 +24,30 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Added
 
+- Ready-to-open versioned 3D review bundle with the whole building, furnished
+  first floor and Rooms A–I, linked from `3d-models/reviews/index.html`. Includes
+  scene data, validation reports, file checksums and compressed frozen replay
+  inputs. Original photographs use the existing installed reference collection.
+- Consistent 2.19.0 saved-editor SQLite and portable JSON snapshots, including
+  full history and original reference-image bytes, stored with Git LFS.
+- Ten-level whole-building structural preview, including Subcellar, Cellar, F7
+  and Roof with explicit provisional registrations and the complete elevation
+  schedule. Adds a schematic Subcellar shell, extended service-stair guides,
+  stepped roof surfaces and an open-to-below roof area. Native editor frames
+  and saved annotations are preserved; Cellar's conflicting elevator position
+  is visible in the viewer and replayable build report.
+- Furnished floor 1 previews for C/E/F/G/H/I, with source-bound WC/kitchen
+  partitions, doorway reveals, window bays, fitted-counter cutouts and explicit
+  return-wall clearance. Add a combined nine-room overview with all 19 saved
+  spaces, shared bathroom/storage/entry fittings, room navigation, labels and
+  retained grand stairs. One read-only annotation snapshot rebuilds/replays all
+  studies; includes a Windows launcher, photo references and geometry/browser
+  coverage. Room I's corrected outline retains its legacy discrepancy warning.
+- Room D entry-hall preview with three connected grand-stair flights to floor 2,
+  turning landings, a clear stair opening, gallery, wood treads, scroll railings
+  and schematic hall furnishings. Includes 59 photo references, source-checked
+  replay, a Windows launcher, inspection views, gallery visibility and geometry/
+  browser checks; drawing-supported rise and estimated stair details are labelled.
 - Preserve the master floorplan PSD, floorplan contact sheets and Millea Bros
   auction catalogs, using Git LFS for the master PSD and large catalog PDFs.
   Retain renamed floorplan PDFs and staircase PSDs at their current paths.
@@ -66,12 +92,11 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
   again or **Escape** restores the interface; a toolbar button exposes the action.
 - Next-stage 3D plan separating the owner's door/passage, targeted wall and window
   review from modelling work on wall associations, heights, stairs and furnishings.
-- Local building structural preview from current saved boundaries, corrections,
-  walls, doors, windows and open-space markers. F1-F6 share an estimated 3D
-  frame with drawing-derived floor spacing, candidate opening cuts and nine
-  estimated stair cavities; Cellar/F7/Roof remain plan-only. Includes exploded
-  floors, cutaway, linked photo evidence, source plans, read-only snapshots/replay,
-  a Windows rebuild/open launcher and geometry/browser verification.
+- Building structural preview from current saved boundaries, corrections,
+  walls, doors, windows and open-space markers, with exploded floors, cutaway,
+  linked photo evidence, source plans, read-only snapshots/replay, a Windows
+  rebuild/open launcher and geometry/browser verification. The release includes
+  all ten levels through the provisional registrations described above.
 - Stair reconstruction reference guide preserving the owner's three continuous
   stair systems, spiral/service photo-assignment sheets and the requirement for
   slab/ceiling openings in the next building model.

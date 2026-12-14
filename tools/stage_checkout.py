@@ -98,6 +98,19 @@ SUPPORT = [
     'docs/decisions/0009-door-window-annotations.md',
     'tools/reconstruct_room.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js',
     'tools/reconstruct_building.py', 'tools/building-preview.html', 'tools/building-preview.js',
+    'tools/reconstruct_floor1.py', 'tools/reconstruction_stairs.py', 'tools/reconstruction-furnishings.js',
+    'tools/package_3d_reviews.py', 'tests/test_package_3d_reviews.py',
+    'tests/test_floor1_reconstruction.py', 'tests/test_reconstruction_stairs.py',
+    '3d-models/preview-floor1.cmd', '3d-models/preview-room-d.cmd', '3d-models/reviews/index.html',
+    'docs/floor1-reconstruction.md', 'docs/room-d-reconstruction.md', 'docs/3d-review-release.md',
+    'docs/decisions/0030-room-d-grand-stair.md', 'docs/decisions/0031-floor1-room-studies.md',
+    'docs/decisions/0032-ten-level-building-study.md',
+    'docs/decisions/0033-versioned-3d-review-bundles.md',
+    'house-plan/_room-evidence/level-elevations.json',
+    'house-plan/_review-snapshots/README.md',
+    'house-plan/_review-snapshots/2.19.0/annotations.sqlite3',
+    'house-plan/_review-snapshots/2.19.0/annotations.json',
+    'house-plan/_review-snapshots/2.19.0/snapshot.json',
     'tests/test_building_reconstruction.py', 'tests/building-reconstruction-browser.cjs',
     '3d-models/preview-current.cmd', 'house-plan/_reconstruction/building.json',
     'docs/specifications/building-reconstruction.md', 'docs/decisions/0026-building-structural-preview.md',
@@ -147,6 +160,8 @@ SUPPORT = [
     'tools/prepare_cellar_alternative.py',
     'house-plan/_room-corrections/cellar.json', 'docs/room-cellar-report.md',
 ]
+SUPPORT += [f'house-plan/_reconstruction/{name}.json' for name in
+            ['floor1', 'room-c', 'room-d', 'room-e', 'room-f', 'room-g', 'room-h', 'room-i']]
 SUPPORT += [f'house-plan/_base-floorplans/{floor}_{suffix}'
             for floor in ['cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6']
             for suffix in ['plan.svg', 'trace_check.jpg']]
@@ -158,6 +173,13 @@ def plan(root):
     for name in SUPPORT:
         p = safe_path(root, name)
         rows.append({'target': name, 'sha256': sha256(p), 'size_bytes': p.stat().st_size})
+    for catalog in sorted(root.glob('3d-models/reviews/*/manifest.json')):
+        rows.append({'target': catalog.relative_to(root).as_posix(), 'sha256': sha256(catalog), 'size_bytes': catalog.stat().st_size})
+        for item in json.loads(catalog.read_text(encoding='utf-8'))['files']:
+            p = safe_path(catalog.parent, item['path'])
+            if sha256(p) != item['sha256'] or p.stat().st_size != item['size_bytes']:
+                raise AssetError('release_checksum', f'Released review changed: {p.name}')
+            rows.append({'target': p.relative_to(root).as_posix(), 'sha256': item['sha256'], 'size_bytes': item['size_bytes']})
     # Preserve authored additions and corrections on every floor, including new levels.
     for directory in ('_room-boundaries', '_room-corrections'):
         for p in sorted((root/'house-plan'/directory).glob('*.json')):

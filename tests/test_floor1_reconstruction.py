@@ -1,0 +1,147 @@
+"""Explicit room extensions, fitted counters, shared floor shell and frozen replay."""
+import copy
+from pathlib import Path
+import sys
+import unittest
+
+from shapely.geometry import LineString, Point, Polygon
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from reconstruct_room import bind_opening, build_scene, json_bytes, wall_layers
+from reconstruct_floor1 import capture_floor, combined_scene, geometry, navigation
+import test_reconstruction as reconstruction_fixture
+
+
+class RoomExtensionTests(unittest.TestCase):
+    def setUp(self):
+        self.fixture = reconstruction_fixture.SnapshotTests()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        self.bundle = copy.deepcopy(self.fixture.bundle)
+
+    def test_explicit_extension_keeps_source_outline_and_adapter_check(self):
+        self.bundle['config']['boundary_extensions_px'] = [[[9, 4], [12, 4], [12, 6], [9, 6]]]
+        scene, report = build_scene(self.bundle, self.fixture.root)
+        self.assertTrue(geometry(scene['room']).covers(Point(11, 5)))
+        self.assertFalse(geometry(scene['source_boundary_px']).covers(Point(11, 5)))
+        self.assertAlmostEqual(report['alignment']['legacy_boundary_hausdorff_m'], 0)
+        self.assertEqual(report['warnings'], [])
+
+    def test_disconnected_extension_fails(self):
+        self.bundle['config']['boundary_extensions_px'] = [[[11, 4], [12, 4], [12, 6], [11, 6]]]
+        with self.assertRaisesRegex(ValueError, 'disconnected'):
+            build_scene(self.bundle, self.fixture.root)
+
+    def test_multipart_source_keeps_both_components_and_the_gap(self):
+        self.bundle['room']['geometry_px'] = {'type': 'MultiPolygon', 'coordinates': [
+            [[[0, 0], [4, 0], [4, 10], [0, 10], [0, 0]]],
+            [[[6, 0], [10, 0], [10, 10], [6, 10], [6, 0]]]]}
+        scene, _ = build_scene(self.bundle, self.fixture.root)
+        self.assertEqual(len(scene['room']), 2)
+        self.assertFalse(geometry(scene['room']).covers(Point(5, 5)))
+
+    def test_counter_cutout_does_not_change_saved_footprint(self):
+        first = self.bundle['annotations']['furnishings'][0]
+        first['data'].update(points_px=[[5, 5], [9, 5], [9, 9], [5, 9]], label='Counter')
+        second = copy.deepcopy(first)
+        second['annotation_id'] = 'OBJ-000000000002'
+        second['data'].update(feature_id=second['annotation_id'], points_px=[[6, 6], [7, 6], [7, 7], [6, 7]], label='Sink', shape_type='sink')
+        self.bundle['annotations']['furnishings'].append(second)
+        c = self.bundle['config']
+        c['object_ids'].append(second['annotation_id'])
+        c['objects'][first['annotation_id']] = {'style': 'counter', 'placement': 'floor', 'major': True,
+                                                'bottom_m': 0, 'height_m': .9, 'footprint_cutouts': [second['annotation_id']]}
+        c['objects'][second['annotation_id']] = {'style': 'sink', 'placement': 'floor', 'major': True, 'bottom_m': 0, 'height_m': .91}
+        before = json_bytes(self.bundle)
+        scene, _ = build_scene(self.bundle, self.fixture.root)
+        counter = scene['objects'][0]
+        # The fixture adapter reflects Y about 10 feet.
+        self.assertFalse(geometry(counter['polygons']).covers(Point(6.5, 3.5)))
+        self.assertAlmostEqual(geometry(counter['polygons']).area, 15)
+        self.assertEqual(len(counter['points_ft']), 4)
+        self.assertEqual(before, json_bytes(self.bundle))
+
+    def test_missing_counter_cutout_source_fails(self):
+        self.bundle['config']['objects'][self.fixture.obj_id]['footprint_cutouts'] = ['missing']
+        with self.assertRaisesRegex(ValueError, 'selected source footprint'):
+            build_scene(self.bundle, self.fixture.root)
+
+    def test_explicit_corner_clearance_removes_only_bound_return_below_head(self):
+        def host(hid, a, b):
+            line = LineString([a, b])
+            return {'id': hid, 'line': line, 'polygon': line.buffer(.2, cap_style='square'), 'thickness_px': .4, 'height_m': 3}
+        hosts = {'front': host('front', (0, 0), (4, 0)), 'return': host('return', (0, 0), (0, 3)),
+                 'other': host('other', (3, 1), (3, 3))}
+        record = {'data': {'points_px': [[0, 0], [2, 0]]}}
+        binding, _ = bind_opening(record, hosts, 'front', .2)
+        opening = {'binding': binding, 'bottom_m': 0, 'top_m': 2}
+        uncut = wall_layers(hosts, [opening], {'wall_height_m': 3})
+        self.assertTrue(uncut[0]['geometry'].covers(Point(.1, 0)))
+        binding['clearance_host_ids'] = ['return']
+        cut = wall_layers(hosts, [opening], {'wall_height_m': 3})
+        self.assertFalse(cut[0]['geometry'].covers(Point(.1, 0)))
+        self.assertTrue(cut[-1]['geometry'].covers(Point(.1, 0)))
+        self.assertTrue(cut[0]['geometry'].covers(Point(3, 2)))
+
+
+@unittest.skipUnless((ROOT / 'house-plan/_review-data/annotations.sqlite3').exists(), 'Local owner evidence required')
+class FloorIntegrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.database = ROOT / 'house-plan/_review-data/annotations.sqlite3'
+        cls.before = cls.database.read_bytes()
+        cls.bundle = capture_floor(ROOT, cls.database)
+        cls.scenes, cls.reports = {}, {}
+        for code, item in cls.bundle['studies'].items():
+            cls.scenes[code], cls.reports[code] = build_scene({**item, 'annotations': cls.bundle['annotations']}, ROOT)
+        cls.shared, _ = build_scene({**cls.bundle['shared_study'], 'annotations': cls.bundle['annotations']}, ROOT)
+        cls.scene, cls.report = combined_scene(cls.bundle, cls.scenes, cls.reports, cls.shared)
+
+    def test_all_nine_rooms_and_nineteen_current_spaces_are_present(self):
+        self.assertEqual(set(self.scenes), set('abcdefghi'))
+        self.assertEqual(len(self.scene['spaces']), 19)
+        self.assertEqual(len(self.scene['floor_surfaces']), 9)
+        self.assertTrue({'toilet', 'sink', 'shower'}.issubset({o['style'] for o in self.shared['objects']}))
+        self.assertEqual(len(navigation()), 10)
+        for link in navigation():
+            self.assertTrue(link['url'].endswith('/index.html'))
+
+    def test_new_rooms_have_supported_openings_and_explicit_display_roles(self):
+        for code, count in [('c', 2), ('e', 2), ('f', 6), ('g', 7), ('h', 1), ('i', 1)]:
+            with self.subTest(room=code):
+                self.assertEqual(sum(not o['unresolved'] for o in self.scenes[code]['openings']), count)
+                self.assertTrue(self.scenes[code]['objects'])
+                self.assertEqual(self.reports[code]['warnings'], [] if code != 'i' else [
+                    'Room boundary differs from the legacy model by more than 5 cm; inspect alignment'])
+        tagged = {r['annotation_id'] for r in self.bundle['annotations']['furnishings']
+                  if not r['deleted'] and r['data']['floor_key'] == 'floor1'
+                  and r['data']['shape_type'] in ('door', 'window', 'open_space')}
+        self.assertEqual(tagged, {o['id'] for o in self.scene['openings']})
+        self.assertEqual(sum(o.get('plan_only', False) for o in self.scene['openings']), 4)
+        for opening in self.scene['openings']:
+            if opening.get('plan_only') or opening['unresolved']:
+                continue
+            line = LineString(opening['points_ft'])
+            for wall in self.scene['walls']:
+                if wall['bottom_m'] >= opening['top_m'] or wall['top_m'] <= opening['bottom_m']:
+                    continue
+                self.assertLess(geometry(wall['polygons']).intersection(line).length, .01,
+                                f"Combined wall obstructs {opening['label']}")
+
+    def test_elevator_remains_a_shaft_and_stair_gallery_remains_separate(self):
+        shaft = next(s for s in self.scene['spaces'] if s['classification'] == 'elevator_shaft')
+        self.assertFalse(geometry(self.scene['room']).covers(geometry(shaft['polygons']).centroid))
+        self.assertEqual(self.scene['staircase'], self.scenes['d']['staircase'])
+        self.assertEqual(self.scene['hall_bounds_ft'], self.scenes['d']['bounds_ft'])
+
+    def test_shared_transaction_and_authored_data_are_preserved(self):
+        self.assertEqual(self.before, self.database.read_bytes())
+        self.assertTrue(all('annotations' not in b for b in self.bundle['studies'].values()))
+        frozen = copy.deepcopy(self.bundle)
+        replay, _ = build_scene({**frozen['studies']['g'], 'annotations': frozen['annotations']}, ROOT)
+        self.assertEqual(replay, self.scenes['g'])
+
+
+if __name__ == '__main__':
+    unittest.main()

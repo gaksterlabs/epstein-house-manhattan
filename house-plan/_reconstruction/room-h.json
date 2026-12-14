@@ -1,0 +1,89 @@
+{
+  "closet_id": null,
+  "display_estimates": {
+    "binding_tolerance_m": 0.3,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.4,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.35,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.22,
+    "wall_height_m": 3.15,
+    "window_head_m": 2.7,
+    "window_sill_m": 0.95
+  },
+  "floor_key": "floor1",
+  "hosts": [],
+  "initial_photo_id": "EFTA00000798-000",
+  "landmarks": [],
+  "legacy_level_key": "1",
+  "notes": [
+    "Pantry reconstructed from current saved physical boundaries, selected plan objects and local photographs.",
+    "Wall/ceiling, object and mounting heights, door poses and material colours are display estimates. Saved camera positions and headings are preserved.",
+    "Shell extensions represent the photographed entrance reveal or plan window bays omitted by the coarse room outline; they do not alter the authored boundary.",
+    "Detailed furniture profiles, ornaments and surfaces are schematic geometry. Original photos remain available beside the model."
+  ],
+  "object_ids": [
+    "OBJ-0F7FB6F30DB6",
+    "OBJ-25AE8C3EA42C",
+    "OBJ-33C591403182",
+    "OBJ-5F889F12A31E",
+    "OBJ-CF3FCD1788D1"
+  ],
+  "objects": {
+    "OBJ-0F7FB6F30DB6": {
+      "bottom_m": 0,
+      "height_m": 0.42,
+      "major": true,
+      "placement": "floor",
+      "style": "bench"
+    },
+    "OBJ-25AE8C3EA42C": {
+      "bottom_m": 0,
+      "height_m": 2.55,
+      "major": true,
+      "placement": "floor",
+      "style": "pantry-unit"
+    },
+    "OBJ-33C591403182": {
+      "bottom_m": 0,
+      "height_m": 1.15,
+      "major": false,
+      "placement": "floor",
+      "style": "ladder"
+    },
+    "OBJ-5F889F12A31E": {
+      "bottom_m": 0,
+      "height_m": 2.55,
+      "major": true,
+      "placement": "floor",
+      "style": "pantry-unit"
+    }
+  },
+  "opening_bindings": {
+    "OBJ-CF3FCD1788D1": "perimeter-3"
+  },
+  "opening_trims_m": {},
+  "passage_bindings": {},
+  "presentation": {
+    "accent_color": "#72806f",
+    "door_color": "#ebe5d4",
+    "floor": "wood",
+    "floor_color": "#81552f",
+    "subtitle": "Pantry",
+    "trim_color": "#dedbd0",
+    "wall_color": "#f0eee7",
+    "wood_color": "#593521"
+  },
+  "reference_files": [
+    "house-plan/_base-floorplans/floor1_editor_base.png"
+  ],
+  "room_id": "F1-H",
+  "schema_version": "1.0.0",
+  "selection_note": "Explicit saved IDs reviewed against the current plan and local photographs. Display roles and shell extensions are separate interpretations; authored annotations remain unchanged.",
+  "space_ids": [
+    "F1-H-01"
+  ],
+  "title": "Room H"
+}

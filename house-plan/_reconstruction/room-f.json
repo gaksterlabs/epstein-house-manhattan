@@ -1,0 +1,375 @@
+{
+  "boundary_extensions_px": [
+    [
+      [
+        260,
+        72
+      ],
+      [
+        392,
+        72
+      ],
+      [
+        392,
+        116
+      ],
+      [
+        260,
+        116
+      ]
+    ],
+    [
+      [
+        598,
+        74
+      ],
+      [
+        729,
+        74
+      ],
+      [
+        729,
+        116
+      ],
+      [
+        598,
+        116
+      ]
+    ]
+  ],
+  "closet_id": null,
+  "display_estimates": {
+    "binding_tolerance_m": 0.33,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.4,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.35,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.22,
+    "wall_height_m": 3.55,
+    "window_head_m": 3.3,
+    "window_sill_m": 0.65
+  },
+  "floor_key": "floor1",
+  "hosts": [],
+  "initial_photo_id": "EFTA00000065-000",
+  "landmarks": [],
+  "legacy_level_key": "1",
+  "notes": [
+    "Dining room reconstructed from current saved physical boundaries, selected plan objects and local photographs.",
+    "Wall/ceiling, object and mounting heights, door poses and material colours are display estimates. Saved camera positions and headings are preserved.",
+    "Shell extensions represent the photographed entrance reveal or plan window bays omitted by the coarse room outline; they do not alter the authored boundary.",
+    "Detailed furniture profiles, ornaments and surfaces are schematic geometry. Original photos remain available beside the model."
+  ],
+  "object_ids": [
+    "OBJ-025E3C4DDC99",
+    "OBJ-0CC4565B0892",
+    "OBJ-1B3094C5D366",
+    "OBJ-1B8580C28DBB",
+    "OBJ-1BE2B2C1E9EE",
+    "OBJ-209016D9C72A",
+    "OBJ-2E3A5481DC8B",
+    "OBJ-35F1D8AEED1D",
+    "OBJ-3756AB8CF7AF",
+    "OBJ-3C34A1B1F900",
+    "OBJ-4F4C0B237B42",
+    "OBJ-52DF548E79CC",
+    "OBJ-5745066CA576",
+    "OBJ-5CA32CC92B05",
+    "OBJ-641C492E7716",
+    "OBJ-73E386D5DD47",
+    "OBJ-749B2DA1E0C1",
+    "OBJ-77CACF0F4438",
+    "OBJ-7FD168BF0C2D",
+    "OBJ-82680CAA7B09",
+    "OBJ-829F24847FF2",
+    "OBJ-84679DB6DFD1",
+    "OBJ-9679F2E509FC",
+    "OBJ-A61AB7315B73",
+    "OBJ-A9CC968A0C80",
+    "OBJ-AC9B9FC735C7",
+    "OBJ-B1BD60A3C8A3",
+    "OBJ-B3DEF64FF1FC",
+    "OBJ-B9CABE8D16DC",
+    "OBJ-BA6D7432BC51",
+    "OBJ-BCB1D106A2D3",
+    "OBJ-C491D1F95D4D",
+    "OBJ-D75D375178FB",
+    "OBJ-E0A2D24F59E8",
+    "OBJ-E5B3371388A3",
+    "OBJ-EB58419322EF",
+    "OBJ-EFBE9A6C8054",
+    "OBJ-F0CA1DF0369A"
+  ],
+  "objects": {
+    "OBJ-025E3C4DDC99": {
+      "bottom_m": 1.3,
+      "height_m": 1.25,
+      "major": true,
+      "placement": "wall",
+      "style": "framed-art"
+    },
+    "OBJ-0CC4565B0892": {
+      "bottom_m": 0.8,
+      "height_m": 0.14,
+      "major": false,
+      "placement": "floor",
+      "style": "appliance"
+    },
+    "OBJ-1B3094C5D366": {
+      "bottom_m": 0.75,
+      "height_m": 0.8,
+      "major": true,
+      "placement": "floor",
+      "style": "floor-lamp"
+    },
+    "OBJ-1B8580C28DBB": {
+      "bottom_m": 0.76,
+      "height_m": 1.05,
+      "major": true,
+      "placement": "floor",
+      "style": "gong"
+    },
+    "OBJ-1BE2B2C1E9EE": {
+      "bottom_m": 0,
+      "height_m": 0.75,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-209016D9C72A": {
+      "bottom_m": 0,
+      "height_m": 0.88,
+      "major": true,
+      "placement": "floor",
+      "style": "dining-chair"
+    },
+    "OBJ-35F1D8AEED1D": {
+      "bottom_m": 0.78,
+      "height_m": 0.45,
+      "major": false,
+      "placement": "floor",
+      "style": "sculpture"
+    },
+    "OBJ-3756AB8CF7AF": {
+      "bottom_m": 0,
+      "height_m": 0.88,
+      "major": true,
+      "placement": "floor",
+      "style": "dining-chair"
+    },
+    "OBJ-3C34A1B1F900": {
+      "bottom_m": 0,
+      "height_m": 1.8,
+      "major": true,
+      "placement": "floor",
+      "style": "floor-lamp"
+    },
+    "OBJ-52DF548E79CC": {
+      "bottom_m": 1.3,
+      "height_m": 1.25,
+      "major": true,
+      "placement": "wall",
+      "style": "framed-art"
+    },
+    "OBJ-5CA32CC92B05": {
+      "bottom_m": 0,
+      "height_m": 0.88,
+      "major": true,
+      "placement": "floor",
+      "style": "dining-chair"
+    },
+    "OBJ-641C492E7716": {
+      "bottom_m": 0,
+      "height_m": 1.8,
+      "major": true,
+      "placement": "floor",
+      "style": "floor-lamp"
+    },
+    "OBJ-749B2DA1E0C1": {
+      "bottom_m": 0,
+      "height_m": 0.76,
+      "major": true,
+      "placement": "floor",
+      "style": "dining-table"
+    },
+    "OBJ-77CACF0F4438": {
+      "bottom_m": 0,
+      "height_m": 3.3,
+      "major": true,
+      "placement": "floor",
+      "style": "curtain"
+    },
+    "OBJ-7FD168BF0C2D": {
+      "bottom_m": 0.78,
+      "height_m": 0.35,
+      "major": false,
+      "placement": "floor",
+      "style": "vase"
+    },
+    "OBJ-82680CAA7B09": {
+      "bottom_m": 0,
+      "height_m": 0.88,
+      "major": true,
+      "placement": "floor",
+      "style": "dining-chair"
+    },
+    "OBJ-829F24847FF2": {
+      "bottom_m": 0.78,
+      "height_m": 0.35,
+      "major": false,
+      "placement": "floor",
+      "style": "vase"
+    },
+    "OBJ-84679DB6DFD1": {
+      "bottom_m": 0,
+      "height_m": 0.88,
+      "major": true,
+      "placement": "floor",
+      "style": "dining-chair"
+    },
+    "OBJ-9679F2E509FC": {
+      "bottom_m": 0.75,
+      "height_m": 0.8,
+      "major": true,
+      "placement": "floor",
+      "style": "floor-lamp"
+    },
+    "OBJ-A61AB7315B73": {
+      "bottom_m": 0,
+      "height_m": 1.32,
+      "major": true,
+      "placement": "floor",
+      "style": "fireplace"
+    },
+    "OBJ-A9CC968A0C80": {
+      "bottom_m": 0,
+      "height_m": 0.78,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-AC9B9FC735C7": {
+      "bottom_m": 0,
+      "height_m": 0.88,
+      "major": true,
+      "placement": "floor",
+      "style": "dining-chair"
+    },
+    "OBJ-B1BD60A3C8A3": {
+      "bottom_m": 0,
+      "height_m": 0.88,
+      "major": true,
+      "placement": "floor",
+      "style": "dining-chair"
+    },
+    "OBJ-BA6D7432BC51": {
+      "bottom_m": 0,
+      "height_m": 0.75,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-BCB1D106A2D3": {
+      "bottom_m": 0,
+      "height_m": 0.85,
+      "major": true,
+      "placement": "floor",
+      "style": "sofa"
+    },
+    "OBJ-C491D1F95D4D": {
+      "bottom_m": 0.78,
+      "height_m": 0.45,
+      "major": false,
+      "placement": "floor",
+      "style": "sculpture"
+    },
+    "OBJ-D75D375178FB": {
+      "bottom_m": 0,
+      "height_m": 3.3,
+      "major": true,
+      "placement": "floor",
+      "style": "curtain"
+    },
+    "OBJ-E0A2D24F59E8": {
+      "bottom_m": 0,
+      "height_m": 0.78,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-E5B3371388A3": {
+      "bottom_m": 0,
+      "height_m": 0.5,
+      "major": false,
+      "placement": "floor",
+      "style": "bin"
+    },
+    "OBJ-EB58419322EF": {
+      "bottom_m": 0,
+      "height_m": 0.78,
+      "major": true,
+      "placement": "floor",
+      "style": "desk"
+    },
+    "OBJ-EFBE9A6C8054": {
+      "bottom_m": 0,
+      "height_m": 0.88,
+      "major": true,
+      "placement": "floor",
+      "style": "dining-chair"
+    },
+    "OBJ-F0CA1DF0369A": {
+      "bottom_m": 1.3,
+      "height_m": 1.25,
+      "major": true,
+      "placement": "wall",
+      "style": "framed-art"
+    }
+  },
+  "opening_bindings": {
+    "OBJ-2E3A5481DC8B": "perimeter-12",
+    "OBJ-4F4C0B237B42": "perimeter-11",
+    "OBJ-5745066CA576": "perimeter-17",
+    "OBJ-73E386D5DD47": "perimeter-11",
+    "OBJ-B3DEF64FF1FC": "perimeter-11",
+    "OBJ-B9CABE8D16DC": "perimeter-1"
+  },
+  "opening_clearance_hosts": {
+    "OBJ-4F4C0B237B42": [
+      "perimeter-12"
+    ]
+  },
+  "opening_trims_m": {
+    "OBJ-5745066CA576": [
+      0.12,
+      0.12
+    ],
+    "OBJ-B9CABE8D16DC": [
+      0.12,
+      0.12
+    ]
+  },
+  "passage_bindings": {},
+  "presentation": {
+    "accent_color": "#9b7644",
+    "door_color": "#643322",
+    "floor": "carpet",
+    "floor_color": "#bbae91",
+    "subtitle": "Dining room",
+    "trim_color": "#dedbd0",
+    "wall_color": "#f0eee7",
+    "wood_color": "#593521"
+  },
+  "reference_files": [
+    "house-plan/_base-floorplans/floor1_editor_base.png"
+  ],
+  "room_id": "F1-F",
+  "schema_version": "1.0.0",
+  "selection_note": "Explicit saved IDs reviewed against the current plan and local photographs. Display roles and shell extensions are separate interpretations; authored annotations remain unchanged.",
+  "space_ids": [
+    "F1-F-01"
+  ],
+  "title": "Room F"
+}

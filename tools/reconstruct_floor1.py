@@ -1,0 +1,219 @@
+"""Build all nine F1 room studies and a furnished floor overview from one snapshot."""
+import argparse
+import copy
+import json
+import math
+from pathlib import Path
+import sqlite3
+
+from shapely.geometry import LineString, Polygon, mapping, shape
+from shapely.ops import unary_union
+
+import rooms
+from reconstruct_building import floor_scene, major_axis
+from reconstruct_room import (Adapter, FT, ROOT, build_scene, capture, digest, door_leaves, json_bytes,
+                              read_annotations, read_json, serialize_polygons, write_preview)
+
+
+LABELS = {'a': 'Room A', 'b': 'Room B', 'c': 'C - Powder room',
+          'd': 'D - Grand staircase', 'e': 'E - Powder room', 'f': 'F - Dining room',
+          'g': 'G - Kitchen', 'h': 'H - Pantry', 'i': 'I - Coat room'}
+
+
+def navigation():
+    return [{'id': 'F1', 'label': 'Floor 1 overview', 'url': '../floor1-reconstruction/index.html'},
+            *[{'id': 'F1-' + c.upper(), 'label': label, 'url': f'../room-{c}-reconstruction/index.html'}
+              for c, label in LABELS.items()]]
+
+
+def capture_floor(root, database):
+    plan_paths = ['house-plan/_spatial-reference/floors.json', 'house-plan/_spatial-reference/building.json',
+                  'house-plan/_room-names.json', 'house-plan/_spatial-reference/floor1-spaces.json',
+                  'house-plan/_room-boundaries/floor1.json', 'house-plan/_room-corrections/floor1.json']
+    before = {p: digest((root / p).read_bytes()) for p in plan_paths if (root / p).exists()}
+    annotations = read_annotations(database)
+    floor = next(f for f in rooms.config(root)[1] if f['key'] == 'floor1')
+    before.update({p: digest((root / p).read_bytes()) for p in [floor['svg'], floor['trace_image']]})
+    spaces, _, dimensions = rooms.load_spaces(root, floor)
+    names = read_json(root / 'house-plan/_room-names.json')['names']
+    entry = {'config': floor, 'dimensions_px': dimensions, 'spaces': [
+        {'id': s['space_id'], 'label': names.get(s['space_id'], {}).get('name') or s.get('source_description') or s['space_id'],
+         'room_label': s.get('room_label', s.get('source_label')), 'classification': s.get('spatial_classification', 'unknown'),
+         'authored': bool(s.get('authored_boundary')), 'corrected': bool(s.get('correction')),
+         'geometry': mapping(s['geometry'])} for s in spaces]}
+    studies = {}
+    for code in LABELS:
+        config = read_json(root / f'house-plan/_reconstruction/room-{code}.json')
+        config['floor_navigation'] = navigation()
+        bundle = capture(root, config, database, annotations)
+        bundle.pop('annotations')  # Store the shared transaction once in the floor snapshot.
+        studies[code] = bundle
+    shared = capture(root, read_json(root / 'house-plan/_reconstruction/floor1.json'), database, annotations)
+    shared.pop('annotations')
+    references = dict(before)
+    for study in [*studies.values(), shared]:
+        for name, checksum in study['reference_files'].items():
+            if name in references and references[name] != checksum:
+                raise ValueError('F1 source evidence changed during capture; rebuild after saving')
+            references[name] = checksum
+    for name in ['house-plan/_room-names.json', 'house-plan/_spatial-reference/floor1-spaces.json',
+                 'house-plan/_room-boundaries/floor1.json', 'house-plan/_room-corrections/floor1.json']:
+        if (root / name).exists():
+            references[name] = digest((root / name).read_bytes())
+    if any(digest((root / p).read_bytes()) != h for p, h in references.items()):
+        raise ValueError('F1 source evidence changed during capture; rebuild after saving')
+    return {'schema_version': '1.0.0', 'kind': 'floor1-room-studies', 'annotations': annotations,
+            'studies': studies, 'floor_entry': entry, 'structural_config': read_json(root / 'house-plan/_reconstruction/building.json'),
+            'shared_study': shared,
+            'reference_files': references, 'viewer_source_sha256': studies['a']['viewer_source_sha256']}
+
+
+def geometry(values):
+    return unary_union([Polygon(p['e'], p['h']) for p in values])
+
+
+def in_feet(values):
+    return [{'e': [[x / FT, y / FT] for x, y in p['e']],
+             'h': [[[x / FT, y / FT] for x, y in r] for r in p['h']]} for p in values]
+
+
+def combined_scene(bundle, studies, reports, shared=None):
+    """Retain the shared-space shell, replacing room areas with their detailed studies."""
+    entry = bundle['floor_entry']
+    structural = floor_scene(entry, bundle['annotations']['furnishings'], bundle['annotations']['cameras'],
+                             bundle['structural_config'], 0, bundle['reference_files'][entry['config']['trace_image']])
+    outline = geometry(in_feet(structural['floor']))
+    region = unary_union([geometry(s['room']) for s in studies.values()])
+    # The original F1 building floor already distinguishes the elevator shaft.
+    outline = outline.union(region)
+    shaft = unary_union([geometry(in_feet(s['polygons'])) for s in structural['spaces'] if s['classification'] == 'elevator_shaft'])
+    outline = outline.difference(shaft.buffer(-.25))
+    mask = region.buffer(.65)
+    wall_inputs = []
+    for layer in structural['walls']:
+        wall_inputs.append({**layer, 'g': geometry(in_feet(layer['polygons'])).difference(mask)})
+    for scene in studies.values():
+        wall_inputs += [{**w, 'g': geometry(w['polygons'])} for w in scene['walls']]
+    heights = sorted({v for w in wall_inputs for v in (w['bottom_m'], w['top_m'])})
+    walls = [{'bottom_m': lo, 'top_m': hi, 'polygons': serialize_polygons(unary_union([
+        w['g'] for w in wall_inputs if w['bottom_m'] <= lo + 1e-8 and w['top_m'] >= hi - 1e-8]))}
+             for lo, hi in zip(heights, heights[1:])]
+    def unique(key):
+        return list({o['id']: o for s in [*studies.values(), *([shared] if shared else [])] for o in s[key]}.values())
+    components = [*studies.values(), *([shared] if shared else [])]
+    template = copy.deepcopy(studies['d'])
+    minx, miny, maxx, maxy = outline.bounds
+    template.update(room_id='F1', title='Floor 1', bounds_ft=[minx, miny, maxx, maxy],
+                    room=serialize_polygons(outline), floor=serialize_polygons(outline),
+                    room_px=serialize_polygons(unary_union([shape(s['geometry']) for s in entry['spaces']])),
+                    walls=walls, objects=unique('objects'), openings=unique('openings'), cameras=unique('cameras'),
+                    annotation_objects=unique('annotation_objects'), annotation_cameras=unique('annotation_cameras'),
+                    photos={i: p for s in components for i, p in s['photos'].items()},
+                    photo_ids=list(dict.fromkeys(i for s in components for i in s['photo_ids'])),
+                    hall_bounds_ft=studies['d']['bounds_ft'], floor_navigation=studies['d'].get('floor_navigation', navigation()),
+                    presentation={'subtitle': 'All rooms and shared spaces', 'floor': 'none', 'floor_color': '#c5c0af',
+                                  'wall_color': '#e5e2d7', 'wood_color': '#68462c', 'door_color': '#b0a48a'},
+                    floor_surfaces=[{'room_id': s['room_id'], 'polygons': serialize_polygons(geometry(s['room']).intersection(outline)),
+                                     'color': s.get('presentation', {}).get('floor_color', '#c7c2af')}
+                                    for s in studies.values()],
+                    spaces=[{**s, 'polygons': in_feet(s['polygons'])} for s in structural['spaces']],
+                    notes=['Nine room studies share one frozen annotation transaction. Shared corridors, vestibules, service areas and lift regions follow current saved boundaries.',
+                           'Use the room links for larger views, room-specific materials and supporting photographs. Floor 2 landing toggles the grand-stair gallery.',
+                           'Shared-space walls, clear heights, fittings and detailed material shapes are preview estimates. Door/window spans retain their saved sources.',
+                           'The service stair and lowered entrance stair remain structural reference regions; their detailed flights and constrained walking are not reconstructed here.',
+                           'The coat-room outline follows its authored correction and differs from the older legacy model. The grand stair uses its separate drawing/photo interpretation.'])
+    # Add shared-space markers for inspection without inventing solid furnishings.
+    existing = {o['id'] for o in template['annotation_objects']}
+    template['annotation_objects'] += [
+        {'id': o['id'], 'label': o['label'], 'type': o['type'], 'points_px': o['points_px'],
+         'points_ft': [[x / FT, y / FT] for x, y in o['points']], 'revision': o['revision'],
+         'confidence': o['confidence'], 'photo_ids': [i for i in o['photo_ids'] if i in template['photos']], 'notes': o['notes']}
+        for o in structural['objects'] if o['id'] not in existing]
+    adapter = Adapter(entry['config'], bundle['studies']['d']['building'])
+    pixel_scale = math.dist(adapter.plan([0, 0]), adapter.plan([1, 0])) * FT
+    records = {r['annotation_id']: r for r in bundle['annotations']['furnishings'] if not r['deleted']}
+    known_openings = {o['id'] for o in template['openings']}
+    dedicated_markers = {o['id'] for s in studies.values() for o in s['annotation_objects']}
+    shared_openings = []
+    for opening in structural['openings']:
+        if opening['id'] in known_openings:
+            continue
+        record = records[opening['id']]
+        d = record['data']
+        line = (major_axis(Polygon(d['points_px']))[0] if d['shape_type'] == 'open_space'
+                else LineString(d['points_px']))
+        leaves = door_leaves(d, line, 75, .035 / pixel_scale) if d['shape_type'] == 'door' else []
+        unresolved = opening['status'] if opening['status'].startswith('unresolved') else None
+        plan_only = opening['id'] in dedicated_markers
+        shared_openings.append({**opening, 'confidence': d['confidence'], 'revision': record['revision'],
+            'plan_only': plan_only,
+            'photo_ids': [i for i in d['photo_ids'] if i in template['photos']],
+            'host_id': opening['host_ids'], 'offset_m': 0, 'unresolved': unresolved, 'trims_m': [0, 0],
+            'notes': ('Plan evidence only; the dedicated room determines the shell and opening.' if plan_only
+                      else 'Shared-space structural candidate; saved span is unprojected.') + ' ' + d['notes'],
+            'points_ft': [adapter.plan(p) for p in line.coords],
+            'leaves': [p for leaf in leaves for p in serialize_polygons(leaf, adapter)]})
+    template['openings'] += shared_openings
+    template['wall_footprints_px'] = serialize_polygons(unary_union([
+        shape(s['geometry']).boundary.buffer(7) for s in entry['spaces']]))
+    warnings = [f"Room {code.upper()}: {warning}" for code, report in reports.items() for warning in report['warnings']]
+    warnings += [f"Shared opening {o['label']}: {o['unresolved']}" for o in shared_openings if o['unresolved']]
+    report = {'room_id': 'F1', 'selected_objects': len(template['annotation_objects']), 'rendered_objects': len(template['objects']),
+              'cameras': len(template['cameras']), 'viewpoints_with_warnings': sum(bool(c['warnings']) for c in template['cameras']),
+              'associated_photos': len(template['photo_ids']), 'openings': template['openings'],
+              'source_checksums': {p: h for r in reports.values() for p, h in r['source_checksums'].items()},
+              'warnings': warnings, 'spaces': len(structural['spaces']), 'rooms': list(LABELS),
+              'shared_openings': shared_openings,
+              'shared_space_policy': 'Current saved regions with estimated structural shell; individual room hosts replace their old shell areas.'}
+    return template, report
+
+
+def build_floor(root, output, bundle):
+    if bundle['schema_version'] != '1.0.0' or bundle['kind'] != 'floor1-room-studies':
+        raise ValueError('Unsupported floor 1 snapshot')
+    for name, checksum in bundle['reference_files'].items():
+        if digest((root / name).read_bytes()) != checksum:
+            raise ValueError(f'Stale floor 1 source checksum: {name}')
+    scenes, reports = {}, {}
+    for code, item in bundle['studies'].items():
+        captured = {**item, 'annotations': bundle['annotations']}
+        scene, report = build_scene(captured, root)
+        write_preview(root, output / f'room-{code}-reconstruction', scene, report, captured)
+        scenes[code], reports[code] = scene, report
+    shared = None
+    if bundle.get('shared_study'):
+        shared, shared_report = build_scene({**bundle['shared_study'], 'annotations': bundle['annotations']}, root)
+    scene, report = combined_scene(bundle, scenes, reports, shared)
+    if shared:
+        report['source_checksums'].update(shared_report['source_checksums'])
+    report['source_checksums'] = {**bundle['reference_files'], **report['source_checksums']}
+    write_preview(root, output / 'floor1-reconstruction', scene, report, bundle)
+    report['build_sources']['tools/reconstruct_floor1.py'] = digest((root / 'tools/reconstruct_floor1.py').read_bytes())
+    report['build_sources']['tools/reconstruct_building.py'] = digest((root / 'tools/reconstruct_building.py').read_bytes())
+    (output / 'floor1-reconstruction/report.json').write_bytes(json_bytes(report))
+    return scene, report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--database', type=Path)
+    parser.add_argument('--snapshot', type=Path)
+    parser.add_argument('--output', type=Path, default=Path('.asset-work'))
+    args = parser.parse_args()
+    root = args.root.resolve()
+    output = args.output.resolve()
+    try:
+        bundle = read_json(args.snapshot) if args.snapshot else capture_floor(root, args.database or root / 'house-plan/_review-data/annotations.sqlite3')
+        scene, report = build_floor(root, output, bundle)
+        print(json.dumps({'preview': str(output / 'floor1-reconstruction/index.html'), 'rooms': len(LABELS),
+                          'spaces': report['spaces'], 'objects': len(scene['objects']), 'photos': len(scene['photo_ids']),
+                          'warnings': report['warnings'], 'snapshot': report['snapshot_path']}, indent=2))
+    except (OSError, ValueError, KeyError, StopIteration, sqlite3.Error) as exc:
+        print(f'Floor 1 reconstruction failed: {exc}')
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
