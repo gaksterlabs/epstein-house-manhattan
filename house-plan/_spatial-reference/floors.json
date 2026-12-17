@@ -402,6 +402,13 @@
       },
       "editor_layers": [
         {
+          "id": "reconstructed-2019",
+          "label": "2019 layout (reconstructed)",
+          "image": "house-plan/_base-floorplans/cellar_2019_aligned.png",
+          "original_image": "house-plan/_base-floorplans/cellar_2019_plan.png",
+          "note": "Reconstruction from the 2019 photographs and the 1989-91 Despont sections; not a survey. Dashed or tinted areas are uncertain. Expect errors of 2 to 3 ft. Saved positions retain the main Cellar frame."
+        },
+        {
           "id": "historic-labelled",
           "label": "Labelled historic plan (approx.)",
           "image": "house-plan/_base-floorplans/cellar_historic_aligned.png",

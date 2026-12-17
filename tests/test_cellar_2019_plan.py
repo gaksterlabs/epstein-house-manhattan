@@ -1,0 +1,63 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+
+PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT / 'tools'))
+
+import prepare_cellar_2019_plan as plan  # noqa: E402
+
+
+class Cellar2019PlanTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.layout = json.loads(plan.LAYOUT.read_text(encoding='utf-8'))
+
+    def test_geometry_stays_inside_the_recorded_interior(self):
+        wide, deep = self.layout['interior_ft']
+        ids = set()
+        for group in ['rooms', 'partitions']:
+            for item in self.layout[group]:
+                self.assertNotIn(item['id'], ids)
+                ids.add(item['id'])
+                self.assertIn(item['confidence'], self.layout['confidence_levels'])
+                self.assertGreaterEqual(len(item['polygon']), 4)
+                for x, y in item['polygon']:
+                    self.assertTrue(0 <= x <= wide and 0 <= y <= deep, item['id'])
+        for item in self.layout['doors'] + self.layout['wall_art']:
+            x1, y1, x2, y2 = item['at']
+            self.assertTrue(x1 == x2 or y1 == y2, f"{item['id']} is not axis-aligned")
+            self.assertTrue(0 <= min(x1, x2) and max(x1, x2) <= wide and 0 <= min(y1, y2) and max(y1, y2) <= deep)
+        for item in self.layout['fixtures']:
+            x1, y1, x2, y2 = item['rect']
+            self.assertTrue(0 <= x1 < x2 <= wide and 0 <= y1 < y2 <= deep, item['id'])
+
+    def test_unseen_rooms_cite_no_photograph_and_seen_rooms_cite_one(self):
+        for room in self.layout['rooms']:
+            if room['confidence'] == 'unseen':
+                self.assertEqual(room['evidence'], [], room['id'])
+            else:
+                self.assertTrue(room['evidence'], room['id'])
+            for image_id in room['evidence']:
+                self.assertRegex(image_id, r'^EFTA\d{8}$')
+
+    def test_aligned_layer_matches_the_saved_annotation_frame(self):
+        floors = json.loads((PROJECT / 'house-plan/_spatial-reference/floors.json').read_text(encoding='utf-8'))
+        cellar = next(floor for floor in floors['floors'] if floor['key'] == 'cellar')
+        layer = next(entry for entry in cellar['editor_layers'] if entry['id'] == 'reconstructed-2019')
+        self.assertEqual(Path(layer['image']), plan.ALIGNED.relative_to(PROJECT))
+        self.assertEqual(Path(layer['original_image']), plan.SHEET.relative_to(PROJECT))
+        self.assertIn('not a survey', layer['note'])
+        aligned = plan.render_aligned(self.layout)
+        self.assertEqual(list(aligned.size), self.layout['trace_frame']['dimensions_px'])
+        self.assertEqual(list(aligned.size), [1400, 2450])
+        # The service stair must land on the stair drawn in the saved frame.
+        frame = plan.Frame(self.layout['trace_frame']['origin_px'], self.layout['trace_frame']['px_per_ft'])
+        stair = next(item for item in self.layout['fixtures'] if item['id'] == 'SERVICE-STAIR')['rect']
+        x, y = frame.pt((stair[0] + stair[2]) / 2, (stair[1] + stair[3]) / 2)
+        self.assertTrue(1185 <= x <= 1362 and 830 <= y <= 1010, (x, y))
+
+
+if __name__ == '__main__':
+    unittest.main()

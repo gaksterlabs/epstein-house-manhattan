@@ -179,6 +179,10 @@ SUPPORT = [
     'house-plan/_base-floorplans/cellar_historic_aligned.png',
     'house-plan/_spatial-reference/cellar-historic-reference.json',
     'tools/prepare_cellar_alternative.py',
+    'house-plan/_base-floorplans/cellar_2019_plan.png',
+    'house-plan/_base-floorplans/cellar_2019_aligned.png',
+    'house-plan/_reconstruction/cellar-2019-layout.json',
+    'tools/prepare_cellar_2019_plan.py', 'docs/cellar-layout-review.md',
     'house-plan/_room-corrections/cellar.json', 'docs/room-cellar-report.md',
 ]
 SUPPORT += [f'house-plan/_reconstruction/{name}.json' for name in

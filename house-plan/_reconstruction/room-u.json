@@ -41,7 +41,44 @@
     "path": "house-plan/_room-evidence/level-elevations.json"
   },
   "floor_key": "floor3",
-  "hosts": [],
+  "hosts": [
+    {
+      "endpoints_px": [
+        [
+          334.1,
+          1660.8
+        ],
+        [
+          334.1,
+          1735.9
+        ]
+      ],
+      "id": "door-18-frame",
+      "label": "Pantry passage door frame (Door 18)",
+      "source_ids": [
+        "OBJ-C81BC60DDDD6"
+      ],
+      "thickness_m": 0.12
+    },
+    {
+      "endpoints_px": [
+        [
+          633.2,
+          1659.9
+        ],
+        [
+          633.2,
+          1736.2
+        ]
+      ],
+      "id": "door-19-frame",
+      "label": "Pantry passage door frame (Door 19)",
+      "source_ids": [
+        "OBJ-2637E700084E"
+      ],
+      "thickness_m": 0.12
+    }
+  ],
   "initial_photo_id": "EFTA00000205-000",
   "landmarks": [],
   "legacy_level_key": "3",
@@ -50,7 +87,8 @@
     "Drawing-schedule elevation is a preview adapter only. Wall/ceiling, mounting heights, colours and furniture profiles are estimates.",
     "P/R components and ancillary spaces preserve their current saved outlines; boundaries are not verified physical walls.",
     "R/T photographs show work in progress; missing fixtures and detailed stair flights remain unmodelled.",
-    "Two saved connecting-door spans justify a local U/V reveal across the coarse outline gap; this is a separate estimated shell extension."
+    "Two saved connecting-door spans justify a local U/V reveal across the coarse outline gap; this is a separate estimated shell extension.",
+    "Doors 18 and 19 close the pantry passage wall to wall. Each has an explicit door-frame partition on its saved line, trimmed clear of the outline walls; frame thickness is estimated."
   ],
   "object_ids": [
     "OBJ-02781DAD573A",
@@ -235,11 +273,13 @@
   "opening_bindings": {
     "OBJ-1579BA27956A": "perimeter-38",
     "OBJ-254269204F17": "perimeter-38",
+    "OBJ-2637E700084E": "door-19-frame",
     "OBJ-32B268B8D271": "perimeter-35",
     "OBJ-AB699C17B6B6": [
       "perimeter-30",
       "perimeter-33"
-    ]
+    ],
+    "OBJ-C81BC60DDDD6": "door-18-frame"
   },
   "opening_clearance_hosts": {
     "OBJ-1579BA27956A": [
@@ -247,6 +287,16 @@
     ],
     "OBJ-254269204F17": [
       "perimeter-37"
+    ]
+  },
+  "opening_trims_m": {
+    "OBJ-2637E700084E": [
+      0.12,
+      0.0
+    ],
+    "OBJ-C81BC60DDDD6": [
+      0.12,
+      0.03
     ]
   },
   "passage_bindings": {},

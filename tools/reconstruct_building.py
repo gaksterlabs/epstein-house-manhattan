@@ -130,6 +130,9 @@ def capture(root, config, database):
     service = config.get('service_reconstruction', {})
     paths.extend(root / p for p in service.get('source_paths', []))
     paths.extend(root / s['path'] for s in config.get('exterior_facade', {}).get('sources', []))
+    mechanical = config.get('subcellar_mechanical')
+    if mechanical:
+        paths.append(root / mechanical['trace'])
     if service.get('source_photo_directory'):
         paths.extend(sorted((root / service['source_photo_directory']).glob('*.png')))
     for study in config.get('level_studies', {}).values():
@@ -183,6 +186,7 @@ def capture(root, config, database):
             'floor4_study': fourth, 'floor5_study': fifth, 'floor6_study': sixth,
             'annotations': {k: annotations[k] for k in ['schema_version', 'cameras', 'furnishings']},
             'vertical_evidence': vertical, 'elevation_schedule': schedule,
+            'subcellar_mechanical': read_json(root / mechanical['trace']) if mechanical else None,
             'source_checksums': hashes, 'photos': photos}
 
 
@@ -610,6 +614,14 @@ def build(bundle, root=ROOT):
             minimum_heights[key] = min(cfg['wall_height_m'], *[
                 s['config']['display_estimates']['wall_height_m'] for s in study['studies'].values()])
     join_floor_walls(floors, minimum_heights)
+    if bundle.get('subcellar_mechanical') and cfg.get('subcellar_mechanical'):
+        # Traced ducts, piping and plant; plan positions approximate, heights assumed.
+        from subcellar_mechanical import building_layer
+        level = next((f for f in floors if f['key'] == cfg['subcellar_mechanical']['floor'] and f.get('registration')), None)
+        if level:
+            level['mechanical'] = building_layer(bundle['subcellar_mechanical'], level['registration']['source_to_building'],
+                                                  level['wall_height_m'])
+            level['counts']['mechanical_runs'] = level['mechanical']['counts']['ducts'] + level['mechanical']['counts']['pipes']
     from building_facade import facade
     exterior = facade(floors, cfg.get('exterior_facade'))
     version = next((f'1.{minor}.0' for n, minor in ((6, 10), (5, 9), (4, 8), (2, 7))
@@ -634,7 +646,8 @@ def write(root, output, bundle, scene, preview_catalog=None):
     (snapshots / f'{token}.json').write_bytes(snapshot_bytes)
     (output / 'scene.json').write_bytes(json_bytes(scene))
     build_sources = ['tools/reconstruct_building.py', 'tools/building-preview.html', 'tools/building-preview.js', 'tools/preview_navigation.py',
-                     'tools/spiral_stairs.py', 'tools/service_stairs.py', 'tools/building_facade.py']
+                     'tools/spiral_stairs.py', 'tools/service_stairs.py', 'tools/building_facade.py',
+                     'tools/subcellar_mechanical.py']
     if bundle.get('floor1_study'):
         build_sources += ['tools/reconstruct_floor1.py', 'tools/reconstruct_room.py', 'tools/reconstruction_stairs.py',
                           'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js']
@@ -685,7 +698,9 @@ def write(root, output, bundle, scene, preview_catalog=None):
                                         'Four flights on tall storeys · two on shorter storeys · estimated fit')
             template = template.replace('One stair, three floors.', 'One stair, nine levels.')
     template = template.replace('/* PREVIEW_NAVIGATION_STYLE */', STYLE).replace('<!-- PREVIEW_NAVIGATION -->',
-        navigation(output, building=not scene.get('focused_stair', False), catalog=preview_catalog, expected=['building-reconstruction', output.name]))
+        navigation(output, building=not scene.get('focused_stair', False), catalog=preview_catalog, expected=['building-reconstruction', output.name],
+                   # Packaged releases stay self-contained; only working builds link to the local editor.
+                   editor_url=None if preview_catalog is not None else 'http://127.0.0.1:8765/'))
     client = '\n'.join((root / p).read_text(encoding='utf-8') for p in [
         'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js', 'tools/building-preview.js'])
     page = template.replace('/* LIBRARIES */', scripts[0] + '\n' + scripts[1]).replace('/* BUILDING_DATA */',

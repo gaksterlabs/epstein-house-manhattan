@@ -101,7 +101,9 @@ class Floor3Tests(unittest.TestCase):
                     continue
                 self.assertLess(geometry(wall['polygons']).intersection(LineString(op['points_ft'])).length, .01, op['label'])
         self.assertTrue(any(o['label']=='Door_07' and o['unresolved'] for o in self.scene['openings']))
-        self.assertTrue(any(o['label']=='Door_18' and o['unresolved'] for o in self.scene['openings']))
+        # Doors 18 and 19 close the pantry passage with explicit door-frame partitions.
+        for label in ('Door_18', 'Door_19'):
+            self.assertTrue(any(o['label']==label and not o['unresolved'] and o['host_id']==f'door-{label[-2:]}-frame' for o in self.scene['openings']), label)
 
     def test_frozen_replay_never_reads_annotations_and_retains_separate_components(self):
         frozen = copy.deepcopy(self.bundle)

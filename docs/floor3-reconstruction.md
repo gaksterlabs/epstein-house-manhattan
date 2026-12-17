@@ -95,16 +95,19 @@ they appear oversized. The exercise room has a pale floor and the wet suite a
 separate dark surface; these colours are display choices, not authored covering
 assignments. Floral wallpaper and carpet motifs are not photo textures.
 
-Four saved doors remain unresolved:
+Two saved doors remain unresolved:
 
 | Marker | Stable ID | Outstanding interpretation |
 | --- | --- | --- |
 | Door_07 | `OBJ-4A91CDD0D66C` | P's wet-suite entrance lacks a compatible explicit supporting run. |
-| Door_18 | `OBJ-C81BC60DDDD6` | A vertical U ancillary/pantry door has no reviewed supporting wall. |
-| Door_19 | `OBJ-2637E700084E` | The second vertical U ancillary/pantry door needs supporting-wall interpretation. |
 | Door_20 | `OBJ-9B3334569FB9` | Elevator-vestibule marker has no compatible structural wall association. |
 
-They remain visible markers rather than claimed clear routes. All 26 supported
+Door_18 and Door_19 close the U pantry passage wall to wall. Each now has an
+explicit door-frame partition on its saved line (`door-18-frame`,
+`door-19-frame` in `room-u.json`), supported by the plan and EFTA00001084.
+Frame thickness and end trims are estimates.
+
+The two remaining doors stay visible markers rather than claimed clear routes. All 28 supported
 markers have empty opening spans through the combined generated walls. Service
 and spiral cores preserve the structural stair cavities and landing areas;
 detailed flights and collision-constrained walking remain future work.

@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Cellar, 9 East 71st Street: condition at the July 2019 search",
+  "status": "Reconstruction from photographs and partial drawings. Not a survey.",
+  "units": "feet",
+  "axes": "x = feet east of the west inner wall; y = feet south of the north (rear) inner wall",
+  "interior_ft": [47.2, 89.4],
+  "basis": [
+    "Interior size and the stair, service-lift and passenger-elevator positions: metric Floor 1 plan in the building study.",
+    "Room sequence and sizes: Despont sections A-209 and A-209a (EFTA00258234, EFTA00258235, 18 Dec 1989) and corridor elevations A-299c (EFTA00258307, 3 Jun 1991).",
+    "Use and connections of rooms in 2019: FBI photographs EFTA00000384-454, 705-749, 1243-1312 and 1462-1478, and photographic log sheet 3.",
+    "Room names in use: staff e-mail of 5 Sep 2017 (EFTA00569711) and the Estate Manual zone list (EFTA00587313-314).",
+    "Section dimensions were scaled by 1.059 north-south so that the 1989 long section spans the 89.4 ft Floor 1 depth. Expect errors of 2 to 3 ft."
+  ],
+  "trace_frame": {
+    "note": "Maps this plan onto the saved 1400 x 2450 Cellar annotation frame (the FBI-marked 1988 Building Department sheet). The retained shell, service stair and service lift are the shared landmarks.",
+    "dimensions_px": [1400, 2450],
+    "origin_px": [58, 60],
+    "px_per_ft": [27.63, 25.06]
+  },
+  "confidence_levels": {
+    "confirmed": "Seen in photographs and consistent with a drawing.",
+    "probable": "Seen in photographs; position or size from a drawing or from inference.",
+    "approximate": "Existence known; boundary or internal walls not resolved.",
+    "unseen": "From the 1989-91 drawings only. No 2019 photograph."
+  },
+  "rooms": [
+    {"id": "CORRIDOR", "name": "Service corridor", "fbi": "Hallway", "despont": "0-02", "confidence": "confirmed", "polygon": [[23,25.5],[28,25.5],[28,80],[23,80]], "evidence": ["EFTA00000408","EFTA00000410","EFTA00000746","EFTA00000747","EFTA00001244","EFTA00001245"], "note": "Black-and-white tile floor, about 5 tiles wide. Large artworks on both walls."},
+    {"id": "KITCHEN", "name": "Catering kitchen", "fbi": "JJ", "despont": "0-21", "confidence": "confirmed", "polygon": [[17.3,0],[47.2,0],[47.2,17],[36.5,17],[36.5,25.5],[17.3,25.5]], "evidence": ["EFTA00000387","EFTA00000388","EFTA00000391","EFTA00000709","EFTA00001250","EFTA00001463"], "note": "East part and fixture positions are approximate."},
+    {"id": "SERVICE-BLOCK", "name": "Dumbwaiter and shafts", "fbi": "JJ", "despont": "", "confidence": "approximate", "polygon": [[36.5,17],[47.2,17],[47.2,30],[36.8,30],[36.8,25.5],[36.5,25.5]], "evidence": ["EFTA00000394","EFTA00001463"], "note": "The dumbwaiter door faces west into the kitchen. The extent of the block is not resolved."},
+    {"id": "PANTRY", "name": "Pantry passage", "fbi": "JJ", "despont": "0-22", "confidence": "confirmed", "label_at": [33.9,29], "polygon": [[28.8,26.2],[36.8,26.2],[36.8,37],[28.8,37]], "evidence": ["EFTA00000385","EFTA00000386","EFTA00000710","EFTA00001258","EFTA00001259"], "note": "Cabinets on the west wall. Service-lift door (round window, floor plate C) on the east wall."},
+    {"id": "STAIR-LOBBY", "name": "Stair passage", "fbi": "Hallway", "despont": "", "confidence": "probable", "polygon": [[28.8,37.9],[40.2,37.9],[40.2,42.5],[28.8,42.5]], "evidence": ["EFTA00000384","EFTA00000704"], "note": "Links the service stair to the corridor. The south door (former wine cellar) is seen closed in EFTA00000710."},
+    {"id": "STAIR-LANDING", "name": "Stair landing", "fbi": "Hallway", "despont": "0-01", "confidence": "probable", "polygon": [[40.2,37.5],[47.2,37.5],[47.2,42.5],[40.2,42.5]], "evidence": ["EFTA00000383","EFTA00000704"], "note": "Sign CELLAR and fire-hose cabinet. Extent is inferred."},
+    {"id": "ROOM-0-04", "name": "Room 0-04 (wine cellar in 1989)", "fbi": "", "despont": "0-04", "confidence": "unseen", "polygon": [[28.8,43.3],[36.5,43.3],[36.5,54.5],[28.8,54.5]], "evidence": [], "note": "Not photographed in 2019. Possibly the art storage room named in EFTA00569711."},
+    {"id": "ROOM-0-05", "name": "Room 0-05 (wine cellar in 1989)", "fbi": "", "despont": "0-05", "confidence": "unseen", "polygon": [[36.9,43.3],[47.2,43.3],[47.2,54.5],[36.9,54.5]], "evidence": [], "note": "Not photographed in 2019."},
+    {"id": "ELEV-VESTIBULE", "name": "Elevator vestibule", "fbi": "Hallway", "despont": "0-03", "confidence": "confirmed", "polygon": [[28.8,55.4],[38.5,55.4],[38.5,64.7],[28.8,64.7]], "evidence": ["EFTA00001243","EFTA00001244"], "note": "Double grey doors to the corridor, opposite the LL door."},
+    {"id": "CISCO", "name": "Cisco room", "fbi": "OO", "despont": "0-06", "confidence": "confirmed", "polygon": [[28.8,65.5],[37.5,65.5],[37.5,75],[28.8,75]], "evidence": ["EFTA00000438","EFTA00000439","EFTA00000440","EFTA00001306","EFTA00001307"], "note": "Network rack and workbench. Sign 'Cisco Systems' on the door. Door side is probable."},
+    {"id": "EAST-LEG", "name": "East leg", "fbi": "Hallway", "despont": "0-02", "confidence": "probable", "polygon": [[28,75.8],[40,75.8],[40,80],[28,80]], "evidence": ["EFTA00000745","EFTA00001294"], "note": "Short leg at the south end of the corridor. Doors to OO and NN."},
+    {"id": "COMMS-W", "name": "Comms tech room (workshop part)", "fbi": "NN", "despont": "0-08", "confidence": "probable", "polygon": [[29.5,80.8],[37.5,80.8],[37.5,89.4],[29.5,89.4]], "evidence": ["EFTA00000434","EFTA00000435","EFTA00000743","EFTA00001295"], "note": "Table saw, cabinets, part-height partitions. The wall to the panel room is not resolved."},
+    {"id": "COMMS-E", "name": "Comms tech room (panels)", "fbi": "NN", "despont": "0-07", "confidence": "probable", "label_at": [42.9,71], "polygon": [[38.3,65],[47.2,65],[47.2,89.4],[38.3,89.4]], "evidence": ["EFTA00000436","EFTA00000437","EFTA00000741","EFTA00001299"], "note": "Long narrow room: electrical panels, fire-alarm panel, cable trays. Telephone and security equipment room in 1989."},
+    {"id": "SERVICE-ENTRY", "name": "Service entrance (emergency exit)", "fbi": "Emergency exit", "despont": "0-24", "confidence": "probable", "label_at": [17,83], "polygon": [[7.3,80.8],[28.7,80.8],[28.7,89.4],[7.3,89.4]], "evidence": ["EFTA00000431","EFTA00001284","EFTA00001311","EFTA00001312"], "note": "Blue stair up to the street. Stair direction from section A-209a."},
+    {"id": "WORKSHOP", "name": "Room 0-09 (workshop in 1989)", "fbi": "", "despont": "0-09", "confidence": "unseen", "polygon": [[0,80.8],[6.5,80.8],[6.5,89.4],[0,89.4]], "evidence": [], "note": "Not photographed in 2019."},
+    {"id": "LAUNDRY", "name": "Laundry", "fbi": "MM", "despont": "", "confidence": "probable", "label_at": [12,73], "polygon": [[0,62],[23,62],[23,80],[0,80]], "evidence": ["EFTA00000423","EFTA00000429","EFTA00000430","EFTA00001285","EFTA00001290"], "note": "Entry at the north-east corner. Two closets on the north side, supply closet on the south side. Not a laundry in the 1989 design."},
+    {"id": "LOCKERS", "name": "Staff lockers and bathroom", "fbi": "LL", "despont": "0-12 / 0-14", "confidence": "confirmed", "label_at": [5.8,46.5], "polygon": [[0,42.5],[23,42.5],[23,62],[0,62]], "evidence": ["EFTA00000411","EFTA00000412","EFTA00000415","EFTA00000416","EFTA00000418","EFTA00001273","EFTA00001274"], "note": "Door directly opposite the elevator vestibule. Internal walls are approximate."},
+    {"id": "STAFF-N", "name": "Staff suite: north room", "fbi": "KK", "despont": "0-20", "confidence": "probable", "polygon": [[3.4,0],[15.7,0],[15.7,15],[3.4,15]], "evidence": ["EFTA00000395","EFTA00000396","EFTA00000720","EFTA00000721"], "note": "Window and exit door (panic bar) to the rear areaway. Laundry room in 1989."},
+    {"id": "STAFF-LOBBY", "name": "Staff suite: lobby", "fbi": "KK", "despont": "", "confidence": "probable", "polygon": [[9.5,15],[15.7,15],[15.7,22.5],[9.5,22.5]], "evidence": ["EFTA00000393","EFTA00000394","EFTA00001260","EFTA00001262"], "note": "Entered from the kitchen. The dumbwaiter is seen straight ahead through this door."},
+    {"id": "STAFF-KITCHENETTE", "name": "Staff suite: kitchenette", "fbi": "KK", "despont": "", "confidence": "probable", "polygon": [[3.4,15],[9.5,15],[9.5,22.5],[3.4,22.5]], "evidence": ["EFTA00000398","EFTA00000718","EFTA00001265"], "note": "Tile floor, sink unit and hood."},
+    {"id": "STAFF-S", "name": "Staff suite: bedroom, bathroom, hall, closets, switchgear room", "fbi": "KK", "despont": "", "confidence": "approximate", "label_at": [10.5,33], "polygon": [[0,0],[3.4,0],[3.4,22.5],[15.7,22.5],[15.7,25.5],[23,25.5],[23,42.5],[0,42.5]], "evidence": ["EFTA00000399","EFTA00000400","EFTA00000402","EFTA00000404","EFTA00000406","EFTA00000713","EFTA00001261","EFTA00001270"], "note": "These rooms exist. Their positions inside this block are not resolved."}
+  ],
+  "partitions": [
+    {"id": "LL-STORE", "name": "Storage (lamps, objects)", "confidence": "probable", "polygon": [[11.6,42.5],[23,42.5],[23,57.5],[11.6,57.5]], "evidence": ["EFTA00001274","EFTA00001275","EFTA00001276"], "note": "China and silver storage in 1989."},
+    {"id": "LL-PASSAGE", "name": "Locker passage", "confidence": "probable", "label_at": [15.5,59.5], "polygon": [[9,57.5],[23,57.5],[23,61.5],[9,61.5]], "evidence": ["EFTA00000411","EFTA00001273"], "note": "Dark carpet. Sink unit, lockers at the west end."},
+    {"id": "LL-WET", "name": "Shower / WC / vanity", "confidence": "approximate", "label_at": [5.2,53.5], "polygon": [[0,42.5],[11.6,42.5],[11.6,57.5],[9,57.5],[9,62],[0,62]], "evidence": ["EFTA00000416","EFTA00000417","EFTA00000418"], "note": "Toilet in 1989."},
+    {"id": "MM-CLOSETS", "name": "Closets", "confidence": "approximate", "polygon": [[13,62],[23,62],[23,65.5],[13,65.5]], "evidence": ["EFTA00000425","EFTA00000426","EFTA00000430"], "note": "Hanging closet and former media-rack closet."}
+  ],
+  "doors": [
+    {"id": "D-KITCHEN-CORRIDOR", "at": [23.8,25.5,27.2,25.5], "kind": "door", "confidence": "confirmed", "evidence": ["EFTA00000705","EFTA00001246"], "note": "Cream door with round window."},
+    {"id": "D-KITCHEN-PANTRY", "at": [31,25.85,35,25.85], "kind": "opening", "confidence": "confirmed", "evidence": ["EFTA00001258"]},
+    {"id": "D-KITCHEN-STAFF", "at": [16.5,17.5,16.5,20.7], "kind": "door", "confidence": "confirmed", "evidence": ["EFTA00000394"]},
+    {"id": "D-STAFF-N", "at": [11,15,14,15], "kind": "door", "confidence": "probable", "evidence": ["EFTA00000396"]},
+    {"id": "D-STAFF-S", "at": [11,22.5,14,22.5], "kind": "door", "confidence": "probable", "evidence": ["EFTA00000393"]},
+    {"id": "D-STAFF-KITCHENETTE", "at": [9.5,17.2,9.5,20.4], "kind": "opening", "confidence": "probable", "evidence": ["EFTA00000393"]},
+    {"id": "D-REAR-EXIT", "at": [10,0,13,0], "kind": "door", "confidence": "probable", "evidence": ["EFTA00000395"], "note": "Exit door with panic bar. Position along the wall is approximate."},
+    {"id": "W-REAR", "at": [6,0,8.6,0], "kind": "window", "confidence": "probable", "evidence": ["EFTA00000395"]},
+    {"id": "D-PANTRY-S", "at": [31,37.45,34,37.45], "kind": "door", "confidence": "confirmed", "evidence": ["EFTA00000385","EFTA00000710"], "note": "Grey outside, cream inside. The FBI JJ sign is on this door."},
+    {"id": "D-LIFT", "at": [36.8,31.6,36.8,34.6], "kind": "door", "confidence": "probable", "evidence": ["EFTA00000385","EFTA00000710"]},
+    {"id": "D-LOBBY-CORRIDOR", "at": [28.4,38.6,28.4,41.8], "kind": "opening", "confidence": "confirmed", "evidence": ["EFTA00000384"]},
+    {"id": "D-STAIR", "at": [40.2,38.5,40.2,41.5], "kind": "door", "confidence": "probable", "evidence": ["EFTA00000384"]},
+    {"id": "D-LOBBY-0-04", "at": [31,42.9,34,42.9], "kind": "door", "confidence": "probable", "evidence": ["EFTA00000710"]},
+    {"id": "D-WEST-C", "at": [23,38.6,23,41.6], "kind": "door", "confidence": "probable", "evidence": ["EFTA00000384"], "note": "Cream door seen across the corridor from the stair passage. The room behind it is not confirmed."},
+    {"id": "D-VESTIBULE", "at": [28.4,57.4,28.4,62.6], "kind": "double", "confidence": "confirmed", "evidence": ["EFTA00001243"]},
+    {"id": "D-LL", "at": [23,58,23,61], "kind": "door", "confidence": "confirmed", "evidence": ["EFTA00000411","EFTA00001243"]},
+    {"id": "D-MM", "at": [23,66,23,69], "kind": "door", "confidence": "probable", "evidence": ["EFTA00000423","EFTA00001285"], "note": "Position along the corridor is inferred."},
+    {"id": "D-EXIT", "at": [23.8,80.4,27.2,80.4], "kind": "door", "confidence": "confirmed", "evidence": ["EFTA00000422","EFTA00000431"], "note": "Grey door with round window and exit hardware."},
+    {"id": "D-LEG", "at": [28,76.2,28,79.6], "kind": "opening", "confidence": "probable", "evidence": ["EFTA00001294"]},
+    {"id": "D-OO", "at": [30.5,75.4,33.5,75.4], "kind": "door", "confidence": "probable", "evidence": ["EFTA00000441","EFTA00001307"]},
+    {"id": "D-NN", "at": [40,76.4,40,79.4], "kind": "door", "confidence": "probable", "evidence": ["EFTA00000434","EFTA00001294"]},
+    {"id": "D-NN-W", "at": [31,80.4,34,80.4], "kind": "door", "confidence": "approximate", "evidence": ["EFTA00001307"]},
+    {"id": "D-STREET", "at": [8.3,89.4,11.3,89.4], "kind": "door", "confidence": "approximate", "evidence": [], "note": "Street door at the top of the stair, from section A-209a."}
+  ],
+  "fixtures": [
+    {"id": "SERVICE-STAIR", "name": "Service stair", "kind": "stair", "rect": [40.2,30,47.2,37.5], "confidence": "confirmed", "evidence": ["EFTA00000383","EFTA00000704"], "note": "Up to Floor 1, down to the Subcellar."},
+    {"id": "SERVICE-LIFT", "name": "Service lift", "kind": "lift", "rect": [36.8,30.8,39.5,35.5], "confidence": "probable", "evidence": ["EFTA00000710"]},
+    {"id": "ELEVATOR", "name": "Elevator", "kind": "lift", "rect": [38.7,55.8,45,62], "confidence": "probable", "evidence": [], "note": "Position from Floor 1."},
+    {"id": "DUMBWAITER", "name": "Dumbwaiter", "kind": "lift", "rect": [36.5,18.8,39.5,22.8], "confidence": "probable", "evidence": ["EFTA00000394","EFTA00001463"]},
+    {"id": "ENTRY-STAIR", "name": "Stair up to street", "kind": "stair", "rect": [12.3,85.4,19,89.4], "confidence": "approximate", "evidence": ["EFTA00001312"]},
+    {"id": "RANGE", "name": "Range and hood", "kind": "counter", "rect": [22,0.3,31,3], "confidence": "approximate", "evidence": ["EFTA00000388","EFTA00001257"]},
+    {"id": "SINK-COUNTER", "name": "Counter, sink, dishwasher", "kind": "counter", "rect": [17.6,2,19.8,14], "confidence": "approximate", "evidence": ["EFTA00000387","EFTA00000388"]},
+    {"id": "PANTRY-CABINETS", "name": "Cabinets", "kind": "counter", "rect": [28.9,27,30.9,36], "confidence": "probable", "evidence": ["EFTA00000386","EFTA00001259"]},
+    {"id": "LOCKERS", "name": "Lockers", "kind": "counter", "rect": [9.1,57.7,10.6,61.3], "confidence": "probable", "evidence": ["EFTA00000415"]},
+    {"id": "WASHERS", "name": "Washers / dryer", "kind": "counter", "rect": [0.4,67,3,75], "confidence": "approximate", "evidence": ["EFTA00000429","EFTA00001472"]}
+  ],
+  "wall_art": [
+    {"id": "ART-STREAKS", "name": "Black panel with white streaks", "at": [28,27,28,34], "evidence": ["EFTA00000705"]},
+    {"id": "ART-CAGES", "name": "Sepia painting (bird cages, chair)", "at": [23,43.5,23,56.5], "evidence": ["EFTA00001243","EFTA00001245"]},
+    {"id": "ART-WHITE", "name": "White textured panel", "at": [28,44,28,54], "evidence": ["EFTA00000410","EFTA00000747"]},
+    {"id": "ART-BLUE-DOORS", "name": "Painting of blue doors", "at": [23,47,23,56.5], "evidence": ["EFTA00000408","EFTA00000747"], "note": "On the west wall. Its position relative to the sepia painting is not resolved."},
+    {"id": "ART-EMBROIDERY", "name": "Framed embroidered panel", "at": [28,65.8,28,75], "evidence": ["EFTA00000422","EFTA00000746"]},
+    {"id": "ART-ROBE", "name": "Photograph, figure in white robe", "at": [23,70,23,79.5], "evidence": ["EFTA00000421","EFTA00001244"]}
+  ],
+  "misfiled_photographs": {
+    "note": "These files in house-plan/Cellar show the Subcellar plant room (FBI room PP), not the Cellar.",
+    "folders": ["house-plan/Cellar/PP", "house-plan/Cellar/Shipping-room"]
+  }
+}

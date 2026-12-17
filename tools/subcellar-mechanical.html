@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Subcellar mechanical layout (approximate)</title>
+<style>
+:root{--ink:#1f2a2e;--muted:#63736b;--line:#d9ded8;--green:#2f5d50}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;background:#f4f5f1;color:var(--ink);font:13px/1.45 'Segoe UI',Arial,sans-serif}
+header{padding:12px 18px;background:#fff;border-bottom:1px solid var(--line)}
+h1{font:400 22px/1.2 Georgia,serif;margin:0 0 3px}
+header p{margin:0;color:var(--muted);font-size:12px}
+main{flex:1;display:flex;min-height:0}
+aside{width:290px;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:12px 14px}
+h2{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:14px 0 6px}
+h2:first-child{margin-top:0}
+label{display:flex;align-items:center;gap:7px;padding:2px 0;cursor:pointer}
+.swatch{width:12px;height:12px;border-radius:3px;border:1px solid #0002;flex:none}
+input,select{accent-color:var(--green);font:inherit}
+select,button{border:1px solid var(--line);border-radius:6px;background:#fff;padding:5px 8px;color:inherit;cursor:pointer}
+button:hover{background:#f0f4ef}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+#view{flex:1;position:relative;min-width:0}
+#view canvas{display:block;width:100%;height:100%}
+#pick{position:absolute;left:14px;top:12px;background:#ffffffe6;border:1px solid var(--line);border-radius:6px;padding:7px 10px;max-width:60%;pointer-events:none}
+#pick b{display:block}
+.edge{position:absolute;color:#4d625a;font-size:11px;background:#ffffffc8;padding:2px 6px;border-radius:4px;pointer-events:none}
+.notice{margin-top:12px;padding:9px 10px;background:#f5efdf;border:1px solid #e8ddc3;border-radius:6px;color:#735f3c;font-size:11.5px}
+</style>
+</head>
+<body>
+<header><h1>Subcellar mechanical layout (approximate)</h1><p>Ducts from M-101, piping from M-100, January 24, 1990. Drag to orbit, right-drag to pan, scroll to zoom. Click an item to identify it.</p></header>
+<main>
+<aside>
+ <h2>Systems</h2><div id="systems"></div>
+ <h2>Context</h2>
+ <label><input type="checkbox" id="walls" checked>Perimeter walls</label>
+ <label><input type="checkbox" id="labels" checked>Equipment labels</label>
+ <label>Floor drawing <select id="underlay"><option value="D">M-101 ducts</option><option value="P">M-100 piping</option><option value="">None</option></select></label>
+ <label>Pipe thickness <input type="range" id="thick" min="1" max="3" step="0.25" value="1.75"></label>
+ <h2>View</h2>
+ <div class="row"><button data-view="iso">Overview</button><button data-view="top">Top</button><button data-view="front">From front</button><button data-view="rear">From rear</button></div>
+ <div class="notice" id="note"></div>
+</aside>
+<div id="view"><div id="pick"><b>Subcellar</b><span>Click a duct, pipe or unit.</span></div></div>
+</main>
+<script>/* EMBEDDED_LIBRARIES */</script>
+<script>/* SCENE_DATA */</script>
+<script>
+(function(){
+const S=SCENE,host=document.getElementById('view');
+document.getElementById('note').textContent=S.note+' Orientation: East 71st Street is at the right of the drawings (project working assumption).';
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor('#e9ece7');host.appendChild(renderer.domElement);
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,1,.5,1000),controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.maxPolarAngle=Math.PI/2-.02;
+scene.add(new THREE.HemisphereLight('#ffffff','#6f746e',.8));const sun=new THREE.DirectionalLight('#ffffff',.45);sun.position.set(40,90,20);scene.add(sun);
+const [ex0,ey0,ex1,ey1]=S.extent,cx=(ex0+ex1)/2,cz=(ey0+ey1)/2;
+const V=(p)=>new THREE.Vector3(p[0],p[2]||0,p[1]);
+const groups={};const sysOf=id=>groups[id]||(groups[id]=(g=>{scene.add(g);return g;})(new THREE.Group()));
+const mats={};const mat=(id,opts)=>mats[id+JSON.stringify(opts||{})]||(mats[id+JSON.stringify(opts||{})]=new THREE.MeshLambertMaterial(Object.assign({color:S.systems[id].color},opts||{})));
+const pickable=[];
+const edgeMat=new THREE.LineBasicMaterial({color:'#39444c',transparent:true,opacity:.55});
+function add(mesh,sys,info){mesh.userData.info=info;if(mesh.geometry.type==='BoxGeometry'&&!info.ghost)mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),edgeMat));sysOf(sys).add(mesh);pickable.push(mesh);return mesh;}
+
+// Floor with the source drawing as an underlay.
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(ex1-ex0,ey1-ey0),new THREE.MeshBasicMaterial({color:'#ffffff'}));
+floor.rotation.x=-Math.PI/2;floor.position.set(cx,-.02,cz);scene.add(floor);
+const textures={};
+function setUnderlay(k){const m=floor.material;if(!k||!S.underlays[k]){m.map=null;m.color.set('#dfe3dc');m.needsUpdate=true;draw();return;}
+ const apply=t=>{m.map=t;m.color.set('#ffffff');m.needsUpdate=true;draw();};
+ if(textures[k])return apply(textures[k]);
+ new THREE.TextureLoader().load(S.underlays[k],t=>{t.anisotropy=renderer.capabilities.getMaxAnisotropy();textures[k]=t;apply(t);});}
+
+// Perimeter walls.
+const wallGroup=new THREE.Group();scene.add(wallGroup);
+const wallMat=new THREE.MeshLambertMaterial({color:'#c9c2b4',transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
+S.walls.forEach((a,i)=>{const b=S.walls[(i+1)%S.walls.length],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(len,S.ceiling_ft),wallMat);m.position.set((a[0]+b[0])/2,S.ceiling_ft/2,(a[1]+b[1])/2);m.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);wallGroup.add(m);});
+
+// Rectangular ducts: one box per segment, extended at bends to close the corner.
+function ductRun(run){const pts=run.pts.map(V),m=mat(run.sys);let heading=0;
+ for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],d=b.clone().sub(a),flat=Math.hypot(d.x,d.z);
+  if(flat>.05)heading=Math.atan2(d.x,d.z);else{const o=pts[i+2]||pts[i-1];if(o){const q=o.clone().sub(a);if(Math.hypot(q.x,q.z)>.05)heading=Math.atan2(q.x,q.z);}}
+  let mesh;
+  if(flat<.05){mesh=new THREE.Mesh(new THREE.BoxGeometry(run.w,Math.abs(d.y)+run.h,run.h),m);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.rotation.y=heading;}
+  else{const ext=run.w*.5,len=d.length()+(i>0?ext:0)+(i<pts.length-2?ext:0),mid=a.clone().add(b).multiplyScalar(.5).add(d.clone().normalize().multiplyScalar(((i<pts.length-2?ext:0)-(i>0?ext:0))/2));
+   mesh=new THREE.Mesh(new THREE.BoxGeometry(run.w,run.h,len),m);mesh.position.copy(mid);mesh.lookAt(mid.clone().add(d));}
+  add(mesh,run.sys,{name:run.id,detail:'Duct, '+S.systems[run.sys].label});}}
+S.ducts.forEach(ductRun);
+
+// Pipes: cylinders with spherical joints. Radius is exaggerated by the slider.
+const pipeMeshes=[];
+function pipeRun(run){const pts=run.pts.map(V),m=mat(run.sys),r=run.d/2;
+ for(let i=0;i<pts.length;i++){const j=new THREE.Mesh(new THREE.SphereGeometry(r,10,8),m);j.position.copy(pts[i]);pipeMeshes.push(j);add(j,run.sys,{name:run.id,detail:S.systems[run.sys].label});
+  if(i===pts.length-1)break;const a=pts[i],b=pts[i+1],d=b.clone().sub(a),c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),12,1,true),m);
+  c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());c.userData.axis=true;pipeMeshes.push(c);add(c,run.sys,{name:run.id,detail:S.systems[run.sys].label});}}
+S.pipes.forEach(pipeRun);
+function setThickness(k){pipeMeshes.forEach(m=>m.userData.axis?m.scale.set(k,1,k):m.scale.setScalar(k));draw();}
+
+// Equipment and tanks, with text sprites.
+const labelGroup=new THREE.Group();sysOf('equip').add(labelGroup);
+function label(text,pos){const c=document.createElement('canvas'),g=c.getContext('2d');g.font='600 34px Segoe UI,Arial';const w=Math.ceil(g.measureText(text).width)+24;c.width=w;c.height=50;
+ g.font='600 34px Segoe UI,Arial';g.fillStyle='rgba(255,255,255,.86)';g.fillRect(0,0,w,50);g.fillStyle='#1f2a2e';g.textBaseline='middle';g.fillText(text,12,26);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(w/50*1.1,1.1,1);s.position.copy(pos);s.renderOrder=5;labelGroup.add(s);}
+const ghost=new THREE.MeshLambertMaterial({color:'#6f95ad',transparent:true,opacity:.22,depthWrite:false});
+S.equipment.forEach(u=>{const m=new THREE.Mesh(new THREE.BoxGeometry(u.size[0],u.h,u.size[1]),u.ghost?ghost:mat('equip'));m.position.set(u.c[0],u.z+u.h/2,u.c[1]);if(u.rot)m.rotation.y=u.rot*Math.PI/180;
+ add(m,'equip',{name:u.id,ghost:u.ghost,detail:'Equipment'+(u.z?' (raised or suspended, height assumed)':'')});label(u.id,new THREE.Vector3(u.c[0],u.z+u.h+.8,u.c[1]));});
+S.tanks.forEach(t=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(t.r,t.r,t.h,20),mat('equip'));m.position.set(t.c[0],t.z+t.h/2,t.c[1]);add(m,'equip',{name:t.id,detail:'Equipment'});label(t.id,new THREE.Vector3(t.c[0],t.z+t.h+.8,t.c[1]));});
+
+// Edge captions.
+[['Rear',ex0,cz],['East 71st Street (front)',ex1,cz]].forEach(([t,x,z])=>label(t,new THREE.Vector3(x,S.ceiling_ft+1.5,z)));
+
+// Controls.
+const list=document.getElementById('systems');
+Object.keys(S.systems).forEach(id=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox" checked><span class="swatch" style="background:'+S.systems[id].color+'"></span>'+S.systems[id].label;
+ l.querySelector('input').addEventListener('change',e=>{sysOf(id).visible=e.target.checked;draw();});list.appendChild(l);});
+document.getElementById('walls').addEventListener('change',e=>{wallGroup.visible=e.target.checked;draw();});
+document.getElementById('labels').addEventListener('change',e=>{labelGroup.visible=e.target.checked;draw();});
+document.getElementById('underlay').addEventListener('change',e=>setUnderlay(e.target.value));
+document.getElementById('thick').addEventListener('input',e=>setThickness(+e.target.value));
+const span=ex1-ex0;
+const views={iso:[cx-span*.35,span*.55,cz+span*.6],top:[cx,span*.95,cz+.01],front:[ex1+span*.45,span*.28,cz+span*.15],rear:[ex0-span*.45,span*.28,cz-span*.15]};
+function setView(k){const p=views[k].slice();if(k==='top'){const t=Math.tan(camera.fov*Math.PI/360);p[1]=Math.max(span/(2*t*camera.aspect),(ey1-ey0)/(2*t))*1.08;}camera.position.set(...p);controls.target.set(cx,3,cz);controls.update();draw();}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+
+// Picking.
+const ray=new THREE.Raycaster(),pickBox=document.getElementById('pick');let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const r=renderer.domElement.getBoundingClientRect();
+ ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);
+ const hit=ray.intersectObjects(pickable.filter(m=>m.parent.visible)).find(h=>h.object.material!==ghost)||ray.intersectObjects(pickable)[0];
+ if(hit){const i=hit.object.userData.info;pickBox.innerHTML='<b></b><span></span>';pickBox.firstChild.textContent=i.name;pickBox.lastChild.textContent=i.detail;}});
+
+let queued=false;function draw(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;controls.update();renderer.render(scene,camera);});}
+controls.addEventListener('change',draw);
+function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();draw();}
+new ResizeObserver(resize).observe(host);
+setThickness(1.75);setUnderlay('D');resize();setView('iso');
+window.__subcellar={scene,camera,controls,setView,counts:{ducts:S.ducts.length,pipes:S.pipes.length}};
+})();
+</script>
+</body>
+</html>

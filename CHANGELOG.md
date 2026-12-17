@@ -6,6 +6,31 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Added
 
+- Add a reconstructed 2019 Cellar plan as the plan layer **2019 layout
+  (reconstructed)** in the room evidence review. The marked Cellar sheet is the
+  1988 Building Department drawing of the house before the 1989-91 renovation,
+  and the photographs do not match it. The new plan comes from all Cellar
+  photographs, Despont sections A-209 and A-209a, corridor elevations A-299c and
+  the metric Floor 1 plan. It is not a survey; uncertain rooms are tinted and
+  dashed. See `docs/cellar-layout-review.md`. Saved Cellar annotations and the
+  Cellar coordinate frame are unchanged.
+
+- Add an approximate Subcellar mechanical layer: ducts from drawing M-101,
+  piping from M-100, and plant. The building reconstruction shows it on the
+  Subcellar level with a **Mechanical** toggle, and `tools/subcellar_mechanical.py`
+  builds a standalone viewer with the source drawings underfoot. Plan positions
+  are hand-traced and all heights are assumed. Colours, plant heights and the
+  overhead pump headers follow the Subcellar photographs, which are linked as
+  evidence.
+
+- Link the room evidence review and the building reconstruction in both
+  directions. Each link opens the other view at the current floor. The review
+  server now serves the built 3D previews from `.asset-work`.
+
+- Add independent collapse toggles for the top toolbars (**U**) and the bottom
+  panel (**L**) of the room evidence review, to give the plan canvas more room.
+  The buttons sit on the canvas and the choice is remembered in the browser.
+
 - Add the furnished Floor 6 overview and individual HH and II views with
   mechanical equipment, sitting-room and kitchenette fittings, and a planted
   terrace. The building preview uses the same layout with the connected service
@@ -27,6 +52,11 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
   elevations and link the inspection report in the viewer.
 
 ### Fixed
+
+- Resolve five doors that the Floor 3 and Floor 4 studies left as unresolved
+  markers. Doors 18 and 19 in Room U and Doors 07, 10 and 23 in Room Z fill
+  their openings wall to wall, so each now has an explicit door-frame
+  partition on its saved line. Frame thickness and end trims are estimates.
 
 - Keep **Separate floors** and **Cutaway** available with **Exterior facade**.
   Split the shell at floor slab boundaries, move its sections with their floors,

@@ -65,6 +65,13 @@ class PreviewNavigationTests(unittest.TestCase):
         self.assertIn('floor3', links)
         self.assertNotIn('building', links, 'Do not invent a link to an unbuilt building')
 
+    def test_editor_link_is_opt_in_for_working_builds(self):
+        output = self.preview('building-reconstruction')
+        self.assertNotIn('editor', Links(navigation(output, building=True)).links)
+        link = Links(navigation(output, building=True, editor_url='http://127.0.0.1:8765/')).links['editor']
+        self.assertEqual(link['href'], 'http://127.0.0.1:8765/')
+        self.assertEqual(link['target'], '9e71-editor')
+
 
 if __name__ == '__main__':
     unittest.main()

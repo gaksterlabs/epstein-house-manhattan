@@ -33,6 +33,8 @@ const TOOLBAR_SHORTCUTS = [
   {key: '0', label: '0', id: 'draw-open-space'},
   {key: 'f', label: 'F', id: 'fit'},
   {key: 'p', label: 'P', id: 'toggle-reference-panel', name: 'Toggle reference panel'},
+  {key: 'u', label: 'U', id: 'toggle-plan-controls', name: 'Toggle top toolbars'},
+  {key: 'l', label: 'L', id: 'toggle-plan-support', name: 'Toggle bottom panel'},
   {key: '=', aliases: ['+'], label: '+ / =', aria: '= plus', id: 'zoom-in'},
   {key: '-', label: '−', id: 'zoom-out'},
   {key: 'b', label: 'B', id: 'boundaries', name: 'Toggle boundaries'},
@@ -1166,6 +1168,23 @@ function setReferencePanelCollapsed(collapsed, persist = true) {
     try { localStorage.setItem('9e71-reference-panel-collapsed', String(collapsed)); } catch {}
   }
 }
+// The canvas keeps its two toggles, so either section can return without its own controls.
+const PLAN_SECTIONS = {
+  'toggle-plan-controls': {className: 'controls-collapsed', content: 'plan-controls', name: 'top toolbars', key: 'U', storage: '9e71-plan-controls-collapsed'},
+  'toggle-plan-support': {className: 'support-collapsed', content: 'plan-support', name: 'bottom panel', key: 'L', storage: '9e71-plan-support-collapsed'}
+};
+function setPlanSectionCollapsed(id, collapsed, persist = true) {
+  const section = PLAN_SECTIONS[id], button = $(id);
+  if (collapsed && $(section.content).contains(document.activeElement)) $('plan').focus({preventScroll: true});
+  $('plan-panel').classList.toggle(section.className, collapsed);
+  button.setAttribute('aria-expanded', String(!collapsed));
+  const label = (collapsed ? 'Show ' : 'Hide ') + section.name;
+  button.setAttribute('aria-label', label);
+  button.title = `${label} (${section.key})`;
+  if (persist) {
+    try { localStorage.setItem(section.storage, String(collapsed)); } catch {}
+  }
+}
 function toolbarKeyDown(event) {
   const target = event.target, e = annotationEditor;
   if (event.defaultPrevented || event.isComposing || event.altKey || !e.initialized || $('shortcut-dialog').open) return;
@@ -1175,7 +1194,7 @@ function toolbarKeyDown(event) {
   const key = (modified ? 'mod+' + (event.shiftKey ? 'shift+' : '') : '') + event.key.toLowerCase();
   const shortcut = TOOLBAR_SHORTCUTS.find(s => s.key === key || s.aliases?.includes(key));
   if (!shortcut || e.gesture) return;
-  if (shortcut.id === 'toggle-reference-panel' && (drag || floorCoverings.gesture || markupEditor.gesture || document.querySelector('dialog[open]'))) return;
+  if ((shortcut.id === 'toggle-reference-panel' || shortcut.id in PLAN_SECTIONS) && (drag || floorCoverings.gesture || markupEditor.gesture || document.querySelector('dialog[open]'))) return;
   if (typeof floorCoverings !== 'undefined' && floorCoverings.mode && (modified || floorCoverings.gesture)) {
     event.preventDefault(); event.stopImmediatePropagation(); return;
   }
@@ -1221,6 +1240,12 @@ function initializeToolbarShortcuts() {
   let collapsed = false;
   try { collapsed = localStorage.getItem('9e71-reference-panel-collapsed') === 'true'; } catch {}
   setReferencePanelCollapsed(collapsed, false);
+  for (const [id, section] of Object.entries(PLAN_SECTIONS)) {
+    $(id).onclick = () => setPlanSectionCollapsed(id, !$('plan-panel').classList.contains(section.className));
+    let hidden = false;
+    try { hidden = localStorage.getItem(section.storage) === 'true'; } catch {}
+    setPlanSectionCollapsed(id, hidden, false);
+  }
   document.addEventListener('keydown', toolbarKeyDown, true);
   document.addEventListener('keydown', alignmentKeyDown, true);
 }

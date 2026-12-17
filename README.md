@@ -245,6 +245,23 @@ identifiers; scale, elevation and building alignment remain unresolved. See the
 [roof reference](docs/room-roof-report.md). Rebuild from the supplied local PNG
 with `.venv\Scripts\python tools\prepare_roof_reference.py`.
 
+## Editor and building links, collapsible panels (unreleased)
+
+The room evidence review header has a **Building reconstruction ↗** link. It
+opens the 3D building study at the current floor, served by the review server
+at `/.asset-work/building-reconstruction/index.html`. Build the study first
+with `.venv\Scripts\python tools\reconstruct_building.py`. The building study
+and both stair studies have a **Room evidence review ↗** link that opens the
+editor at the selected floor. From a `file://` preview the link uses the default
+address `http://127.0.0.1:8765/`; start the review server first. Packaged
+releases do not include the editor link.
+
+Two buttons at the top right of the plan canvas collapse the editor panels
+independently: **U** hides or shows the top toolbars, **L** hides or shows the
+bottom panel. **P** still toggles the reference panel. Keyboard shortcuts for
+tools continue to work while the toolbars are hidden. Restart the review server
+and refresh the page after updating.
+
 ## Plan object controls (unreleased)
 
 Room Evidence Review now has separate **Arch objects** (walls, doors, windows,

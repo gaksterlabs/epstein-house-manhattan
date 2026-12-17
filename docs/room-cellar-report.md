@@ -1,5 +1,9 @@
 # Cellar extraction report
 
+> The marked Cellar sheet shows the house before the 1989-91 renovation. For the
+> layout in the 2019 photographs, see the [Cellar layout review](cellar-layout-review.md)
+> and the **2019 layout (reconstructed)** plan layer.
+
 Date: 2026-12-01. Status: approved by the owner for source publication in release **2.5.0**. The owner explicitly requested cellar after floor 6, and subsequently requested updating the changelog, committing and pushing all three catalogues. Pipeline 1.2.1; metadata schema remains 1.0.0.
 
 ## Editor background replacement

@@ -381,7 +381,8 @@
         "F4-Z-02"
       ],
       "notes": [
-        "The photographs show exercise equipment and a wood floor in the saved Meditation Room."
+        "The photographs show exercise equipment and a wood floor in the saved Meditation Room.",
+        "Doors 07, 10 and 23 fill the closet and dressing-area openings wall to wall. Each has an explicit door-frame partition on its saved line, trimmed clear of the outline walls; frame thickness is estimated."
       ],
       "objects": {
         "OBJ-D775BC986C7D": {"style": "strength-trainer", "height_m": 2.17, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#ddd9cd"},
@@ -472,9 +473,66 @@
           "source_ids": [
             "OBJ-7A8F225FB7CE"
           ]
+        },
+        {
+          "id": "door-07-frame",
+          "label": "Closet 4-09a door frame (Door 07)",
+          "endpoints_px": [
+            [
+              195.9,
+              1468.5
+            ],
+            [
+              195.9,
+              1551.8
+            ]
+          ],
+          "thickness_m": 0.12,
+          "source_ids": [
+            "OBJ-14C7013395BB"
+          ]
+        },
+        {
+          "id": "door-10-frame",
+          "label": "Dressing-area door frame (Door 10)",
+          "endpoints_px": [
+            [
+              251.2,
+              1661.9
+            ],
+            [
+              251.2,
+              1730.1
+            ]
+          ],
+          "thickness_m": 0.12,
+          "source_ids": [
+            "OBJ-919F8548E9F1"
+          ]
+        },
+        {
+          "id": "door-23-frame",
+          "label": "Closet 4-09b door frame (Door 23)",
+          "endpoints_px": [
+            [
+              199.0,
+              1649.9
+            ],
+            [
+              199.0,
+              1730.1
+            ]
+          ],
+          "thickness_m": 0.12,
+          "source_ids": [
+            "OBJ-D07CA55D1233"
+          ]
         }
       ],
       "opening_bindings": {
+        "OBJ-14C7013395BB": "door-07-frame",
+        "OBJ-919F8548E9F1": "door-10-frame",
+        "OBJ-D07CA55D1233": "door-23-frame",
         "OBJ-6EC6B844DC3D": "bath-main-divider",
         "OBJ-4CEDA8877820": "bath-wet-divider",
         "OBJ-823CD4F6BB36": "bath-wet-divider",
@@ -484,6 +542,18 @@
         "OBJ-16E9FDBB6277": [
           0.04,
           0.04
+        ],
+        "OBJ-14C7013395BB": [
+          0.03,
+          0.06
+        ],
+        "OBJ-919F8548E9F1": [
+          0.0,
+          0.06
+        ],
+        "OBJ-D07CA55D1233": [
+          0.0,
+          0.03
         ]
       }
     },

@@ -823,6 +823,10 @@
     },
     "orientation_evidence": "Owner correction 2026-12-16: EFTA00025136 shows floor access on the service-corridor end, opposite the shed roof. EFTA00000345 shows the narrow corridor beside the flight. Rotate the complete stair XY pose 180 degrees; retain existing elevations and flight counts."
   },
+  "subcellar_mechanical": {
+    "floor": "subcellar",
+    "trace": "house-plan/_reconstruction/subcellar-mechanical.json"
+  },
   "exterior_facade": {
     "schema_version": "1.0.0",
     "status": "Rear and roof traced from the 2010 facade inspection. Dimensions and roof heights remain approximate.",

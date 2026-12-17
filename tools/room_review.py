@@ -2,6 +2,7 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import re
 import secrets
 import socket
 import threading
@@ -72,7 +73,7 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
             super().__init__(*args,directory=str(root),**kwargs)
 
         def end_headers(self):
-            if urlsplit(self.path).path=='/' or urlsplit(self.path).path.startswith('/tools/'):
+            if urlsplit(self.path).path=='/' or urlsplit(self.path).path.startswith(('/tools/','/.asset-work/')):
                 self.send_header('Cache-Control','no-store')
             super().end_headers()
 
@@ -167,6 +168,12 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                 if path not in {"/tools/room-review.html","/tools/room-review.css","/tools/review-actions.js","/tools/room-collections.js","/tools/room-annotations.js","/tools/plan-markups.js","/tools/photo-assignments.js","/tools/floor-coverings.js","/tools/room-boundaries.js","/tools/room-labels.js"}:return self.reply(404,{"error":"Not served"})
             elif path.casefold().startswith('/house-plan/_review-data/'):
                 return self.reply(404,{'error':'Use the annotation export control'})
+            elif re.fullmatch(r'/\.asset-work/[a-z0-9-]+-reconstruction/(index\.html|report\.json|scene\.json)',path):
+                # Built 3D previews; their ../../house-plan and ../../docs evidence links resolve on this origin.
+                if not (root/path.lstrip('/')).is_file():
+                    return self.reply(404,{'error':'This 3D preview is not built. Run tools/reconstruct_building.py, then retry.'})
+            elif path.startswith('/docs/') and Path(path).suffix.lower() in {'.png','.jpg','.jpeg','.webp','.pdf'}:
+                pass
             elif not path.startswith("/house-plan/") or Path(path).suffix.lower() not in {".png",".jpg",".svg",".json"}:
                 return self.reply(404,{"error":"Not served"})
             try:

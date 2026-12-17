@@ -43,3 +43,7 @@ input[aria-invalid="true"]{border-color:#ff7373;background:#461e28;outline:2px s
 
 #gallery figure img,#remaining-gallery figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
 .plan-visibility{gap:6px}.plan-visibility label{font-size:11px;gap:3px}
+#building-link{margin-left:auto;font-size:12px;white-space:nowrap}
+#plan-controls{display:contents}#plan-panel.controls-collapsed #plan-controls,#plan-panel.support-collapsed #plan-support>:not(dialog){display:none}
+#toggle-plan-controls,#toggle-plan-support{position:absolute;top:8px;z-index:1}#toggle-plan-controls{right:74px}#toggle-plan-support{right:41px}
+#toggle-plan-controls .chevron{transform-origin:12px 13px}#toggle-plan-support .chevron{transform-origin:12px 11px}#toggle-plan-controls[aria-expanded=false] .chevron,#toggle-plan-support[aria-expanded=false] .chevron{transform:rotate(180deg)}

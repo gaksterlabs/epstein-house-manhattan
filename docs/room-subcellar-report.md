@@ -74,3 +74,21 @@ The rebuild verifies both PDFs and all outputs before writing, and refuses to
 overwrite a changed annotation frame. Preserve the main PNG bytes once editing
 begins. Original PDFs remain unchanged and local; checkout inputs include the
 PNG/SVG references, bindings and provenance. Generated room indexes stay ignored.
+
+## Mechanical layer (approximate)
+
+`house-plan/_reconstruction/subcellar-mechanical.json` holds hand-traced duct runs
+(M-101), pipe runs (M-100) and plant in native drawing pixels. The building
+preview places them with the provisional Subcellar study transform, so they move
+with any later registration change. Every height is an assumption; the drawings
+give no elevations. `photo_ids` link items to `house-plan/Subcellar` photographs.
+Thirteen photographs in that folder (EFTA00001333 to EFTA00001345) show a finished
+office, a closet and a server rack, and are not linked to any plant.
+
+```cmd
+.venv\Scripts\python tools\reconstruct_building.py
+python tools\subcellar_mechanical.py
+```
+
+The second command builds the standalone `subcellar-mechanical/index.html` and
+needs PyMuPDF and Pillow for the drawing underlays.

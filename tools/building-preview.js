@@ -98,6 +98,7 @@
       const m=new THREE.Mesh(new THREE.ConeGeometry(.07,.22,5),mat('#597c93'));m.rotation.x=Math.PI/2;m.position.set(c.point[0],.10,-c.point[1]);
       identify(m,f,{id:c.id,label:c.id,type:'camera',photo_ids:[c.id],notes:'Saved plan position; camera height and pitch are not calibrated.'});cameras.add(m);
     });
+    if(f.mechanical&&!data.focused_stair)buildMechanical(f,group);
     if(f.detail){
       const geometry=createRoomGeometry(THREE,f.detail);
       const furniture=new THREE.Group(),stairs=new THREE.Group(),upper=new THREE.Group(),hall=new THREE.Group(),openings=new THREE.Group();
@@ -115,6 +116,50 @@
     rebuildWalls(f);
     const infillMaterial=groups.get(f.key).detail?.geometry.palette.wall||wallMat;
     (f.stacked_wall_infill||[]).forEach(w=>infill.add(mesh(w.polygons,w.bottom_m,w.top_m,infillMaterial)));
+  }
+  // Traced ducts, piping and plant. Plan positions are approximate; heights are assumed.
+  function buildMechanical(f,group) {
+    const layer=f.mechanical,root=new THREE.Group();group.add(root);groups.get(f.key).mechanical=root;
+    const at=p=>new THREE.Vector3(p[0],p[2],-p[1]),edge=new THREE.LineBasicMaterial({color:'#39444c',transparent:true,opacity:.5});
+    const feature=(item,type,size)=>({id:item.id,label:item.label,type,status:layer.systems[item.sys||'equip'].label+(size?' · '+size:''),photo_ids:item.photo_ids,
+      notes:'Traced from the 1990 mechanical drawings M-100 and M-101. Plan position is approximate; height is assumed.'});
+    const outlined=m=>{m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),edge));return m;};
+    layer.ducts.forEach(run=>{
+      const part=new THREE.Group(),material=mat(layer.systems[run.sys].color),pts=run.pts.map(at);let heading=0;
+      for(let i=0;i<pts.length-1;i++){
+        const a=pts[i],b=pts[i+1],d=b.clone().sub(a),flat=Math.hypot(d.x,d.z);let m;
+        if(flat>.02)heading=Math.atan2(d.x,d.z);
+        else{const o=pts[i+2]||pts[i-1];if(o){const q=o.clone().sub(a);if(Math.hypot(q.x,q.z)>.02)heading=Math.atan2(q.x,q.z);}}
+        if(flat<=.02){m=new THREE.Mesh(new THREE.BoxGeometry(run.w_m,Math.abs(d.y)+run.h_m,run.h_m),material);m.position.copy(a).add(b).multiplyScalar(.5);m.rotation.y=heading;}
+        else{
+          // Extend each leg by half a width at bends so the corner closes.
+          const before=i>0?run.w_m/2:0,after=i<pts.length-2?run.w_m/2:0,unit=d.clone().normalize();
+          const mid=a.clone().add(b).multiplyScalar(.5).addScaledVector(unit,(after-before)/2);
+          m=new THREE.Mesh(new THREE.BoxGeometry(run.w_m,run.h_m,d.length()+before+after),material);m.position.copy(mid);m.lookAt(mid.clone().add(d));
+        }
+        part.add(outlined(m));
+      }
+      identify(part,f,feature(run,'duct',Math.round(run.w_m/.0254)+' x '+Math.round(run.h_m/.0254)+' in'));root.add(part);
+    });
+    layer.pipes.forEach(run=>{
+      // Pipes are drawn at twice their nominal diameter so they remain legible.
+      const part=new THREE.Group(),material=mat(layer.systems[run.sys].color),pts=run.pts.map(at),r=run.d_m;
+      pts.forEach((p,i)=>{
+        const joint=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),material);joint.position.copy(p);part.add(joint);
+        if(i===pts.length-1)return;
+        const d=pts[i+1].clone().sub(p);if(d.length()<.001)return;
+        const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10,1,true),material);
+        m.position.copy(p).add(pts[i+1]).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());part.add(m);
+      });
+      identify(part,f,feature(run,'pipe'));root.add(part);
+    });
+    layer.solids.forEach(s=>{
+      const material=s.ghost?mat('#6f95ad',.22):mat(layer.systems.equip.color);if(s.ghost)material.depthWrite=false;
+      const m=mesh(s.polygons,s.bottom_m,s.top_m,material);if(!s.ghost)outlined(m);
+      identify(m,f,feature(s,'equipment'));root.add(m);
+      const ring=s.polygons[0].e,x=ring.reduce((t,p)=>t+p[0],0)/ring.length,y=ring.reduce((t,p)=>t+p[1],0)/ring.length;
+      groups.get(f.key).names.add(label(s.label,x,s.top_m+.2,-y,.42));
+    });
   }
   function rebuildWalls(f) {
     const group=groups.get(f.key).walls;
@@ -275,6 +320,7 @@
       g.infill.visible=!data.focused_stair&&chosen==='all'&&!$('#exploded').checked&&!$('#cutaway').checked;
       g.objects.visible=$('#objects').checked;g.cameras.visible=$('#cameras').checked;g.names.visible=$('#labels').checked;
       if(g.serviceOutlines)g.serviceOutlines.visible=$('#service-outlines').checked;
+      if(g.mechanical)g.mechanical.visible=$('#mechanical').checked;
     });updateExterior();rebuildRoutes();updateStreetLevel();dirty=true;
   }
   function fit(top=false) {
@@ -340,6 +386,14 @@
     if(target){link.href=target.href;link.textContent=`Open ${target.textContent} preview →`;}
     const buildingLink=document.querySelector('#preview-navigation a[data-preview-id="building"]');
     if(buildingLink)buildingLink.hash='floor='+key;
+    const editorLink=document.querySelector('#preview-navigation a[data-preview-id="editor"]');
+    if(editorLink){
+      // Served by the review server: stay on its origin, whatever port it uses.
+      const served=location.hostname==='127.0.0.1'&&location.pathname.startsWith('/.asset-work/');
+      const editor=new URL(served?location.origin+'/':editorLink.href);
+      editor.search=data.floors.some(f=>f.key===key)?'?floor='+encodeURIComponent(key):'';
+      editorLink.href=editor.href;
+    }
   }
   function floorFromHash(){
     const key=new URLSearchParams(location.hash.slice(1)).get('floor');
@@ -449,6 +503,8 @@
   $('#service-outlines').parentElement.hidden=!data.floors.some(f=>f.service_fit);
   $('#service-outlines').checked=data.focused_stair==='service';
   $('#service-outlines').onchange=updateVisibility;
+  $('#mechanical').parentElement.hidden=Boolean(data.focused_stair)||!data.floors.some(f=>f.mechanical);
+  $('#mechanical').onchange=updateVisibility;
   ['labels','objects','cameras'].forEach(id=>{$('#'+id).onchange=()=>{updateVisibility();if(mode==='plan')drawPlan(data.floors.find(f=>f.key===(chosen==='all'?data.floors[0].key:chosen)));};});
   window.addEventListener('hashchange',()=>setFloor(floorFromHash()));
   setFloor(floorFromHash());resize();

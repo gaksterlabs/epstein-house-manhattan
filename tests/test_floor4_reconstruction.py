@@ -64,7 +64,10 @@ class Floor4ReconstructionTests(unittest.TestCase):
             self.assertIsNone(openings[label]['unresolved'], label)
             self.assertFalse(openings[label].get('plan_only'), label)
         self.assertTrue(openings['OpenSpace_01']['plan_only'])
-        self.assertTrue(openings['Door_10']['unresolved'])
+        # The closet and dressing-area doors use explicit door-frame partitions.
+        for label in ('Door_07', 'Door_10', 'Door_23'):
+            self.assertIsNone(openings[label]['unresolved'], label)
+            self.assertEqual(openings[label]['host_id'], f'door-{label[-2:]}-frame')
         for opening in openings.values():
             if opening['unresolved'] or opening.get('plan_only'):
                 continue

@@ -54,3 +54,9 @@ To replay the capture, supply that path and a new output directory.
 node tests\reconstruction-browser.cjs floor4
 node tests\building-reconstruction-browser.cjs
 ```
+
+Doors 07, 10 and 23 in Room Z fill the closet and dressing-area openings wall to
+wall. Each has an explicit door-frame partition on its saved line
+(`door-07-frame`, `door-10-frame`, `door-23-frame` in `floor4.json`), supported by
+the plan and EFTA00000271 and EFTA00000279. Frame thickness and end trims are
+estimates. No Floor 4 opening remains unresolved.
