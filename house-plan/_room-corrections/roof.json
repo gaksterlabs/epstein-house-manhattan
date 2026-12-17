@@ -33,6 +33,39 @@
       "review_status": "manually_corrected",
       "reviewer": "MABO",
       "notes": "Making room for corridor"
+    },
+    "ROOF-ADDED-13": {
+      "basis_sha256": "d1bfb3952ccadd8ac9b2e5ac486afe8a65ee1f260b3eda08927b1234531e4fdf",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1140.2,
+              1773.01
+            ],
+            [
+              1197.11,
+              1774.22
+            ],
+            [
+              1195.9,
+              1950.99
+            ],
+            [
+              1137.78,
+              1950.99
+            ],
+            [
+              1140.2,
+              1773.01
+            ]
+          ]
+        ]
+      },
+      "review_status": "manually_corrected",
+      "reviewer": "MABO",
+      "notes": "Corrected"
     }
   }
 }

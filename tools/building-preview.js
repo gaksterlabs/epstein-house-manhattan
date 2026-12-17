@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const data = BUILDING_STUDY, $ = s => document.querySelector(s), host = $('#viewport');
-  const buildingTitle = () => `${data.floors.filter(f=>f.metric).length} levels · three stair systems`;
+  const buildingTitle = () => data.title || `${data.floors.filter(f=>f.metric).length} levels · three stair systems`;
   let chosen = 'all', mode = '3d', dirty = true, selectedMesh = null, lastTop = false, canvasOnly = false, preserveCanvasView = false;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#e8ece6');
   const camera = new THREE.PerspectiveCamera(42, 1, .05, 1500);
@@ -10,7 +10,7 @@
   const building = new THREE.Group(), routes = new THREE.Group(); scene.add(building, routes);
   const groups = new Map(), pickable = [], textures = [], raycaster = new THREE.Raycaster();
   const roomColors = ['#e3ddca','#d6dfd1','#dfd2c2','#d0dedc','#e6d9c9','#dad6e2'];
-  const mat = (color, opacity=1) => new THREE.MeshLambertMaterial({color, side:THREE.DoubleSide, transparent:opacity<1, opacity});
+  const mat = (color, opacity=1) => new THREE.MeshLambertMaterial({color:new THREE.Color(color).convertSRGBToLinear(), side:THREE.DoubleSide, transparent:opacity<1, opacity});
   const wallMat=mat('#cec8b8'), slabMat=mat('#b7c0b7');
   function shapes(polygons) {
     return polygons.map(p => { const s=new THREE.Shape(p.e.map(v=>new THREE.Vector2(...v)));p.h.forEach(h=>s.holes.push(new THREE.Path(h.map(v=>new THREE.Vector2(...v)))));return s; });
@@ -34,14 +34,16 @@
     const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:false,transparent:true}));sprite.position.set(x,y,z);sprite.scale.set(size*4,size*.625,1);return sprite;
   }
   function buildFloor(f,index) {
-    const group=new THREE.Group(), walls=new THREE.Group(), closets=new THREE.Group(), objects=new THREE.Group(), cameras=new THREE.Group(), names=new THREE.Group();
-    groups.set(f.key,{group,walls,closets,objects,cameras,names});building.add(group);group.add(walls,closets,objects,cameras,names);
+    const group=new THREE.Group(), walls=new THREE.Group(), infill=new THREE.Group(), closets=new THREE.Group(), objects=new THREE.Group(), cameras=new THREE.Group(), names=new THREE.Group();
+    groups.set(f.key,{group,walls,infill,closets,objects,cameras,names});building.add(group);group.add(walls,infill,closets,objects,cameras,names);
     (f.slabs||[{polygons:f.floor,bottom_m:-f.slab_thickness_m,top_m:0}]).forEach(s=>group.add(mesh(s.polygons,s.bottom_m,s.top_m,slabMat)));
+    (f.floor_surfaces||[]).forEach(s=>group.add(mesh(s.polygons,.001,.008,mat(s.color))));
     f.spaces.forEach((s,i)=>{
       // Clip visual room surfaces to the generated slab so labels/selection cannot conceal a stair void.
       const z=s.surface_elevation_m||0;
-      const surface=mesh(s.surface_polygons||s.polygons,z+.001,z+.009,mat(roomColors[(i+index)%roomColors.length],.84));
-      identify(surface,f,{...s,type:'room'});group.add(surface);
+      const surface=mesh(s.surface_polygons||s.polygons,z+.001,z+.009,mat(s.model_role==='roof_reference'?'#a6afaa':roomColors[(i+index)%roomColors.length],.84));
+      if(f.detail){surface.material.opacity=0;surface.material.depthWrite=false;}
+      identify(surface,f,{...s,type:s.model_role||'room',notes:s.model_role==='photo_mapping_sector'?'Owner photo-mapping sector within the continuous bedroom stair; its outline is not a room wall.':s.interpretation_note});group.add(surface);
       const ring=s.polygons[0]?.e||[];if(ring.length){const x=ring.reduce((t,p)=>t+p[0],0)/ring.length,y=ring.reduce((t,p)=>t+p[1],0)/ring.length;names.add(label(s.label,x,z+.22,-y,.90));}
     });
     f.openings.forEach(o=>{
@@ -60,20 +62,66 @@
       s.polygons.forEach(p=>group.add(line(p.e,z+.055,s.color,true)));
       const marker=label(s.label,s.point[0],z+.36,-s.point[1],.48);names.add(marker);
     });
-    f.objects.filter(a=>!['wall','door','window','open_space','closet'].includes(a.type)).forEach(a=>{
+    for(const [kind,stair] of [['spiral',f.spiral_staircase],['service',f.service_staircase]])if(stair){
+      const spiral=new THREE.Group();group.add(spiral);groups.get(f.key)[kind]=spiral;
+      const wood=mat(kind==='service'?'#987448':'#71492e'),riser=mat(kind==='service'?'#525d70':'#a47c54'),iron=mat(kind==='service'?'#606c80':'#49473e'),carpet=mat('#77797a');
+      stair.solids.forEach(s=>spiral.add(mesh(s.polygons,s.bottom_m,s.top_m,s.style==='riser'?riser:s.style==='carpet'?carpet:wood)));
+      const bar=(a,b,r,material)=>{
+        const u=new THREE.Vector3(a[0],a[2],-a[1]),v=new THREE.Vector3(b[0],b[2],-b[1]),delta=v.clone().sub(u);
+        if(delta.length()<.00001)return;
+        const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,delta.length(),8),material);
+        m.position.copy(u).add(v).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());spiral.add(m);
+      };
+      stair.rails.forEach(points=>{
+        points.forEach(p=>bar(p,[p[0],p[1],p[2]+stair.rail_height_m],.012,iron));
+        for(let i=1;i<points.length;i++){
+          const a=points[i-1],b=points[i];
+          bar([a[0],a[1],a[2]+stair.rail_height_m],[b[0],b[1],b[2]+stair.rail_height_m],.035,wood);
+        }
+      });
+      identify(spiral,f,stair);
+    }
+    if(f.service_fit){
+      const outlines=new THREE.Group();group.add(outlines);groups.get(f.key).serviceOutlines=outlines;
+      f.service_fit.source_outline.forEach(p=>{
+        const l=line(p.e,.07,'#b47630',true);
+        l.material=new THREE.LineDashedMaterial({color:'#b47630',dashSize:.10,gapSize:.065,depthTest:false});
+        l.computeLineDistances();l.renderOrder=10;outlines.add(l);
+      });
+    }
+    const rendered=new Set(f.detail?.objects.map(o=>o.id)||[]),spiralCore=f.spiral_staircase&&f.stairs.find(s=>s.system==='spiral');
+    f.objects.filter(a=>!rendered.has(a.id)&&!['wall','door','window','open_space','closet'].includes(a.type)&&
+      !(spiralCore&&a.type==='stairs'&&a.points.some(p=>Math.hypot(p[0]-spiralCore.point[0],p[1]-spiralCore.point[1])<2.4))).forEach(a=>{
       const shape=mesh([{e:a.points,h:[]}],.025,.045,mat('#6e8580',.48));identify(shape,f,a);objects.add(shape);
     });
     f.cameras.forEach(c=>{
       const m=new THREE.Mesh(new THREE.ConeGeometry(.07,.22,5),mat('#597c93'));m.rotation.x=Math.PI/2;m.position.set(c.point[0],.10,-c.point[1]);
       identify(m,f,{id:c.id,label:c.id,type:'camera',photo_ids:[c.id],notes:'Saved plan position; camera height and pitch are not calibrated.'});cameras.add(m);
     });
+    if(f.detail){
+      const geometry=createRoomGeometry(THREE,f.detail);
+      const furniture=new THREE.Group(),stairs=new THREE.Group(),upper=new THREE.Group(),hall=new THREE.Group(),openings=new THREE.Group();
+      [furniture,stairs,upper,hall,openings].forEach(g=>g.scale.setScalar(.3048));
+      objects.add(furniture);group.add(stairs,upper,hall,openings);
+      f.detail.objects.forEach(o=>{
+        const shape=geometry.objectMesh(o),source=f.objects.find(a=>a.id===o.id)||o;
+        identify(shape,f,source);furniture.add(shape);
+      });
+      geometry.buildStairs(stairs,upper);
+      geometry.buildHall(hall,upper,0);
+      if(f.detail.staircase){identify(stairs,f,f.detail.staircase);identify(upper,f,f.detail.staircase);}
+      groups.get(f.key).detail={geometry,furniture,stairs,upper,hall,openings};
+    }
     rebuildWalls(f);
+    const infillMaterial=groups.get(f.key).detail?.geometry.palette.wall||wallMat;
+    (f.stacked_wall_infill||[]).forEach(w=>infill.add(mesh(w.polygons,w.bottom_m,w.top_m,infillMaterial)));
   }
   function rebuildWalls(f) {
     const group=groups.get(f.key).walls;
     group.children.slice().forEach(m=>{m.geometry.dispose();group.remove(m);});
     const cap=$('#cutaway').checked?1.1:f.wall_height_m;
-    f.walls.forEach(w=>{const top=w.kind==='estimated parapet'?w.top_m:Math.min(cap,w.top_m);if(top>w.bottom_m+.001)group.add(mesh(w.polygons,w.bottom_m,top,wallMat));});
+    const wallMaterial=groups.get(f.key).detail?.geometry.palette.wall||wallMat;
+    f.walls.forEach(w=>{const top=w.kind==='estimated parapet'||!$('#cutaway').checked?w.top_m:Math.min(cap,w.top_m);if(top>w.bottom_m+.001)group.add(mesh(w.polygons,w.bottom_m,top,w.color?mat(w.color):wallMaterial));});
     const closets=groups.get(f.key).closets;
     closets.children.slice().forEach(m=>{
       const index=pickable.indexOf(m);if(index>=0)pickable.splice(index,1);
@@ -88,9 +136,129 @@
       c.walls.forEach(p=>part(p,feature));part(c.roof,feature);
       c.doors.forEach(p=>part(p,f.objects.find(a=>a.id===p.id)));
     });
+    const detail=groups.get(f.key).detail;
+    if(detail){
+      const {geometry,hall,upper,openings}=detail;
+      [hall,openings].forEach(g=>g.children.slice().forEach(child=>{
+        child.traverse(m=>{const i=pickable.indexOf(m);if(i>=0)pickable.splice(i,1);if(m.geometry)m.geometry.dispose();if(selectedMesh===m)selectedMesh=null;});g.remove(child);
+      }));
+      // Hall context uses the same cut height as the detailed shell.
+      // Upper-level shelving is built once along with the stair assembly.
+      geometry.buildHall(hall,upper,cap,true,false);
+      geometry.furnishings?.details(hall);
+      f.detail.openings.filter(o=>!o.unresolved&&!o.plan_only).forEach(o=>{
+        const top=Math.min(o.top_m,cap);let shape;
+        if(o.type==='door'&&top>0)shape=geometry.doorMesh(o,top);
+        else if(o.type==='window'&&top>o.bottom_m){
+          const [a,b]=o.points_ft,dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy),t=.025/.3048,nx=-dy/length*t,ny=dx/length*t;
+          const polygon={e:[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]],h:[]};
+          shape=geometry.mesh([polygon],o.bottom_m/.3048,top/.3048,geometry.palette.glass);
+        }
+        if(shape){identify(shape,f,f.objects.find(a=>a.id===o.id)||o);openings.add(shape);}
+      });
+    }
     dirty=true;
   }
   function visibleFloors() { return data.floors.filter(f=>f.metric&&(chosen==='all'||f.key===chosen)); }
+  function buildExterior() {
+    if(!data.exterior_facade||data.focused_stair)return null;
+    const group=new THREE.Group();group.name='Photographic exterior study';group.visible=false;scene.add(group);
+    const materials=new Map(),floorGroups=new Map();group.userData.floorGroups=floorGroups;
+    const material=(color,key)=>{
+      const id=key+color;if(!materials.has(id))materials.set(id,mat(color));return materials.get(id);
+    };
+    (data.exterior_facade.floor_parts||data.exterior_facade.parts).forEach(p=>{
+      const key=p.floor_key||'floor1';
+      if(!floorGroups.has(key)){
+        const g=new THREE.Group();g.userData.floorKey=key;
+        g.userData.clipPlane=new THREE.Plane(new THREE.Vector3(0,-1,0),0);
+        floorGroups.set(key,g);group.add(g);
+      }
+      const floorGroup=floorGroups.get(key);
+      let shape;
+      if(p.plane==='plan')shape=mesh(p.polygons,p.bottom_m,p.top_m,material(p.color,key));
+      else if(p.plane==='surface'){
+        const vertices=p.vertices_m.map(v=>new THREE.Vector3(v[0],v[2],-v[1]));
+        const triangles=[];for(let i=1;i<vertices.length-1;i++)triangles.push(vertices[0],vertices[i],vertices[i+1]);
+        const geometry=new THREE.BufferGeometry().setFromPoints(triangles);geometry.computeVertexNormals();
+        shape=new THREE.Mesh(geometry,material(p.color,key));
+      }else{
+        const geometry=new THREE.ExtrudeGeometry(shapes(p.polygons),{depth:p.depth_m,bevelEnabled:false});
+        const a=geometry.attributes.position;
+        for(let i=0;i<a.count;i++){
+          const u=a.getX(i),z=a.getY(i),d=a.getZ(i),o=p.offset_m;
+          if(p.plane==='front')a.setXYZ(i,u,z,o+d);
+          else if(p.plane==='rear')a.setXYZ(i,u,z,-o-d);
+          else if(p.plane==='left')a.setXYZ(i,-o-d,z,-u);
+          else a.setXYZ(i,o+d,z,-u);
+        }
+        geometry.computeVertexNormals();shape=new THREE.Mesh(geometry,material(p.color,key));
+      }
+      shape.name=p.label;floorGroup.add(shape);
+      if(p.plane==='surface'){
+        const edges=new THREE.LineSegments(new THREE.EdgesGeometry(shape.geometry),new THREE.LineBasicMaterial({color:'#475758'}));
+        edges.name=p.label+' seams';floorGroup.add(edges);
+      }
+    });
+    const sources=$('#exterior-sources');
+    data.exterior_facade.sources.forEach(s=>{const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener';a.textContent=s.label;const li=document.createElement('li');li.append(a);sources.append(li);});
+    data.exterior_facade.notes.forEach(n=>{const li=document.createElement('li');li.textContent=n;$('#notes').append(li);});
+    return group;
+  }
+  function updateExterior() {
+    const toggle=$('#exterior');toggle.parentElement.hidden=!exterior;
+    toggle.disabled=!exterior||mode!=='3d'||(chosen!=='all'&&!exterior.userData.floorGroups.has(chosen));
+    const active=!toggle.disabled&&toggle.checked;
+    if(exterior)exterior.visible=active;
+    // The inspection shell supplies the roof surfaces in full exterior views.
+    // Hide the older structural roof overlay so it cannot fill the east court.
+    if(active&&data.exterior_facade.inspection_report&&!$('#cutaway').checked){
+      groups.get('roof').group.visible=false;
+    }
+    if(exterior)exterior.userData.floorGroups.forEach((g,key)=>{
+      const f=data.floors.find(f=>f.key===key),display=groups.get(key).group;
+      g.visible=chosen==='all'||chosen===key;
+      g.position.y=display.position.y-f.elevation_m;
+      g.userData.clipPlane.constant=display.position.y+1.1;
+      const planes=$('#cutaway').checked?[g.userData.clipPlane]:[];
+      g.traverse(o=>{if(o.material){
+        if((o.material.clippingPlanes?.length||0)!==planes.length)o.material.needsUpdate=true;
+        o.material.clippingPlanes=planes;
+      }});
+    });
+    building.visible=true;routes.visible=true;
+    $('#exterior-evidence').hidden=!active;
+    $('#interior-evidence').hidden=false;
+    $('.legend').hidden=Boolean(data.focused_stair);
+    $('#counts').hidden=false;$('#exterior-counts').hidden=!active;
+    $('#exterior-note').hidden=!active;
+    $('#exterior-note').textContent=active?data.exterior_facade.status:'';
+    if(chosen==='all'&&mode==='3d'){
+      $('#view-title').textContent=active?'The house · exterior study':buildingTitle();
+      $('#view-subtitle').textContent=active?'Drag to orbit · scroll to zoom':'Drag to orbit · scroll to zoom · select a room or opening';
+    }
+  }
+  function buildStreetLevel() {
+    const f=data.floors.find(f=>f.key==='floor1'&&f.metric);
+    if(!f||data.focused_stair)return null;
+    const [x,y,xx,yy]=f.bounds, margin=Math.max(8,Math.max(xx-x,yy-y)*.35);
+    const material=mat('#87918e',.28);material.depthWrite=false;
+    const plane=new THREE.Mesh(new THREE.PlaneGeometry(xx-x+margin*2,yy-y+margin*2),material);
+    plane.name='Street level reference';plane.rotation.x=-Math.PI/2;
+    plane.position.set((x+xx)/2,0,-(y+yy)/2);plane.visible=false;
+    scene.add(plane);return plane;
+  }
+  function updateStreetLevel() {
+    const toggle=$('#street-level');
+    toggle.parentElement.hidden=!streetLevel;
+    toggle.disabled=!streetLevel||chosen!=='all'||mode!=='3d';
+    if(streetLevel){
+      const f=data.floors.find(f=>f.key==='floor1');
+      streetLevel.position.y=groups.get(f.key).group.position.y-f.slab_thickness_m-.02;
+      streetLevel.visible=!toggle.disabled&&toggle.checked;
+    }
+    dirty=true;
+  }
   function rebuildRoutes() {
     routes.children.slice().forEach(o=>{if(o.geometry)o.geometry.dispose();routes.remove(o);});
     if(chosen!=='all')return;
@@ -104,13 +272,16 @@
     data.floors.filter(f=>f.metric).forEach((f,i)=>{
       const g=groups.get(f.key);g.group.visible=chosen==='all'||chosen===f.key;
       g.group.position.y=chosen==='all'?f.elevation_m+($('#exploded').checked?i*4.5:0):0;
+      g.infill.visible=!data.focused_stair&&chosen==='all'&&!$('#exploded').checked&&!$('#cutaway').checked;
       g.objects.visible=$('#objects').checked;g.cameras.visible=$('#cameras').checked;g.names.visible=$('#labels').checked;
-    });rebuildRoutes();dirty=true;
+      if(g.serviceOutlines)g.serviceOutlines.visible=$('#service-outlines').checked;
+    });updateExterior();rebuildRoutes();updateStreetLevel();dirty=true;
   }
   function fit(top=false) {
     lastTop=top;
     const floors=visibleFloors();if(!floors.length)return;
     const bounds=new THREE.Box3();floors.forEach(f=>{const [x,y,xx,yy]=f.bounds,z=groups.get(f.key).group.position.y,[low,high]=f.vertical_bounds_m||[0,f.wall_height_m];bounds.expandByPoint(new THREE.Vector3(x,z+low,-yy));bounds.expandByPoint(new THREE.Vector3(xx,z+high,-y));});
+    if(exterior?.visible){exterior.updateMatrixWorld(true);exterior.userData.floorGroups.forEach(g=>{if(g.visible)bounds.union(new THREE.Box3().setFromObject(g));});}
     const center=bounds.getCenter(new THREE.Vector3()), size=bounds.getSize(new THREE.Vector3());
     const direction=top?new THREE.Vector3(0,1,.0001).normalize():new THREE.Vector3(.95,.75,1.15).normalize();
     const right=new THREE.Vector3().crossVectors(camera.up,direction).normalize(),up=new THREE.Vector3().crossVectors(direction,right);
@@ -124,6 +295,7 @@
     camera.far=Math.max(1000,size.length()*12);camera.updateProjectionMatrix();controls.update();dirty=true;
   }
   function selectFeature(f,feature) {
+    updatePreviewLinks(f.key);
     $('#feature-title').textContent=feature.label||feature.id;
     $('#feature-status').textContent=[feature.object_id||feature.id,feature.type,feature.status||feature.confidence].filter(Boolean).join(' · ');
     $('#feature-note').textContent=feature.notes|| (feature.type==='room'?(feature.authored?'Owner-added area. ':'')+(feature.corrected?'Includes saved boundary corrections. ':'')+'Outline-derived partitions and heights are estimated.':'Saved plan evidence. Geometry and vertical placement remain estimated.');
@@ -162,28 +334,43 @@
       el.onclick=e=>{e.stopPropagation();selectFeature(f,a);};el.onkeydown=e=>{if(e.key==='Enter')el.onclick(e);};content.append(el);
     });container.append(svg);
   }
+  function updatePreviewLinks(key){
+    const target=document.querySelector(`#preview-navigation a[data-preview-floor="${key}"]`);
+    const link=$('#floor-preview-link');link.hidden=!target;
+    if(target){link.href=target.href;link.textContent=`Open ${target.textContent} preview →`;}
+    const buildingLink=document.querySelector('#preview-navigation a[data-preview-id="building"]');
+    if(buildingLink)buildingLink.hash='floor='+key;
+  }
+  function floorFromHash(){
+    const key=new URLSearchParams(location.hash.slice(1)).get('floor');
+    return data.floors.some(f=>f.key===key)?key:'all';
+  }
   function setFloor(key) {
+    if(key!=='all'&&!data.floors.some(f=>f.key===key))key='all';
     chosen=key;const f=data.floors.find(f=>f.key===key);
+    const route=new URL(location.href);route.hash='floor='+key;
+    history.replaceState(null,'',route.href);
+    updatePreviewLinks(key);
     if(selectedMesh){selectedMesh.material.emissive?.set('#000000');selectedMesh=null;}
-    $('#feature-title').textContent=f?f.label+(f.metric?' · structural study':' · independent plan'):'A connected building';
+    $('#feature-title').textContent=f?f.label+(f.detail?' · detailed rooms':f.metric?' · structural study':' · independent plan'):data.focused_stair?'One continuous staircase':'A connected building';
     $('#feature-status').textContent=f&&f.metric?`${f.elevation_m.toFixed(3)} m relative to F1 finish`:'Choose a floor, room or opening';
-    $('#feature-note').textContent='Select an area or saved object to inspect its evidence. Stair guides show estimated continuity; flights and roof access remain unresolved.';
+    $('#feature-note').textContent=data.focused_stair?data.notes[0]:f?.detail?`${f.label} reuses ${f.counts.detailed_rooms} detailed room studies and their fixtures and furnishings. Select an area or object for its evidence.`:'Select an area or stair for its evidence. The bedroom spiral stair connects F2–F4; estimated service flights connect Subcellar–F7. Roof-door elevation remains unresolved.';
     $('#evidence').replaceChildren();
     document.querySelectorAll('.floor-button').forEach(b=>b.classList.toggle('active',b.dataset.floor===key));
     $('#room-list').replaceChildren();const spaces=f?f.spaces:[];
-    spaces.forEach(s=>{const b=document.createElement('button');b.textContent=s.label;b.onclick=()=>selectFeature(f,{...s,type:'room'});$('#room-list').append(b);});
+    spaces.forEach(s=>{const b=document.createElement('button');b.textContent=s.label;b.onclick=()=>selectFeature(f,{...s,type:s.model_role||'room',notes:s.model_role==='photo_mapping_sector'?'Owner photo-mapping sector within the continuous bedroom stair; its outline is not a room wall.':s.interpretation_note});$('#room-list').append(b);});
     const metric=key==='all'||f.metric;if(!metric)mode='plan';
     $('#view-3d').disabled=!metric;
     $('#canvas-only').disabled=!metric||!renderer;
-    $('#view-title').textContent=key==='all'?buildingTitle():f.label+(metric?' · structural study':' · independent plan');
+    $('#view-title').textContent=key==='all'?buildingTitle():f.label+(f.detail?' · detailed rooms':metric?' · structural study':' · independent plan');
     $('#view-subtitle').textContent=metric?'Drag to orbit · scroll to zoom · select a room or opening':'Building alignment pending · native saved plan coordinates';
     const fs=key==='all'?visibleFloors():[f];const count=k=>fs.reduce((n,f)=>n+(f.counts?.[k]||0),0);
-    $('#counts').textContent=metric?`${count('spaces')} areas · ${count('openings')} opening markers · ${count('stair_cavities')} stair cavities · ${count('unresolved')} unresolved`:`${f.spaces.length} areas · ${f.objects.length} saved objects`;
+    $('#counts').textContent=data.focused_stair?`${fs.reduce((n,f)=>n+((data.focused_stair==='service'?f.service_staircase:f.spiral_staircase)?.flights||[]).reduce((s,r)=>s+r.risers,0),0)} risers · ${fs.length} levels · drawing-based spacing`:metric?`${count('spaces')} areas · ${count('openings')} opening markers · ${count('stair_cavities')} stair cavities · ${count('unresolved')} unresolved`:`${f.spaces.length} areas · ${f.objects.length} saved objects`;
     $('#units').textContent=metric?'Metres · estimated geometry':'Native pixels · plan only';
     const note=$('#level-note');
     const issues=f?.warnings||[];
     const pending=data.floors.filter(level=>!level.metric).length;
-    note.textContent=f?[(f.registration?'Provisional alignment. ':''),...issues].join(' '):
+    note.textContent=data.focused_stair==='service'?(f?`${f.counts.service_flights} flights · estimated fit outside saved region: ${f.service_fit.outside_saved_region_m2.toFixed(2)} m². `:'Amber dashed outlines show saved plan regions. ')+(f?.service_fit.sampled_clearance_m?`Sampled stair/slab clearance: ${f.service_fit.sampled_clearance_m.toFixed(2)} m. `:'')+'Dimensions and riser counts estimated. Upper arrival at F7 is provisional; roof door unresolved.':data.focused_stair?'Drawing levels and marked riser counts; plan fit, access poses and finishes estimated.':f?[(f.registration?'Provisional alignment. ':''),...issues].join(' '):
       (pending?`${data.floors.length-pending} levels in 3D; ${pending} remain independent plans. `:
         'All levels included. Added-level alignment is provisional; select a level to inspect landmark discrepancies. ')+
       'Stair guides do not represent measured flights or roof access.';
@@ -193,10 +380,12 @@
   function setMode(value) {
     if(value!=='3d'&&canvasOnly)setCanvasOnly(false);
     mode=value;$('#viewport').hidden=value!=='3d';$('#plan-view').hidden=value!=='plan';$('#view-3d').classList.toggle('active',value==='3d');$('#view-plan').classList.toggle('active',value==='plan');
+    updateVisibility();
     $('#canvas-only').disabled=value!=='3d'||!renderer;
     $('#webgl-error').hidden=Boolean(renderer)||value==='plan';
-    if(value==='plan'){const f=data.floors.find(f=>f.key===(chosen==='all'?'floor1':chosen));drawPlan(f);$('#view-title').textContent=f.label+' · source plan';}
-    else $('#view-title').textContent=chosen==='all'?buildingTitle():data.floors.find(f=>f.key===chosen).label+' · structural study';
+    if(value==='plan'){const f=data.floors.find(f=>f.key===(chosen==='all'?data.floors[0].key:chosen));drawPlan(f);$('#view-title').textContent=f.label+' · source plan';}
+    else {const f=data.floors.find(f=>f.key===chosen);$('#view-title').textContent=chosen==='all'?buildingTitle():f.label+(f.detail?' · detailed rooms':' · structural study');}
+    updateExterior();
     resize();dirty=true;
   }
   function resize(preserveView=false){if(!renderer||host.clientWidth===0)return;const previous=camera.aspect;camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight);if(controls&&!preserveView&&!canvasOnly&&!preserveCanvasView&&Math.abs(camera.aspect-previous)>.05)fit(lastTop);dirty=true;}
@@ -223,16 +412,19 @@
     if(event.key==='Escape'&&canvasOnly){event.preventDefault();setCanvasOnly(false);}
     else if(event.key.toLowerCase()==='f'&&mode==='3d'&&renderer){event.preventDefault();setCanvasOnly(!canvasOnly);}
   });
-  const allButton=document.createElement('button');allButton.className='floor-button';allButton.dataset.floor='all';allButton.textContent='Whole building';allButton.onclick=()=>setFloor('all');$('#floor-list').append(allButton);
+  const allButton=document.createElement('button');allButton.className='floor-button';allButton.dataset.floor='all';allButton.textContent=data.focused_stair?'Complete stair':'Whole building';allButton.onclick=()=>setFloor('all');$('#floor-list').append(allButton);
   [...data.floors].reverse().forEach(f=>{const b=document.createElement('button');b.className='floor-button';b.dataset.floor=f.key;b.textContent=f.label;if(!f.metric){const small=document.createElement('small');small.textContent='Plan only';b.append(small);}b.onclick=()=>setFloor(f.key);$('#floor-list').append(b);});
   const pending=data.floors.filter(f=>!f.metric).length;
-  $('.nav-note').textContent=pending?`${data.floors.length-pending} levels in 3D; ${pending} independent plans.`:
+  if(data.floors.some(f=>f.detail))$('#objects').checked=true;
+  $('.nav-note').textContent=data.focused_stair==='service'?'Subcellar–F7, stacked by default. Amber dashes show saved regions; select a floor to compare the fit. Upper roof access remains provisional.':data.focused_stair?'F2–F4, stacked by default. Separate floors to inspect each rise. Source plans retain your saved coordinates.':pending?`${data.floors.length-pending} levels in 3D; ${pending} independent plans.`:
     `${data.floors.length} levels, Subcellar to Roof. Added-level alignment remains provisional. Source plans retain your saved coordinates.`;
   data.notes.forEach(n=>{const li=document.createElement('li');li.textContent=n;$('#notes').append(li);});$('#snapshot').textContent='Snapshot '+data.snapshot_sha256.slice(0,16);
   scene.add(new THREE.HemisphereLight('#ffffff','#9da995',.75));const sun=new THREE.DirectionalLight('#ffffff',.35);sun.position.set(30,70,25);scene.add(sun);
   data.floors.filter(f=>f.metric).forEach(buildFloor);
+  const streetLevel=buildStreetLevel();
+  const exterior=buildExterior();
   try {
-    renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.append(renderer.domElement);
+    renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.localClippingEnabled=true;renderer.outputEncoding=THREE.sRGBEncoding;renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.append(renderer.domElement);
     controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.12;controls.addEventListener('change',()=>{dirty=true;});
     let down;
     renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
@@ -247,9 +439,18 @@
   } catch(e){$('#webgl-error').hidden=false;console.error(e);}
   $('#view-3d').onclick=()=>setMode('3d');$('#view-plan').onclick=()=>setMode('plan');$('#overview').onclick=()=>fit();$('#top').onclick=()=>fit(true);
   $('#canvas-only').onclick=()=>setCanvasOnly(!canvasOnly);
-  $('#cutaway').onchange=()=>data.floors.filter(f=>f.metric).forEach(rebuildWalls);
+  $('#cutaway').onchange=()=>{data.floors.filter(f=>f.metric).forEach(rebuildWalls);updateVisibility();};
   $('#exploded').onchange=()=>{updateVisibility();if(renderer)fit();};
-  ['labels','objects','cameras'].forEach(id=>{$('#'+id).onchange=()=>{updateVisibility();if(mode==='plan')drawPlan(data.floors.find(f=>f.key===(chosen==='all'?'floor1':chosen)));};});
-  setFloor('all');resize();
+  $('#street-level').onchange=updateStreetLevel;
+  $('#exterior').onchange=()=>{
+    updateVisibility();
+    if(renderer)fit();
+  };
+  $('#service-outlines').parentElement.hidden=!data.floors.some(f=>f.service_fit);
+  $('#service-outlines').checked=data.focused_stair==='service';
+  $('#service-outlines').onchange=updateVisibility;
+  ['labels','objects','cameras'].forEach(id=>{$('#'+id).onchange=()=>{updateVisibility();if(mode==='plan')drawPlan(data.floors.find(f=>f.key===(chosen==='all'?data.floors[0].key:chosen)));};});
+  window.addEventListener('hashchange',()=>setFloor(floorFromHash()));
+  setFloor(floorFromHash());resize();
   // BUILDING_PREVIEW_READY
 })();

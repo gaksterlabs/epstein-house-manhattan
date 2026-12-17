@@ -1,0 +1,1186 @@
+{
+  "display_estimates": {
+    "binding_tolerance_m": 0.72,
+    "wall_height_m": 4.2,
+    "perimeter_thickness_m": 0.22,
+    "door_height_m": 2.6,
+    "door_pose_deg": 75,
+    "window_sill_m": 0.38,
+    "window_head_m": 3.65,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.65,
+    "closet_panel_thickness_m": 0.06
+  },
+  "reference_files": [
+    "house-plan/_base-floorplans/floor2_editor_base.png"
+  ],
+  "presentation": {
+    "floor": "none",
+    "wood_color": "#63402d",
+    "door_color": "#e3d9c6"
+  },
+  "plan_only_openings": [
+    "OBJ-6223FEEEEFE1",
+    "OBJ-677F24B3D59D",
+    "OBJ-675B08DD91BE",
+    "OBJ-F6CA0030D1B9",
+    "OBJ-FC7CA4723507",
+    "OBJ-57FAEAA57BA0",
+    "OBJ-FE5F8EAAC2E8"
+  ],
+  "studies": {
+    "j": {
+      "subtitle": "Warming kitchen",
+      "presentation": {
+        "floor_color": "#304e72",
+        "wall_color": "#ece2cc",
+        "accent_color": "#e9e3d5"
+      },
+      "object_ids": [
+        "OBJ-062CFD6F7A13",
+        "OBJ-0BB91A5F95A2",
+        "OBJ-34905D89E76A",
+        "OBJ-45A9AD7ED334",
+        "OBJ-520D42270D92",
+        "OBJ-5F5ACB269767",
+        "OBJ-63F6411BE88B",
+        "OBJ-75E0C5EBABEA",
+        "OBJ-92718931DF23",
+        "OBJ-A9295EB61D89",
+        "OBJ-B345167B706B",
+        "OBJ-B71720186EB6",
+        "OBJ-CED143EB9DCA",
+        "OBJ-D472B4A9966A",
+        "OBJ-FE818EC45A1B"
+      ],
+      "objects": {
+        "OBJ-062CFD6F7A13": {
+          "style": "side-table",
+          "height_m": 0.84,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-0BB91A5F95A2": {
+          "style": "counter",
+          "height_m": 0.91,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "footprint_cutouts": [
+            "OBJ-63F6411BE88B"
+          ]
+        },
+        "OBJ-34905D89E76A": {
+          "style": "appliance",
+          "height_m": 0.3,
+          "bottom_m": 0.91,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-45A9AD7ED334": {
+          "style": "side-table",
+          "height_m": 0.84,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#b69549"
+        },
+        "OBJ-5F5ACB269767": {
+          "style": "fridge",
+          "height_m": 1.72,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-63F6411BE88B": {
+          "style": "sink",
+          "height_m": 0.16,
+          "bottom_m": 0.75,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-75E0C5EBABEA": {
+          "style": "appliance",
+          "height_m": 0.29,
+          "bottom_m": 0.91,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-B345167B706B": {
+          "style": "counter",
+          "height_m": 0.91,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-B71720186EB6": {
+          "style": "range",
+          "height_m": 0.91,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-D472B4A9966A": {
+          "style": "counter",
+          "height_m": 0.91,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-FE818EC45A1B": {
+          "style": "appliance",
+          "height_m": 0.7,
+          "bottom_m": 0.08,
+          "major": false,
+          "placement": "floor"
+        }
+      },
+      "initial_photo_id": "EFTA00000104-000",
+      "plan_only_object_ids": [
+        "OBJ-92718931DF23",
+        "OBJ-A9295EB61D89"
+      ],
+      "passage_bindings": {
+        "OBJ-CED143EB9DCA": [
+          "perimeter-3"
+        ]
+      }
+    },
+    "k": {
+      "subtitle": "Study",
+      "presentation": {
+        "floor_color": "#cbb398",
+        "wall_color": "#e5ddcc",
+        "accent_color": "#cf5b43"
+      },
+      "object_ids": [
+        "OBJ-0843597224DB",
+        "OBJ-13E8544B0F75",
+        "OBJ-17D82CE766AD",
+        "OBJ-1EB7D0F91901",
+        "OBJ-1F5BF078E067",
+        "OBJ-25F0AFA3B912",
+        "OBJ-3346EB16DA72",
+        "OBJ-4235C48CD4C6",
+        "OBJ-4B0A1F19F277",
+        "OBJ-5E30BFB6F692",
+        "OBJ-7DDB29135287",
+        "OBJ-A7B3C93AE808",
+        "OBJ-B1CA684BC895",
+        "OBJ-C2B3A2F06FA1",
+        "OBJ-DFA4EB9A2A2A",
+        "OBJ-E1BB39702635",
+        "OBJ-E2F03A5A49BE",
+        "OBJ-E48EC13C0465",
+        "OBJ-EB5AEA6E1F8A",
+        "OBJ-F481843F184B",
+        "OBJ-F5452708C650"
+      ],
+      "objects": {
+        "OBJ-13E8544B0F75": {
+          "style": "column",
+          "height_m": 3.32,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#f0eadc"
+        },
+        "OBJ-17D82CE766AD": {
+          "style": "floor-lamp",
+          "height_m": 1.63,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-1EB7D0F91901": {
+          "style": "column",
+          "height_m": 3.32,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#f0eadc"
+        },
+        "OBJ-25F0AFA3B912": {
+          "style": "dining-chair",
+          "height_m": 0.88,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#ca6047"
+        },
+        "OBJ-3346EB16DA72": {
+          "style": "dining-chair",
+          "height_m": 0.88,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#ca6047"
+        },
+        "OBJ-4235C48CD4C6": {
+          "style": "framed-art",
+          "height_m": 0.85,
+          "bottom_m": 1.42,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-4B0A1F19F277": {
+          "style": "dining-chair",
+          "height_m": 0.88,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#ca6047"
+        },
+        "OBJ-5E30BFB6F692": {
+          "style": "appliance",
+          "height_m": 0.1,
+          "bottom_m": 0.71,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-7DDB29135287": {
+          "style": "dining-chair",
+          "height_m": 0.88,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#ca6047"
+        },
+        "OBJ-A7B3C93AE808": {
+          "style": "canopy",
+          "height_m": 0.6,
+          "bottom_m": 2.1,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-DFA4EB9A2A2A": {
+          "style": "framed-art",
+          "height_m": 1.2,
+          "bottom_m": 1.32,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-E2F03A5A49BE": {
+          "style": "pleated-curtain",
+          "height_m": 3.65,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#e9dfcc"
+        },
+        "OBJ-E48EC13C0465": {
+          "style": "canopy-cord",
+          "height_m": 1.5,
+          "bottom_m": 2.7,
+          "major": false,
+          "placement": "ceiling"
+        },
+        "OBJ-EB5AEA6E1F8A": {
+          "style": "round-table",
+          "height_m": 0.74,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#ece6dc"
+        },
+        "OBJ-F481843F184B": {
+          "style": "side-table",
+          "height_m": 0.66,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-F5452708C650": {
+          "style": "appliance",
+          "height_m": 0.19,
+          "bottom_m": 0.75,
+          "major": false,
+          "placement": "floor"
+        }
+      },
+      "initial_photo_id": "EFTA00000108-000",
+      "plan_only_object_ids": [
+        "OBJ-0843597224DB",
+        "OBJ-E1BB39702635"
+      ],
+      "opening_bindings": {
+        "OBJ-1F5BF078E067": "perimeter-3",
+        "OBJ-B1CA684BC895": "perimeter-0",
+        "OBJ-C2B3A2F06FA1": "perimeter-2"
+      }
+    },
+    "l": {
+      "subtitle": "Library",
+      "presentation": {
+        "floor_color": "#ad8658",
+        "wall_color": "#bd734d",
+        "accent_color": "#557f93"
+      },
+      "object_ids": [
+        "OBJ-052715C0ACC4",
+        "OBJ-07C5FCFC1519",
+        "OBJ-12C5F5141191",
+        "OBJ-133AA0370472",
+        "OBJ-149EDE7E8FD8",
+        "OBJ-251F91AB4241",
+        "OBJ-2914C07EB6E2",
+        "OBJ-292FD65EBDD7",
+        "OBJ-2ABA26E8E701",
+        "OBJ-2D563E0E3997",
+        "OBJ-3134DBB6159E",
+        "OBJ-316D48025C64",
+        "OBJ-3B66324A8F2D",
+        "OBJ-452117DC2643",
+        "OBJ-4E7BB18ADC00",
+        "OBJ-4FCF1F6AF78B",
+        "OBJ-5497E87B6488",
+        "OBJ-6526929CE8EF",
+        "OBJ-6BA54FCBD5BE",
+        "OBJ-74CEFE539A6A",
+        "OBJ-78935D55AE9B",
+        "OBJ-83A5D7647A8F",
+        "OBJ-878B4FC78C85",
+        "OBJ-BBA661FE83DF",
+        "OBJ-C1995A8D8D8F",
+        "OBJ-C78CAB934CA6",
+        "OBJ-C8AC54D89EE0",
+        "OBJ-CA70F8AFB752",
+        "OBJ-CCD0CBECC0C2",
+        "OBJ-DAEF2A5DE645",
+        "OBJ-DD78B2A51429",
+        "OBJ-E248CD598FE4",
+        "OBJ-EE5A11FF2577",
+        "OBJ-F80158906524",
+        "OBJ-F80BFDBC4EA6"
+      ],
+      "objects": {
+        "OBJ-052715C0ACC4": {
+          "style": "side-table",
+          "height_m": 0.68,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-12C5F5141191": {
+          "style": "lamp",
+          "height_m": 0.65,
+          "bottom_m": 0.67,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-133AA0370472": {
+          "style": "vase",
+          "height_m": 0.53,
+          "bottom_m": 0.84,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-149EDE7E8FD8": {
+          "style": "bookcase",
+          "height_m": 2.82,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-251F91AB4241": {
+          "style": "pleated-curtain",
+          "height_m": 3.65,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#e9dfcc"
+        },
+        "OBJ-2914C07EB6E2": {
+          "style": "armchair",
+          "height_m": 0.86,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#343432"
+        },
+        "OBJ-292FD65EBDD7": {
+          "style": "candelabrum",
+          "height_m": 0.63,
+          "bottom_m": 0.8,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-2ABA26E8E701": {
+          "style": "framed-art",
+          "height_m": 1.86,
+          "bottom_m": 1.18,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-2D563E0E3997": {
+          "style": "bookcase",
+          "height_m": 2.82,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-316D48025C64": {
+          "style": "framed-art",
+          "height_m": 1.25,
+          "bottom_m": 1.25,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-3B66324A8F2D": {
+          "style": "sculpture",
+          "height_m": 0.99,
+          "bottom_m": 0,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-4FCF1F6AF78B": {
+          "style": "column",
+          "height_m": 0.88,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#d1b99a"
+        },
+        "OBJ-5497E87B6488": {
+          "style": "grand-piano",
+          "height_m": 0.99,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-6BA54FCBD5BE": {
+          "style": "lamp",
+          "height_m": 0.65,
+          "bottom_m": 0.67,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-74CEFE539A6A": {
+          "style": "fireplace",
+          "height_m": 1.28,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-78935D55AE9B": {
+          "style": "bench",
+          "height_m": 0.45,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-878B4FC78C85": {
+          "style": "sofa",
+          "height_m": 0.87,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#679bb0"
+        },
+        "OBJ-BBA661FE83DF": {
+          "style": "side-table",
+          "height_m": 0.68,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-C1995A8D8D8F": {
+          "style": "bookcase",
+          "height_m": 2.82,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-C78CAB934CA6": {
+          "style": "pleated-curtain",
+          "height_m": 3.65,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#e9dfcc"
+        },
+        "OBJ-C8AC54D89EE0": {
+          "style": "side-table",
+          "height_m": 0.8,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-CA70F8AFB752": {
+          "style": "column",
+          "height_m": 0.88,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#d1b99a"
+        },
+        "OBJ-CCD0CBECC0C2": {
+          "style": "sofa",
+          "height_m": 0.87,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#679bb0"
+        },
+        "OBJ-DAEF2A5DE645": {
+          "style": "side-table",
+          "height_m": 0.46,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-DD78B2A51429": {
+          "style": "candelabrum",
+          "height_m": 0.63,
+          "bottom_m": 0.8,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-E248CD598FE4": {
+          "style": "armchair",
+          "height_m": 0.86,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#343432"
+        },
+        "OBJ-EE5A11FF2577": {
+          "style": "bookcase",
+          "height_m": 2.82,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-F80158906524": {
+          "style": "vase",
+          "height_m": 0.53,
+          "bottom_m": 0.84,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-F80BFDBC4EA6": {
+          "style": "sculpture",
+          "height_m": 0.99,
+          "bottom_m": 0,
+          "major": false,
+          "placement": "floor"
+        }
+      },
+      "initial_photo_id": "EFTA00000117-000",
+      "boundary_cutouts_px": [
+        [
+          [
+            587.5,
+            679
+          ],
+          [
+            733,
+            679
+          ],
+          [
+            733,
+            781
+          ],
+          [
+            587.5,
+            781
+          ]
+        ]
+      ],
+      "opening_clearance_hosts": {
+        "OBJ-3134DBB6159E": [
+          "perimeter-7"
+        ],
+        "OBJ-6526929CE8EF": [
+          "perimeter-9",
+          "perimeter-10"
+        ]
+      },
+      "opening_bindings": {
+        "OBJ-3134DBB6159E": "perimeter-8",
+        "OBJ-452117DC2643": "perimeter-14",
+        "OBJ-4E7BB18ADC00": "perimeter-13",
+        "OBJ-6526929CE8EF": "perimeter-8",
+        "OBJ-83A5D7647A8F": "perimeter-14"
+      }
+    },
+    "m": {
+      "subtitle": "Powder room",
+      "presentation": {
+        "floor_color": "#755136",
+        "wall_color": "#d3b38a",
+        "accent_color": "#ad845d"
+      },
+      "object_ids": [
+        "OBJ-01EC921F1D46",
+        "OBJ-25BE2F84A7CA",
+        "OBJ-2620E452E722",
+        "OBJ-2FA46E692B4E",
+        "OBJ-4AC5E80419BC",
+        "OBJ-647A899D6431",
+        "OBJ-69E82E5ABA3F",
+        "OBJ-89C3D41A443E",
+        "OBJ-8B64F4DE24DF",
+        "OBJ-8EEC51616912",
+        "OBJ-8FC53CF960CF",
+        "OBJ-944256C72170",
+        "OBJ-A4300316158E",
+        "OBJ-B712D9FF8FE3",
+        "OBJ-B8C8C712DECC",
+        "OBJ-CA0878823523",
+        "OBJ-FCCE73408EDA"
+      ],
+      "objects": {
+        "OBJ-01EC921F1D46": {
+          "style": "framed-art",
+          "height_m": 0.76,
+          "bottom_m": 1.38,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-25BE2F84A7CA": {
+          "style": "powder-vanity",
+          "height_m": 0.91,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#ad825c"
+        },
+        "OBJ-2620E452E722": {
+          "style": "appliance",
+          "height_m": 0.1,
+          "bottom_m": 0.71,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-4AC5E80419BC": {
+          "style": "mirror",
+          "height_m": 1.09,
+          "bottom_m": 1.24,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-647A899D6431": {
+          "style": "framed-art",
+          "height_m": 0.83,
+          "bottom_m": 1.34,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-69E82E5ABA3F": {
+          "style": "toilet",
+          "height_m": 0.78,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-89C3D41A443E": {
+          "style": "framed-art",
+          "height_m": 0.75,
+          "bottom_m": 1.35,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-8B64F4DE24DF": {
+          "style": "framed-art",
+          "height_m": 0.83,
+          "bottom_m": 1.34,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-944256C72170": {
+          "style": "side-table",
+          "height_m": 0.71,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-B712D9FF8FE3": {
+          "style": "framed-art",
+          "height_m": 0.76,
+          "bottom_m": 1.38,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-B8C8C712DECC": {
+          "style": "appliance",
+          "height_m": 0.12,
+          "bottom_m": 0.73,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-CA0878823523": {
+          "style": "side-table",
+          "height_m": 0.71,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-FCCE73408EDA": {
+          "style": "sofa",
+          "height_m": 0.88,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#af8a70"
+        }
+      },
+      "initial_photo_id": "EFTA00000124-000",
+      "plan_only_object_ids": [
+        "OBJ-8EEC51616912",
+        "OBJ-8FC53CF960CF"
+      ],
+      "hosts": [
+        {
+          "id": "toilet-partition",
+          "label": "M toilet compartment partition",
+          "endpoints_px": [
+            [
+              236,
+              753.5
+            ],
+            [
+              236,
+              920
+            ]
+          ],
+          "thickness_m": 0.22,
+          "source_ids": [
+            "OBJ-A4300316158E"
+          ]
+        }
+      ],
+      "opening_bindings": {
+        "OBJ-2FA46E692B4E": "perimeter-1",
+        "OBJ-A4300316158E": "toilet-partition"
+      }
+    },
+    "n": {
+      "subtitle": "Powder room",
+      "presentation": {
+        "floor_color": "#774f32",
+        "wall_color": "#bd8865",
+        "accent_color": "#be9b69"
+      },
+      "object_ids": [
+        "OBJ-1A0BE1AC2360",
+        "OBJ-38FB59152F67",
+        "OBJ-3C0049A8220B",
+        "OBJ-41F0B9C294B7",
+        "OBJ-4FAD0102C639",
+        "OBJ-73B8A50C1787",
+        "OBJ-84D03038FBC1",
+        "OBJ-96D87BA76BCA",
+        "OBJ-DD284D979819",
+        "OBJ-FBDFFF90E675"
+      ],
+      "objects": {
+        "OBJ-73B8A50C1787": {
+          "style": "powder-vanity",
+          "height_m": 0.91,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#c39b69"
+        },
+        "OBJ-96D87BA76BCA": {
+          "style": "toilet",
+          "height_m": 0.78,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        }
+      },
+      "initial_photo_id": "EFTA00000138-000",
+      "notes": [
+        "Both N and M are saved as Powder Room. N retains its separate plan region and its own photographic associations."
+      ],
+      "hosts": [
+        {
+          "id": "toilet-partition",
+          "label": "N toilet compartment wall stubs",
+          "axis": "vertical",
+          "source_ids": [
+            "OBJ-3C0049A8220B",
+            "OBJ-DD284D979819"
+          ]
+        }
+      ],
+      "opening_bindings": {
+        "OBJ-38FB59152F67": "perimeter-1",
+        "OBJ-4FAD0102C639": "toilet-partition"
+      }
+    },
+    "o": {
+      "subtitle": "Drawing room",
+      "presentation": {
+        "floor_color": "#584251",
+        "wall_color": "#a17a58",
+        "accent_color": "#dec3a3"
+      },
+      "object_ids": [
+        "OBJ-11284351D336",
+        "OBJ-11ACEAB12DA4",
+        "OBJ-20CED8956D8D",
+        "OBJ-2711F2F6AE95",
+        "OBJ-271418932192",
+        "OBJ-2AAC50BBB2CE",
+        "OBJ-2D398FF55DB7",
+        "OBJ-2E1B5AD1CE33",
+        "OBJ-38CD5E9E3AFC",
+        "OBJ-4E5A4C51ABC2",
+        "OBJ-4EB273341431",
+        "OBJ-509FEFB94CD5",
+        "OBJ-5F46E4FE17DD",
+        "OBJ-66CC3A1D7E17",
+        "OBJ-6E448B278E48",
+        "OBJ-799508A9CF6D",
+        "OBJ-808C31B4136F",
+        "OBJ-8FA3E857CE51",
+        "OBJ-956C6CD1CF2B",
+        "OBJ-A0AA293D7C5A",
+        "OBJ-A2ABAA0639C7",
+        "OBJ-A4C3255D35CB",
+        "OBJ-A86FD4A82E43",
+        "OBJ-AF40EFFCE3EF",
+        "OBJ-B3794BF8B8CC",
+        "OBJ-B5C5B40CC04B",
+        "OBJ-BA3068E150C9",
+        "OBJ-D77D3F210DB4",
+        "OBJ-F5F63AAC26B4"
+      ],
+      "objects": {
+        "OBJ-11284351D336": {
+          "style": "sofa",
+          "height_m": 0.92,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#a74338"
+        },
+        "OBJ-11ACEAB12DA4": {
+          "style": "armchair",
+          "height_m": 0.95,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#d5937f"
+        },
+        "OBJ-20CED8956D8D": {
+          "style": "pleated-curtain",
+          "height_m": 3.65,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#e9dfcc"
+        },
+        "OBJ-2711F2F6AE95": {
+          "style": "pleated-curtain",
+          "height_m": 3.65,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#e9dfcc"
+        },
+        "OBJ-271418932192": {
+          "style": "lamp",
+          "height_m": 0.75,
+          "bottom_m": 0.72,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-2AAC50BBB2CE": {
+          "style": "side-table",
+          "height_m": 0.68,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-2D398FF55DB7": {
+          "style": "armchair",
+          "height_m": 0.95,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#d5937f"
+        },
+        "OBJ-2E1B5AD1CE33": {
+          "style": "round-table",
+          "height_m": 0.71,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#b69549"
+        },
+        "OBJ-38CD5E9E3AFC": {
+          "style": "lamp",
+          "height_m": 0.65,
+          "bottom_m": 0.67,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-4EB273341431": {
+          "style": "fireplace",
+          "height_m": 1.28,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-5F46E4FE17DD": {
+          "style": "pleated-curtain",
+          "height_m": 3.65,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#e9dfcc"
+        },
+        "OBJ-66CC3A1D7E17": {
+          "style": "side-table",
+          "height_m": 0.73,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-6E448B278E48": {
+          "style": "side-table",
+          "height_m": 0.46,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-799508A9CF6D": {
+          "style": "mirror",
+          "height_m": 1.45,
+          "bottom_m": 1.37,
+          "major": true,
+          "placement": "wall"
+        },
+        "OBJ-808C31B4136F": {
+          "style": "appliance",
+          "height_m": 0.12,
+          "bottom_m": 0.73,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-8FA3E857CE51": {
+          "style": "side-table",
+          "height_m": 0.68,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-A0AA293D7C5A": {
+          "style": "lamp",
+          "height_m": 0.65,
+          "bottom_m": 0.67,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-A2ABAA0639C7": {
+          "style": "cabinet",
+          "height_m": 1.76,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#51342a"
+        },
+        "OBJ-AF40EFFCE3EF": {
+          "style": "chandelier",
+          "height_m": 0.85,
+          "bottom_m": 2.89,
+          "major": true,
+          "placement": "ceiling"
+        },
+        "OBJ-B3794BF8B8CC": {
+          "style": "cabinet",
+          "height_m": 1.76,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#51342a"
+        },
+        "OBJ-B5C5B40CC04B": {
+          "style": "sculpture",
+          "height_m": 0.46,
+          "bottom_m": 0.75,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-BA3068E150C9": {
+          "style": "appliance",
+          "height_m": 0.1,
+          "bottom_m": 0.71,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-D77D3F210DB4": {
+          "style": "ottoman",
+          "height_m": 0.53,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#68829b"
+        },
+        "OBJ-F5F63AAC26B4": {
+          "style": "sofa",
+          "height_m": 0.88,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#eee3ce"
+        }
+      },
+      "initial_photo_id": "EFTA00000145-000",
+      "notes": [
+        "The drawing room is designated O in the saved catalogue and in the photographed paper sign. The plan trace's original tag reading remains provisional."
+      ],
+      "plan_only_object_ids": [
+        "OBJ-A86FD4A82E43"
+      ],
+      "opening_bindings": {
+        "OBJ-4E5A4C51ABC2": "perimeter-0",
+        "OBJ-509FEFB94CD5": "perimeter-0",
+        "OBJ-956C6CD1CF2B": "perimeter-6",
+        "OBJ-A4C3255D35CB": "perimeter-0"
+      }
+    },
+    "shared": {
+      "subtitle": "Shared landing and corridors",
+      "presentation": {
+        "floor_color": "#9c754d",
+        "wall_color": "#e2dbc9",
+        "accent_color": "#8d6849"
+      },
+      "object_ids": [
+        "OBJ-007186017A7E",
+        "OBJ-151D2C257251",
+        "OBJ-237E0C840923",
+        "OBJ-28C87D1AA3D1",
+        "OBJ-2DA64C8F60EE",
+        "OBJ-4160C0453E12",
+        "OBJ-4C735D2C3E90",
+        "OBJ-772136470E27",
+        "OBJ-7EE6D2A2B4AC",
+        "OBJ-AD8DC8BFFD32",
+        "OBJ-AE5F674FED77",
+        "OBJ-B95309994C77",
+        "OBJ-BF98865FE7A3",
+        "OBJ-C574A42469F1",
+        "OBJ-D2F62EACFD08",
+        "OBJ-ECF6654EEC60",
+        "OBJ-F3F15312241C"
+      ],
+      "objects": {
+        "OBJ-007186017A7E": {
+          "style": "armchair",
+          "height_m": 0.86,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#bb9a65"
+        },
+        "OBJ-28C87D1AA3D1": {
+          "style": "armchair",
+          "height_m": 0.86,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#bb9a65"
+        },
+        "OBJ-2DA64C8F60EE": {
+          "style": "sculpture",
+          "height_m": 0.9,
+          "bottom_m": 2.9,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-4C735D2C3E90": {
+          "style": "armchair",
+          "height_m": 0.86,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#c7d5d6"
+        },
+        "OBJ-772136470E27": {
+          "style": "sculpture",
+          "height_m": 1.58,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-AE5F674FED77": {
+          "style": "sculpture",
+          "height_m": 1.58,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-B95309994C77": {
+          "style": "bookcase",
+          "height_m": 2.82,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor"
+        },
+        "OBJ-BF98865FE7A3": {
+          "style": "cabinet",
+          "height_m": 2.05,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#ddd3be"
+        },
+        "OBJ-C574A42469F1": {
+          "style": "armchair",
+          "height_m": 0.86,
+          "bottom_m": 0,
+          "major": true,
+          "placement": "floor",
+          "color": "#c7d5d6"
+        },
+        "OBJ-ECF6654EEC60": {
+          "style": "vase",
+          "height_m": 0.85,
+          "bottom_m": 0,
+          "major": false,
+          "placement": "floor"
+        },
+        "OBJ-F3F15312241C": {
+          "style": "sculpture",
+          "height_m": 0.66,
+          "bottom_m": 0,
+          "major": false,
+          "placement": "floor"
+        }
+      },
+      "additional_photo_ids": [
+        "EFTA00000122-000",
+        "EFTA00000695-000",
+        "EFTA00000696-000",
+        "EFTA00000795-000",
+        "EFTA00000886-000",
+        "EFTA00000905-000",
+        "EFTA00000992-000",
+        "EFTA00000995-000"
+      ],
+      "camera_photo_ids": [
+        "EFTA00000122-000",
+        "EFTA00000695-000",
+        "EFTA00000696-000",
+        "EFTA00000992-000",
+        "EFTA00000995-000"
+      ],
+      "plan_only_object_ids": [
+        "OBJ-151D2C257251",
+        "OBJ-237E0C840923",
+        "OBJ-4160C0453E12",
+        "OBJ-7EE6D2A2B4AC",
+        "OBJ-AD8DC8BFFD32",
+        "OBJ-D2F62EACFD08"
+      ]
+    }
+  }
+}

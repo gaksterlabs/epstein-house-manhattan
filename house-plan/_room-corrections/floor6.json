@@ -167,6 +167,39 @@
       "review_status": "manually_corrected",
       "reviewer": "MABO",
       "notes": "Corrected"
+    },
+    "F6-UNLABELLED-002": {
+      "basis_sha256": "945100ef0f1977ebaa92b91672b3c14982280eebfe667b4d98848f61f53d00f8",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              944.48,
+              1340.77
+            ],
+            [
+              1262.6,
+              1334.89
+            ],
+            [
+              1255.67,
+              974.22
+            ],
+            [
+              939.09,
+              978.5
+            ],
+            [
+              944.48,
+              1340.77
+            ]
+          ]
+        ]
+      },
+      "review_status": "automatically_extracted",
+      "reviewer": "MABO",
+      "notes": "Fixed"
     }
   }
 }

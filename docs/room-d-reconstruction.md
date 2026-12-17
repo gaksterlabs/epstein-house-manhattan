@@ -35,7 +35,7 @@ SQLite transaction in read-only mode and never saves annotations or cameras.
 | Evidence | Use in this study |
 | --- | --- |
 | Owner-supplied `docs/_other-floorplans/EFTA258284.pdf`, page 1 | Visually inspected. Its actual stamp is **EFTA00258300**, drawing **A-291, Entry Hall 1-15, Section and Stone Details**. It shows limestone entrance steps and stone profiles, with ground/entrance datums around 0 ft 8 in and 5 ft. These are not a dimensioned section of the three-flight wooden grand stair; their step dimensions are not transferred to it. |
-| F1 plan and saved Stairs_04, Stairs_05, Stairs_03 | Clockwise U-shaped route in plan: image-left along the lower edge, image-up along the left wall, then image-right along the upper edge. Each flight binds to its original internal annotation ID. |
+| F1 plan and saved Stairs_03, Stairs_05, Stairs_04; EFTA00000055 | Ascent starts on the viewer's left when facing the fireplace: image-left along the upper edge, image-down along the left wall, then image-right along the lower edge. Each flight binds to its original internal annotation ID. |
 | F2 registered plan / F2-UNLABELLED-001 | Confirms the stair hall, open well and gallery on the right of the arrival flight. The gallery outline is an explicit interpretation in the F1 frame, not a new F2 registration. |
 | EFTA00000053, 00000054, 00000826 | Overall flight arrangement, open sloping soffits, wood treads, scroll rails and hall furnishings. |
 | EFTA00000089, 00000090, 00000820 | Flight/landing junctions, wooden nosings and ornamental metalwork. |
@@ -45,6 +45,12 @@ SQLite transaction in read-only mode and never saves annotations or cameras.
 Source files and every available photograph are checksummed in the frozen input.
 The PDF's text extraction is poor; the interpretation above follows its rendered
 page, labels and stone section rather than its filename or OCR.
+
+The ascent direction was corrected against EFTA00000055 on 2026-12-14. The
+flight order, travel directions, inner rail sides, turning-platform order and
+gallery guard opening now follow that photograph. Stair footprints, saved
+annotations and camera estimates are preserved. Rebuild the current previews
+to apply this correction; the released 2.19.0 review bundle is a frozen snapshot.
 
 The model uses **34 estimated risers**, split **12 / 10 / 12**, giving about
 152 mm per riser. The photo views support the arrangement and material families;

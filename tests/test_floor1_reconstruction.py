@@ -1,5 +1,6 @@
 """Explicit room extensions, fitted counters, shared floor shell and frozen replay."""
 import copy
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -10,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from reconstruct_room import bind_opening, build_scene, json_bytes, wall_layers
 from reconstruct_floor1 import capture_floor, combined_scene, geometry, navigation
+from reconstruct_building import build as build_building, detailed_floor, floor_scene, metric
 import test_reconstruction as reconstruction_fixture
 
 
@@ -141,6 +143,42 @@ class FloorIntegrationTests(unittest.TestCase):
         frozen = copy.deepcopy(self.bundle)
         replay, _ = build_scene({**frozen['studies']['g'], 'annotations': frozen['annotations']}, ROOT)
         self.assertEqual(replay, self.scenes['g'])
+
+    def test_building_uses_the_same_shell_fittings_stairs_and_native_records(self):
+        entry = self.bundle['floor_entry']
+        structural = floor_scene(entry, self.bundle['annotations']['furnishings'], self.bundle['annotations']['cameras'],
+                                 self.bundle['structural_config'], 0, self.bundle['reference_files'][entry['config']['trace_image']])
+        before = json_bytes(self.scene)
+        source_objects = copy.deepcopy(structural['objects'])
+        detailed_floor(structural, self.scene, self.report)
+        self.assertEqual(structural['objects'], source_objects)
+        self.assertEqual(structural['walls'], [{**w, 'polygons':metric(w['polygons'])} for w in self.scene['walls']])
+        self.assertAlmostEqual(geometry(structural['floor']).area, geometry(self.scene['room']).area * .3048**2)
+        self.assertEqual(structural['counts']['detailed_rooms'], 9)
+        self.assertEqual(structural['detail']['objects'], self.scene['objects'])
+        self.assertEqual(structural['detail']['staircase'], self.scene['staircase'])
+        self.assertEqual(structural['detail']['origin_z_ft'], 0)
+        self.assertEqual(structural['detail']['root_offset'], [0,0,0])
+        self.assertGreater(structural['vertical_bounds_m'][1], 8)
+        self.assertEqual(structural['closets'], [], 'detailed hosts replace the schematic closet shells')
+        self.assertTrue(all(not o['status'].startswith('unresolved') for o in structural['openings']))
+        self.assertEqual(before, json_bytes(self.scene), 'embedding never changes the standalone scene')
+
+    def test_building_frozen_room_input_replays_without_new_annotation_reads(self):
+        from unittest.mock import patch
+        cfg = copy.deepcopy(self.bundle['structural_config'])
+        cfg.pop('elevation_schedule', None)
+        study = {k:v for k,v in self.bundle.items() if k != 'annotations'}
+        bundle = {'schema_version':'1.2.0', 'config':cfg, 'floor1_study':study,
+                  'floors':[self.bundle['floor_entry']], 'annotations':self.bundle['annotations'],
+                  'source_checksums':self.bundle['reference_files'], 'photos':{},
+                  'vertical_evidence':{'candidate_building_elevations':{'values':[
+                      {'candidate_project_floor_key':'floor1','elevation_m':0}]}}}
+        with patch('reconstruct_building.read_annotations', side_effect=AssertionError('Replay read live annotations')):
+            live = build_building(bundle, ROOT)
+            replay = build_building(json.loads(json_bytes(bundle)), ROOT)
+        self.assertEqual(json_bytes(live), json_bytes(replay))
+        self.assertEqual(live['floors'][0]['detail']['objects'], self.scene['objects'])
 
 
 if __name__ == '__main__':

@@ -1,0 +1,59 @@
+{
+  "alignment_space_ids": [
+    "F3-T-01"
+  ],
+  "closet_id": null,
+  "display_estimates": {
+    "binding_tolerance_m": 0.6,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.6,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.35,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.22,
+    "wall_height_m": 3.55,
+    "window_head_m": 3.1,
+    "window_sill_m": 0.65
+  },
+  "elevation_reference": {
+    "level_id": "third",
+    "path": "house-plan/_room-evidence/level-elevations.json"
+  },
+  "floor_key": "floor3",
+  "hosts": [],
+  "initial_photo_id": "EFTA00000192-000",
+  "landmarks": [],
+  "legacy_level_key": "3",
+  "notes": [
+    "Floor 3: Vestibule and bathroom court. Source photos and saved names retain their original associations.",
+    "Drawing-schedule elevation is a preview adapter only. Wall/ceiling, mounting heights, colours and furniture profiles are estimates.",
+    "P/R components and ancillary spaces preserve their current saved outlines; boundaries are not verified physical walls.",
+    "R/T photographs show work in progress; missing fixtures and detailed stair flights remain unmodelled."
+  ],
+  "object_ids": [],
+  "objects": {},
+  "opening_bindings": {},
+  "passage_bindings": {},
+  "plan_only_object_ids": [],
+  "presentation": {
+    "accent_color": "#8e3a38",
+    "door_color": "#e4dfcf",
+    "floor": "stone",
+    "floor_color": "#cfc6b1",
+    "subtitle": "Vestibule and bathroom court",
+    "wall_color": "#e5e3d5",
+    "wood_color": "#64442c"
+  },
+  "reference_files": [
+    "house-plan/_base-floorplans/floor3_editor_base.png"
+  ],
+  "room_id": "F3-T",
+  "schema_version": "1.0.0",
+  "selection_note": "Explicit stable IDs reviewed against saved footprints and local source photographs. Interpretation does not rewrite authored records.",
+  "space_ids": [
+    "F3-T-01",
+    "F3-UNLABELLED-004"
+  ],
+  "title": "Room T"
+}

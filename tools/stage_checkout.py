@@ -99,6 +99,26 @@ SUPPORT = [
     'tools/reconstruct_room.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js',
     'tools/reconstruct_building.py', 'tools/building-preview.html', 'tools/building-preview.js',
     'tools/reconstruct_floor1.py', 'tools/reconstruction_stairs.py', 'tools/reconstruction-furnishings.js',
+    'tools/reconstruction-geometry.js',
+    'tools/preview_navigation.py', 'tests/test_preview_navigation.py',
+    'tools/service_stairs.py', 'tests/test_service_stairs.py', 'tests/service-stair-browser.cjs',
+    '3d-models/preview-service-stairs.cmd', 'docs/decisions/0037-service-stair-study.md',
+    'docs/floorplans/stairs-reconstruction/service-stair-build.md',
+    'docs/floorplans/stairs-reconstruction/service-stair-assessment.md',
+    'tools/reconstruct_floor3.py', 'tests/test_floor3_reconstruction.py', '3d-models/preview-floor3.cmd',
+    'tools/reconstruct_floor2.py', 'tests/test_floor2_reconstruction.py', '3d-models/preview-floor2.cmd',
+    'docs/floor2-reconstruction.md', 'docs/decisions/0041-floor2-room-studies.md',
+    'tools/reconstruct_floor4.py', 'tests/test_floor4_reconstruction.py', '3d-models/preview-floor4.cmd',
+    'docs/floor4-reconstruction.md', 'docs/decisions/0042-floor4-room-studies.md',
+    'tools/reconstruct_floor5.py', 'tools/reconstruct_floor_studies.py',
+    'tests/test_floor5_reconstruction.py', '3d-models/preview-floor5.cmd',
+    'docs/floor5-reconstruction.md', 'docs/decisions/0043-floor5-room-studies.md',
+    'tools/reconstruct_floor6.py', 'tests/test_floor6_reconstruction.py', '3d-models/preview-floor6.cmd',
+    'docs/floor6-reconstruction.md', 'docs/decisions/0044-floor6-room-studies.md',
+    'tools/spiral_stairs.py', 'tests/test_spiral_stairs.py', 'tests/spiral-stair-browser.cjs',
+    '3d-models/preview-spiral-stairs.cmd', 'docs/stairs-reconstruction/bedroom-spiral.md',
+    'docs/decisions/0036-bedroom-spiral-stair.md',
+    'docs/floor3-reconstruction.md', 'docs/decisions/0035-floor3-room-studies.md',
     'tools/package_3d_reviews.py', 'tests/test_package_3d_reviews.py',
     'tests/test_floor1_reconstruction.py', 'tests/test_reconstruction_stairs.py',
     '3d-models/preview-floor1.cmd', '3d-models/preview-room-d.cmd', '3d-models/reviews/index.html',
@@ -106,6 +126,7 @@ SUPPORT = [
     'docs/decisions/0030-room-d-grand-stair.md', 'docs/decisions/0031-floor1-room-studies.md',
     'docs/decisions/0032-ten-level-building-study.md',
     'docs/decisions/0033-versioned-3d-review-bundles.md',
+    'docs/decisions/0034-building-detailed-floor1.md',
     'house-plan/_room-evidence/level-elevations.json',
     'house-plan/_review-snapshots/README.md',
     'house-plan/_review-snapshots/2.19.0/annotations.sqlite3',
@@ -161,10 +182,13 @@ SUPPORT = [
     'house-plan/_room-corrections/cellar.json', 'docs/room-cellar-report.md',
 ]
 SUPPORT += [f'house-plan/_reconstruction/{name}.json' for name in
-            ['floor1', 'room-c', 'room-d', 'room-e', 'room-f', 'room-g', 'room-h', 'room-i']]
+            ['floor1', 'room-c', 'room-d', 'room-e', 'room-f', 'room-g', 'room-h', 'room-i', 'floor2', 'floor4', 'floor5', 'floor6',
+             'floor3', 'room-p', 'room-q', 'room-r', 'room-s', 'room-t', 'room-u', 'room-v']]
 SUPPORT += [f'house-plan/_base-floorplans/{floor}_{suffix}'
             for floor in ['cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6']
             for suffix in ['plan.svg', 'trace_check.jpg']]
+SUPPORT += [f'docs/_other-floorplans/EFTA00258{page}.pdf'
+            for page in [236, 237, 238, 239, 240, 241, 243, 244, 245, 248]]
 
 
 def plan(root):

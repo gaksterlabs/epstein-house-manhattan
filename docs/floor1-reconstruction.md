@@ -6,6 +6,10 @@ the nine rooms, all 19 saved physical spaces, 169 schematic objects and 297 phot
 references. Room links appear above every preview. The grand staircase and its
 separate floor 2 gallery remain available in D and in the floor overview.
 
+The current [building preview](specifications/building-reconstruction.md) reuses
+this same assembly, including its detailed walls, fittings, furnishings and stairs.
+Rebuilding the building does not require previously exporting these room pages.
+
 ## Install, build and open
 
 Use the existing room environment from `requirements-rooms.txt`; installation

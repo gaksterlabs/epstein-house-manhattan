@@ -10,10 +10,69 @@ from shapely.affinity import rotate, scale
 from shapely.geometry import LineString, Point, Polygon, box
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from reconstruct_building import build, candidate_opening, floor_scene, layers, stair_core
+from reconstruct_building import build, candidate_opening, connect_grand_stair, floor_scene, join_floor_walls, layers, metric, stair_core
 
 
 class BuildingGeometryTests(unittest.TestCase):
+    def test_assembled_infill_joins_each_clear_height_without_stretching_openings_or_low_walls(self):
+        from reconstruct_room import serialize_polygons as polys
+        def wall(geom, bottom, top, **extra):
+            return dict(polygons=polys(geom), bottom_m=bottom, top_m=top, **extra)
+        short, tall, cupboard, parapet = [box(x, 0, x+1, .2) for x in (0, 2, 4, 6)]
+        # A door has no wall at eye height, but retains its original lintel.
+        lower = dict(key='lower', metric=True, elevation_m=0, slab_thickness_m=.18, walls=[
+            wall(short, 2.1, 2.9), wall(tall, 0, 6), wall(cupboard, 0, 2.4),
+            wall(parapet, 0, 3.1, kind='estimated parapet')])
+        upper = dict(key='upper', metric=True, elevation_m=5, slab_thickness_m=.2, walls=[])
+        before = deepcopy(lower)
+        # Input order and independent plan-only levels do not change stacking.
+        join_floor_walls([upper, dict(metric=False), lower], {'lower':2.9, 'upper':3})
+        self.assertEqual(lower['walls'], before['walls'])
+        self.assertEqual(lower['elevation_m'], 0)
+        self.assertEqual(upper['stacked_wall_infill'], [])
+        band, = lower['stacked_wall_infill']
+        self.assertAlmostEqual(band['bottom_m'], 2.9)
+        self.assertAlmostEqual(band['top_m'], 4.8)
+        polygon, = band['polygons']
+        self.assertLess(Polygon(polygon['e'], polygon['h']).symmetric_difference(short).area, 1e-8)
+
+    def test_assembled_infill_handles_overlapping_wall_layers_and_short_storeys(self):
+        from reconstruct_room import serialize_polygons as polys
+        foot = box(0, 0, 2, .2)
+        floor = dict(key='a', metric=True, elevation_m=0, slab_thickness_m=.18, walls=[
+            dict(bottom_m=0, top_m=3, polygons=polys(foot)),
+            dict(bottom_m=3, top_m=3.5, polygons=polys(box(1, 0, 2, .2)))])
+        upper = dict(key='b', metric=True, elevation_m=5, slab_thickness_m=.18, walls=[])
+        join_floor_walls([floor, upper], {'a':3, 'b':3})
+        bands = floor['stacked_wall_infill']
+        self.assertEqual(len(bands), 2)
+        self.assertAlmostEqual(sum(Polygon(p['e'], p['h']).area for b in bands for p in b['polygons']), foot.area)
+        upper['elevation_m'] = 3
+        join_floor_walls([floor, upper], {'a':3, 'b':3})
+        self.assertEqual(floor['stacked_wall_infill'], [])
+
+    def test_detailed_upper_stair_void_replaces_core_and_keeps_other_voids(self):
+        def polys(g):
+            from reconstruct_room import serialize_polygons
+            return serialize_polygons(g)
+        core, service, opening = box(2,2,4,4), box(8,8,9,9), box(1,1,6,6)
+        slab = box(0,0,10,10).difference(core.union(service))
+        upper = {'key':'floor2', 'metric':True, 'floor':polys(slab),
+                 'voids':polys(core.union(service)), 'spaces':[{'polygons':polys(box(0,0,10,10))}],
+                 'stairs':[{'system':'grand', 'polygons':polys(core)}], 'warnings':[]}
+        # Room coordinates are feet, not metres, and have no legacy viewer offset.
+        detail = {'staircase':{'opening':polys(scale(opening, xfact=1/.3048, yfact=1/.3048, origin=(0,0)))}}
+        before = deepcopy(detail)
+        connect_grand_stair([upper], detail)
+        actual = Polygon(upper['floor'][0]['e'], upper['floor'][0]['h'])
+        self.assertAlmostEqual(actual.area, 74)
+        self.assertLess(actual.intersection(opening).area, 1e-8)
+        self.assertFalse(actual.covers(Point(8.5,8.5)), 'service hole remains clear')
+        surface = upper['spaces'][0]['surface_polygons'][0]
+        self.assertLess(actual.symmetric_difference(Polygon(surface['e'], surface['h'])).area, 1e-8)
+        self.assertEqual(detail, before)
+        self.assertAlmostEqual(Polygon(metric(detail['staircase']['opening'])[0]['e']).area, 25)
+
     def closet_fixture(self):
         entry, record, cfg = self.fixture('closet')
         record['annotation_id'] = 'OBJ-closet'

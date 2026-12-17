@@ -1,6 +1,58 @@
 # Room reconstruction input and preview contract
 
-Version 1.2.0. Initially implemented 2026-12-02 for the Room A local trial.
+Version 1.3.0. Initially implemented 2026-12-02 for the Room A local trial.
+
+The Floor 6 builder captures Rooms HH and II with shared corridor and terrace
+fittings as kind `floor6-room-studies`, schema 1.0.0. II keeps three source
+components. The shared floor assembler adds the exterior terrace and preserves
+the light-court opening. The terrace glazing is an optional treatment of the
+saved door markers. See the [Floor 6 guide](../floor6-reconstruction.md).
+
+The Floor 5 builder captures Rooms AA–GG and shared fittings as kind
+`floor5-room-studies`, schema 1.0.0. FF preserves all three source components
+and includes the adjoining authored bathroom. DD also includes an authored
+bathroom outline. The shared configured floor assembler supplies the standalone
+and building previews. See the [Floor 5 guide](../floor5-reconstruction.md).
+
+Optional `fitted_units` are preview estimates with explicit footprints and
+vertical placement inside the room. They carry original photographs as
+evidence and have no saved annotation revision. Room CC uses this field for
+its fitted kitchen cabinets.
+
+The Floor 4 builder captures Rooms W–Z and their shared fittings as
+kind `floor4-room-studies`, schema 1.0.0. X and Z each retain two separate
+source components. The overview uses the building preview's slab cuts and
+labels the four logical room groups. See the
+[Floor 4 guide](../floor4-reconstruction.md).
+
+The Floor 2 builder captures six room studies J–O and their shared fittings as
+kind `floor2-room-studies`, schema 1.0.0. It uses the current Floor 2 plan
+frame and a preview-only elevation adapter based on the drawing schedule.
+Supported room thresholds replace the structural walls near each room. The
+overview reuses the Room D upper opening and preserves stair and lift cavities.
+See the [Floor 2 guide](../floor2-reconstruction.md) and
+[decision 0041](../decisions/0041-floor2-room-studies.md).
+
+Floor 3 extension (2026-12-15): `tools/reconstruct_floor3.py` captures master
+snapshot kind `floor3-room-studies`, version 1.0.0, with seven room studies and
+shared fittings from one read-only annotation/history transaction. It reuses the
+floor assembly with explicit floor identity, template room, navigation and notes.
+The same write-free assembly supplies the building preview. See the
+[Floor 3 guide](../floor3-reconstruction.md) and
+[decision 0035](../decisions/0035-floor3-room-studies.md).
+
+Room config schema 1.0.0 gains additive optional fields: `elevation_reference`
+names a schedule path and level ID, deriving a frozen display-only floor offset
+from the schedule's common ground datum. Its exact source bytes are hashed.
+Native-frame validation and physical-space loading use the unchanged editor
+floor; its adapter is never saved. `alignment_space_ids` selects the corresponding
+labelled physical components for comparison with the complete matching legacy
+set, excluding ancillary additions. `space_surface_colors` supplies estimated
+surface colours for selected physical spaces; these are not floor-covering
+assignments. `plan_only_object_ids` explicitly retains selected records without
+solid display roles or missing-role warnings. Passage bindings can also use
+`opening_clearance_hosts` for reviewed return corners at the passage's height.
+Existing snapshots/configs without these fields retain their previous behavior.
 
 Floor 1 extension (2026-12-14): optional `space_ids` captures current physical
 boundaries/corrections; `boundary_extensions_px` adds explicitly interpreted,

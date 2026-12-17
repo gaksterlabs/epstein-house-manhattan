@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.4.0",
   "wall_thickness_m": 0.18,
   "wall_height_m": 3.0,
   "slab_thickness_m": 0.18,
@@ -73,8 +73,9 @@
     "All wall, slab, ceiling and opening dimensions are preview estimates; room boundaries suggest partitions rather than measured wall faces.",
     "All ten levels use drawing-schedule elevations rebased to F1 main finish. F1-F6 retain their existing estimated XY transforms; the four added levels use explicit preview-only registrations, without changing active editor adapters.",
     "Door/window cuts are geometric reconstruction candidates. Unsupported markers remain visible for review. Open-space rectangles remove wall volume at full preview height and never remove floor slabs.",
-    "Stair cavities use an explicitly estimated inner core of each configured stair region, retaining perimeter landing coverage. Coloured connectors show system continuity, not measured flights or traversable routes. The owner's service-stair flight counts were guesses from photo counts and wall features; they are not used to generate flights.",
-    "Cellar registration has a conflicting historic elevator position. Subcellar traces and all added-level registrations remain provisional. Roof surfaces are stepped estimates; roof bulkheads are capped and access routes/flights remain unresolved."
+    "The grand stair uses the detailed room study; service stairs use an estimated common envelope with two/four flights and retained floor landings. The bedroom spiral staircase uses a separate drawing-led F2-F3-F4 interpretation with full flight-route openings, marked levels and riser counts. Its XY fit and finishes remain estimates. Service dimensions and riser counts remain estimates; the owner authorized mixed flight counts after the height assessment.",
+    "Cellar registration has a conflicting historic elevator position. Subcellar traces and all added-level registrations remain provisional. Roof surfaces are stepped estimates; roof bulkheads are capped and access routes/flights remain unresolved.",
+    "Upper arrival is provisionally placed at drawing F7 (27.229 m above Ground). The photographed ROOF LEVEL door threshold is unmeasured; no stair is asserted to the higher roof/bulkhead cap."
   ],
   "elevation_schedule": "house-plan/_room-evidence/level-elevations.json",
   "elevation_level_ids": {
@@ -423,65 +424,65 @@
         "ROOF-ADDED-01": {
           "classification": "exterior",
           "surface_elevation_m": -2.263775,
-          "label": "Roof 1 \u00b7 light-court glazing (flat study)"
+          "label": "Roof 1 · light-court glazing (flat study)"
         },
         "ROOF-ADDED-07": {
           "classification": "exterior",
           "surface_elevation_m": -2.263775,
-          "label": "Roof 1 \u00b7 front roof area"
+          "label": "Roof 1 · front roof area"
         },
         "ROOF-ADDED-08": {
           "classification": "exterior",
           "surface_elevation_m": -2.263775,
-          "label": "Roof 1 \u00b7 rear connecting strip"
+          "label": "Roof 1 · rear connecting strip"
         },
         "ROOF-ADDED-09": {
           "classification": "exterior",
           "surface_elevation_m": -2.263775,
-          "label": "Roof 1 \u00b7 side connecting strip"
+          "label": "Roof 1 · side connecting strip"
         },
         "ROOF-ADDED-10": {
           "classification": "exterior",
           "surface_elevation_m": -2.263775,
-          "label": "Roof 1 \u00b7 front side strip"
+          "label": "Roof 1 · front side strip"
         },
         "ROOF-ADDED-11": {
           "classification": "exterior",
           "surface_elevation_m": -2.263775,
-          "label": "Roof 7 \u00b7 cornice area (flat study)"
+          "label": "Roof 7 · cornice area (flat study)"
         },
         "ROOF-ADDED-13": {
           "classification": "exterior",
           "surface_elevation_m": -2.263775,
-          "label": "Roof 9 \u00b7 slate area (flat study)"
+          "label": "Roof 9 · slate area (flat study)"
         },
         "ROOF-ADDED-02": {
           "classification": "exterior",
           "surface_elevation_m": -0.3302,
-          "label": "Roof 2 \u00b7 upper roof"
+          "label": "Roof 2 · upper roof"
         },
         "ROOF-ADDED-03": {
           "classification": "exterior",
-          "label": "Roof 3 \u00b7 height unresolved"
+          "label": "Roof 3 · height unresolved"
         },
         "ROOF-ADDED-04": {
           "classification": "exterior",
           "surface_elevation_m": -0.073025,
-          "label": "Roof 4 \u00b7 service-stair bulkhead cap"
+          "label": "Roof 4 · service-stair bulkhead cap"
         },
         "ROOF-ADDED-05": {
           "classification": "open_to_below",
-          "label": "Roof 5 \u00b7 open to below"
+          "label": "Roof 5 · open to below"
         },
         "ROOF-ADDED-06": {
           "classification": "exterior",
           "surface_elevation_m": -0.073025,
-          "label": "Roof 6 \u00b7 elevator bulkhead cap"
+          "label": "Roof 6 · elevator bulkhead cap"
         },
         "ROOF-ADDED-12": {
           "classification": "exterior",
           "surface_elevation_m": -2.327275,
-          "label": "Roof 8 \u00b7 slate area (flat study)"
+          "label": "Roof 8 · slate area (flat study)"
         }
       },
       "parapets": [
@@ -571,5 +572,288 @@
         }
       ]
     }
+  },
+  "spiral_reconstruction": {
+    "schema_version": "1.0.0",
+    "system_id": "SPIRAL-STAIR",
+    "center_m": [
+      12.65,
+      14.18
+    ],
+    "outer_apothem_m": 1.94,
+    "inner_apothem_m": 0.62,
+    "rail_height_m": 0.91,
+    "source_pages": [
+      "docs/floorplans/efta-pdf/EFTA00258236.pdf",
+      "docs/floorplans/efta-pdf/EFTA00258237.pdf",
+      "docs/floorplans/efta-pdf/EFTA00258238.pdf",
+      "docs/floorplans/efta-pdf/EFTA00258239.pdf",
+      "docs/floorplans/efta-pdf/EFTA00258240.pdf",
+      "docs/floorplans/efta-pdf/EFTA00258241.pdf",
+      "docs/floorplans/efta-pdf/EFTA00258243.pdf",
+      "docs/floorplans/efta-pdf/EFTA00258244.pdf",
+      "docs/floorplans/efta-pdf/EFTA00258245.pdf",
+      "docs/floorplans/efta-pdf/EFTA00258248.pdf"
+    ],
+    "interpretation": "One octagonal bedroom staircase connects F2-F3-F4. Owner lettered Spiral regions are photo-mapping sectors, not rooms or radial partitions. A-216/A-217 establish the raised F2 base, intermediate levels and riser counts; A-218/A-219 establish winding flights around an open well. Dark wood, slender balusters and handrails follow the detail drawings schematically.",
+    "uncertainties": [
+      "Common XY centre, octagon size and floor access poses reconcile existing estimated floor registrations; they are not surveyed dimensions.",
+      "Angular tread spacing, landing extents, radial F2 access-step placement, rail profile and wood colours are reconstruction estimates.",
+      "A-217 rounded riser notes do not exactly sum to the marked landing levels. The model retains the marked counts and distributes each flight rise to meet those levels exactly.",
+      "F4 enclosure height and ceiling detail remain unresolved; no stair is extended to F5."
+    ],
+    "levels": {
+      "floor2": {
+        "elevation_inches": 263.625,
+        "base_elevation_inches": 285,
+        "intermediate_elevation_inches": 399,
+        "risers": [
+          16,
+          13
+        ],
+        "access_angles_deg": [
+          157.5,
+          202.5
+        ],
+        "segment_space_ids": [
+          "F2-UNLABELLED-002",
+          "F2-ADDED-14",
+          "F2-ADDED-13",
+          "F2-ADDED-12",
+          "F2-ADDED-11",
+          "F2-ADDED-10",
+          "F2-ADDED-09"
+        ]
+      },
+      "floor3": {
+        "elevation_inches": 491.75,
+        "intermediate_elevation_inches": 586.25,
+        "risers": [
+          13,
+          15
+        ],
+        "access_angles_deg": [
+          157.5,
+          202.5
+        ],
+        "segment_space_ids": [
+          "F3-UNLABELLED-014",
+          "F3-ADDED-07",
+          "F3-ADDED-08",
+          "F3-ADDED-09",
+          "F3-ADDED-10",
+          "F3-ADDED-11"
+        ]
+      },
+      "floor4": {
+        "elevation_inches": 695.5,
+        "access_angles_deg": [
+          157.5,
+          202.5
+        ],
+        "segment_space_ids": [
+          "F4-UNLABELLED-004",
+          "F4-ADDED-02",
+          "F4-ADDED-05",
+          "F4-ADDED-04"
+        ]
+      }
+    }
+  },
+  "service_reconstruction": {
+    "center_m": [
+      13.73,
+      17.95
+    ],
+    "width_m": 2.4,
+    "length_m": 2.9,
+    "flight_width_m": 0.8,
+    "wall_thickness_m": 0.16,
+    "soffit_m": 0.12,
+    "rail_height_m": 0.9,
+    "arrival_wall_height_m": 2.7,
+    "levels": {
+      "subcellar": {
+        "photo_ids": [
+          "EFTA00000442-000",
+          "EFTA00000443-000",
+          "EFTA00001315-000"
+        ],
+        "target": "cellar",
+        "risers": [
+          9,
+          9
+        ],
+        "corner_risers": 2
+      },
+      "cellar": {
+        "photo_ids": [
+          "EFTA00000380-000",
+          "EFTA00000381-000",
+          "EFTA00000383-000"
+        ],
+        "target": "floor1",
+        "risers": [
+          12,
+          12
+        ],
+        "corner_risers": 3
+      },
+      "floor1": {
+        "photo_ids": [
+          "EFTA00000091-000",
+          "EFTA00000094-000",
+          "EFTA00000096-000",
+          "EFTA00000098-000",
+          "EFTA00000101-000"
+        ],
+        "target": "floor2",
+        "risers": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "corner_risers": 2
+      },
+      "floor2": {
+        "photo_ids": [
+          "EFTA00000154-000",
+          "EFTA00000155-000",
+          "EFTA00000156-000",
+          "EFTA00000157-000"
+        ],
+        "target": "floor3",
+        "risers": [
+          9,
+          9,
+          9,
+          9
+        ],
+        "corner_risers": 2
+      },
+      "floor3": {
+        "photo_ids": [
+          "EFTA00000218-000",
+          "EFTA00000219-000",
+          "EFTA00000220-000",
+          "EFTA00000221-000"
+        ],
+        "target": "floor4",
+        "risers": [
+          8,
+          8,
+          8,
+          8
+        ],
+        "corner_risers": 2
+      },
+      "floor4": {
+        "photo_ids": [
+          "EFTA00000280-000",
+          "EFTA00000281-000",
+          "EFTA00000283-000"
+        ],
+        "target": "floor5",
+        "risers": [
+          12,
+          12
+        ],
+        "corner_risers": 3
+      },
+      "floor5": {
+        "photo_ids": [
+          "EFTA00000342-000",
+          "EFTA00000344-000",
+          "EFTA00000345-000",
+          "EFTA00000552-000"
+        ],
+        "target": "floor6",
+        "risers": [
+          11,
+          11
+        ],
+        "corner_risers": 3
+      },
+      "floor6": {
+        "photo_ids": [
+          "EFTA00000377-000",
+          "EFTA00000378-000",
+          "EFTA00000379-000"
+        ],
+        "target": "floor7",
+        "risers": [
+          12,
+          12
+        ],
+        "corner_risers": 3
+      },
+      "floor7": {
+        "photo_ids": [
+          "EFTA00000378-000",
+          "EFTA00000379-000"
+        ]
+      }
+    },
+    "interpretation": "Estimated service staircase: four flights on Ground–F4; two flights on shorter storeys. Square turning treads, flat end landings, grey carpet, blue-grey metal balusters and wood rails. Flight counts authorized 2026-12-16; envelope, risers, access and finishes remain estimates. Floor landings and access now face the saved service corridors, away from the F6 shed roof, following EFTA00025136 and the owner correction.",
+    "upper_termination_note": "Upper arrival is provisionally placed at drawing F7 (27.229 m above Ground). The photographed ROOF LEVEL door threshold is unmeasured; no stair is asserted to the higher roof/bulkhead cap.",
+    "uncertainties": [
+      "The common 2.40 × 2.90 m clear envelope extends beyond some saved regions; amber source outlines and per-level fit reports expose this difference.",
+      "Clearance samples cover service solids and floor slabs, not beams, utilities or a calibrated walking line.",
+      "The surrounding preview shell is locally replaced to fit this hypothesis. Source plan coordinates and saved editor annotations remain intact."
+    ],
+    "source_photo_directory": "house-plan/Service Stairs",
+    "source_paths": [
+      "docs/floorplans/stairs-reconstruction/service-stairs_image-assignment-refs.png",
+      "docs/floorplans/stairs-reconstruction/service-stair-assessment.md",
+      "house-plan/_blueprints/EFTA00258226.png",
+      "house-plan/_blueprints/EFTA00258227.png",
+      "docs/floorplans/efta-png/EFTA00025136.png"
+    ],
+    "rotation_deg": 180,
+    "access_space_ids": {
+      "floor1": "F1-ADDED-03",
+      "floor5": "F5-ADDED-06",
+      "floor6": "F6-ADDED-04"
+    },
+    "roof_reference_spaces": {
+      "floor6": [
+        "F6-UNLABELLED-002"
+      ]
+    },
+    "orientation_evidence": "Owner correction 2026-12-16: EFTA00025136 shows floor access on the service-corridor end, opposite the shed roof. EFTA00000345 shows the narrow corridor beside the flight. Rotate the complete stair XY pose 180 degrees; retain existing elevations and flight counts."
+  },
+  "exterior_facade": {
+    "schema_version": "1.0.0",
+    "status": "Rear and roof traced from the 2010 facade inspection. Dimensions and roof heights remain approximate.",
+    "inspection_report": "EFTA01084314, PDF pages 26–28 and 30–31",
+    "sources": [
+      {
+        "path": "docs/__unsorted-new/EFTA01084314.pdf",
+        "label": "2010 facade inspection · roof p. 26, north elevation p. 28, east court pp. 30–31"
+      },
+      {
+        "path": "docs/images-of-building/HOUSE-FRONT.png",
+        "label": "Street facade and rooftop photographs"
+      },
+      {
+        "path": "docs/images-of-building/espstein-mahattan.png",
+        "label": "Townhouse diagram (illustrative proportions)"
+      },
+      {
+        "path": "docs/images-of-building/back-satellite-1.webp",
+        "label": "Rear satellite overview"
+      },
+      {
+        "path": "docs/images-of-building/back-satellite-2.webp",
+        "label": "Rear satellite detail"
+      }
+    ],
+    "notes": [
+      "Street front: three bays, arched ground openings, stone courses/balconies, slate mansard dormers and a setback terrace interpreted from supplied photographs.",
+      "The 2010 north elevation (p. 28) supplies the opening pattern from Subcellar to F7. Rear stair projection and below-grade wall returns are estimates.",
+      "The roof plan (p. 26) supplies separate bulkhead footprints, east court and hipped skylight. Roof pitches, individual cap heights and court depth are estimated.",
+      "The shell uses registered F1-F6 bounds and the existing drawing elevations. The inspection report’s 120 ft summary height remains unresolved."
+    ]
   }
 }

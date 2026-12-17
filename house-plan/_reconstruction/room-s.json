@@ -1,0 +1,118 @@
+{
+  "alignment_space_ids": [
+    "F3-S-01"
+  ],
+  "closet_id": null,
+  "display_estimates": {
+    "binding_tolerance_m": 0.6,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.6,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.35,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.22,
+    "wall_height_m": 3.55,
+    "window_head_m": 3.1,
+    "window_sill_m": 0.65
+  },
+  "elevation_reference": {
+    "level_id": "third",
+    "path": "house-plan/_room-evidence/level-elevations.json"
+  },
+  "floor_key": "floor3",
+  "hosts": [],
+  "initial_photo_id": "EFTA00000186-000",
+  "landmarks": [],
+  "legacy_level_key": "3",
+  "notes": [
+    "Floor 3: His dressing room. Source photos and saved names retain their original associations.",
+    "Drawing-schedule elevation is a preview adapter only. Wall/ceiling, mounting heights, colours and furniture profiles are estimates.",
+    "P/R components and ancillary spaces preserve their current saved outlines; boundaries are not verified physical walls.",
+    "R/T photographs show work in progress; missing fixtures and detailed stair flights remain unmodelled."
+  ],
+  "object_ids": [
+    "OBJ-0553B1313880",
+    "OBJ-18162CF4529F",
+    "OBJ-1892E1A351B0",
+    "OBJ-263DFC1E69BF",
+    "OBJ-4B2EDA0C2FD0",
+    "OBJ-4FA65C634A41",
+    "OBJ-57AD1F14B5FA",
+    "OBJ-6D9B55707CA9",
+    "OBJ-D75423AA560E",
+    "OBJ-FE34CD4A8FDE"
+  ],
+  "objects": {
+    "OBJ-18162CF4529F": {
+      "bottom_m": 0,
+      "height_m": 0.9,
+      "major": true,
+      "placement": "floor",
+      "style": "cabinet"
+    },
+    "OBJ-1892E1A351B0": {
+      "bottom_m": 0,
+      "height_m": 2.8,
+      "major": true,
+      "placement": "floor",
+      "style": "wardrobe"
+    },
+    "OBJ-4B2EDA0C2FD0": {
+      "bottom_m": 0,
+      "height_m": 0.55,
+      "major": true,
+      "placement": "floor",
+      "style": "bench"
+    },
+    "OBJ-4FA65C634A41": {
+      "bottom_m": 0,
+      "height_m": 2.8,
+      "major": true,
+      "placement": "floor",
+      "style": "wardrobe"
+    },
+    "OBJ-57AD1F14B5FA": {
+      "bottom_m": 0,
+      "height_m": 3.1,
+      "major": true,
+      "placement": "floor",
+      "style": "curtain"
+    },
+    "OBJ-D75423AA560E": {
+      "bottom_m": 0,
+      "height_m": 0.85,
+      "major": true,
+      "placement": "floor",
+      "style": "armchair"
+    }
+  },
+  "opening_bindings": {
+    "OBJ-0553B1313880": "perimeter-7",
+    "OBJ-263DFC1E69BF": "perimeter-3",
+    "OBJ-6D9B55707CA9": "perimeter-3"
+  },
+  "passage_bindings": {},
+  "plan_only_object_ids": [
+    "OBJ-FE34CD4A8FDE"
+  ],
+  "presentation": {
+    "accent_color": "#8e3a38",
+    "door_color": "#e4dfcf",
+    "floor": "stone",
+    "floor_color": "#cfc6b1",
+    "subtitle": "His dressing room",
+    "wall_color": "#e5e3d5",
+    "wood_color": "#64442c"
+  },
+  "reference_files": [
+    "house-plan/_base-floorplans/floor3_editor_base.png"
+  ],
+  "room_id": "F3-S",
+  "schema_version": "1.0.0",
+  "selection_note": "Explicit stable IDs reviewed against saved footprints and local source photographs. Interpretation does not rewrite authored records.",
+  "space_ids": [
+    "F3-S-01"
+  ],
+  "title": "Room S"
+}

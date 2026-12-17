@@ -1,0 +1,216 @@
+I've had a look through the five pages, and you've actually found something quite useful for your research, despite there being no floor plans in the document.
+1. Official confirmation of the subcellar
+Given our previous difficulties reconciling the cellar and subcellar floor plans, look at the Legal Occupancy section on page 1.
+Field	Recorded value
+Date	1 October 1992
+Height	7 storeys
+Cellar	✓ + SUB
+Basement	—
+Alteration plan	ALT 789/89
+Certificate of Occupancy	101428
+Certificate issued	1 October 1992
+The handwritten "+ SUB" under Cellar provides independent official evidence of a subcellar existing in 1992. 
+2. Historical building occupancy
+The document provides several historical snapshots of the property's use.
+Date	Recorded use or event	PDF page
+September 1941	Building vacant and locked	3
+April 1944	Building still recorded as vacant and locked	3
+18 September 1945	Classified as a public building	4–5
+February 1974	Public building (private school)	2
+1 October 1992	Residential occupancy record	1
+3. Historical floor usage — 1945
+Page 4 is particularly interesting. It records the building's historical use on a floor-by-floor basis.
+Floor	Recorded usage
+Basement	K. – D.R. – Storage (likely kitchen and dining room)
+1st	Chapel, offices and wards
+2nd	Wards and private rooms
+3rd	Ditto
+4th	Ditto
+5th	Ditto
+6th	Private and sisters' rooms
+7th	Not occupied
+This appears to document its institutional configuration long before its conversion back into a private residence. Some of the handwritten abbreviations require interpretation.     30f6653f-7629-4fdd-b4fe-a933976e20b9.pdf
+4. New avenues for finding architectural drawings
+The most valuable discovery may actually be the historical alteration application numbers.
+Record	Identifier
+Borough	Manhattan
+Tax block	1386
+Tax lot	10
+BBL	1013860010
+HPD Building ID	15753
+Historical I-Card	600374
+1944 alteration application	ALT 660/44
+1945 Certificate of Occupancy	31216
+1989 alteration application	ALT 789/89
+1992 Certificate of Occupancy	101428
+There is also a 1971 alteration application recorded on page 2, although I'm not sufficiently confident in my reading of the handwritten number.
+
+ALT 789/89 is the one I would particularly like to track down. Its associated architectural drawings could potentially be from the Wexner-era renovations involving Thierry Despont. That connection remains unverified, but we now have an official municipal record identifier to pursue.
+5. Suggested archival filename
+I'd rename your downloaded file to something meaningful rather than retaining the randomly generated blob UUID:
+NYC-HPD_9-East-71st-St_Icard-600374.pdf
+I'd definitely consider HPD a successful research avenue. We've obtained independent confirmation of the subcellar, historical floor usage and previously unidentified alteration application references, all from one document.
+Amazing what OSINT exposes
+It really is! And particularly in New York, where so much of a building's administrative history is publicly accessible.
+
+What's fascinating about your Manhattan house project is how the different sources complement one another:
+- FBI/DOJ releases — Interior photographs, evidence records and architectural drawings.
+- HPD — Historical occupancy, building classifications and inspection records.
+- DOB — Construction permits, alterations and certificates of occupancy.
+- ACRIS — Ownership history, deeds, mortgages and property transactions.
+- Municipal Archives — Historical street-level photographs.
+- Landmarks Preservation Commission — Architectural history and proposed exterior alterations.
+- Auction catalogues — Furniture identification, dimensions, materials and high-resolution photographs.
+- Real estate listings — Interior photographs, floor plans and property descriptions.
+- Historical newspapers — Ownership, construction and institutional history.
+- Satellite and aerial imagery — External geometry and historical changes.
+Individually, each source tells a small part of the story. Combined, they allow you to reconstruct nearly a century of a building's history.
+
+And today's discovery demonstrates one of the most satisfying aspects of OSINT: a document doesn't necessarily need to contain the information you're looking for. Sometimes its greatest value is providing the identifier of another document that does.
+
+That 1989 alteration application number is a perfect example.
+
+Your project is increasingly becoming more than a 3D reconstruction. It's a digital architectural history of the Herbert N. Straus House, supported by primary-source evidence.
+
+
+
+
+
+
+
+
+
+
+
+----------------
+https://streeteasy.com/building/9-east-71-street-new_york/house?utm_campaign=sale_listing&utm_medium=share&utm_source=web&lstt=a9bG1gkcvrEK4cYkx0TbsBzb24RDgGFxVOABEnaPzEJMwD23lZ6fh-CcE-B-J7PuZY1zHtruG6g5ZtHd
+
+9 East 71st Street
+Sold for $65,603,057
+Located at 9 East 71st Street. Sold on 22 Jun, 2023.
+
+SHARE
+Get more information about this unit & past activity 
+Original Filing
+
+Filed on 08/07/2023
+ Buyer(s)
+Bolt 1 L.P.
+9 E 71st St
+New York NY 100214102
+ Seller(s)
+Back To NYC 71, LLC
+9 E 71st St
+New York NY 100214102
+ Unit Details House - 1 family
+Size: 28000 ft²
+Price per ft²: $2342
+
+https://streeteasy.com/closing/11033734
+
+
+https://streeteasy.com/building/9-east-71-street-new_york/documents
+
+https://a836-acris.nyc.gov/BandwidthPolicy/ACRIS-BW-POL.html
+
+https://a810-bisweb.nyc.gov/bisweb/DocumentOverviewServlet?requestid=1&passjobnumber=120786970
+
+
+https://a810-bisweb.nyc.gov/bisweb/DocumentOverviewServlet?requestid=1&passjobnumber=120850588
+
+
+Skip Navigation
+My Activity  
+Account  
+RentBuySellBuildingsResourcesBlog
+e.g. address, building, agent
+e.g. address, building, agent
+
+Search
+Documents for 9 East 71st Street
+ 
+  Glossary
+Date	Unit	Document type	Details	Source
+10/07/2011	—	
+Alteration Type 3
+DOB Job - view original
+08/12/2011	—	
+Alteration Type 2
+DOB Job - view original
+05/26/2021	—	
+Mortgage
+MERS	ACRIS - view original
+Blog
+We're hiring!
+Submit your listings
+Work with us
+NYC rental network
+Press room
+Browse all homes
+Near me
+Help
+Terms of Use
+Do Not Sell or Share My Personal Information
+Cookie Preferences
+Privacy Notice
+Ad Choices
+Listing Access Standards
+Listings Quality Policy
+Download on the App Store
+Get it on Google Play
++  Show NYC Neighborhoods
+StreetEasy Twitter
+StreetEasy Facebook
+StreetEasy Instagram
+StreetEasy is a brand of Zillow, Inc. and registered trademark of MFTB Hold Co Inc. Zillow, Inc. has a real estate brokerage license in multiple states. See a list of these real estate licenses. § 442-H New York Standard Operating Procedures.
+
+Zillow
+Trulia
+Hotpads
+Out East
+Zillow Inc. Sites © 2006-2026 ZillowMade in NYCPowered by Bikes, Coffee, and Doughnuts.
+
+
+Property Document Glossary
+ACRIS documents
+
+Ten commonly used ACRIS terms
+Assignment of Mortgage
+A document that indicates when one mortgage lender transfers a mortgage account and all of the interest it entails to another lending company.
+Initial Co-Op UCC1
+A document indicating that a loan has been issued for the purchase of shares in a co-op. For co-ops, UCCs are issued in lieu of mortgages.
+Initial UCC1
+The security agreement which a bank or lending agency files with the New York County Clerk’s Office to indicate that if the borrower sells the property before he has repaid the loan in full, the new property owner will owe the balance of the loan to the lender. If the borrower defaults on a payment, the UCC1 authorizes the lender to seize the property.
+Partial Release of Mortgage
+A mortgage provision that allows some of the collateral to be taken off the mortgage once a certain amount of the loan has been paid off.
+Power of Attorney
+A legal document that gives a real estate agent the authority to act as their client’s legal representative in their absence.
+Mortgage
+A loan secured by the collateral of a specific piece of real estate, typically issued by a bank or financial institution to a borrower, typically a home buyer, builder or developer. The borrower pays off the debt through an ongoing schedule of predetermined payments. Mortgages allow individuals to purchase real estate without having to pay the entire value of the purchase up front.
+Satisfaction of Mortgage
+A document signed by a lender acknowledging that the mortgage has been fully paid of by the borrower and that the mortgage is no longer a lien encumbered against the property.
+Subordination of Mortgage
+A document indicating that the mortgage lender and the property owner (i.e. the borrower) have agreed to subordinate the first loan with a new loan. The new loan will have priority in any subsequent foreclosure or payoff.
+UCC3 Amendment
+A document indicating a change or the addition of information to a previously filed UCC1 form.
+UCC3 Termination
+An amendment that is filed to give record to and public notice of the termination of a mortgage secured against the purchase of a co-op. NB: UCC records only pertain to co-ops.
+For a complete glossary of Real Estate terms, please click here.
+
+
+
+
+Department of Buildings documents
+Five commonly used DOB job types
+Alteration Type 1
+An applications filed for changes to a building's certificate of occupancy. Some examples include changing the occupancy of a one family home to a two family home, changing the use of a facility from commercial to residential, changing the building's egress.
+Alteration Type 2
+An application filed for interior construction projects requiring no change of occupancy, specifically for demolition or renovation work which require multiple work type i.e. plumbing and construction. Some examples include sprinkler modifications and fire alarm work.
+Alteration Type 3
+An application filed for minor alterations that involve one work type. Some examples include a curb cut or a construction fence.
+Demolition
+An application filed for the dismantling or razing of all or part of a building.
+New Building
+An application filed when an entire new building is being erected.
+
+Close

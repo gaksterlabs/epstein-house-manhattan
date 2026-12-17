@@ -35,6 +35,7 @@
   "legacy_level_key": "1",
   "notes": [
     "Three connected flights, two quarter-turn landings and a floor 2 gallery are supported by the F1/F2 plans and photographs. 34 risers (12/10/12), reconciled flight extents, rail height, nosings and repeated scrollwork are estimates. The 5.172075 m rise adopts the drawing second-floor finish at 21 ft 11 5/8 in relative to ground at 5 ft only for this study. The supplied PDF is stamped EFTA00258300 (A-291) and details limestone entrance steps, not this complete wooden stair.",
+    "Facing the fireplace, the ascent starts on the left in EFTA00000055; flights run image-left along the upper edge, image-down along the left wall, then image-right to the lower gallery arrival.",
     "Saved stair rectangles are reconciled by up to 30 px to make continuous flights and level turning platforms; original coordinates and camera estimates are preserved.",
     "Floor 2 is represented by the gallery beside the opening, not a solid cap over the stair. Toggle Floor 2 landing to see the hall below.",
     "Dark wood treads, cream armchairs, an octagonal chess table, diamond floor insets, metal scroll rails and gold trim follow local photos. Their detailed profiles, dimensions and colours remain schematic.",
@@ -209,57 +210,58 @@
   "staircase": {
     "arrival_px": [
       540,
-      1013
+      1351
     ],
     "flights": [
       {
         "end_px": [
           241,
-          1351
+          1013
         ],
-        "inner_side": 1,
+        "inner_side": -1,
         "risers": 12,
-        "source_id": "OBJ-B3487442AF6C",
+        "source_id": "OBJ-29901DAD38E7",
         "start_px": [
           520,
-          1351
+          1013
         ],
         "width_px": 112
       },
       {
         "end_px": [
           185,
-          1069
+          1295
         ],
-        "inner_side": 1,
+        "inner_side": -1,
         "risers": 10,
         "source_id": "OBJ-E43A10B638C2",
         "start_px": [
           185,
-          1295
+          1069
         ],
         "width_px": 112
       },
       {
         "end_px": [
           520,
-          1013
+          1351
         ],
-        "inner_side": 1,
+        "inner_side": -1,
         "risers": 12,
-        "source_id": "OBJ-29901DAD38E7",
+        "source_id": "OBJ-B3487442AF6C",
         "start_px": [
           241,
-          1013
+          1351
         ],
         "width_px": 112
       }
     ],
     "footprint_tolerance_px": 30,
-    "interpretation": "Three connected flights, two quarter-turn landings and a floor 2 gallery are supported by the F1/F2 plans and photographs. 34 risers (12/10/12), reconciled flight extents, rail height, nosings and repeated scrollwork are estimates. The 5.172075 m rise adopts the drawing second-floor finish at 21 ft 11 5/8 in relative to ground at 5 ft only for this study. The supplied PDF is stamped EFTA00258300 (A-291) and details limestone entrance steps, not this complete wooden stair.",
+    "interpretation": "Three connected flights, two quarter-turn landings and a floor 2 gallery are supported by the F1/F2 plans and photographs. 34 risers (12/10/12), reconciled flight extents, rail height, nosings and repeated scrollwork are estimates. The 5.172075 m rise adopts the drawing second-floor finish at 21 ft 11 5/8 in relative to ground at 5 ft only for this study. The supplied PDF is stamped EFTA00258300 (A-291) and details limestone entrance steps, not this complete wooden stair. Facing the fireplace, the ascent starts on the left in EFTA00000055; flights run image-left along the upper edge, image-down along the left wall, then image-right to the lower gallery arrival.",
     "photo_ids": [
       "EFTA00000053-000",
       "EFTA00000054-000",
+      "EFTA00000055-000",
       "EFTA00000089-000",
       "EFTA00000090-000",
       "EFTA00000820-000",
@@ -279,25 +281,25 @@
     "turn_landings_px": [
       [
         129,
-        1295,
-        241,
-        1407
-      ],
-      [
-        129,
         957,
         241,
         1069
+      ],
+      [
+        129,
+        1295,
+        241,
+        1407
       ]
     ],
     "upper_guard_px": [
       [
         520,
-        1069
+        1295
       ],
       [
         520,
-        1407
+        957
       ]
     ],
     "upper_landing_px": [

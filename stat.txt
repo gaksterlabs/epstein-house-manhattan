@@ -1,0 +1,516 @@
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   AGENTS.md
+	modified:   CHANGELOG.md
+	modified:   README.md
+	deleted:    docs/MASTER-FLOORPLANS.psd
+	deleted:    docs/_other-floorplans/EFTA00257881-Cellar-.pdf
+	deleted:    docs/_other-floorplans/EFTA00257882-F6-.pdf
+	deleted:    docs/_other-floorplans/EFTA00257883-F5-.pdf
+	deleted:    docs/_other-floorplans/EFTA00257884-F4-.pdf
+	deleted:    docs/_other-floorplans/EFTA00257885-F3-.pdf
+	deleted:    docs/_other-floorplans/EFTA00257886-F2-.pdf
+	deleted:    docs/_other-floorplans/EFTA00257887-F1-.pdf
+	deleted:    docs/efta-contact-sheet.pdf
+	modified:   docs/floor1-reconstruction.md
+	deleted:    docs/floorplan-contact-sheet/ContactSheet.pdf
+	deleted:    docs/floorplan-contact-sheet/Sheet_001.png
+	deleted:    docs/floorplan-contact-sheet/Sheet_002.png
+	deleted:    docs/floorplan-contact-sheet/Sheet_003.png
+	deleted:    docs/floorplan-contact-sheet/Sheet_004.png
+	deleted:    docs/floorplan-contact-sheet/Sheet_005.png
+	deleted:    docs/floorplan-contact-sheet/Sheet_006.png
+	deleted:    docs/floorplan-contact-sheet/Sheet_007.png
+	deleted:    docs/floorplan-contact-sheet/Sheet_008.png
+	deleted:    docs/floorplan-contact-sheet/Sheet_009.png
+	deleted:    docs/floorplan-contact-sheet/Sheet_010.png
+	deleted:    docs/floorplan-contact-sheet/Sheet_011.png
+	deleted:    docs/research/11d3ed2fd8ba1a1f6c6717f5ed16842f-uncropped_scaled_within_1344_1008.webp
+	deleted:    docs/research/1933 Herbert Straus Mansion -- No. 9 East 71st Street.pdf
+	deleted:    docs/research/301-66th_reddit.pdf
+	deleted:    docs/research/301_66th_St.pdf
+	deleted:    docs/research/9 East 71st Real estate listing Zillow.pdf
+	deleted:    docs/research/9_East_71st_Street_Research_Dossier.pdf
+	deleted:    docs/research/Bill-clinton-hot-tub_The Telegraph.pdf
+	deleted:    "docs/research/Curbed- Storied and Sordid - The History of Jeffrey Epstein\342\200\231s Just-Sold Mansion.pdf"
+	deleted:    docs/research/F3-adjusted-image
+	deleted:    docs/research/F3-adjusted-image-v2.png
+	deleted:    docs/research/Here's an Epstein timeline.pdf
+	deleted:    "docs/research/How Jeffrey Epstein\342\200\231s art curation and framing manufactured authority.pdf"
+	deleted:    docs/research/JEFFREY EPSTEIN ART INVESTIGATION - COMPLETE FORENSIC COMPILATION.pdf
+	deleted:    docs/research/Jeffrey Accuser - art group helped him.pdf
+	deleted:    docs/research/Jeffrey Epstein- International Moneyman of Mystery.pdf
+	deleted:    "docs/research/Jeffrey Epstein\342\200\231s Art Collection - A Guide to the Works, Money, Properties, and Missing Inventory.pdf"
+	deleted:    "docs/research/Jeffrey Epstein\342\200\231s Janky Art Pops Up at Auction, and Here\342\200\231s What We Learn.pdf"
+	deleted:    docs/research/Mentions the house in one of wexner's  other purchases.pdf
+	deleted:    docs/research/Millea Bros Ltd.pdf
+	deleted:    docs/research/NOTES.md
+	deleted:    docs/research/Observer 1998 - mentions the sale of the house to Wexner.pdf
+	deleted:    docs/research/STILL_TO_EXTRACT-2.md
+	deleted:    docs/research/STILL_TO_EXTRACT-3.md
+	deleted:    docs/research/STILL_TO_EXTRACT.md
+	deleted:    docs/research/The Talented Mr Epstein.pdf
+	deleted:    docs/research/The objectsandthemoney.pdf
+	deleted:    docs/research/Town & Country Mag - Inside Jeffrey Epstein's $77 Million NYC Townhouse.pdf
+	deleted:    docs/research/Who is Casey Wasserman_ Why artists are cutting ties over Epstein fallout.pdf
+	deleted:    "docs/research/Why Jeffrey Epstein\342\200\231s art record is hard to piece together.pdf"
+	deleted:    docs/research/above-the-front-door.webp
+	deleted:    docs/research/furniture-image-zips/bed-photographs-lot-1197.zip
+	deleted:    docs/research/furniture-image-zips/candelabra-photographs-lot-3047.zip
+	deleted:    docs/research/furniture-image-zips/chair-photographs-lot-3104.zip
+	deleted:    docs/research/furniture-image-zips/charger-photographs-lot-3241.zip
+	deleted:    docs/research/furniture-image-zips/clock-photographs-lot-3126.zip
+	deleted:    docs/research/furniture-image-zips/commode-photographs-lot-3101.zip
+	deleted:    docs/research/furniture-image-zips/domergue-portrait-photographs-goantiques-263040196.zip
+	deleted:    docs/research/furniture-image-zips/furniture-discovery-EFTA-batch-2026-12-05-SHA256.txt
+	deleted:    docs/research/furniture-image-zips/furniture-discovery-EFTA-batch-2026-12-05.zip
+	deleted:    docs/research/furniture-image-zips/jordaens-photographs-lot-3272.zip
+	deleted:    docs/research/furniture-image-zips/murano-lamp-photographs-lot-1182.zip
+	deleted:    docs/research/furniture-image-zips/pedestal-photographs-lot-3284.zip
+	deleted:    docs/research/furniture-image-zips/russian-candelabra-photographs-lot-3287.zip
+	deleted:    docs/research/furniture-image-zips/sculpture-photographs-lot-3194.zip
+	deleted:    docs/research/furniture-image-zips/sumo-book-photographs-quittenbaum-145B-472.zip
+	deleted:    docs/research/furniture-image-zips/venus-photographs-lot-3113.zip
+	deleted:    "docs/research/furniture/'Sumo' book with stand, 1999 \342\200\223 _ Lot 472 \342\200\223 Design.pdf"
+	deleted:    docs/research/furniture/18thchair.pdf
+	deleted:    docs/research/furniture/Alberto Pinto Sourced Custom Leather Bolster Chair - Jun 12, 2025 _ Millea Bros Ltd In Nj.pdf
+	deleted:    docs/research/furniture/Alberto Pinto designed, room-size Irish carpet.pdf
+	deleted:    docs/research/furniture/Alberto Pinto designed, room-size Irish carpet2.pdf
+	deleted:    docs/research/furniture/Alberto Pinto sourced Art Deco style credenza.pdf
+	deleted:    docs/research/furniture/Alberto Pinto sourced Murano glass table lamp.pdf
+	deleted:    docs/research/furniture/Alberto Pinto sourced custom leather bolster chair.pdf
+	deleted:    docs/research/furniture/Alberto Pinto sourced custom rosewood bench.pdf
+	deleted:    docs/research/furniture/Alberto Pinto sourced mohair corner love seat.pdf
+	deleted:    docs/research/furniture/Alberto Pinto sourced oversized ottoman.pdf
+	deleted:    docs/research/furniture/Alberto Pinto sourced oversized swivel chair,.pdf
+	deleted:    docs/research/furniture/Alberto Pinto sourced silk upholstered banquette.pdf
+	deleted:    docs/research/furniture/Alberto Pinto supplied floor lamp.pdf
+	deleted:    docs/research/furniture/Alberto Pinto, Alberto Pinto sourced custom leather bolster chair.pdf
+	deleted:    docs/research/furniture/AlbertoPintoAuctionCatalog_1_of_2.pdf
+	deleted:    docs/research/furniture/AlbertoPintoAuctionCatalog_2_of_2.pdf
+	deleted:    docs/research/furniture/Antique Chinese Terracotta Warrior Figure, Qin Shi Huang Style, 1900s.pdf
+	deleted:    docs/research/furniture/Atelier Desfosse, Baroque style side tables.pdf
+	deleted:    docs/research/furniture/Camille LeFevre, bronze, ex Alberto Pinto, Camille LeFevre.pdf
+	deleted:    docs/research/furniture/Contemporary Atelier textured giltwood table.pdf
+	deleted:    docs/research/furniture/Contemporary patio table with Tuuci umbrella.pdf
+	deleted:    docs/research/furniture/Exper-report-of-Jorge-Amadorgov.uscourts.nysd.591653.238.31.pdf
+	deleted:    docs/research/furniture/Fine Red Velvet and Polychrome Needlework Upholstered Sofa, Designed by Alberto Pinto.pdf
+	deleted:    docs/research/furniture/Fine Red Velvet and Polychrome Needlework Upholstered Sofa.pdf
+	deleted:    docs/research/furniture/Florentine style carved giltwood tabernacle frame sold at auction on 13th June _ Bidsquare.pdf
+	deleted:    docs/research/furniture/H2037-L406911014_original.jpg
+	deleted:    docs/research/furniture/Image of 1922 Salon Miss Spinelly painting by J.G. Domergue by Domergue, Jean-Gabriel (1889-1962).pdf
+	deleted:    docs/research/furniture/Ingrid Donat (style), custom giltwood bench.pdf
+	deleted:    docs/research/furniture/Invaluable-MilleaBros-Select-day1-25june2026-p1_of_2.pdf
+	deleted:    docs/research/furniture/Invaluable-MilleaBros-Select-day1-25june2026-p2_of_2.pdf
+	deleted:    docs/research/furniture/Jacob Jordaens (after), large charcoal and pastel sold at auction on 13th June _ Bidsquare.pdf
+	deleted:    docs/research/furniture/Jean Adolphe Lavergne, pedestal clock sold at auction on 13th June _ Bidsquare.pdf
+	deleted:    docs/research/furniture/Jean Gabriel Domergue Monumental Art Deco Portrait of Andree Spinelly.pdf
+	deleted:    docs/research/furniture/Jeffrey Epstein's Naked Paintings - Labor Intensive Art.pdf
+	deleted:    docs/research/furniture/Large Rouen faience armorial charger sold at auction on 13th June _ Bidsquare.pdf
+	deleted:    docs/research/furniture/Louis Royer (circle), bronze Venus de Medici, 62_h sold at auction on 13th June _ Bidsquare.pdf
+	deleted:    docs/research/furniture/Louis XIV ebonized and metal inlaid commode sold at auction on 13th June _ Bidsquare.pdf
+	deleted:    docs/research/furniture/MillieBros-Day3--Page1.pdf
+	deleted:    docs/research/furniture/MillieBros-Day3--Page2.pdf
+	deleted:    docs/research/furniture/Monumental Napoleon III giltwood pier mirror.pdf
+	deleted:    docs/research/furniture/Napoleon III sculptural bronze mantel clock.pdf
+	deleted:    docs/research/furniture/Nice pair Art Deco style lighted display pedestals,.pdf
+	deleted:    docs/research/furniture/Orseolo Chandelier Fornace Mian _ Artemest.pdf
+	deleted:    docs/research/furniture/Pair Alberto Pinto sourced lounge chairs.pdf
+	deleted:    docs/research/furniture/Pair Alberto Pinto sourced plaster pedestals.pdf
+	deleted:    docs/research/furniture/Pair Hellenistic style composition Krater lamps.pdf
+	deleted:    docs/research/furniture/Pair Louis Philippe mahogany hall benches sold at auction on 13th June _ Bidsquare.pdf
+	deleted:    docs/research/furniture/Pair Russian Empire style column pedestals sold at auction on 13th June _ Bidsquare.pdf
+	deleted:    docs/research/furniture/Pair Russian ormolu candelabra, ex Kremlin sold at auction on 13th June _ Bidsquare.pdf
+	deleted:    docs/research/furniture/Pair Spanish Colonial silver-mounted armchairs for sale at auction on 13th June _ Bidsquare.pdf
+	deleted:    docs/research/furniture/Pair large Chinese figures, ex Alberto Pinto Coll.pdf
+	deleted:    docs/research/furniture/Pair large Mid-Century marble column lamps.pdf
+	deleted:    docs/research/furniture/PictureCellarCorridor.pdf
+	deleted:    docs/research/furniture/PictureCellarCorridor2.pdf
+	deleted:    docs/research/furniture/RoomD--H2037-L410519773_original.jpg
+	deleted:    docs/research/furniture/RoomD--expressionist-style-oil-on-canvas-3GWOL-570.Jpeg
+	deleted:    docs/research/furniture/RoomL-Blackchairs.pdf
+	deleted:    docs/research/furniture/RoomM-couch.pdf
+	deleted:    docs/research/furniture/RoomY--floorlamp.pdf
+	deleted:    docs/research/furniture/Sold at Auction_ Alberto Pinto, Alberto Pinto sourced Murano glass table lamp.pdf
+	deleted:    docs/research/furniture/Sold at Auction_ Grosfeld House bookcase cabinet.pdf
+	deleted:    docs/research/furniture/Sold at Auction_ Jorge Alvarez Signed Oil on Canvas Mural Painting, Coming of Age Ceremony, 1995.pdf
+	deleted:    docs/research/furniture/Sold at Auction_ Louis XIV Provincial walnut canape a l'oreille.pdf
+	deleted:    docs/research/furniture/Vizio Gallevia 42in Liquid Crystal HDTV.pdf
+	deleted:    docs/research/furniture/Wicker chairs & ottomans supplied by Alberto Pinto.pdf
+	deleted:    docs/research/furniture/bedhead.pdf
+	deleted:    docs/research/furniture/blue-checkered-chairs.pdf
+	deleted:    docs/research/furniture/bluelamps.pdf
+	deleted:    docs/research/furniture/bust.pdf
+	deleted:    docs/research/furniture/drawers.pdf
+	deleted:    docs/research/furniture/ff.pdf
+	deleted:    docs/research/furniture/goldbench.pdf
+	deleted:    docs/research/furniture/greenglobe.pdf
+	deleted:    docs/research/furniture/hiddencameras.pdf
+	deleted:    docs/research/furniture/his-bed.pdf
+	deleted:    docs/research/furniture/horntable.pdf
+	deleted:    docs/research/furniture/loungechairrs.pdf
+	deleted:    docs/research/furniture/mirror.pdf
+	deleted:    docs/research/furniture/painting1264.pdf
+	deleted:    docs/research/furniture/snake-lamp.pdf
+	deleted:    docs/research/furniture/snakelamp2.pdf
+	deleted:    docs/research/furniture/statue.pdf
+	deleted:    docs/research/furniture/v.pdf
+	deleted:    docs/research/furniture/whitestatue1.pdf
+	deleted:    docs/research/furniture/whitestatue2.pdf
+	deleted:    docs/research/furniture/zebra-picture.pdf
+	deleted:    docs/research/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 2nd floor, salon looking N.W. toward mantel..webp
+	deleted:    docs/research/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 3rd floor, S.W. corner bedroom..webp
+	deleted:    docs/research/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 3rd floor, bath..webp
+	deleted:    docs/research/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 3rd floor, bath2.webp
+	deleted:    docs/research/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 4th floor, sitting room..webp
+	deleted:    docs/research/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 7th floor laundry from door at S.E. corner looking N.W...webp
+	deleted:    docs/research/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, first floor stairs, looking S.W...webp
+	deleted:    docs/research/historic-photos/mappingnyc-num11-1977-MuseumOfCityofNewYork.webp
+	deleted:    docs/research/millea-bros-catalogs/Millea Bros Catalog - ABC Estate Find (Days 1 to 3) - June 17-19 2025.pdf
+	deleted:    docs/research/millea-bros-catalogs/Millea Bros Catalog - SELECT (Days 1 to 3) - June 11-13 2025.pdf
+	deleted:    docs/research/millea-bros-catalogs/README.md
+	deleted:    docs/research/room-A-monitoring-equipment/Manhattan_House_Security_Equipment_Assessment.pdf
+	deleted:    docs/research/room-A-monitoring-equipment/Manhattan_House_Winsted_Security_Console.pdf
+	deleted:    docs/research/working-plan-sources.md
+	modified:   docs/room-d-reconstruction.md
+	modified:   docs/specifications/building-reconstruction.md
+	modified:   docs/specifications/room-reconstruction.md
+	deleted:    docs/stairs-reconstruction/README.md
+	deleted:    docs/stairs-reconstruction/service-&-spiral-stairs_working.vsdx
+	deleted:    docs/stairs-reconstruction/service-stairs_image-assignment-refs.png
+	deleted:    docs/stairs-reconstruction/spiral-staircase/2n.psd
+	deleted:    docs/stairs-reconstruction/spiral-staircase/3n.psd
+	deleted:    docs/stairs-reconstruction/spiral-staircase/4n.psd
+	deleted:    docs/stairs-reconstruction/spiral-staircase/spiral-stairs.psd
+	deleted:    docs/stairs-reconstruction/spiral-stairs_image-assignment-refs.jpg
+	modified:   house-plan/_reconstruction/building.json
+	modified:   house-plan/_reconstruction/room-d.json
+	modified:   house-plan/_room-corrections/floor6.json
+	modified:   house-plan/_room-corrections/roof.json
+	modified:   tests/building-reconstruction-browser.cjs
+	modified:   tests/reconstruction-browser.cjs
+	modified:   tests/test_building_reconstruction.py
+	modified:   tests/test_floor1_reconstruction.py
+	modified:   tests/test_reconstruction.py
+	modified:   tests/test_reconstruction_stairs.py
+	modified:   tools/building-preview.html
+	modified:   tools/building-preview.js
+	modified:   tools/package_3d_reviews.py
+	modified:   tools/reconstruct_building.py
+	modified:   tools/reconstruct_floor1.py
+	modified:   tools/reconstruct_room.py
+	modified:   tools/reconstruction-furnishings.js
+	modified:   tools/reconstruction-preview.html
+	modified:   tools/reconstruction-preview.js
+	modified:   tools/stage_checkout.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	3d-models/preview-floor2.cmd
+	3d-models/preview-floor3.cmd
+	3d-models/preview-floor4.cmd
+	3d-models/preview-floor5.cmd
+	3d-models/preview-floor6.cmd
+	3d-models/preview-service-stairs.cmd
+	3d-models/preview-spiral-stairs.cmd
+	QUICK-COMMANDS-SHEET.txt
+	docs/Drawing5.png
+	docs/NOTES.md
+	docs/__unsorted-new/A. Evidence List_0_0_0_0.pdf
+	docs/__unsorted-new/Manhattan_House_Vehicle_Parking_Research.pdf
+	docs/__unsorted-new/NYC_OpenData_ACRIS_Datasets.pdf
+	docs/__unsorted-new/back-satellite-1.webp
+	docs/__unsorted-new/back-satellite-2.webp
+	docs/articles-about-building/3 Underground Floors.pdf
+	docs/articles-about-building/Bill-clinton-hot-tub_The Telegraph.pdf
+	docs/articles-about-building/Chilling details of Epstein's home exposed as contractor spills 'My mouth dropped open.pdf
+	"docs/articles-about-building/Curbed- Storied and Sordid - The History of Jeffrey Epstein\342\200\231s Just-Sold Mansion.pdf"
+	docs/articles-about-building/Herbert_N._Straus_House.pdf
+	"docs/articles-about-building/How Jeffrey Epstein\342\200\231s art curation and framing manufactured authority.pdf"
+	docs/articles-about-building/JEFFREY EPSTEIN ART INVESTIGATION - COMPLETE FORENSIC COMPILATION.pdf
+	docs/articles-about-building/Jeffrey Accuser - art group helped him.pdf
+	docs/articles-about-building/Jeffrey Epstein- International Moneyman of Mystery.pdf
+	"docs/articles-about-building/Jeffrey Epstein\342\200\231s Art Collection - A Guide to the Works, Money, Properties, and Missing Inventory.pdf"
+	"docs/articles-about-building/Jeffrey Epstein\342\200\231s Janky Art Pops Up at Auction, and Here\342\200\231s What We Learn.pdf"
+	docs/articles-about-building/Mentions the house in one of wexner's  other purchases.pdf
+	docs/articles-about-building/Observer 1998 - mentions the sale of the house to Wexner.pdf
+	docs/articles-about-building/READ this one.pdf
+	docs/articles-about-building/The Talented Mr Epstein.pdf
+	docs/articles-about-building/The objectsandthemoney.pdf
+	docs/articles-about-building/Town & Country Mag - Inside Jeffrey Epstein's $77 Million NYC Townhouse.pdf
+	docs/articles-about-building/Who is Casey Wasserman_ Why artists are cutting ties over Epstein fallout.pdf
+	"docs/articles-about-building/Why Jeffrey Epstein\342\200\231s art record is hard to piece together.pdf"
+	docs/articles-about-building/prince andrew.pdf
+	docs/building-details/9 East 71st Real estate listing Zillow.pdf
+	docs/building-details/9_East_71st_Street_Research_Dossier.pdf
+	docs/building-details/Alteration 1-deets.pdf
+	docs/building-details/Alteration 1.pdf
+	docs/building-details/Floor-heights.txt
+	docs/building-details/M000029128.PDF
+	docs/building-details/M000029180.PDF
+	docs/building-details/M000033329.PDF
+	docs/building-details/M000058086.PDF
+	docs/building-details/M000074278.PDF
+	docs/building-details/M000077823.PDF
+	docs/building-details/M000101428.PDF
+	docs/building-details/M00100929A.PDF
+	docs/building-details/PW1-SC100219015 2011_10_11 10_45_15 -- has his signature.pdf
+	docs/building-details/PW2-SC130044332 2012_01_06 13_00_44.pdf
+	docs/building-details/Property-details.txt
+	docs/building-details/TR1-SC100219011 2011_10_11 10_45_47.pdf
+	docs/building-details/a1.pdf
+	docs/building-details/bin.pdf
+	docs/building-details/facade-comparison-EFTA01084314.md
+	docs/building-details/house rexcords.pdf
+	docs/cost-retrospective/2026-12-14-development-cost-analysis.md
+	docs/cost-retrospective/2026-12-14-session-evidence.json
+	docs/cost-retrospective/2026-12-14-task-breakdown.csv
+	docs/decisions/0034-building-detailed-floor1.md
+	docs/decisions/0035-floor3-room-studies.md
+	docs/decisions/0036-bedroom-spiral-stair.md
+	docs/decisions/0037-service-stair-study.md
+	docs/decisions/0038-photographic-building-facade.md
+	docs/decisions/0039-facade-floor-controls.md
+	docs/decisions/0040-inspection-report-facade.md
+	docs/decisions/0041-floor2-room-studies.md
+	docs/decisions/0042-floor4-room-studies.md
+	docs/decisions/0043-floor5-room-studies.md
+	docs/decisions/0044-floor6-room-studies.md
+	docs/floor2-reconstruction.md
+	docs/floor3-reconstruction.md
+	docs/floor4-reconstruction.md
+	docs/floor5-reconstruction.md
+	docs/floor6-reconstruction.md
+	docs/floorplans/_MASTER/Clipboard Text.txt
+	docs/floorplans/_MASTER/MASTER-FLOORPLANS.psd
+	docs/floorplans/floorplan-contact-sheet/ContactSheet.pdf
+	docs/floorplans/floorplan-contact-sheet/Sheet_001.png
+	docs/floorplans/floorplan-contact-sheet/Sheet_002.png
+	docs/floorplans/floorplan-contact-sheet/Sheet_003.png
+	docs/floorplans/floorplan-contact-sheet/Sheet_004.png
+	docs/floorplans/floorplan-contact-sheet/Sheet_005.png
+	docs/floorplans/floorplan-contact-sheet/Sheet_006.png
+	docs/floorplans/floorplan-contact-sheet/Sheet_007.png
+	docs/floorplans/floorplan-contact-sheet/Sheet_008.png
+	docs/floorplans/floorplan-contact-sheet/Sheet_009.png
+	docs/floorplans/floorplan-contact-sheet/Sheet_010.png
+	docs/floorplans/floorplan-contact-sheet/Sheet_011.png
+	docs/floorplans/non-efta/alleged-floor-plan-of-9-east-71st-street-v0-sg5yn1lqgwdf1.webp
+	docs/floorplans/non-efta/alleged-floor-plan-of-9-east-71st-street-v0-yai9180qgwdf1.webp
+	docs/floorplans/non-efta/architectural-overview-of-epsteins-residences-design-v0-59mad4vx0b2g1.webp
+	docs/floorplans/stairs-reconstruction/README.md
+	docs/floorplans/stairs-reconstruction/bedroom-spiral.md
+	docs/floorplans/stairs-reconstruction/examples-of-plan-symbology/922_W_Clark_Approved_Plans.pdf
+	docs/floorplans/stairs-reconstruction/examples-of-plan-symbology/new 2.txt
+	docs/floorplans/stairs-reconstruction/service-&-spiral-stairs_working.vsdx
+	docs/floorplans/stairs-reconstruction/service-stair-assessment.md
+	docs/floorplans/stairs-reconstruction/service-stair-build.md
+	docs/floorplans/stairs-reconstruction/service-stairs_image-assignment-refs.png
+	docs/floorplans/stairs-reconstruction/spiral-staircase/2n.psd
+	docs/floorplans/stairs-reconstruction/spiral-staircase/3n.psd
+	docs/floorplans/stairs-reconstruction/spiral-staircase/4n.psd
+	docs/floorplans/stairs-reconstruction/spiral-staircase/spiral-stairs.psd
+	docs/floorplans/stairs-reconstruction/spiral-stairs_image-assignment-refs.jpg
+	"docs/furniture/A New Jersey Auction House Is Selling Jeffrey Epstein\342\200\231s Art.pdf"
+	docs/furniture/F3-adjusted-image
+	docs/furniture/F3-adjusted-image-v2.png
+	docs/furniture/Millea Bros Ltd.pdf
+	docs/furniture/STILL_TO_EXTRACT-2.md
+	docs/furniture/STILL_TO_EXTRACT-3.md
+	docs/furniture/STILL_TO_EXTRACT.md
+	docs/furniture/furniture-image-zips/bed-photographs-lot-1197.zip
+	docs/furniture/furniture-image-zips/candelabra-photographs-lot-3047.zip
+	docs/furniture/furniture-image-zips/chair-photographs-lot-3104.zip
+	docs/furniture/furniture-image-zips/charger-photographs-lot-3241.zip
+	docs/furniture/furniture-image-zips/clock-photographs-lot-3126.zip
+	docs/furniture/furniture-image-zips/commode-photographs-lot-3101.zip
+	docs/furniture/furniture-image-zips/domergue-portrait-photographs-goantiques-263040196.zip
+	docs/furniture/furniture-image-zips/furniture-discovery-EFTA-batch-2026-12-05-SHA256.txt
+	docs/furniture/furniture-image-zips/furniture-discovery-EFTA-batch-2026-12-05.zip
+	docs/furniture/furniture-image-zips/jordaens-photographs-lot-3272.zip
+	docs/furniture/furniture-image-zips/murano-lamp-photographs-lot-1182.zip
+	docs/furniture/furniture-image-zips/pedestal-photographs-lot-3284.zip
+	docs/furniture/furniture-image-zips/russian-candelabra-photographs-lot-3287.zip
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194.zip
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/README.txt
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/SHA256SUMS.txt
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/index.html
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/manifest.json
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/photos/01_31055571.jpeg
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/photos/02_31055572.jpeg
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/photos/03_31055573.jpeg
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/photos/04_31055574.jpeg
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/photos/05_31055575.jpeg
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/photos/06_31055576.jpeg
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/photos/07_31055577.jpeg
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/photos/08_31055578.jpeg
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/photos/09_31055579.jpeg
+	docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194/sources.csv
+	docs/furniture/furniture-image-zips/sumo-book-photographs-quittenbaum-145B-472.zip
+	docs/furniture/furniture-image-zips/venus-photographs-lot-3113.zip
+	"docs/furniture/furniture/'Sumo' book with stand, 1999 \342\200\223 _ Lot 472 \342\200\223 Design.pdf"
+	docs/furniture/furniture/18thchair.pdf
+	docs/furniture/furniture/Alberto Pinto Sourced Custom Leather Bolster Chair - Jun 12, 2025 _ Millea Bros Ltd In Nj.pdf
+	docs/furniture/furniture/Alberto Pinto designed, room-size Irish carpet.pdf
+	docs/furniture/furniture/Alberto Pinto designed, room-size Irish carpet2.pdf
+	docs/furniture/furniture/Alberto Pinto sourced Art Deco style credenza.pdf
+	docs/furniture/furniture/Alberto Pinto sourced Murano glass table lamp.pdf
+	docs/furniture/furniture/Alberto Pinto sourced custom leather bolster chair.pdf
+	docs/furniture/furniture/Alberto Pinto sourced custom rosewood bench.pdf
+	docs/furniture/furniture/Alberto Pinto sourced mohair corner love seat.pdf
+	docs/furniture/furniture/Alberto Pinto sourced oversized ottoman.pdf
+	docs/furniture/furniture/Alberto Pinto sourced oversized swivel chair,.pdf
+	docs/furniture/furniture/Alberto Pinto sourced silk upholstered banquette.pdf
+	docs/furniture/furniture/Alberto Pinto supplied floor lamp.pdf
+	docs/furniture/furniture/Alberto Pinto, Alberto Pinto sourced custom leather bolster chair.pdf
+	docs/furniture/furniture/AlbertoPintoAuctionCatalog_1_of_2.pdf
+	docs/furniture/furniture/AlbertoPintoAuctionCatalog_2_of_2.pdf
+	docs/furniture/furniture/Antique Chinese Terracotta Warrior Figure, Qin Shi Huang Style, 1900s.pdf
+	docs/furniture/furniture/Atelier Desfosse, Baroque style side tables.pdf
+	docs/furniture/furniture/Camille LeFevre, bronze, ex Alberto Pinto, Camille LeFevre.pdf
+	docs/furniture/furniture/Contemporary Atelier textured giltwood table.pdf
+	docs/furniture/furniture/Contemporary patio table with Tuuci umbrella.pdf
+	docs/furniture/furniture/Exper-report-of-Jorge-Amadorgov.uscourts.nysd.591653.238.31.pdf
+	docs/furniture/furniture/Fine Red Velvet and Polychrome Needlework Upholstered Sofa, Designed by Alberto Pinto.pdf
+	docs/furniture/furniture/Fine Red Velvet and Polychrome Needlework Upholstered Sofa.pdf
+	docs/furniture/furniture/Florentine style carved giltwood tabernacle frame sold at auction on 13th June _ Bidsquare.pdf
+	docs/furniture/furniture/H2037-L406911014_original.jpg
+	docs/furniture/furniture/Image of 1922 Salon Miss Spinelly painting by J.G. Domergue by Domergue, Jean-Gabriel (1889-1962).pdf
+	docs/furniture/furniture/Ingrid Donat (style), custom giltwood bench.pdf
+	docs/furniture/furniture/Invaluable-MilleaBros-Select-day1-25june2026-p1_of_2.pdf
+	docs/furniture/furniture/Invaluable-MilleaBros-Select-day1-25june2026-p2_of_2.pdf
+	docs/furniture/furniture/Jacob Jordaens (after), large charcoal and pastel sold at auction on 13th June _ Bidsquare.pdf
+	docs/furniture/furniture/Jean Adolphe Lavergne, pedestal clock sold at auction on 13th June _ Bidsquare.pdf
+	docs/furniture/furniture/Jean Gabriel Domergue Monumental Art Deco Portrait of Andree Spinelly.pdf
+	docs/furniture/furniture/Jeffrey Epstein's Naked Paintings - Labor Intensive Art.pdf
+	docs/furniture/furniture/Large Rouen faience armorial charger sold at auction on 13th June _ Bidsquare.pdf
+	docs/furniture/furniture/Louis Royer (circle), bronze Venus de Medici, 62_h sold at auction on 13th June _ Bidsquare.pdf
+	docs/furniture/furniture/Louis XIV ebonized and metal inlaid commode sold at auction on 13th June _ Bidsquare.pdf
+	docs/furniture/furniture/MillieBros-Day3--Page1.pdf
+	docs/furniture/furniture/MillieBros-Day3--Page2.pdf
+	docs/furniture/furniture/Monumental Napoleon III giltwood pier mirror.pdf
+	docs/furniture/furniture/Napoleon III sculptural bronze mantel clock.pdf
+	docs/furniture/furniture/Nice pair Art Deco style lighted display pedestals,.pdf
+	docs/furniture/furniture/Orseolo Chandelier Fornace Mian _ Artemest.pdf
+	docs/furniture/furniture/Pair Alberto Pinto sourced lounge chairs.pdf
+	docs/furniture/furniture/Pair Alberto Pinto sourced plaster pedestals.pdf
+	docs/furniture/furniture/Pair Hellenistic style composition Krater lamps.pdf
+	docs/furniture/furniture/Pair Louis Philippe mahogany hall benches sold at auction on 13th June _ Bidsquare.pdf
+	docs/furniture/furniture/Pair Russian Empire style column pedestals sold at auction on 13th June _ Bidsquare.pdf
+	docs/furniture/furniture/Pair Russian ormolu candelabra, ex Kremlin sold at auction on 13th June _ Bidsquare.pdf
+	docs/furniture/furniture/Pair Spanish Colonial silver-mounted armchairs for sale at auction on 13th June _ Bidsquare.pdf
+	docs/furniture/furniture/Pair large Chinese figures, ex Alberto Pinto Coll.pdf
+	docs/furniture/furniture/Pair large Mid-Century marble column lamps.pdf
+	docs/furniture/furniture/PictureCellarCorridor.pdf
+	docs/furniture/furniture/PictureCellarCorridor2.pdf
+	docs/furniture/furniture/RoomD--H2037-L410519773_original.jpg
+	docs/furniture/furniture/RoomD--expressionist-style-oil-on-canvas-3GWOL-570.Jpeg
+	docs/furniture/furniture/RoomL-Blackchairs.pdf
+	docs/furniture/furniture/RoomM-couch.pdf
+	docs/furniture/furniture/RoomY--floorlamp.pdf
+	docs/furniture/furniture/Sold at Auction_ Alberto Pinto, Alberto Pinto sourced Murano glass table lamp.pdf
+	docs/furniture/furniture/Sold at Auction_ Grosfeld House bookcase cabinet.pdf
+	docs/furniture/furniture/Sold at Auction_ Jorge Alvarez Signed Oil on Canvas Mural Painting, Coming of Age Ceremony, 1995.pdf
+	docs/furniture/furniture/Sold at Auction_ Louis XIV Provincial walnut canape a l'oreille.pdf
+	docs/furniture/furniture/Vizio Gallevia 42in Liquid Crystal HDTV.pdf
+	docs/furniture/furniture/Wicker chairs & ottomans supplied by Alberto Pinto.pdf
+	docs/furniture/furniture/bedhead.pdf
+	docs/furniture/furniture/blue-checkered-chairs.pdf
+	docs/furniture/furniture/bluelamps.pdf
+	docs/furniture/furniture/bust.pdf
+	docs/furniture/furniture/drawers.pdf
+	docs/furniture/furniture/ff.pdf
+	docs/furniture/furniture/goldbench.pdf
+	docs/furniture/furniture/greenglobe.pdf
+	docs/furniture/furniture/hiddencameras.pdf
+	docs/furniture/furniture/his-bed.pdf
+	docs/furniture/furniture/horntable.pdf
+	docs/furniture/furniture/loungechairrs.pdf
+	docs/furniture/furniture/mirror.pdf
+	docs/furniture/furniture/painting1264.pdf
+	docs/furniture/furniture/snake-lamp.pdf
+	docs/furniture/furniture/snakelamp2.pdf
+	docs/furniture/furniture/statue.pdf
+	docs/furniture/furniture/v.pdf
+	docs/furniture/furniture/whitestatue1.pdf
+	docs/furniture/furniture/whitestatue2.pdf
+	docs/furniture/furniture/zebra-picture.pdf
+	docs/furniture/millea-bros-catalogs/Millea Bros Catalog - ABC Estate Find (Days 1 to 3) - June 17-19 2025.pdf
+	docs/furniture/millea-bros-catalogs/Millea Bros Catalog - SELECT (Days 1 to 3) - June 11-13 2025.pdf
+	docs/furniture/millea-bros-catalogs/README.md
+	docs/furniture/millea/official-ABC-Estate-Finds-Day-1-of-3_p1_of_3.pdf
+	docs/furniture/millea/official-ABC-Estate-Finds-Day-1-of-3_p2_of_3.pdf
+	docs/furniture/millea/official-ABC-Estate-Finds-Day-1-of-3_p3_of_3.pdf
+	docs/furniture/millea/official-ABC-Estate-Finds-Day-2-of-3_p1_of_2.pdf
+	docs/furniture/millea/official-ABC-Estate-Finds-Day-2-of-3_p2_of_2.pdf
+	docs/furniture/millea/official-ABC-Estate-Finds-Day-3-of-3_p1_of_3.pdf
+	docs/furniture/millea/official-ABC-Estate-Finds-Day-3-of-3_p2_of_3.pdf
+	docs/furniture/millea/official-ABC-Estate-Finds-Day-3-of-3_p3_of_3.pdf
+	docs/furniture/millea/official-select-June2025-day1-p1of2.pdf
+	docs/furniture/millea/official-select-June2025-day1-p2of2.pdf
+	docs/furniture/millea/official-select-June2025-day2-p1of2.pdf
+	docs/furniture/millea/official-select-June2025-day2-p2of2.pdf
+	docs/furniture/millea/official-select-June2025-day3-p1of2.pdf
+	docs/furniture/millea/official-select-June2025-day3-p2of2.pdf
+	docs/furniture/room-A-monitoring-equipment/Manhattan_House_Security_Equipment_Assessment.pdf
+	docs/furniture/room-A-monitoring-equipment/Manhattan_House_Winsted_Security_Console.pdf
+	docs/images-of-building/11d3ed2fd8ba1a1f6c6717f5ed16842f-uncropped_scaled_within_1344_1008.webp
+	docs/images-of-building/1992-photos-taken-by-an-interior-designer-at-epsteins-v0-n8waxsqxpf1d1.webp
+	docs/images-of-building/HOUSE-FRONT.png
+	docs/images-of-building/above-the-front-door.webp
+	docs/images-of-building/architectural-overview-of-epsteins-residences-design-v0-mlzjj38u0b2g1.webp
+	docs/images-of-building/architectural-overview-of-epsteins-residences-design-v0-mz6c6hqr1b2g1.webp
+	docs/images-of-building/architectural-overview-of-epsteins-residences-design-v0-yolqsklq1b2g1.webp
+	docs/images-of-building/back-satellite-1.webp
+	docs/images-of-building/back-satellite-2.webp
+	docs/images-of-building/espstein-mahattan.png
+	docs/images-of-building/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 2nd floor, salon looking N.W. toward mantel..webp
+	docs/images-of-building/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 3rd floor, S.W. corner bedroom..webp
+	docs/images-of-building/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 3rd floor, bath..webp
+	docs/images-of-building/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 3rd floor, bath2.webp
+	docs/images-of-building/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 4th floor, sitting room..webp
+	docs/images-of-building/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, 7th floor laundry from door at S.E. corner looking N.W...webp
+	docs/images-of-building/historic-photos/7-9 East 71st Street. Residence of Mrs. Henry N. Straus, first floor stairs, looking S.W...webp
+	docs/images-of-building/historic-photos/mappingnyc-num11-1977-MuseumOfCityofNewYork.webp
+	docs/working-plan-sources.md
+	house-plan/_reconstruction/floor2.json
+	house-plan/_reconstruction/floor3.json
+	house-plan/_reconstruction/floor4.json
+	house-plan/_reconstruction/floor5.json
+	house-plan/_reconstruction/floor6.json
+	house-plan/_reconstruction/room-p.json
+	house-plan/_reconstruction/room-q.json
+	house-plan/_reconstruction/room-r.json
+	house-plan/_reconstruction/room-s.json
+	house-plan/_reconstruction/room-t.json
+	house-plan/_reconstruction/room-u.json
+	house-plan/_reconstruction/room-v.json
+	stat.txt
+	tests/service-stair-browser.cjs
+	tests/spiral-stair-browser.cjs
+	tests/test_building_facade.py
+	tests/test_floor2_reconstruction.py
+	tests/test_floor3_reconstruction.py
+	tests/test_floor4_reconstruction.py
+	tests/test_floor5_reconstruction.py
+	tests/test_floor6_reconstruction.py
+	tests/test_preview_navigation.py
+	tests/test_service_stairs.py
+	tests/test_spiral_stairs.py
+	tools/building_facade.py
+	tools/preview_navigation.py
+	tools/reconstruct_floor2.py
+	tools/reconstruct_floor3.py
+	tools/reconstruct_floor4.py
+	tools/reconstruct_floor5.py
+	tools/reconstruct_floor6.py
+	tools/reconstruct_floor_studies.py
+	tools/reconstruction-geometry.js
+	tools/service_stairs.py
+	tools/spiral_stairs.py
+
+no changes added to commit (use "git add" and/or "git commit -a")

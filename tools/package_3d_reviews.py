@@ -42,12 +42,12 @@ def package(root, source, version):
         for slug, (scene, report, bundle) in inputs.items():
             destination = output / slug
             if slug == 'building-reconstruction':
-                published = write_building(root, destination, bundle, scene)
+                published = write_building(root, destination, bundle, scene, preview_catalog=STUDIES)
                 title = 'Whole building · ten levels'
             else:
                 # Keep the combined floor's additional build-source provenance.
                 build_sources = report.get('build_sources', {})
-                published = write_preview(root, destination, scene, report, bundle)
+                published = write_preview(root, destination, scene, report, bundle, preview_catalog=STUDIES)
                 published['build_sources'].update(build_sources)
                 (destination / 'report.json').write_bytes(json_bytes(published))
                 title = 'Floor 1 · all rooms' if slug == 'floor1-reconstruction' else scene['title']

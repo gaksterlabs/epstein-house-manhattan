@@ -1,0 +1,107 @@
+"""Floor 5 evidence, room components, plan references and frozen replay."""
+import json
+from pathlib import Path
+import sys
+import unittest
+
+from shapely.geometry import LineString
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+
+from reconstruct_building import build, detailed_floor, floor_scene
+from reconstruct_floor1 import geometry, in_feet
+from reconstruct_floor5 import assemble_floor, capture_floor
+from reconstruct_room import digest, json_bytes
+
+
+DATABASE = ROOT / 'house-plan/_review-data/annotations.sqlite3'
+
+
+@unittest.skipUnless(DATABASE.is_file(), 'Local owner evidence required')
+class Floor5ReconstructionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        paths = [
+            DATABASE, ROOT / 'house-plan/_room-names.json', ROOT / 'house-plan/_spatial-reference/floors.json',
+            ROOT / 'house-plan/_room-boundaries/floor5.json', ROOT / 'house-plan/_room-corrections/floor5.json',
+        ]
+        cls.before = {path: digest(path.read_bytes()) for path in paths}
+        cls.bundle = capture_floor(ROOT, DATABASE)
+        cls.scene, cls.report, cls.rooms, _ = assemble_floor(ROOT, cls.bundle)
+
+    def test_seven_rooms_capture_all_saved_markers_and_viewpoints(self):
+        self.assertEqual(list(self.rooms), ['aa', 'bb', 'cc', 'dd', 'ee', 'ff', 'gg'])
+        self.assertEqual(len(self.scene['floor_navigation']), 8)
+        self.assertEqual(len(self.scene['label_space_ids']), 7)
+        self.assertEqual(len(self.scene['spaces']), len(self.bundle['floor_entry']['spaces']))
+        for key, scene_key in [('furnishings', 'annotation_objects'), ('cameras', 'annotation_cameras')]:
+            expected = {r['annotation_id'] for r in self.bundle['annotations'][key]
+                        if not r['deleted'] and r['data']['floor_key'] == 'floor5'}
+            self.assertEqual({r['id'] for r in self.scene[scene_key]}, expected)
+        self.assertEqual(len(self.scene['objects']), len({o['id'] for o in self.scene['objects']}))
+        self.assertIn('EFTA00000291-000', self.rooms['bb']['photo_ids'])
+        self.assertEqual({s['room_id'] for s in self.rooms['ff']['floor_surfaces']},
+                         {'F5-FF-01', 'F5-FF-02', 'F5-FF-03', 'F5-ADDED-02'})
+        self.assertEqual(len(self.rooms['ff']['room']), 4)
+        self.assertEqual(next(s['label'] for s in self.scene['spaces'] if s['id'] == 'F5-FF-01'), 'Bedroom')
+        self.assertTrue({'plotter', 'desktop-computer', 'shower'}.issubset({o['style'] for o in self.rooms['ff']['objects']}))
+        self.assertTrue({'fridge', 'range', 'dishwasher'}.issubset({o['style'] for o in self.rooms['cc']['objects']}))
+        kitchen = self.rooms['cc']
+        units = [o for o in kitchen['objects'] if o['type'] == 'fitted_unit']
+        self.assertEqual(len(units), 5)
+        for unit in units:
+            self.assertIn('EFTA00000302-000', unit['photo_ids'])
+            self.assertIsNone(unit['revision'])
+            self.assertNotIn(unit['id'], {o['id'] for o in kitchen['annotation_objects']})
+            self.assertTrue(geometry(kitchen['room']).covers(geometry(unit['polygons'])))
+
+    def test_plan_reference_omits_the_central_slab_and_keeps_other_voids(self):
+        entry = self.bundle['floor_entry']
+        annotations = self.bundle['annotations']
+        elevation = self.bundle['studies']['ff']['floor']['floor_elevation_m']
+        self.assertAlmostEqual(elevation, 19.9898)
+        self.assertIsNone(entry['config']['floor_elevation_m'])
+        structural = floor_scene(entry, annotations['furnishings'], annotations['cameras'],
+                                 self.bundle['structural_config'], elevation,
+                                 self.bundle['reference_files'][entry['config']['trace_image']],
+                                 **self.bundle['structure_options'])
+        court = next(s for s in structural['spaces'] if s['id'] == 'F5-UNLABELLED-004')
+        self.assertEqual(court['classification'], 'unknown')
+        self.assertEqual(court['model_role'], 'plan_reference')
+        self.assertFalse(court['surface_polygons'])
+        self.assertGreater(geometry(court['polygons']).area, 30)
+        self.assertLess(geometry(self.scene['floor']).intersection(geometry(in_feet(court['polygons']))).area, 1e-8)
+        self.assertLess(geometry(self.scene['floor']).intersection(geometry(in_feet(structural['voids']))).area, 1e-8)
+        scene, report, _, _ = assemble_floor(ROOT, self.bundle, structural=structural)
+        self.assertEqual(json_bytes(scene), json_bytes(self.scene))
+        detailed_floor(structural, scene, report)
+        self.assertEqual(structural['counts']['detailed_rooms'], 7)
+        self.assertEqual(structural['detail']['origin_z_ft'], 0)
+        self.assertFalse(court['surface_polygons'])
+
+    def test_supported_openings_remain_clear(self):
+        openings = {opening['label']: opening for opening in self.scene['openings']}
+        for label in ('Door_02', 'Door_12', 'Door_14', 'Door_16', 'Window_01', 'Window_15', 'OpenSpace_03'):
+            self.assertIsNone(openings[label]['unresolved'], label)
+            self.assertFalse(openings[label].get('plan_only'), label)
+        self.assertTrue(openings['OpenSpace_14']['plan_only'])
+        walls = [(w['bottom_m'], w['top_m'], geometry(w['polygons'])) for w in self.scene['walls']]
+        for opening in openings.values():
+            if opening['unresolved'] or opening.get('plan_only'):
+                continue
+            span = LineString(opening['points_ft'])
+            for low, high, wall in walls:
+                if low < opening['top_m'] and high > opening['bottom_m']:
+                    self.assertLess(wall.intersection(span).length, .01, opening['label'])
+
+    def test_frozen_replay_and_source_preservation(self):
+        frozen = json.loads(json_bytes(self.bundle))
+        replay, _, _, _ = assemble_floor(ROOT, frozen)
+        self.assertEqual(json_bytes(replay), json_bytes(self.scene))
+        frozen['reference_files']['house-plan/_room-evidence/level-elevations.json'] = 'stale'
+        with self.assertRaisesRegex(ValueError, 'Stale Floor 5 source checksum'):
+            assemble_floor(ROOT, frozen)
+        with self.assertRaisesRegex(ValueError, 'requires captured Floor 1 through 5'):
+            build({'schema_version': '1.9.0', 'config': {'schema_version': '1.4.0'}}, ROOT)
+        self.assertEqual({p: digest(p.read_bytes()) for p in self.before}, self.before)

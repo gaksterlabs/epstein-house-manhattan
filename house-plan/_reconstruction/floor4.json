@@ -1,0 +1,522 @@
+{
+  "schema_version": "1.0.0",
+  "reference_files": [
+    "house-plan/_base-floorplans/floor4_editor_base.png",
+    "house-plan/_spatial-reference/floor4-registration.json",
+    "house-plan/_spatial-reference/floor4-editor-reference.json"
+  ],
+  "display_estimates": {
+    "binding_tolerance_m": 0.52,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.55,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.22,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.2,
+    "wall_height_m": 3.2,
+    "window_head_m": 2.68,
+    "window_sill_m": 0.73
+  },
+  "presentation": {
+    "accent_color": "#6e6f70",
+    "door_color": "#e3dccb",
+    "floor": "none",
+    "floor_color": "#c5bcae",
+    "wall_color": "#e2ded4",
+    "wood_color": "#705639"
+  },
+  "notes": [
+    "The four room studies share the saved plan, photographs and annotation snapshot. X and Z each retain two physical components.",
+    "Z-01 retains the saved Meditation Room name. Its photographs show exercise equipment. The small source overlap between W and X-02 remains unresolved.",
+    "The drawing schedule places Floor 4 16.1417 m above the main first-floor finish. Wall and fitting heights, materials and camera poses are estimates.",
+    "The stair-hall opening, spiral and service cores and lift shaft follow the building study. Use the building view to follow the connected stairs."
+  ],
+  "plan_only_openings": {
+    "OBJ-C51D1AB7390D": "Broad stair-hall marker. The structural study supplies the estimated open-to-below slab cut.",
+    "OBJ-1C2F179A64F3": "Tentative doorway on the available annotation.",
+    "OBJ-8E03FF14E174": "Passage context for the separately marked Door 11."
+  },
+  "studies": {
+    "w": {
+      "subtitle": "Guest bedroom and bath",
+      "space_ids": [
+        "F4-W-01"
+      ],
+      "notes": [
+        "Pink walls and striped curtains follow the W photographs. Marker partly obscures the source outline."
+      ],
+      "objects": {
+        "OBJ-32AA21669CF4": {"style": "bed", "height_m": 1.2, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-699DCF2710E6": {"style": "sofa", "height_m": 0.86, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#9b7450"},
+        "OBJ-1F52E555CD37": {"style": "bookcase", "height_m": 2.2, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#8e6640"},
+        "OBJ-5CC1C11581DA": {"style": "cabinet", "height_m": 0.72, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#806145"},
+        "OBJ-F0AC379D7F2A": {"style": "cabinet", "height_m": 0.72, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#806145"},
+        "OBJ-B06A2C6A437E": {"style": "bench", "height_m": 0.42, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#61714f"},
+        "OBJ-25886297738F": {"style": "bench", "height_m": 0.42, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#61714f"},
+        "OBJ-3A94529B3C9A": {"style": "lamp", "height_m": 0.62, "bottom_m": 0.72, "placement": "floor", "major": true},
+        "OBJ-561CFD313F79": {"style": "framed-art", "height_m": 1.18, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-6E74964F0E4D": {"style": "framed-art", "height_m": 1.18, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-E13F7F04F9CB": {"style": "pleated-curtain", "height_m": 2.9, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#d7c0ac"},
+        "OBJ-8A672819DFC4": {"style": "mirror", "height_m": 1.48, "bottom_m": 0.65, "placement": "wall", "major": true},
+        "OBJ-825B52FDAEF6": {"style": "powder-vanity", "height_m": 0.88, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#87705a"},
+        "OBJ-8C8CB42D5895": {"style": "sink", "height_m": 0.16, "bottom_m": 0.75, "placement": "floor", "major": false},
+        "OBJ-FF2C917E4302": {"style": "shower", "height_m": 2.25, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-803BED36ADBC": {"style": "wardrobe", "height_m": 2.38, "bottom_m": 0.0, "placement": "floor", "major": true}
+      },
+      "marker_ids": [
+        "OBJ-C819E317609C",
+        "OBJ-5EE06C3541CA",
+        "OBJ-BB7EED456F5F",
+        "OBJ-F88370B26A73",
+        "OBJ-098FEE98FD0A",
+        "OBJ-36DABD63CF0D",
+        "OBJ-7EBA7629EAA5",
+        "OBJ-7227738B3FCE",
+        "OBJ-6C927591F689",
+        "OBJ-75DE0D0F8266",
+        "OBJ-D45B572E45D1"
+      ],
+      "plan_only_object_ids": [
+        "OBJ-EA821993C5D8"
+      ],
+      "initial_photo_id": "EFTA00000233-000",
+      "presentation": {
+        "wall_color": "#e2ddd2",
+        "floor_color": "#d8c6b1",
+        "accent_color": "#55724d",
+        "floor": "carpet"
+      },
+      "hosts": [
+        {
+          "id": "bedroom-bath-wall",
+          "label": "Bedroom bath wall",
+          "axis": "horizontal",
+          "source_ids": [
+            "OBJ-098FEE98FD0A"
+          ]
+        },
+        {
+          "id": "vanity-partition",
+          "label": "Vanity partition",
+          "axis": "vertical",
+          "source_ids": [
+            "OBJ-36DABD63CF0D",
+            "OBJ-7EBA7629EAA5"
+          ]
+        },
+        {
+          "id": "shower-partition",
+          "label": "Shower partition",
+          "axis": "vertical",
+          "source_ids": [
+            "OBJ-7227738B3FCE"
+          ]
+        },
+        {
+          "id": "closet-partition",
+          "label": "Closet partition",
+          "axis": "vertical",
+          "source_ids": [
+            "OBJ-6C927591F689",
+            "OBJ-75DE0D0F8266"
+          ]
+        },
+        {
+          "id": "dressing-return",
+          "label": "Dressing return",
+          "axis": "horizontal",
+          "source_ids": [
+            "OBJ-D45B572E45D1"
+          ]
+        }
+      ],
+      "opening_bindings": {
+        "OBJ-5EE06C3541CA": "vanity-partition",
+        "OBJ-BB7EED456F5F": "closet-partition",
+        "OBJ-F88370B26A73": "shower-partition",
+        "OBJ-C819E317609C": "perimeter-0"
+      },
+      "wall_finish_colors": {
+        "F4-W-01": "#c38b9a"
+      },
+      "space_surface_colors": {
+        "F4-W-01": "#d8c6b1"
+      }
+    },
+    "x": {
+      "subtitle": "Guest bedroom and guest bathroom",
+      "space_ids": [
+        "F4-X-01",
+        "F4-X-02"
+      ],
+      "notes": [
+        "The dark blue bedroom and pale guest bathroom occupy separate saved outlines."
+      ],
+      "objects": {
+        "OBJ-F6BF3692D076": {"style": "bed", "height_m": 1.23, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-92AE80FAED90": {"style": "sofa", "height_m": 0.92, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#d6cbb8"},
+        "OBJ-119392B3205F": {"style": "ottoman", "height_m": 0.5, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#4e6280"},
+        "OBJ-6C57FA78DA88": {"style": "armchair", "height_m": 0.95, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#382b27"},
+        "OBJ-7C782F5FD85B": {"style": "cabinet", "height_m": 0.82, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#745234"},
+        "OBJ-44B6F639C3A1": {"style": "cabinet", "height_m": 0.82, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#745234"},
+        "OBJ-CBD90DC02BFE": {"style": "cabinet", "height_m": 0.82, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#745234"},
+        "OBJ-379AB5AB53ED": {"style": "side-table", "height_m": 0.76, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-A1ED5CD0AE2F": {"style": "side-table", "height_m": 0.76, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-930020EEDD2A": {"style": "lamp", "height_m": 0.61, "bottom_m": 0.76, "placement": "floor", "major": true},
+        "OBJ-431B6EE6E070": {"style": "lamp", "height_m": 0.61, "bottom_m": 0.76, "placement": "floor", "major": true},
+        "OBJ-2D2DD3CA0057": {"style": "lamp", "height_m": 0.65, "bottom_m": 0.82, "placement": "floor", "major": true},
+        "OBJ-17F9C6799384": {"style": "lamp", "height_m": 0.65, "bottom_m": 0.82, "placement": "floor", "major": true},
+        "OBJ-11964B412CB0": {"style": "appliance", "height_m": 0.12, "bottom_m": 0.82, "placement": "floor", "major": false},
+        "OBJ-78DEC04A107E": {"style": "cabinet", "height_m": 0.08, "bottom_m": 0.51, "placement": "floor", "major": false, "color": "#686051"},
+        "OBJ-752DD5CFBD00": {"style": "appliance", "height_m": 0.56, "bottom_m": 0.0, "placement": "floor", "major": false},
+        "OBJ-D162D9BF7B7D": {"style": "appliance", "height_m": 0.23, "bottom_m": 0.82, "placement": "floor", "major": false},
+        "OBJ-5B72C27D3637": {"style": "pleated-curtain", "height_m": 2.91, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#ac9476"},
+        "OBJ-B420F7E55279": {"style": "pleated-curtain", "height_m": 2.91, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#ac9476"},
+        "OBJ-C9DF405BAE64": {"style": "pleated-curtain", "height_m": 2.91, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#ac9476"},
+        "OBJ-87D0F25CC6E4": {"style": "pleated-curtain", "height_m": 1.95, "bottom_m": 0.78, "placement": "floor", "major": true, "color": "#d8c4ab"},
+        "OBJ-E1EFE06E1EE5": {"style": "pleated-curtain", "height_m": 1.95, "bottom_m": 0.78, "placement": "floor", "major": true, "color": "#d8c4ab"},
+        "OBJ-55BF3415A17B": {"style": "pleated-curtain", "height_m": 1.95, "bottom_m": 0.78, "placement": "floor", "major": true, "color": "#d8c4ab"},
+        "OBJ-4592A06C6BEC": {"style": "framed-art", "height_m": 0.79, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-5B569C0DAD28": {"style": "framed-art", "height_m": 0.79, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-F627DD56EC9E": {"style": "framed-art", "height_m": 0.79, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-B6DD67BF7FB0": {"style": "mirror", "height_m": 1.02, "bottom_m": 1.14, "placement": "wall", "major": true},
+        "OBJ-C0F1B9F131A3": {"style": "toilet", "height_m": 0.77, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-9485EB782A29": {"style": "bidet", "height_m": 0.42, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#eeeade"},
+        "OBJ-CBBCCB5BD317": {"style": "shower", "height_m": 2.18, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-DEB2D2FC15CC": {"style": "powder-vanity", "height_m": 0.88, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#e4dfd0"},
+        "OBJ-A6D52195D702": {"style": "sink", "height_m": 0.17, "bottom_m": 0.75, "placement": "floor", "major": false},
+        "OBJ-72694BFFAE1A": {"style": "wardrobe", "height_m": 2.36, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-659D2CD470A9": {"style": "chair", "height_m": 0.8, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-ABCC9F895A31": {"style": "bin", "height_m": 0.36, "bottom_m": 0.0, "placement": "floor", "major": false},
+        "OBJ-FC37707606DA": {"style": "cabinet", "height_m": 0.36, "bottom_m": 0.98, "placement": "wall", "major": false, "color": "#e2d9c8"}
+      },
+      "marker_ids": [
+        "OBJ-714EE506AE7F",
+        "OBJ-45A4033C71A9",
+        "OBJ-93B92D9EA2C0",
+        "OBJ-914EF0ADAD46",
+        "OBJ-9267B5CB460A",
+        "OBJ-96F2FA7E3A3E",
+        "OBJ-C681C1903AD8",
+        "OBJ-F1E094722B50",
+        "OBJ-3D994FE0DB09",
+        "OBJ-04D6DFAD83C3",
+        "OBJ-1E9070AE5428",
+        "OBJ-73E0C37A0E32",
+        "OBJ-EFB852451C97",
+        "OBJ-951363260AC3",
+        "OBJ-1FE958BB4DFE",
+        "OBJ-E326E634F340",
+        "OBJ-2D9E8AD8E108",
+        "OBJ-CAB341F6911A",
+        "OBJ-C81E08C59CA0"
+      ],
+      "plan_only_object_ids": [
+        "OBJ-17C6EB57004D",
+        "OBJ-B868954E962C"
+      ],
+      "initial_photo_id": "EFTA00000248-000",
+      "presentation": {
+        "wall_color": "#e2ddd2",
+        "floor_color": "#26343d",
+        "accent_color": "#4b6381",
+        "floor": "carpet"
+      },
+      "alignment_space_ids": [
+        "F4-X-01",
+        "F4-X-02"
+      ],
+      "space_surface_colors": {
+        "F4-X-01": "#26343d",
+        "F4-X-02": "#ddd4c3"
+      },
+      "hosts": [
+        {
+          "id": "bath-toilet-wall",
+          "label": "Bath toilet wall",
+          "axis": "horizontal",
+          "source_ids": [
+            "OBJ-3D994FE0DB09",
+            "OBJ-04D6DFAD83C3"
+          ]
+        },
+        {
+          "id": "bath-return",
+          "label": "Bath return",
+          "axis": "horizontal",
+          "source_ids": [
+            "OBJ-1E9070AE5428"
+          ]
+        },
+        {
+          "id": "bath-divider",
+          "label": "Bath divider",
+          "axis": "vertical",
+          "source_ids": [
+            "OBJ-73E0C37A0E32",
+            "OBJ-EFB852451C97"
+          ]
+        },
+        {
+          "id": "bath-right-wall",
+          "label": "Bath right wall",
+          "axis": "horizontal",
+          "source_ids": [
+            "OBJ-951363260AC3"
+          ]
+        },
+        {
+          "id": "bath-shower-wall",
+          "label": "Bath shower wall",
+          "axis": "horizontal",
+          "source_ids": [
+            "OBJ-1FE958BB4DFE",
+            "OBJ-E326E634F340"
+          ]
+        },
+        {
+          "id": "bath-closet-wall",
+          "label": "Bath closet wall",
+          "axis": "vertical",
+          "source_ids": [
+            "OBJ-2D9E8AD8E108",
+            "OBJ-CAB341F6911A"
+          ]
+        },
+        {
+          "id": "bath-closet-return",
+          "label": "Bath closet return",
+          "axis": "horizontal",
+          "source_ids": [
+            "OBJ-C81E08C59CA0"
+          ]
+        }
+      ],
+      "opening_bindings": {
+        "OBJ-45A4033C71A9": "bath-toilet-wall",
+        "OBJ-93B92D9EA2C0": "bath-shower-wall",
+        "OBJ-914EF0ADAD46": "bath-divider",
+        "OBJ-9267B5CB460A": "bath-closet-wall",
+        "OBJ-96F2FA7E3A3E": "perimeter-11",
+        "OBJ-C681C1903AD8": "perimeter-11",
+        "OBJ-F1E094722B50": "perimeter-11"
+      },
+      "passage_bindings": {
+        "OBJ-714EE506AE7F": [
+          "perimeter-3",
+          "perimeter-7"
+        ]
+      },
+      "wall_finish_colors": {
+        "F4-X-01": "#364672"
+      }
+    },
+    "y": {
+      "subtitle": "Gym room",
+      "space_ids": [
+        "F4-Y-01"
+      ],
+      "notes": [],
+      "objects": {
+        "OBJ-2EE63E143356": {"style": "cross-trainer", "height_m": 1.7, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-B1DB4379301A": {"style": "exercise-bike", "height_m": 1.29, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-0AFE52E1C1B6": {"style": "strength-trainer", "height_m": 2.03, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-E07AC7B6F042": {"style": "strength-trainer", "height_m": 2.03, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-9C24ABB489B4": {"style": "exercise-bench", "height_m": 0.64, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-F211F7D68052": {"style": "exercise-bench", "height_m": 0.64, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-7213F590D550": {"style": "weight-rack", "height_m": 0.73, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-AD935F224BF0": {"style": "punching-bag", "height_m": 1.2, "bottom_m": 0.58, "placement": "ceiling", "major": true, "color": "#293237"},
+        "OBJ-1E2830B7C388": {"style": "mirror-panel", "height_m": 2.2, "bottom_m": 0.3, "placement": "wall", "major": true},
+        "OBJ-B0EE0867D2FE": {"style": "mirror-panel", "height_m": 2.2, "bottom_m": 0.3, "placement": "wall", "major": true},
+        "OBJ-4D5FACC4A9DF": {"style": "tv", "height_m": 0.65, "bottom_m": 1.33, "placement": "wall", "major": true, "color": "#252b31"},
+        "OBJ-80900F11D981": {"style": "appliance", "height_m": 1.04, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-AC1DC27B2B7F": {"style": "appliance", "height_m": 1.04, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-8187B0DD084E": {"style": "pedestal-fan", "height_m": 1.26, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-21C67A911BED": {"style": "floor-lamp", "height_m": 1.58, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-C296756D0A12": {"style": "cabinet", "height_m": 0.79, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#443d34"},
+        "OBJ-FFD69FFCF9DD": {"style": "side-table", "height_m": 0.87, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-85FDA84D16D8": {"style": "appliance", "height_m": 0.1, "bottom_m": 0.88, "placement": "floor", "major": false},
+        "OBJ-F1D631B2784A": {"style": "appliance", "height_m": 0.05, "bottom_m": 0.79, "placement": "floor", "major": false}
+      },
+      "marker_ids": [
+        "OBJ-06508DAF99A5",
+        "OBJ-11889DACE7BD",
+        "OBJ-5E64F50DB535",
+        "OBJ-DE71FEF4487C",
+        "OBJ-F0E6606AB5F9",
+        "OBJ-BEAABD6E0441",
+        "OBJ-C5DD86CE9D25"
+      ],
+      "plan_only_object_ids": [
+        "OBJ-B044BB6876DD",
+        "OBJ-E7834862952E",
+        "OBJ-E81EB341CCD5",
+        "OBJ-F6599BE81E1F"
+      ],
+      "initial_photo_id": "EFTA00000259-000",
+      "presentation": {
+        "wall_color": "#e2ddd2",
+        "floor_color": "#c8c2b5",
+        "accent_color": "#3f4c59",
+        "floor": "carpet"
+      },
+      "space_surface_colors": {
+        "F4-Y-01": "#c8c2b5"
+      },
+      "opening_bindings": {
+        "OBJ-BEAABD6E0441": "perimeter-0",
+        "OBJ-C5DD86CE9D25": "perimeter-0",
+        "OBJ-11889DACE7BD": "perimeter-1",
+        "OBJ-F0E6606AB5F9": "perimeter-1",
+        "OBJ-5E64F50DB535": "perimeter-2",
+        "OBJ-06508DAF99A5": "perimeter-3",
+        "OBJ-DE71FEF4487C": "perimeter-3"
+      }
+    },
+    "z": {
+      "subtitle": "Meditation room and bathroom",
+      "space_ids": [
+        "F4-Z-01",
+        "F4-Z-02"
+      ],
+      "notes": [
+        "The photographs show exercise equipment and a wood floor in the saved Meditation Room."
+      ],
+      "objects": {
+        "OBJ-D775BC986C7D": {"style": "strength-trainer", "height_m": 2.17, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#ddd9cd"},
+        "OBJ-4C03EAF823C4": {"style": "exercise-bike", "height_m": 1.32, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-E7AB800539B7": {"style": "exercise-bike", "height_m": 1.32, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-415E96F133EB": {"style": "exercise-bench", "height_m": 0.9, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#c8c4bc"},
+        "OBJ-7874EA916F4B": {"style": "exercise-bench", "height_m": 0.9, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#c8c4bc"},
+        "OBJ-37402D52B954": {"style": "exercise-mats", "height_m": 0.38, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#355f9a"},
+        "OBJ-7E8017D1E4BB": {"style": "fitness-rings", "height_m": 0.82, "bottom_m": 2.17, "placement": "ceiling", "major": true},
+        "OBJ-F4A2431C15CD": {"style": "bench", "height_m": 0.72, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#986345"},
+        "OBJ-CC6CA6234475": {"style": "sculpture", "height_m": 1.63, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#756749"},
+        "OBJ-207A9E2432D7": {"style": "exercise-ball", "height_m": 0.72, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#6e8468"},
+        "OBJ-AE14DC5021DC": {"style": "punching-bag", "height_m": 0.52, "bottom_m": 1.68, "placement": "ceiling", "major": false, "color": "#494747"},
+        "OBJ-5514C2F2BFAF": {"style": "appliance", "height_m": 0.84, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#e0ddd1"},
+        "OBJ-81DB8E563087": {"style": "appliance", "height_m": 0.84, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#e0ddd1"},
+        "OBJ-75DED03DD305": {"style": "side-table", "height_m": 0.7, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#526d52"},
+        "OBJ-5BBFF8F8DA95": {"style": "appliance", "height_m": 0.1, "bottom_m": 0.72, "placement": "floor", "major": false},
+        "OBJ-10AAC0C3B4CA": {"style": "cabinet", "height_m": 0.41, "bottom_m": 0.0, "placement": "floor", "major": false, "color": "#6c7d51"},
+        "OBJ-D39F3CB7B50A": {"style": "toilet", "height_m": 0.78, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-EC5614781DE4": {"style": "bathtub", "height_m": 0.58, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-B6E199E0FEF1": {"style": "shower", "height_m": 2.28, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-E879DAA92A0E": {"style": "powder-vanity", "height_m": 0.89, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#e2dbc9"},
+        "OBJ-87130D718B2A": {"style": "mirror", "height_m": 1.45, "bottom_m": 0.94, "placement": "wall", "major": true},
+        "OBJ-E33EA6018869": {"style": "mirror", "height_m": 1.45, "bottom_m": 0.94, "placement": "wall", "major": true},
+        "OBJ-689CA6120C9A": {"style": "framed-art", "height_m": 0.73, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-DB98D122446D": {"style": "framed-art", "height_m": 0.73, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-5F2C64FD36B4": {"style": "bench", "height_m": 0.54, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#b5a28a"},
+        "OBJ-1214AB2095E1": {"style": "cabinet", "height_m": 0.52, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#423c38"},
+        "OBJ-9CC75A45C6EF": {"style": "sculpture", "height_m": 0.78, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-C6A5AD275EA8": {"style": "cabinet", "height_m": 0.83, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#e2dcd0"},
+        "OBJ-8661B69AA75D": {"style": "wardrobe", "height_m": 2.35, "bottom_m": 0.0, "placement": "floor", "major": true},
+        "OBJ-F11E5BC13DE7": {"style": "wardrobe", "height_m": 2.35, "bottom_m": 0.0, "placement": "floor", "major": true}
+      },
+      "marker_ids": [
+        "OBJ-16E9FDBB6277",
+        "OBJ-14C7013395BB",
+        "OBJ-4CEDA8877820",
+        "OBJ-6EC6B844DC3D",
+        "OBJ-823CD4F6BB36",
+        "OBJ-919F8548E9F1",
+        "OBJ-D07CA55D1233",
+        "OBJ-7CD939DBA737",
+        "OBJ-A91BCAE7FFA9",
+        "OBJ-858BD0CBAC6C",
+        "OBJ-7A8F225FB7CE"
+      ],
+      "plan_only_object_ids": [
+        "OBJ-44748986AC65",
+        "OBJ-FC49477E15DA"
+      ],
+      "initial_photo_id": "EFTA00000266-000",
+      "presentation": {
+        "wall_color": "#cbbca7",
+        "floor_color": "#b28861",
+        "accent_color": "#505b64",
+        "floor": "wood"
+      },
+      "alignment_space_ids": [
+        "F4-Z-01",
+        "F4-Z-02"
+      ],
+      "space_surface_colors": {
+        "F4-Z-01": "#b28861",
+        "F4-Z-02": "#ddd4c3"
+      },
+      "hosts": [
+        {
+          "id": "bath-main-divider",
+          "label": "Bath main divider",
+          "axis": "vertical",
+          "source_ids": [
+            "OBJ-7CD939DBA737",
+            "OBJ-A91BCAE7FFA9"
+          ]
+        },
+        {
+          "id": "bath-wet-divider",
+          "label": "Bath wet divider",
+          "axis": "vertical",
+          "source_ids": [
+            "OBJ-858BD0CBAC6C"
+          ]
+        },
+        {
+          "id": "bath-wet-return",
+          "label": "Bath wet return",
+          "axis": "horizontal",
+          "source_ids": [
+            "OBJ-7A8F225FB7CE"
+          ]
+        }
+      ],
+      "opening_bindings": {
+        "OBJ-6EC6B844DC3D": "bath-main-divider",
+        "OBJ-4CEDA8877820": "bath-wet-divider",
+        "OBJ-823CD4F6BB36": "bath-wet-divider",
+        "OBJ-16E9FDBB6277": "perimeter-9"
+      },
+      "opening_trims_m": {
+        "OBJ-16E9FDBB6277": [
+          0.04,
+          0.04
+        ]
+      }
+    },
+    "shared": {
+      "subtitle": "Shared hall and vestibule fittings",
+      "space_ids": [
+        "F4-UNLABELLED-001",
+        "F4-UNLABELLED-003",
+        "F4-ADDED-03"
+      ],
+      "notes": [],
+      "objects": {
+        "OBJ-3911D83D7F60": {"style": "side-table", "height_m": 0.85, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#9d784c"},
+        "OBJ-0097AC3139EC": {"style": "sculpture", "height_m": 0.33, "bottom_m": 0.85, "placement": "floor", "major": false},
+        "OBJ-1C60C29C3CC7": {"style": "lamp", "height_m": 0.68, "bottom_m": 0.83, "placement": "floor", "major": true},
+        "OBJ-47152AA7588D": {"style": "lamp", "height_m": 0.68, "bottom_m": 0.83, "placement": "floor", "major": true},
+        "OBJ-4636AC04FA98": {"style": "framed-art", "height_m": 0.87, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-6BD18B6A76E8": {"style": "framed-art", "height_m": 0.87, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-91F168BB7F53": {"style": "framed-art", "height_m": 0.87, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-B1F42FD68154": {"style": "framed-art", "height_m": 0.87, "bottom_m": 1.05, "placement": "wall", "major": true},
+        "OBJ-36B6001B0AF1": {"style": "bookcase", "height_m": 0.82, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#d2c3af"},
+        "OBJ-C243D101AE83": {"style": "bookcase", "height_m": 0.82, "bottom_m": 0.0, "placement": "floor", "major": true, "color": "#d2c3af"},
+        "OBJ-CBFCCE5558DC": {"style": "vase", "height_m": 0.3, "bottom_m": 0.82, "placement": "floor", "major": false},
+        "OBJ-356B9789CE10": {"style": "vase", "height_m": 0.3, "bottom_m": 0.82, "placement": "floor", "major": false},
+        "OBJ-F1E9C036E5F5": {"style": "mirror", "height_m": 1.74, "bottom_m": 0.71, "placement": "wall", "major": true},
+        "OBJ-9F29F6B2D878": {"style": "pleated-curtain", "height_m": 2.1, "bottom_m": 0.8, "placement": "floor", "major": true, "color": "#dbcfbd"},
+        "OBJ-7EBFADB785A1": {"style": "pleated-curtain", "height_m": 1.76, "bottom_m": 0.78, "placement": "floor", "major": true, "color": "#a58669"}
+      },
+      "marker_ids": [],
+      "plan_only_object_ids": [
+        "OBJ-8677AB323B59",
+        "OBJ-B8EAE15DF555"
+      ]
+    }
+  }
+}

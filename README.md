@@ -25,6 +25,68 @@ editor state. See [release bundle, replay and verification](docs/3d-review-relea
 
 ## Rebuild the current 3D studies
 
+For the **service stairs**, double-click `3d-models\preview-service-stairs.cmd`,
+or rebuild with `.venv\Scripts\python tools\reconstruct_building.py` and open
+`.asset-work\service-stair-reconstruction\index.html`. The focused review shows
+four flights on tall storeys and two on shorter ones, turning steps, landings,
+rails and route-shaped slab openings. Amber source outlines expose estimated
+plan-fit differences. The upper F7 arrival is provisional; roof-door height is
+unresolved. See [geometry, evidence, replay and tests](docs/floorplans/stairs-reconstruction/service-stair-build.md).
+
+For the **bedroom spiral stairs, floors 2–4**, double-click
+`3d-models\preview-spiral-stairs.cmd`, or rebuild with
+`.venv\Scripts\python tools\reconstruct_building.py` and open
+`.asset-work\spiral-stair-reconstruction\index.html`. The focused review starts
+stacked and is also linked from the building preview. It includes the raised F2
+base, three access steps, four winding flights, intermediate landings and an open
+octagonal well. Your lettered Spiral regions remain photo-mapping areas without
+radial 3D walls. Drawing levels/counts constrain the geometry; plan fit, landing
+poses and finishes are estimates. See [evidence and checks](docs/stairs-reconstruction/bedroom-spiral.md).
+
+The shared **3D previews** navigation links the building and generated floor
+overviews. From a room or floor, **Building reconstruction** opens that floor in
+the building. The building's **Open Floor … preview** link returns to its floor
+overview. The selected building floor survives refresh. Rebuild the working
+previews and refresh an open page to load navigation changes.
+
+For **Floor 2 rooms J–O**, double-click `3d-models\preview-floor2.cmd`, or run
+`.venv\Scripts\python tools\reconstruct_floor2.py`. Open the
+[furnished Floor 2 overview](.asset-work/floor2-reconstruction/index.html) in
+Chrome or Edge. It links to six room views with saved fixtures and furnishings,
+original photographs, camera estimates and a plan-alignment overlay. The current
+building build uses the same furnished layout and shows the connecting stairs.
+See [Floor 2 evidence, replay and checks](docs/floor2-reconstruction.md).
+
+For **Floor 3 rooms P–V**, double-click `3d-models\preview-floor3.cmd`, or run
+`.venv\Scripts\python tools\reconstruct_floor3.py`. Open
+`.asset-work\floor3-reconstruction\index.html` in Chrome or Edge. The overview
+links to seven room studies with 76 schematic furnishings/fixtures, 36 saved
+physical spaces and 198 photo references. The exercise/wet suite, dressing rooms
+and furnished blue-and-white rooms use saved footprints and photo-guided display
+roles. R/T remain sparse where photos show building work. Four doors still need
+wall interpretation. See [Floor 3 evidence, replay and checks](docs/floor3-reconstruction.md).
+
+For **Floor 4 rooms W–Z**, double-click `3d-models\preview-floor4.cmd`, or run
+`.venv\Scripts\python tools\reconstruct_floor4.py`. The
+[furnished Floor 4 overview](.asset-work/floor4-reconstruction/index.html)
+links to four room views with guest bedrooms, baths, gym equipment, saved camera
+estimates and plan alignment. The current building preview also includes this
+layout and the connected stairs. See the [Floor 4 build and evidence guide](docs/floor4-reconstruction.md).
+
+For **Floor 5 rooms AA–GG**, double-click `3d-models\preview-floor5.cmd`, or run
+`.venv\Scripts\python tools\reconstruct_floor5.py`. Open the
+[furnished Floor 5 overview](.asset-work/floor5-reconstruction/index.html) for
+seven room views with saved furnishings, photographs and plan alignment.
+The building preview includes the same layout with the connected service
+stairs. See the [Floor 5 build and evidence guide](docs/floor5-reconstruction.md).
+
+For **Floor 6 rooms HH and II**, double-click `3d-models\preview-floor6.cmd`,
+or run `.venv\Scripts\python tools\reconstruct_floor6.py`. The
+[furnished Floor 6 overview](.asset-work/floor6-reconstruction/index.html)
+includes the mechanical room, sitting room, washroom, kitchenette and outdoor
+terrace. The building preview includes the same layout and connected service
+stairs. See the [Floor 6 build and evidence guide](docs/floor6-reconstruction.md).
+
 For **all floor 1 rooms**, double-click `3d-models\preview-floor1.cmd`, or run
 `.venv\Scripts\python tools\reconstruct_floor1.py`. Open
 `.asset-work\floor1-reconstruction\index.html` in Chrome or Edge. The furnished
@@ -39,7 +101,8 @@ For the **Room D entry hall and grand staircase**, double-click
 `3d-models\preview-room-d.cmd`, or open the built
 `.asset-work\room-d-reconstruction\index.html` in Chrome or Edge. Three connected
 wooden flights and turning landings reach the floor 2 gallery beside an open
-stairwell. Inspect **At the stairs**, **From floor 2**, or hide **Floor 2 landing**
+stairwell. Facing the fireplace, the stairs start on the left, as in EFTA00000055.
+Inspect **At the stairs**, **From floor 2**, or hide **Floor 2 landing**
 to see the hall below. Includes 59 photo references. The 5.17 m candidate rise is
 drawing-supported; tread counts, rail details and dimensions remain estimates.
 See [Room D evidence, build and test instructions](docs/room-d-reconstruction.md).
@@ -58,9 +121,42 @@ existing room environment from `requirements-rooms.txt` first. Save editor draft
 before rebuilding. The study reads current boundaries/corrections and saved
 annotations without modifying them, and requires no server or network.
 
+Floor 1 now uses the same nine detailed room studies as the furnished floor
+overview, including fitted interiors, furniture and Room D's grand stairs and
+gallery. **Objects** starts enabled; turn it off to hide furnishings while keeping
+the architecture and stairs. Rebuild with the command above and refresh the page
+to see the changes. Published versioned reviews preserve their release contents.
+
+Floor 3 also reuses its seven detailed room studies in the current building
+preview. Its drawing-schedule elevation is 10.96645 m above F1 main finish;
+clear heights, materials and furniture profiles remain estimates. The saved V
+name is retained even though its evidence shows a bed. Editor annotations and
+active spatial adapters are preserved.
+
 Inspect **all ten levels, Subcellar through Roof**, together or separately, with exploded floors, cutaway/full walls,
 candidate door/window/passage cuts and estimated stair cavities. Select rooms
-and object markers for details and original linked photos. Subcellar, Cellar, F7 and Roof
+and object markers for details and original linked photos. Turn off both
+**Separate floors** and **Cutaway** to rejoin the building: estimated upper wall
+bands reach the next slab at the drawing elevations. These bands are hidden in
+separated, cutaway and individual-floor views, retaining the room-study heights.
+Enable **Street level** in the whole-building 3D view for a large translucent
+reference plane just beneath F1. It follows F1 in separated views and lets the
+basement levels remain visible. The plane is off by default; its extent and
+height are illustrative.
+
+Enable **Exterior facade** in **Whole building → 3D study** to enclose the house
+in a photo-based shell: three-bay limestone front, arched entrance, balconies,
+slate mansard and dormers, setback terrace, separate roof bulkheads, east court
+and hipped skylight. The rear window groups and basement exterior stair follow
+the 2010 facade inspection drawings. The model uses the existing floor elevations
+and approximate exterior dimensions. References are linked in the sidebar.
+**Separate floors** moves each facade section with its
+floor, and **Cutaway** trims the facade to expose the interiors. Individual floors
+show their own facade section; source plans temporarily hide it. Interior objects,
+names and camera controls remain available. Rebuild
+with the command above and refresh the page. Saved room geometry is preserved.
+
+Subcellar, Cellar, F7 and Roof
 use explicit provisional registrations in the study. Cellar's historic elevator
 has a 7.9 m alignment discrepancy, shown in the viewer and build report. Subcellar
 has a schematic mechanical shell and two core traces; your editor rooms remain

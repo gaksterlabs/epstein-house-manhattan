@@ -1,0 +1,7 @@
+
+
+
+
+# After changing boundary to progpagate 
+
+.venv\Scripts\python tools\reconstruct_building.py

@@ -12,7 +12,7 @@ from shapely.ops import unary_union
 import rooms
 from reconstruct_building import floor_scene, major_axis
 from reconstruct_room import (Adapter, FT, ROOT, build_scene, capture, digest, door_leaves, json_bytes,
-                              read_annotations, read_json, serialize_polygons, write_preview)
+                              read_annotations, read_json, serialize_polygons, source_path, write_preview)
 
 
 LABELS = {'a': 'Room A', 'b': 'Room B', 'c': 'C - Powder room',
@@ -26,12 +26,14 @@ def navigation():
               for c, label in LABELS.items()]]
 
 
-def capture_floor(root, database):
+def capture_floor(root, database, annotations=None):
     plan_paths = ['house-plan/_spatial-reference/floors.json', 'house-plan/_spatial-reference/building.json',
                   'house-plan/_room-names.json', 'house-plan/_spatial-reference/floor1-spaces.json',
-                  'house-plan/_room-boundaries/floor1.json', 'house-plan/_room-corrections/floor1.json']
+                  'house-plan/_room-boundaries/floor1.json', 'house-plan/_room-corrections/floor1.json',
+                  'house-plan/_reconstruction/building.json', 'house-plan/_reconstruction/floor1.json',
+                  *[f'house-plan/_reconstruction/room-{code}.json' for code in LABELS]]
     before = {p: digest((root / p).read_bytes()) for p in plan_paths if (root / p).exists()}
-    annotations = read_annotations(database)
+    annotations = read_annotations(database) if annotations is None else annotations
     floor = next(f for f in rooms.config(root)[1] if f['key'] == 'floor1')
     before.update({p: digest((root / p).read_bytes()) for p in [floor['svg'], floor['trace_image']]})
     spaces, _, dimensions = rooms.load_spaces(root, floor)
@@ -60,12 +62,14 @@ def capture_floor(root, database):
                  'house-plan/_room-boundaries/floor1.json', 'house-plan/_room-corrections/floor1.json']:
         if (root / name).exists():
             references[name] = digest((root / name).read_bytes())
-    if any(digest((root / p).read_bytes()) != h for p, h in references.items()):
+    if any(digest(source_path(root, p).read_bytes()) != h for p, h in references.items()):
         raise ValueError('F1 source evidence changed during capture; rebuild after saving')
     return {'schema_version': '1.0.0', 'kind': 'floor1-room-studies', 'annotations': annotations,
             'studies': studies, 'floor_entry': entry, 'structural_config': read_json(root / 'house-plan/_reconstruction/building.json'),
             'shared_study': shared,
-            'reference_files': references, 'viewer_source_sha256': studies['a']['viewer_source_sha256']}
+            'configuration_checksums': {p:h for p,h in references.items() if p.startswith('house-plan/_reconstruction/')},
+            'reference_files': {p:h for p,h in references.items() if not p.startswith('house-plan/_reconstruction/')},
+            'viewer_source_sha256': studies['a']['viewer_source_sha256']}
 
 
 def geometry(values):
@@ -77,51 +81,67 @@ def in_feet(values):
              'h': [[[x / FT, y / FT] for x, y in r] for r in p['h']]} for p in values]
 
 
-def combined_scene(bundle, studies, reports, shared=None):
+def combined_scene(bundle, studies, reports, shared=None, *, structural=None):
     """Retain the shared-space shell, replacing room areas with their detailed studies."""
     entry = bundle['floor_entry']
-    structural = floor_scene(entry, bundle['annotations']['furnishings'], bundle['annotations']['cameras'],
-                             bundle['structural_config'], 0, bundle['reference_files'][entry['config']['trace_image']])
+    preserve_voids = structural is not None
+    if structural is None:
+        structural = floor_scene(entry, bundle['annotations']['furnishings'], bundle['annotations']['cameras'],
+                                 bundle['structural_config'], 0, bundle['reference_files'][entry['config']['trace_image']])
     outline = geometry(in_feet(structural['floor']))
     region = unary_union([geometry(s['room']) for s in studies.values()])
     # The original F1 building floor already distinguishes the elevator shaft.
     outline = outline.union(region)
     shaft = unary_union([geometry(in_feet(s['polygons'])) for s in structural['spaces'] if s['classification'] == 'elevator_shaft'])
     outline = outline.difference(shaft.buffer(-.25))
+    if preserve_voids:
+        outline = outline.difference(geometry(in_feet(structural['voids'])))
     mask = region.buffer(.65)
-    wall_inputs = []
+    wall_inputs, parapets = [], []
     for layer in structural['walls']:
-        wall_inputs.append({**layer, 'g': geometry(in_feet(layer['polygons'])).difference(mask)})
+        if layer.get('kind') == 'estimated parapet':
+            parapets.append({**layer, 'polygons': in_feet(layer['polygons'])})
+        else:
+            wall_inputs.append({**layer, 'g': geometry(in_feet(layer['polygons'])).difference(mask)})
     for scene in studies.values():
         wall_inputs += [{**w, 'g': geometry(w['polygons'])} for w in scene['walls']]
     heights = sorted({v for w in wall_inputs for v in (w['bottom_m'], w['top_m'])})
     walls = [{'bottom_m': lo, 'top_m': hi, 'polygons': serialize_polygons(unary_union([
         w['g'] for w in wall_inputs if w['bottom_m'] <= lo + 1e-8 and w['top_m'] >= hi - 1e-8]))}
              for lo, hi in zip(heights, heights[1:])]
+    walls.extend(parapets)
     def unique(key):
         return list({o['id']: o for s in [*studies.values(), *([shared] if shared else [])] for o in s[key]}.values())
     components = [*studies.values(), *([shared] if shared else [])]
-    template = copy.deepcopy(studies['d'])
+    floor_id = bundle.get('floor_id', 'F1')
+    title = bundle.get('title', 'Floor 1')
+    template_code = bundle.get('template_code', 'd')
+    template = copy.deepcopy(studies[template_code])
     minx, miny, maxx, maxy = outline.bounds
-    template.update(room_id='F1', title='Floor 1', bounds_ft=[minx, miny, maxx, maxy],
+    template.update(room_id=floor_id, title=title, bounds_ft=[minx, miny, maxx, maxy],
                     room=serialize_polygons(outline), floor=serialize_polygons(outline),
                     room_px=serialize_polygons(unary_union([shape(s['geometry']) for s in entry['spaces']])),
                     walls=walls, objects=unique('objects'), openings=unique('openings'), cameras=unique('cameras'),
                     annotation_objects=unique('annotation_objects'), annotation_cameras=unique('annotation_cameras'),
                     photos={i: p for s in components for i, p in s['photos'].items()},
                     photo_ids=list(dict.fromkeys(i for s in components for i in s['photo_ids'])),
-                    hall_bounds_ft=studies['d']['bounds_ft'], floor_navigation=studies['d'].get('floor_navigation', navigation()),
+                    hall_bounds_ft=studies[template_code]['bounds_ft'], floor_navigation=studies[template_code].get('floor_navigation', navigation()),
                     presentation={'subtitle': 'All rooms and shared spaces', 'floor': 'none', 'floor_color': '#c5c0af',
                                   'wall_color': '#e5e2d7', 'wood_color': '#68462c', 'door_color': '#b0a48a'},
-                    floor_surfaces=[{'room_id': s['room_id'], 'polygons': serialize_polygons(geometry(s['room']).intersection(outline)),
-                                     'color': s.get('presentation', {}).get('floor_color', '#c7c2af')}
-                                    for s in studies.values()],
+                    floor_surfaces=[{'room_id': surface['room_id'], 'polygons': serialize_polygons(geometry(surface['polygons']).intersection(outline)),
+                                     'color': surface['color']}
+                                    for s in studies.values() for surface in s.get('floor_surfaces', [
+                                        {'room_id': s['room_id'], 'polygons': s['room'],
+                                         'color': s.get('presentation', {}).get('floor_color', '#c7c2af')}])],
                     spaces=[{**s, 'polygons': in_feet(s['polygons'])} for s in structural['spaces']],
                     notes=['Nine room studies share one frozen annotation transaction. Shared corridors, vestibules, service areas and lift regions follow current saved boundaries.',
                            'Use the room links for larger views, room-specific materials and supporting photographs. Floor 2 landing toggles the grand-stair gallery.',
                            'Shared-space walls, clear heights, fittings and detailed material shapes are preview estimates. Door/window spans retain their saved sources.',
                            'The service stair and lowered entrance stair remain structural reference regions; their detailed flights and constrained walking are not reconstructed here.',
                            'The coat-room outline follows its authored correction and differs from the older legacy model. The grand stair uses its separate drawing/photo interpretation.'])
+    if bundle.get('notes'):
+        template['notes'] = bundle['notes']
+    template['floor_label'] = title
     # Add shared-space markers for inspection without inventing solid furnishings.
     existing = {o['id'] for o in template['annotation_objects']}
     template['annotation_objects'] += [
@@ -129,7 +149,7 @@ def combined_scene(bundle, studies, reports, shared=None):
          'points_ft': [[x / FT, y / FT] for x, y in o['points']], 'revision': o['revision'],
          'confidence': o['confidence'], 'photo_ids': [i for i in o['photo_ids'] if i in template['photos']], 'notes': o['notes']}
         for o in structural['objects'] if o['id'] not in existing]
-    adapter = Adapter(entry['config'], bundle['studies']['d']['building'])
+    adapter = Adapter(bundle['studies'][template_code]['floor'], bundle['studies'][template_code]['building'])
     pixel_scale = math.dist(adapter.plan([0, 0]), adapter.plan([1, 0])) * FT
     records = {r['annotation_id']: r for r in bundle['annotations']['furnishings'] if not r['deleted']}
     known_openings = {o['id'] for o in template['openings']}
@@ -154,31 +174,32 @@ def combined_scene(bundle, studies, reports, shared=None):
             'points_ft': [adapter.plan(p) for p in line.coords],
             'leaves': [p for leaf in leaves for p in serialize_polygons(leaf, adapter)]})
     template['openings'] += shared_openings
+    plan_references = {s['id'] for s in structural['spaces'] if s.get('model_role') == 'plan_reference'}
     template['wall_footprints_px'] = serialize_polygons(unary_union([
-        shape(s['geometry']).boundary.buffer(7) for s in entry['spaces']]))
+        shape(s['geometry']).boundary.buffer(7) for s in entry['spaces'] if s['id'] not in plan_references]))
     warnings = [f"Room {code.upper()}: {warning}" for code, report in reports.items() for warning in report['warnings']]
     warnings += [f"Shared opening {o['label']}: {o['unresolved']}" for o in shared_openings if o['unresolved']]
-    report = {'room_id': 'F1', 'selected_objects': len(template['annotation_objects']), 'rendered_objects': len(template['objects']),
+    report = {'room_id': floor_id, 'selected_objects': len(template['annotation_objects']), 'rendered_objects': len(template['objects']),
               'cameras': len(template['cameras']), 'viewpoints_with_warnings': sum(bool(c['warnings']) for c in template['cameras']),
               'associated_photos': len(template['photo_ids']), 'openings': template['openings'],
               'source_checksums': {p: h for r in reports.values() for p, h in r['source_checksums'].items()},
-              'warnings': warnings, 'spaces': len(structural['spaces']), 'rooms': list(LABELS),
+              'warnings': warnings, 'spaces': len(structural['spaces']), 'rooms': list(studies),
               'shared_openings': shared_openings,
               'shared_space_policy': 'Current saved regions with estimated structural shell; individual room hosts replace their old shell areas.'}
     return template, report
 
 
-def build_floor(root, output, bundle):
+def assemble_floor(root, bundle):
+    """Build the shared assembly without writing individual preview files."""
     if bundle['schema_version'] != '1.0.0' or bundle['kind'] != 'floor1-room-studies':
         raise ValueError('Unsupported floor 1 snapshot')
     for name, checksum in bundle['reference_files'].items():
-        if digest((root / name).read_bytes()) != checksum:
+        if digest(source_path(root, name).read_bytes()) != checksum:
             raise ValueError(f'Stale floor 1 source checksum: {name}')
     scenes, reports = {}, {}
     for code, item in bundle['studies'].items():
         captured = {**item, 'annotations': bundle['annotations']}
         scene, report = build_scene(captured, root)
-        write_preview(root, output / f'room-{code}-reconstruction', scene, report, captured)
         scenes[code], reports[code] = scene, report
     shared = None
     if bundle.get('shared_study'):
@@ -186,7 +207,15 @@ def build_floor(root, output, bundle):
     scene, report = combined_scene(bundle, scenes, reports, shared)
     if shared:
         report['source_checksums'].update(shared_report['source_checksums'])
-    report['source_checksums'] = {**bundle['reference_files'], **report['source_checksums']}
+    report['source_checksums'] = {**bundle.get('configuration_checksums', {}), **bundle['reference_files'], **report['source_checksums']}
+    return scene, report, scenes, reports
+
+
+def build_floor(root, output, bundle):
+    scene, report, scenes, reports = assemble_floor(root, bundle)
+    for code, item in bundle['studies'].items():
+        write_preview(root, output / f'room-{code}-reconstruction', scenes[code], reports[code],
+                      {**item, 'annotations': bundle['annotations']})
     write_preview(root, output / 'floor1-reconstruction', scene, report, bundle)
     report['build_sources']['tools/reconstruct_floor1.py'] = digest((root / 'tools/reconstruct_floor1.py').read_bytes())
     report['build_sources']['tools/reconstruct_building.py'] = digest((root / 'tools/reconstruct_building.py').read_bytes())

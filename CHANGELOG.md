@@ -4,6 +4,106 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+### Added
+
+- Add the furnished Floor 6 overview and individual HH and II views with
+  mechanical equipment, sitting-room and kitchenette fittings, and a planted
+  terrace. The building preview uses the same layout with the connected service
+  stairs and open light court.
+
+- Add the furnished Floor 5 overview and individual Rooms AA–GG, including
+  the two bedrooms, kitchen, office, storage rooms and mechanical equipment.
+  The building preview uses the same layout with the connected service stairs.
+
+- Add the furnished Floor 4 preview and individual Rooms W–Z, with gym
+  equipment, guest-room and bathroom fittings, photographs, and plan alignment.
+  The building preview uses the same rooms with the connected stair studies.
+
+### Changed
+
+- Trace the north facade, rooftop bulkheads and recessed east court from the
+  2010 Cycle 7 inspection. Add irregular rear openings on F1–F7, basement vents
+  and doors, the exterior stair and a ridged skylight. Keep the existing drawing
+  elevations and link the inspection report in the viewer.
+
+### Fixed
+
+- Keep **Separate floors** and **Cutaway** available with **Exterior facade**.
+  Split the shell at floor slab boundaries, move its sections with their floors,
+  and clip them at the cutaway height. Retain the visible interiors, object/camera
+  controls and individual-floor facade sections without changing saved geometry.
+
+- Turn the service stair reconstruction 180 degrees to face the saved service
+  corridors, matching floor 6 plan EFTA00025136 and photo EFTA00000345. Rotate
+  flights, landings, railings, access gaps and slab cuts together; bridge short
+  corridor registration gaps with clear door-height openings. The adjacent F6
+  shed roof is a flat exterior reference surface rather than an inferred room.
+  Saved editor layouts, elevations and flight counts are preserved.
+
+- Restore the joined whole-building view when Separate floors and Cutaway are
+  both off. Estimated upper wall bands close the gaps to the next floor slab
+  while preserving drawing elevations, openings, stairs and individual room heights.
+- Correct Room D's grand-stair ascent to start on the left when facing the
+  fireplace, matching EFTA00000055. Reverse the flight/landing sequence and move
+  the floor 2 guard opening to the corrected arrival in all current previews.
+
+### Added
+
+- Build an offline Floor 2 overview and six furnished room previews for J–O.
+  Add the same detailed layout to the current building preview, with source
+  photographs, saved camera estimates, plan alignment and frozen replay inputs.
+
+- Optional **Exterior facade** switch in the whole-building 3D study, with a
+  photo-led limestone street front, arched openings, balconies, mansard dormers,
+  rooftop terrace, skylight and simplified rear facade. Includes the four supplied
+  reference links and explicit rear/roof uncertainty. Supports floor separation,
+  cutaway and individual floors, preserving saved geometry and frozen reviews.
+
+- Record the user's local EFTA 1 PDF archive at `L:\EFTA-1-RELEASE`, its
+  supplied folder inventory and unverified completeness, with a pointer for
+  future project sessions.
+
+- Estimated service stairs in current building and focused previews: four
+  flights on Ground–F4 and two on shorter connections from Subcellar to a
+  provisional F7 arrival, with turning steps, flat landings, grey carpet,
+  balusters, wood rails and fitted slab openings. Includes a CMD launcher,
+  amber saved-region outlines, per-level fit/clearance reports, frozen replay
+  and geometry/browser checks. Roof-door elevation remains unresolved; source
+  annotations and the higher roof cap are preserved. Reorganized source PDFs
+  retain checksum-checked historical snapshot lookup.
+
+- Service-stair feasibility assessment comparing the owner's photo sequence,
+  all 84 source images, drawing floor rises and the current dashed 3D core.
+  Records conditional head-clearance conflicts for four repeated flights on
+  shorter storeys, turning-step evidence, provisional plan fit and unresolved
+  roof-door elevation; existing stair geometry and authored data are preserved.
+
+- Optional **Street level** toggle in the whole-building reconstruction, showing
+  a broad translucent reference plane beneath F1 in stacked and separated views.
+- Drawing-led bedroom spiral staircase across F2–F4 in the current building
+  preview, with a focused stacked review and CMD launcher. Lettered Spiral
+  photo-mapping regions no longer produce radial room walls. Includes the raised
+  F2 base and three access steps, four winding flights, intermediate landings,
+  open central well, slab cuts and schematic wood treads/handrails. Marked
+  drawing levels and riser counts are retained; XY fit and fine details remain
+  estimates. Saved editor regions and photo assignments are preserved.
+- Shared preview navigation between the building and available floor overviews,
+  with current-page highlighting and floor-specific building links. Building
+  selection survives refresh and links back to the corresponding floor preview.
+- Detailed Floor 3 room studies P–V and a combined furnished overview, with
+  36 saved physical spaces, 76 schematic fixtures/furnishings, 198 photo
+  references, evidence selection, estimated viewpoints and frozen replay.
+  Current building previews reuse this assembly. Explicit room selections,
+  opening bindings, local doorway reveals and drawing-schedule elevation preserve
+  editor data; four unresolved doors and the saved V naming conflict remain
+  visible. R/T retain their photographed work-in-progress condition. Added a CMD
+  launcher, source-staging support, documentation and geometry/browser checks.
+- Reuse the nine detailed floor 1 room studies in the building preview, including
+  fitted interiors, furnishings, open door leaves and the grand staircase/gallery.
+  The floor 2 slab follows Room D's stair opening. One frozen annotation capture
+  supports replay; older structural-only snapshots remain supported. Objects are
+  visible initially in detailed builds and can be hidden independently of stairs.
+
 ## [2.19.0] - 2026-12-14
 
 ### Fixed

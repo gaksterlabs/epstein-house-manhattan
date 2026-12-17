@@ -11,7 +11,7 @@ const {pathToFileURL} = require('node:url');
   const work = path.join(root, '.asset-work');
   const previewRoot = path.resolve(process.env.RECONSTRUCTION_PREVIEW_ROOT || work);
   const study = process.argv[2] || 'room-a';
-  assert.ok(/^(room-[a-z]+|floor1)$/.test(study), 'Study is a room or first-floor slug');
+  assert.ok(/^(room-[a-z]+|floor[1-6])$/.test(study), 'Study is a room or detailed floor slug');
   const expectedScene = JSON.parse(await fs.readFile(path.join(previewRoot, `${study}-reconstruction/scene.json`), 'utf8'));
   await fs.mkdir(work, {recursive:true});
   const pageDir = await fs.mkdtemp(path.join(work, `${study}-browser-`));
@@ -49,7 +49,11 @@ const {pathToFileURL} = require('node:url');
     assert.equal(await evaluate('!!window.__studyTest?.renderer'),true,`${expectedScene.title} renders in WebGL`);
     assert.equal(await evaluate('document.querySelector("#webgl-error").hidden'),true);
     assert.equal(await evaluate('document.querySelector("h1").textContent'),expectedScene.title);
-    if(expectedScene.floor_navigation)assert.equal(await evaluate('document.querySelectorAll("#room-navigation a").length'),10,'All floor and room links are present');
+    if(expectedScene.floor_label)assert.ok(await evaluate(`document.querySelector(".eyebrow").textContent.includes(${JSON.stringify(expectedScene.floor_label)})`),'Header names the correct floor');
+    if(expectedScene.floor_navigation)assert.equal(await evaluate('document.querySelectorAll("#room-navigation a").length'),expectedScene.floor_navigation.length,'All floor and room links are present');
+    const floorKey=expectedScene.room_id.split('-')[0].replace('F','floor');
+    const buildingLink=await evaluate('document.querySelector("#preview-navigation [data-preview-id=building]")?.href');
+    if(buildingLink)assert.equal(new URL(buildingLink).hash,`#floor=${floorKey}`,'Building link retains this floor');
     assert.equal(await evaluate('document.querySelector("canvas").getAttribute("aria-label")'),`${expectedScene.title} 3D reconstruction. Drag to orbit and scroll to zoom.`);
     assert.ok(await evaluate('__studyTest.wallGroup.children.length>0'));
     assert.equal(await evaluate('__studyTest.objectGroup.children.length'),expectedScene.objects.filter(o=>o.major).length);
@@ -69,11 +73,13 @@ const {pathToFileURL} = require('node:url');
     assert.ok((await evaluate('document.querySelectorAll("#alignment [data-feature-id]").length'))>=expectedScene.annotation_objects.length);
     await click('#show-cameras');
     assert.equal(await evaluate('document.querySelectorAll("#alignment [data-photo-id]").length'),expectedScene.annotation_cameras.length);
-    const objectId=await evaluate('__studyTest.data.objects.find(o=>o.photo_ids.length).id');
+    const objectId=await evaluate('__studyTest.data.objects.find(o=>o.photo_ids.length)?.id');
+    if(objectId){
     await evaluate(`document.querySelector('[data-feature-id="${objectId}"]').focus()`);
     await cdp('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
     await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
     assert.ok(await evaluate('document.querySelector("#evidence-links button")!==null'),'Keyboard selection exposes photographic evidence');
+    }
     const wallId=await evaluate('__studyTest.data.annotation_objects.find(o=>o.type==="wall"||o.type==="open_space")?.id');
     if(wallId){
       await evaluate(`document.querySelector('[data-feature-id="${wallId}"]').focus()`);
@@ -81,7 +87,8 @@ const {pathToFileURL} = require('node:url');
       await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
       assert.ok(await evaluate('document.querySelector("#selection-description").textContent.includes("footprint")'),'Wall selection exposes its saved annotation without requiring a furnishing role');
     }
-    const valid=await evaluate('__studyTest.data.cameras.find(c=>!c.warnings.length).id');
+    const valid=await evaluate('__studyTest.data.cameras.find(c=>!c.warnings.length)?.id');
+    if(valid){
     await evaluate(`__studyTest.selectPhoto(${JSON.stringify(valid)})`);
     assert.equal(await evaluate('document.querySelector("#view-estimate").disabled'),false);
     await click('#view-estimate');
@@ -92,6 +99,7 @@ const {pathToFileURL} = require('node:url');
     await fs.mkdir(output,{recursive:true});
     await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
     let viewpointShot=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(output,`${study}-photo-view.png`),Buffer.from(viewpointShot.data,'base64'));
+    }
     const invalid=await evaluate('__studyTest.data.cameras.find(c=>c.warnings.length)?.id');
     if(invalid){await evaluate(`__studyTest.selectPhoto(${JSON.stringify(invalid)})`);assert.equal(await evaluate('document.querySelector("#view-estimate").disabled'),true);assert.equal(await evaluate('document.querySelector("#photo-warning").hidden'),false);}
     const unplaced=expectedScene.photo_ids.find(id=>!expectedScene.cameras.some(c=>c.id===id));
@@ -100,11 +108,12 @@ const {pathToFileURL} = require('node:url');
     await click('#show-details');assert.equal(await evaluate('__studyTest.objectGroup.children.length'),expectedScene.objects.length);
     await click('#overview');
     if(expectedScene.spaces){
-      assert.equal(await evaluate('__studyTest.labelGroup.children.length'),9,'All nine labelled rooms appear in 3D');
+      assert.equal(await evaluate('__studyTest.labelGroup.children.length'),expectedScene.label_space_ids?.length||expectedScene.spaces.filter(s=>s.room_label).length,'Selected labelled rooms appear in 3D');
       await click('#show-room-labels');assert.equal(await evaluate('__studyTest.labelGroup.visible'),false);
       await click('#show-room-labels');
-      await evaluate('__studyTest.selectFeature("F1-F-01")');
-      assert.ok(await evaluate('document.querySelector("#evidence-links a").getAttribute("href").includes("room-f-reconstruction")'),'Room selection links to its larger preview');
+      const sample=expectedScene.spaces.find(s=>s.room_label&&expectedScene.floor_navigation.some(n=>n.id===`${expectedScene.room_id}-${s.room_label}`));
+      await evaluate(`__studyTest.selectFeature(${JSON.stringify(sample.id)})`);
+      assert.ok(await evaluate(`document.querySelector("#evidence-links a").getAttribute("href").includes("room-${sample.room_label.toLowerCase()}-reconstruction")`),'Room selection links to its larger preview');
     }
     await evaluate(`__studyTest.selectPhoto(${JSON.stringify(expectedScene.initial_photo_id||expectedScene.photo_ids[0])});document.querySelector("#cutaway").click();document.querySelector("#show-cameras").click();document.querySelector("#show-details").click()`);
     await fs.mkdir(output,{recursive:true});
@@ -119,6 +128,24 @@ const {pathToFileURL} = require('node:url');
       await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
       screenshot=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(output,`${study}-hall-cutaway.png`),Buffer.from(screenshot.data,'base64'));
       await click('#show-upper-floor');assert.equal(await evaluate('__studyTest.upperGroup.visible'),true);
+      if(study==='room-d'){
+        const orientation=await evaluate(`(()=>{
+          const t=__studyTest,[x0,y0,x1,y1]=t.data.bounds_ft,ft=1/.3048;
+          const [ox,,oz]=t.data.root_offset;
+          t.controls.enableDamping=false;
+          t.camera.position.set(x0-2*ft+ox,t.data.origin_z_ft+2.8*ft,-(y0+y1)/2+oz);
+          t.controls.target.set(x1+ox,t.camera.position.y,t.camera.position.z);
+          t.controls.update();t.camera.updateMatrixWorld(true);
+          const projected=step=>{
+            const p=step.vertices.slice(0,4).reduce((a,v)=>a.map((n,i)=>n+v[i]/4),[0,0,0]);
+            return new THREE.Vector3(p[0]+ox,t.data.origin_z_ft+p[2]*ft,-p[1]+oz).project(t.camera).x;
+          };
+          return {first:projected(t.data.staircase.steps[0]),last:projected(t.data.staircase.steps.at(-1))};
+        })()`);
+        assert.ok(orientation.first<0&&orientation.last>0,'Facing the fireplace, the ascent starts left and finishes right');
+        await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+        screenshot=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(output,`${study}-facing-fireplace.png`),Buffer.from(screenshot.data,'base64'));
+      }
       for(const [button,name] of [['#entry-view','entry'],['#landing-view','floor2']]){
         await click(button);
         await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
@@ -138,6 +165,24 @@ const {pathToFileURL} = require('node:url');
     await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
     assert.ok(await evaluate('document.documentElement.scrollWidth<=390'),'Compact layout has no horizontal overflow');
     screenshot=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.writeFile(path.join(output,`${study}-compact.png`),Buffer.from(screenshot.data,'base64'));
+    if(/^floor[123]$/.test(study)&&buildingLink){
+      // Follow real exported anchors, then reload the selected building floor and return.
+      await evaluate('document.querySelector("#preview-navigation [data-preview-id=building]").click()');
+      const waitFor=async expression=>{for(let i=0;i<200;i++){try{if(await evaluate(expression))return;}catch(error){if(!/context.*destroyed|Cannot find context/i.test(error.message))throw error;}await new Promise(r=>setTimeout(r,100));}assert.fail('Navigation did not reach '+expression);};
+      await waitFor(`document.querySelector('#floor-list .active')?.dataset.floor===${JSON.stringify(floorKey)}`);
+      assert.equal(new URL(await evaluate('location.href')).hash,`#floor=${floorKey}`);
+      await evaluate('window.__reloadPending=true');await cdp('Page.reload');
+      await waitFor(`!window.__reloadPending&&document.querySelector('#floor-list .active')?.dataset.floor===${JSON.stringify(floorKey)}`);
+      await evaluate('location.hash="floor=missing"');
+      await waitFor('document.querySelector("#floor-list .active")?.dataset.floor==="all"');
+      assert.equal(await evaluate('document.querySelector("#floor-preview-link").hidden'),true);
+      await evaluate(`location.hash=${JSON.stringify('floor='+floorKey)}`);
+      await waitFor(`document.querySelector('#floor-list .active')?.dataset.floor===${JSON.stringify(floorKey)}`);
+      assert.equal(await evaluate('document.querySelector("#floor-preview-link").hidden'),false);
+      await evaluate('document.querySelector("#floor-preview-link").click()');
+      await waitFor(`document.querySelector('h1')?.textContent===${JSON.stringify(expectedScene.title)}`);
+      assert.equal(await evaluate('document.querySelector("#preview-navigation [aria-current=page]").dataset.previewId'),floorKey);
+    }
     assert.deepEqual(exceptions,[],'No browser runtime exceptions');
     console.log('PASS: '+expectedScene.title+' WebGL, native orbit, alignment, keyboard evidence links, exact estimated viewpoints, warnings, photo navigation and compact layout.');
   } finally {
