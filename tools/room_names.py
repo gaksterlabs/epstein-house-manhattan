@@ -1,7 +1,7 @@
 """Optional owner-authored room names, independent of generated room extracts."""
 from pathlib import Path
 
-from rooms import OUTPUT, read_json, save_json
+from rooms import floor_output, read_json, review_floor, save_json
 from review_annotations import AnnotationConflict, short_text, timestamp
 
 class RoomNameStore:
@@ -16,11 +16,10 @@ class RoomNameStore:
         return data
 
     def save(self, body):
-        manifest = read_json(self.root / OUTPUT / 'manifest.json')
-        floor = next((f for f in manifest['floors'] if f['key'] == body.get('floor')), None)
+        floor = review_floor(self.root, body.get('floor'), body.get('layout_id'))
         if floor is None:
             raise ValueError('Choose an existing floor')
-        entities = read_json(self.root / OUTPUT / floor['key'] / 'rooms.json')['entities']
+        entities = read_json(floor_output(self.root, floor) / 'rooms.json')['entities']
         entity_id = body.get('entity_id')
         if not any(r['entity_id'] == entity_id for r in entities):
             raise ValueError('Choose an existing room or physical space on this floor')

@@ -413,6 +413,11 @@ class PipelineTests(unittest.TestCase):
         prior={p:(sha(p),p.stat().st_mtime_ns) for p in (self.root/'house-plan/_room-extracts/floor1').rglob('*') if p.is_file()}
         cellar=next(copy.deepcopy(f) for f in config(PROJECT)[1] if f['key']=='cellar')
         for key in ['svg','trace_image']:shutil.copyfile(PROJECT/cellar[key],self.root/cellar[key])
+        variant = next(layer for layer in cellar['editor_layers'] if layer.get('room_layout'))
+        for key in ['room_layout', 'image']:
+            target = self.root / variant[key]
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(PROJECT / variant[key], target)
         save_json(self.root/'house-plan/_room-corrections/cellar.json',{'schema_version':'1.0.0','corrections':{}})
         data=read_json(self.root/'house-plan/_spatial-reference/floors.json');data['floors'].append(cellar)
         save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
@@ -436,6 +441,24 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(imported['associations'][0]['floorplan_link_status'],'unresolved')
         self.assertIsNone(imported['camera_room_id'])
         self.assertEqual(prior,{p:(sha(p),p.stat().st_mtime_ns) for p in prior})
+        variant_index = self.root/'house-plan/_room-extracts/cellar'/variant['id']/'rooms.json'
+        variant_records = {r['entity_id']:r for r in read_json(variant_index)['entities']}
+        self.assertEqual(len(variant_records),27)
+        self.assertEqual(variant_records['CELLAR-JJ']['component_ids'],
+                         ['CELLAR-2019-KITCHEN','CELLAR-2019-SERVICE-BLOCK','CELLAR-2019-PANTRY'])
+        corridor = variant_records['CELLAR-2019-CORRIDOR']
+        self.assertEqual(corridor['source']['sha256']['trace_image'],by_id['CELLAR-JJ']['source']['sha256']['trace_image'])
+        self.assertEqual(corridor['source']['extraction_image'],variant['image'])
+        historical_corrections = self.root/'house-plan/_room-corrections/cellar.json'
+        original = historical_corrections.read_bytes()
+        save_correction(self.root, {'floor':'cellar', 'layout_id':variant['id'],
+            'space_id':corridor['entity_id'], 'basis_sha256':corridor['basis_sha256'],
+            'geometry_px':corridor['geometry_px'], 'review_status':'manually_corrected',
+            'reviewer':'Test reviewer', 'notes':'Confirm that layout edits are scoped to 2019.'})
+        extract(self.root,'cellar',layout_id=variant['id'])
+        self.assertEqual(historical_corrections.read_bytes(),original)
+        saved = next(r for r in read_json(variant_index)['entities'] if r['entity_id']==corridor['entity_id'])
+        self.assertEqual(saved['review_records'][0]['reviewer'],'Test reviewer')
         self.assertFalse(validate(self.root)['errors'])
 
     def test_second_floor_preserves_first_floor_reviews_outputs_and_aggregate_reports(self):
@@ -760,8 +783,12 @@ class PipelineTests(unittest.TestCase):
         (self.root/'tools').mkdir(exist_ok=True)
         shutil.copyfile(PROJECT/'tools/room-collections.js',self.root/'tools/room-collections.js')
         shutil.copyfile(PROJECT/'tools/room-annotations.js',self.root/'tools/room-annotations.js')
-        for asset in ['room-review.css','review-actions.js']:
+        for asset in ['room-review.html','room-review.css','review-actions.js']:
             shutil.copyfile(PROJECT/'tools'/asset,self.root/'tools'/asset)
+        preview_path='.asset-work/building-reconstruction/index.html'
+        preview=self.root/preview_path
+        preview.parent.mkdir(parents=True)
+        preview.write_bytes(b'<title>Building preview</title>')
         # A display replacement is picked up without regenerating the manifest,
         # and must not invalidate reviews or annotation coordinates.
         basis=source_basis(self.root,self.floor)
@@ -779,6 +806,11 @@ class PipelineTests(unittest.TestCase):
         thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
         self.addCleanup(server.server_close);self.addCleanup(server.shutdown)
         origin=f'http://127.0.0.1:{server.server_port}'
+        with urlopen(origin+'/') as response:
+            self.assertIn(b'<title>9E71 room evidence review</title>',response.read())
+        with urlopen(origin+'/'+preview_path) as response:
+            self.assertEqual(response.read(),preview.read_bytes())
+            self.assertEqual(response.headers['Cache-Control'],'no-store')
         with urlopen(origin+'/api/state') as response:
             state=json.load(response);self.assertEqual(state['token'],'test-token')
             self.assertIn('photo_collections',state)

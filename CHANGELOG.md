@@ -15,6 +15,13 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
   against the sidewalk, in metres and as a drawing elevation, with the storey
   heights between floors.
 
+- Add a **Benchtop** drawing tool (**K**) and footprint conversion. Room and
+  building previews show base cabinets, optional upper cupboards, recessed
+  sinks and objects marked **On benchtop**.
+
+- Add `start-review-and-preview.cmd` to serve the room evidence review and 3D
+  building preview together on Windows. The launcher builds a missing preview.
+
 - Add arrow-key movement to the building, floor and room 3D previews. Up and
   Down go forward and back, Left and Right go sideways, and Shift goes faster.
   The orbit point moves with the camera. In the floor and room previews the keys
@@ -111,6 +118,10 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
   service lift, not a conflict with the passenger elevator. Saved Cellar
   regions and annotations are unchanged.
 
+- Open Cellar review on the reconstructed 2019 plan with 21 editable
+  room and circulation boundaries. The historic plan retains its own
+  boundaries and floor-covering assignments.
+
 - Put the street 1.524 m below the Floor 1 finish in the building
   reconstruction, as the drawings do (sidewalk EL 0 ft 0 in, Ground Floor EL
   5 ft 0 in). **Street level**, **Surroundings**, the **Street** view, the street
@@ -128,6 +139,13 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
   elevations and link the inspection report in the viewer.
 
 ### Fixed
+
+- Paste the clipboard image into the selected object's reference when clicking
+  the empty preview or **Paste**. Keyboard paste and upload are also available.
+- Keep toolbar shortcuts active when **U** hides the top toolbars.
+
+- Paint the building preview after the canvas is sized so it appears even when
+  the browser delays animation frames.
 
 - Resolve five doors that the Floor 3 and Floor 4 studies left as unresolved
   markers. Doors 18 and 19 in Room U and Doors 07, 10 and 23 in Room Z fill

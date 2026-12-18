@@ -71,7 +71,7 @@ Each saved plan object has a permanent **Object ID** such as `Object_0042`, with
 
 Click the **Open linked photo** image button immediately after **Object ID** to load the selected object's first available supporting photograph in the photo pane. It uses the same linked-photo selection as Object Index's Open/Go to action. The object stays selected, its unsaved notes remain intact and the plan stays in place. The button is disabled when no linked photograph is available; unsaved link changes are included.
 
-To attach one reference screenshot, select the object, click the **Click here, then Ctrl+V** field below its fixed preview, then press **Ctrl+V** (**Cmd+V** on Mac). Clicking an empty preview or **Paste…** focuses this editable field; the button then asks you to press the shortcut, avoiding Firefox's delayed clipboard-read menu. Image paste in Object notes also targets the reference; text pastes normally. ShareX screenshots work through the regular image clipboard. **Upload** is also available (still PNG/JPEG/WebP, at most 16 MiB). A new image replaces the current reference; **Remove** clears it and Undo restores the previous draft. Click **Save annotation** or **Save all annotations** to persist the change. Click a populated preview or its Object Index thumbnail for a larger view, with **Open original image**, Close and Escape. Floor-covering paste requires focus on the plan or its covering controls; pasting elsewhere in the object editor cannot change flooring.
+To attach a screenshot, copy it, select the object, and click the empty reference preview or **Paste**. Confirm the browser's clipboard prompt if it appears. You can also focus the paste field or **Object notes** and press **Ctrl+V** (**Cmd+V** on Mac). Text pastes normally in Object notes. ShareX screenshots work through the regular image clipboard. **Upload** accepts still PNG, JPEG and WebP images up to 16 MiB. A new image replaces the current reference. **Remove** clears it and Undo restores the previous draft. Click **Save annotation** or **Save all annotations** to keep the change. Click a populated preview or its Object Index thumbnail for the larger view. Floor-covering paste requires focus on the plan or its covering controls.
 
 Save existing drafts, restart the review server and refresh the page after upgrading. SQLite backups contain original/thumbnail images, the ID registry and all annotation history. JSON exports embed current and historical reference originals with their hashes. See [the identity/image contract](specifications/object-references.md) for migration and storage details.
 
@@ -239,7 +239,7 @@ The optional **Camera space** field is a manual identification. Its default rema
 
 Movement, rotation, Enter, Escape and Delete use plan focus. Toolbar shortcuts also work from buttons in the floor-context or reference panes, or from the page background. They do not intercept typing in names/notes, selectors, sliders or other input fields. **Other cameras** shows additional saved/draft markers on the current plan; **Plan objects** toggles object annotations. Existing objects and camera origins can be selected directly. Expand **Room extracts and collection details** below the plan for physical-space corrections.
 
-Hover over a toolbar button to see its key, or press **?** / click the **Keyboard shortcuts** toolbar button for the reference. Escape closes that reference; its modal blocks toolbar actions behind it. Disabled buttons stay disabled when their shortcut is pressed. Holding a tool shortcut does not repeatedly activate it, and pressing the active polygon tool's key again retains its unfinished corners. Toolbar shortcuts pause during pointer gestures.
+Hover over a toolbar button to see its key, or press **?** / click the **Keyboard shortcuts** toolbar button for the reference. Shortcuts stay active while **U** hides the top toolbars. Escape closes the reference, which blocks toolbar actions while open. Disabled buttons stay disabled when their shortcut is pressed. Holding a tool shortcut does not repeatedly activate it, and pressing the active polygon tool's key again retains its unfinished corners. Toolbar shortcuts pause during pointer gestures.
 
 | Toolbar key | Action |
 |---|---|
@@ -270,6 +270,13 @@ Cmd substitutes for Ctrl on macOS. Ordinary browser/system modifier combinations
 The independent [Floor Coverings layer](floor-coverings.md) accepts pasted/uploaded/dropped samples for existing physical rooms. Its tiled SVG images render below all annotation objects and handles and do not receive pointer events. Layer visibility and opacity leave object editing available. Floor-covering assets/configuration save separately from this editor's SQLite annotations; see the linked guide for source provenance, room controls, storage and sharing.
 
 Use **Draw rectangle** and drag opposite corners, or **Draw polygon** and click corners followed by **Finish polygon** or Enter. A new object receives a stable internal ID and a suggested `Sofa_01`-style display name. After placing a rectangle, **Object name** receives keyboard focus with the full suggested name selected, so you can start typing its replacement immediately. Rename it, for example to `Table_01`, and save. Names must be distinct on a floor, ignoring case.
+
+Use **Draw benchtop** (**K**) for a kitchen worktop or bathroom vanity. Drag
+opposite corners, or select an existing furnishing rectangle and choose
+**Footprint type → Benchtop**. Mark **Upper cupboards** if present. A **Sink**
+drawn inside the benchtop gets a recessed basin. Use **On benchtop** on a
+furnishing rectangle or polygon that fits entirely on the worktop. Save the
+annotations and rebuild the preview. [Benchtop reconstruction](specifications/benchtops.md)
 
 Click an object or select it from **Object on this plan**. Drag its body to move it, use arrow keys to rotate, and drag corner handles to resize. Rectangle resizing preserves its right angles even after rotation; polygon vertices move independently. A footprint can cross existing room outlines. It never edits source room geometry or establishes a walkable surface.
 

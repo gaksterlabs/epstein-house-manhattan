@@ -1,8 +1,10 @@
 # Cellar layout review
 
 Reviewed 2026-12-18. Result: the Cellar plan in the evidence app does **not** show
-the layout in the July 2019 photographs. A reconstructed 2019 plan is now
-available as the plan layer **2019 layout (reconstructed)** on the Cellar floor.
+the layout in the July 2019 photographs. Cellar review opens on **2019 layout
+(reconstructed)** with 21 selectable, editable boundaries and the six
+existing photo groups JJ–OO. **FBI-marked historic plan** loads the earlier
+boundaries and their saved floor coverings.
 
 This is a reconstruction from photographs and partial drawings. It is not a
 survey. Expect position errors of 2 to 3 ft.
@@ -87,6 +89,16 @@ Entrance, Comms Tech Room, Laundry, Cisco Room, Staff Bathroom, Kitchen.
 - Rooms 0-04, 0-05 (wine cellars in 1989) and 0-09 (workshop in 1989) have no
   2019 photograph. One of them can be the "Art Storage Room" in EFTA00569711.
 - The wall between the two parts of the Comms tech room.
+- The exact doorway recess where the east leg meets the Comms panel room. The
+  proposed polygons overlapped by 7.14 sq ft. The corridor now extends to the
+  inferred NN doorway at x = 40 ft, and the panel room follows that recess.
+- Whether and where to copy historic floor coverings or reposition saved
+  walls, doors and fixtures in the 2019 layout.
+
+The 2019 outlines use the proposal's room polygons. The LL and MM interiors
+remain whole for boundary review. Their suggested partitions are shown on the
+drawing. The southern KK block remains a single approximate region. Rooms
+0-04, 0-05 and 0-09 keep their drawing references and have unknown 2019 uses.
 
 ## Other findings
 
@@ -94,8 +106,9 @@ Entrance, Comms Tech Room, Laundry, Cisco Room, Staff Bathroom, Kitchen.
   plant-room photographs (FBI "subcellar room PP"), not Cellar photographs. The
   files were not moved.
 - The saved Cellar walls, doors and fixtures in the annotation database follow
-  the 1988 sheet. They were not changed. Two saved toilets and two sinks sit
-  where the 2019 elevator vestibule and elevator are.
+  the 1988 sheet and still render at their recorded coordinates. Two saved
+  toilets and two sinks sit where the 2019 elevator vestibule and elevator
+  are. Use the editor's overlay controls to inspect the reconstructed plan.
 - The building study compares the old "Elevator" on the 1988 sheet with the
   Floor 1 passenger elevator and reports a conflict. The old "Elevator" is the
   service lift beside the service stair. The passenger elevator is a 1989-91
@@ -113,3 +126,9 @@ Entrance, Comms Tech Room, Laundry, Cisco Room, Staff Bathroom, Kitchen.
   Cellar frame, used by the evidence app.
 
 Rebuild with `.venv\Scripts\python tools\prepare_cellar_2019_plan.py`.
+Regenerate the editable room extracts with
+`.venv\Scripts\python tools\rooms.py extract --floor cellar`. Use
+`validate --floor cellar --layout reconstructed-2019` to check the 2019
+extracts on their own. Subsequent edits on the reconstructed layer are stored
+under `cellar-reconstructed-2019.json` in the usual correction and boundary
+directories.

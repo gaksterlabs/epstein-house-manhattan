@@ -16,7 +16,8 @@ from room_collections import related_photographs
 from review_catalog import build_catalog
 
 from rooms import (APP_VERSION, OUTPUT, read_json, save_json, config, source_basis, load_spaces,
-                   validate_correction, safe, extract, annotations)
+                   validate_correction, safe, extract, annotations, authored_floor_key,
+                   floor_output, layout_floors, review_floor)
 from room_geometry import mapping, valid_geometry
 
 
@@ -33,8 +34,7 @@ class ReviewHTTPServer(ThreadingHTTPServer):
 
 
 def save_correction(root, body):
-    _,floors=config(root)
-    floor=next((f for f in floors if f["key"]==body.get("floor")),None)
+    floor=review_floor(root, body.get("floor"), body.get("layout_id"))
     if not floor or not floor["extraction_enabled"]:
         raise ValueError("Only explicitly enabled floors can be corrected")
     if not floor["svg_to_source"]:
@@ -50,7 +50,7 @@ def save_correction(root, body):
         if not new.equals_exact(space["geometry"],1e-8) and record["review_status"]=="verified":
             record["review_status"]="manually_corrected"
             record["notes"]+=" [Changed boundary saved as manually corrected; verify in a separate review.]"
-    path=root/f"house-plan/_room-corrections/{floor['key']}.json"
+    path=root/f"house-plan/_room-corrections/{authored_floor_key(floor)}.json"
     data=read_json(path) if path.exists() else {"schema_version":"1.0.0","corrections":{}}
     old=data["corrections"].get(space["space_id"])
     if old and {k:v for k,v in old.items() if k!="history"}!=record:
@@ -141,21 +141,26 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                     with mutation_lock:
                         manifest=read_json(root/OUTPUT/"manifest.json")
                         photo_state=photo_store.snapshot()
+                        def review_rooms(definition):
+                            index = floor_output(root, definition) / 'rooms.json'
+                            entities = read_json(index)['entities'] if index.exists() else []
+                            for entity in entities:
+                                entity['photograph_ids'] = [p['image_id'] for p in related_photographs(
+                                    photo_state['photographs'], entity['entity_id'], entity['logical_room_id'])]
+                            return {'entities': entities,
+                                    'boundary_edits': boundary_snapshot(root, definition) if definition['extraction_enabled'] else None}
+
                         floors=[]
                         for f in manifest["floors"]:
-                            index=root/OUTPUT/f["key"]/"rooms.json"
                             definition=next(d for d in config(root)[1] if d['key']==f['key'])
-                            boundary_data=boundary_snapshot(root,definition) if f['extraction_enabled'] else None
-                            entities=read_json(index)["entities"] if index.exists() else []
-                            for entity in entities:
-                                entity['photograph_ids']=[p['image_id'] for p in related_photographs(
-                                    photo_state['photographs'],entity['entity_id'],entity['logical_room_id'])]
+                            layouts = {layout['layout_id']: review_rooms(layout) for layout in layout_floors(definition)}
                             floors.append({**f,"editor_image":definition.get('editor_image',f['trace_image']),
                                 "editor_layers":definition.get('editor_layers',[]),
+                                "default_editor_layer":definition.get('default_editor_layer'),
+                                "room_layouts":layouts,
                                 "building_orientation_status":definition.get('building_orientation_status','assumed'),
                                 "display_rotation_clockwise_deg":definition.get('display_rotation_clockwise_deg',0),
-                                "entities":entities,
-                                'boundary_edits':boundary_data})
+                                **review_rooms(definition)})
                         return self.reply(200,{"token":token,"app_version":APP_VERSION,"room_names":name_store.snapshot(),"building":config(root)[0],"floors":floors,
                             **photo_state,
                             "annotations":annotations(root),"editor":annotation_store.snapshot(),
@@ -225,11 +230,11 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                     with mutation_lock:
                         return self.reply(200,{'saved':name_store.save(body)})
                 if route=="/api/regenerate":
-                    floor=next((f for f in config(root)[1] if f["key"]==body.get("floor")),None)
+                    floor=review_floor(root, body.get("floor"), body.get("layout_id"))
                     if not floor or not floor["extraction_enabled"] or not floor["svg_to_source"]:
                         raise ValueError("Select a registered, explicitly enabled floor")
                     with mutation_lock:
-                        return self.reply(200,{"reports":extract(root,floor["key"],body.get("context_margin",32))})
+                        return self.reply(200,{"reports":extract(root,floor["key"],body.get("context_margin",32),floor.get("layout_id"))})
                 return self.reply(404,{"error":"Unknown operation"})
             except AnnotationConflict as exc:
                 return self.reply(409,{'error':str(exc),'conflict':True})

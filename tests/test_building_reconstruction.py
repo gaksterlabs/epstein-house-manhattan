@@ -166,6 +166,41 @@ class BuildingGeometryTests(unittest.TestCase):
         self.assertFalse(result[0]['geometry'].covers(Point(2.5, 0)))
         self.assertTrue(result[1]['geometry'].covers(Point(2.5, 0)))
 
+    def test_rotated_benchtop_has_recessed_sink_and_raised_item(self):
+        entry, record, cfg = self.fixture('benchtop')
+        records = []
+        for key, kind, footprint, extra in [
+            ('bench', 'benchtop', box(1, 1, 4, 1.8), {'upper_cupboards': True}),
+            ('sink', 'sink', box(1.4, 1.15, 2, 1.65), {}),
+            ('tray', 'rectangle', box(2.7, 1.2, 3.1, 1.6), {'on_benchtop': True}),
+            ('plain', 'rectangle', box(3.2, 1.2, 3.6, 1.6), {}),
+        ]:
+            item = deepcopy(record)
+            item['annotation_id'] = key
+            item['data'].update(shape_type=kind, label=key,
+                                points_px=[list(p) for p in rotate(footprint, 25, origin=(0, 0)).exterior.coords[:-1]], **extra)
+            records.append(item)
+        scene = floor_scene(entry, records, [], cfg, 0, 'hash')
+        features = {o['id']: o for o in scene['objects']}
+        parts = features['bench']['fixture_parts']
+        center = rotate(Point(1.7, 1.4), 25, origin=(0, 0))
+        worktop = next(p for p in parts if p['kind'] == 'worktop')
+        self.assertEqual(worktop['top_m'], .92)
+        self.assertFalse(any(Polygon(p['e'], p['h']).covers(center) for p in worktop['polygons']))
+        self.assertFalse(any(Polygon(g['e'], g['h']).covers(center) for p in parts if p['bottom_m'] < .82 < p['top_m']
+                             for g in p['polygons']), 'sink recess is clear inside the lower cupboard')
+        self.assertTrue(any(p['kind'] == 'upper_cupboard' and p['bottom_m'] > .92 for p in parts))
+        self.assertEqual(features['sink']['benchtop_id'], 'bench')
+        self.assertEqual(features['tray']['fixture_parts'][0]['bottom_m'], .92)
+        self.assertNotIn('fixture_parts', features['plain'])
+        json.dumps(scene, allow_nan=False)
+
+        duplicate = deepcopy(records[0])
+        duplicate['annotation_id'] = 'other-bench'
+        scene = floor_scene(entry, [*records, duplicate], [], cfg, 0, 'hash')
+        self.assertNotIn('fixture_parts', next(o for o in scene['objects'] if o['id'] == 'sink'))
+        self.assertTrue(any('one benchtop' in warning for warning in scene['warnings']))
+
     def test_rotated_window_keeps_sill_and_head(self):
         wall = rotate(box(0, -.1, 6, .1), 37, origin=(0, 0))
         axis = rotate(LineString([(0, 0), (6, 0)]), 37, origin=(0, 0))

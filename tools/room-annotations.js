@@ -13,16 +13,19 @@ const annotationKey = (kind, id) => kind + ':' + id;
 const cloneAnnotation = value => value == null ? null : structuredClone(value);
 const annotationSignature = value => JSON.stringify(value);
 const publicObjectId = (id, data) => annotationEditor.records.get(annotationKey('furnishing', id))?.data?.object_id || data?.object_id || '';
-const PLAN_SYMBOLS = {toilet: 'Toilet', sink: 'Sink', bidet: 'Bidet', stairs: 'Stairs', closet: 'Closet'};
+const PLAN_SYMBOLS = {toilet: 'Toilet', sink: 'Sink', bidet: 'Bidet', stairs: 'Stairs', closet: 'Closet', benchtop: 'Benchtop'};
 const ARCH_OBJECT_TYPES = new Set(['wall', 'door', 'window']);
 const isArchitecturalObject = data => ARCH_OBJECT_TYPES.has(data?.shape_type);
 const objectVisibilityControl = data => $(isArchitecturalObject(data) || data?.shape_type === 'open_space' ? 'show-architecture' : 'show-furnishings');
 const WALL_APPEARANCE_DEFAULTS = {color: '#808080', outline: '#3f3f3f', opacity: 40};
+const OBJECT_REFERENCE_IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 let wallAppearance = {...WALL_APPEARANCE_DEFAULTS};
 const NUMPAD_HEADINGS = {Numpad8: 0, Numpad9: 45, Numpad6: 90, Numpad3: 135,
   Numpad2: 180, Numpad1: 225, Numpad4: 270, Numpad7: 315};
 const RECTANGLE_TYPES = new Set(['rectangle', 'wall', 'open_space', ...Object.keys(PLAN_SYMBOLS)]);
-const DRAW_TOOLS = {'draw-door': 'door', 'draw-window': 'window', 'draw-wall': 'wall', 'draw-open-space': 'open_space', 'draw-rectangle': 'rectangle', 'draw-polygon': 'polygon', 'draw-toilet': 'toilet', 'draw-sink': 'sink', 'draw-bidet': 'bidet', 'draw-stairs': 'stairs', 'draw-closet': 'closet'};
+const CONVERTIBLE_FOOTPRINTS = new Set(['rectangle', 'closet', 'benchtop']);
+const BENCHTOP_ITEM_TYPES = new Set(['rectangle', 'polygon']);
+const DRAW_TOOLS = {'draw-door': 'door', 'draw-window': 'window', 'draw-wall': 'wall', 'draw-open-space': 'open_space', 'draw-rectangle': 'rectangle', 'draw-polygon': 'polygon', 'draw-toilet': 'toilet', 'draw-sink': 'sink', 'draw-bidet': 'bidet', 'draw-stairs': 'stairs', 'draw-closet': 'closet', 'draw-benchtop': 'benchtop'};
 const TOOLBAR_SHORTCUTS = [
   {key: 'c', label: 'C', id: 'camera-place'}, {key: 'g', label: 'G', id: 'camera-aim'},
   {key: '1', label: '1', id: 'draw-door'}, {key: '2', label: '2', id: 'draw-window'},
@@ -31,6 +34,7 @@ const TOOLBAR_SHORTCUTS = [
   {key: '7', label: '7', id: 'draw-stairs'}, {key: '8', label: '8', id: 'draw-rectangle'},
   {key: '9', label: '9', id: 'draw-polygon'}, {key: 'v', label: 'V', id: 'editor-pan'},
   {key: '0', label: '0', id: 'draw-open-space'},
+  {key: 'k', label: 'K', id: 'draw-benchtop'},
   {key: 'f', label: 'F', id: 'fit'},
   {key: 'p', label: 'P', id: 'toggle-reference-panel', name: 'Toggle reference panel'},
   {key: 'u', label: 'U', id: 'toggle-plan-controls', name: 'Toggle top toolbars'},
@@ -108,7 +112,7 @@ function objectIndexRows() {
     if (d.data) objects.set(d.id, d.data); else objects.delete(d.id);
   }
   return [...objects].map(([id, data]) => {
-    const targetFloor = state.floors.find(f => f.key === data.floor_key);
+    const targetFloor = viewedFloor(state.floors.find(f => f.key === data.floor_key));
     const spaces = targetFloor ? objectIndexSpaces(data, targetFloor) : [];
     const room = spaces.map(r => {
       const name = displayedRoomName(r);
@@ -180,12 +184,24 @@ function openObjectReference(data) {
   $('object-reference-original').href = objectReferenceUrl(data.reference_image_id);
   $('object-reference-dialog').showModal();
 }
-async function importObjectReference(file, draft = activeAnnotation()) {
+async function readObjectReferenceClipboardImage() {
+  try {
+    for (const item of await navigator.clipboard.read()) {
+      const type = item.types.find(type => OBJECT_REFERENCE_IMAGE_TYPES.includes(type));
+      if (type) return await item.getType(type);
+    }
+  } catch {
+    throw Error('Clipboard access unavailable. Use the paste field or Upload.');
+  }
+  throw Error('Copy a PNG, JPEG or WebP image, then try again.');
+}
+async function importObjectReference(getImage, draft = activeAnnotation()) {
   const e = annotationEditor;
-  if (!file || draft?.kind !== 'furnishing' || !draft.data || e.referenceImports.has(draft.id)) return;
+  if (draft?.kind !== 'furnishing' || !draft.data || e.referenceImports.has(draft.id)) return;
   e.referenceImports.add(draft.id); e.referenceErrors.delete(draft.id); syncAnnotationUI();
   try {
-    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 16 * 1024 * 1024) throw Error('Choose a PNG, JPEG or WebP image up to 16 MiB.');
+    const file = await getImage();
+    if (!OBJECT_REFERENCE_IMAGE_TYPES.includes(file.type) || file.size > 16 * 1024 * 1024) throw Error('Choose a PNG, JPEG or WebP image up to 16 MiB.');
     const image_base64 = await new Promise((resolve, reject) => {
       const reader = new FileReader(); reader.onload = () => resolve(reader.result.split(',')[1]);
       reader.onerror = () => reject(Error('Could not read the image.')); reader.readAsDataURL(file);
@@ -216,19 +232,23 @@ function initializeObjectReferences() {
       || [...(clipboard?.files || [])].find(file => file.type.startsWith('image/'));
     if (!image) return; // Keep ordinary text pastes in Object notes native.
     event.preventDefault(); event.stopPropagation(); pasteTarget.value = '';
-    void importObjectReference(image, draft);
+    void importObjectReference(() => image, draft);
   }, true);
+  const pasteFromClipboard = () => importObjectReference(readObjectReferenceClipboardImage);
   $('object-reference-preview').onclick = () => {
     const data = activeAnnotation()?.data;
-    if (data?.reference_image_id) openObjectReference(data); else focusPasteTarget();
+    if (data?.reference_image_id) openObjectReference(data); else void pasteFromClipboard();
   };
   $('object-reference-preview').addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'v') focusPasteTarget();
   });
   $('object-reference-upload').onclick = () => $('object-reference-file').click();
-  $('object-reference-file').onchange = event => { void importObjectReference(event.target.files[0]); event.target.value = ''; };
-  // A native paste avoids Firefox's delayed clipboard.read() confirmation menu.
-  $('object-reference-paste').onclick = focusPasteTarget;
+  $('object-reference-file').onchange = event => {
+    const file = event.target.files[0];
+    if (file) void importObjectReference(() => file);
+    event.target.value = '';
+  };
+  $('object-reference-paste').onclick = pasteFromClipboard;
   $('object-reference-remove').onclick = () => {
     const draft = activeAnnotation(); if (!draft?.data?.reference_image_id) return;
     rememberAnnotation(draft); delete draft.data.reference_image_id; annotationEditor.referenceErrors.delete(draft.id); syncAnnotationUI();
@@ -347,6 +367,10 @@ function drawPlanSymbol(data, group, selected = false) {
     path('M0 0H100V100H0Z');
     path('M5 5H95V95H5Z');
     path('M25 50H75M35 45V55M50 45V55M65 45V55');
+  } else if (data.shape_type === 'benchtop') {
+    path('M0 0H100V100H0Z', true);
+    path('M6 15H94V85H6ZM6 15L0 0M94 15L100 0M6 85L0 100M94 85L100 100');
+    if (data.upper_cupboards) path('M15 43H85M15 57H85');
   }
 }
 function rotatedObjectPoints(points, angle) {
@@ -436,7 +460,7 @@ function renderAnnotationOverlays() {
   const radius = 6 * unit;
   {
     // Open spaces overlay walls; door/window symbols and furnishings stay above both.
-    const order = {wall: 0, open_space: 1, closet: 1.5};
+    const order = {wall: 0, open_space: 1, closet: 1.5, benchtop: 1.5};
     for (const draft of editableObjects().sort((a, b) => (order[a.data.shape_type] ?? 2) - (order[b.data.shape_type] ?? 2))) {
       const d = draft.data, selected = e.activeKind === 'furnishing' && e.objectId === draft.id;
       if (!objectVisibilityControl(d).checked) continue;
@@ -682,6 +706,7 @@ function syncAnnotationUI() {
     if ($('object-reference-image').getAttribute('src') !== src) $('object-reference-image').src = src;
   } else $('object-reference-image').removeAttribute('src');
   $('object-reference-empty').hidden = !!referenceId;
+  $('object-reference-preview').disabled = !d || (importingReference && !referenceId);
   $('object-reference-preview').setAttribute('aria-label', referenceId ? 'Enlarge object reference image' : 'Paste an object reference image here');
   for (const id of ['object-reference-paste', 'object-reference-paste-target', 'object-reference-upload', 'object-reference-file']) $(id).disabled = !objectSelected || !d || importingReference;
   $('object-reference-remove').disabled = !referenceId || importingReference;
@@ -731,8 +756,12 @@ function syncAnnotationUI() {
     $('camera-length').value = d?.cone_length_px || 240;
     $('camera-view-placement').disabled = !d;
     const select = $('camera-space'); select.replaceChildren(new Option('Unresolved / outside mapped spaces', ''));
-    const cameraFloor = state.floors.find(f => f.key === d?.floor_key) || floor;
+    const sourceFloor = state.floors.find(f => f.key === d?.floor_key);
+    const cameraFloor = viewedFloor(sourceFloor) || floor;
     for (const space of cameraFloor.entities.filter(r => r.entity_type === 'physical_space')) select.append(new Option(space.entity_id, space.entity_id));
+    if (d?.camera_space_id && ![...select.options].some(option => option.value === d.camera_space_id)) {
+      select.append(new Option(d.camera_space_id+' · other plan layer', d.camera_space_id));
+    }
     select.value = d?.camera_space_id || '';
   }
   if (e.activeKind === 'furnishing') {
@@ -740,11 +769,19 @@ function syncAnnotationUI() {
     if (document.activeElement !== $('object-name')) $('object-name').value = d?.label || '';
     $('object-photo-links').textContent = d?.photo_ids?.length ? 'Supporting photographs: ' + d.photo_ids.join('; ') : 'No supporting photographs linked yet.';
   }
-  const convertible = e.activeKind === 'furnishing' && ['rectangle', 'closet'].includes(d?.shape_type);
+  const convertible = e.activeKind === 'furnishing' && CONVERTIBLE_FOOTPRINTS.has(d?.shape_type);
   $('object-footprint-type-field').hidden = !convertible;
   $('object-footprint-type').value = convertible ? d.shape_type : 'rectangle';
   $('object-footprint-type').disabled = !convertible || !canDuplicateEditorObject(draft);
   $('closet-help').hidden = e.activeKind !== 'furnishing' || d?.shape_type !== 'closet';
+  for (const [id, property, available] of [
+    ['benchtop-upper', 'upper_cupboards', d?.shape_type === 'benchtop'],
+    ['on-benchtop', 'on_benchtop', BENCHTOP_ITEM_TYPES.has(d?.shape_type)]
+  ]) {
+    $(id + '-field').hidden = !objectSelected || !available;
+    $(id).checked = !!d?.[property];
+    $(id).disabled = !available || !canDuplicateEditorObject(draft);
+  }
   $('opening-controls').hidden = e.activeKind !== 'furnishing' || !isOpening(d);
   $('door-controls').hidden = d?.shape_type !== 'door';
   if (isOpening(d)) {
@@ -889,10 +926,12 @@ function canDuplicateEditorObject(draft = activeAnnotation()) {
 }
 function convertFootprintType(type) {
   const draft = activeAnnotation();
-  if (!canDuplicateEditorObject(draft) || !['rectangle', 'closet'].includes(type) ||
-      !['rectangle', 'closet'].includes(draft.data.shape_type) || draft.data.shape_type === type) return;
+  if (!canDuplicateEditorObject(draft) || !CONVERTIBLE_FOOTPRINTS.has(type) ||
+      !CONVERTIBLE_FOOTPRINTS.has(draft.data.shape_type) || draft.data.shape_type === type) return;
   rememberAnnotation(draft);
   draft.data.shape_type = type;
+  delete draft.data.upper_cupboards;
+  delete draft.data.on_benchtop;
   syncAnnotationUI();
 }
 function duplicateEditorObject() {
@@ -1201,7 +1240,8 @@ function toolbarKeyDown(event) {
   event.preventDefault(); event.stopImmediatePropagation();
   if (event.repeat) return;
   const control = $(shortcut.id);
-  if (control.disabled || !control.getClientRects().length) return;
+  const topToolbarCollapsed = $('plan-panel').classList.contains('controls-collapsed') && $('plan-controls').contains(control);
+  if (control.disabled || (!topToolbarCollapsed && !control.getClientRects().length)) return;
   // Pressing the active tool's key again must not clear unfinished polygon corners.
   if (control.getAttribute('aria-pressed') !== 'true') control.click();
   if (shortcut.id !== 'show-shortcuts') $('plan').focus({preventScroll: true});
@@ -1353,6 +1393,16 @@ function initializeAnnotationEditor(saved) {
   $('annotation-previous').onclick = previousEditorPhoto;
   $('annotation-undo').onclick = () => { const d = activeAnnotation(); if (d?.undo.length) { d.data = d.undo.pop(); syncAnnotationUI(); } };
   $('object-duplicate').onclick = duplicateEditorObject;
+  for (const [id, property, types] of [
+    ['benchtop-upper', 'upper_cupboards', new Set(['benchtop'])],
+    ['on-benchtop', 'on_benchtop', BENCHTOP_ITEM_TYPES]
+  ]) $(id).onchange = () => {
+    const draft = activeAnnotation();
+    if (!canDuplicateEditorObject(draft) || !types.has(draft.data.shape_type)) return;
+    rememberAnnotation(draft);
+    if ($(id).checked) draft.data[property] = true; else delete draft.data[property];
+    syncAnnotationUI();
+  };
   $('annotation-remove').onclick = removeEditorAnnotation;
   $('annotation-history-load').onclick = loadEditorHistory; $('annotation-restore').onclick = restoreEditorHistory;
   $('annotation-reload').onclick = async () => {

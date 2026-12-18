@@ -12,7 +12,11 @@ from shapely.ops import unary_union
 
 import rooms
 from room_geometry import compose, point, transform
-from reconstruct_room import FT, court_roof, digest, door_leaves, json_bytes, read_annotations, read_json, relative_url, serialize_polygons, source_path
+from reconstruct_benchtops import benchtop_feature, build_benchtops
+from reconstruct_room import (
+    FT, court_roof, digest, door_leaves, json_bytes, read_annotations, read_json, relative_url,
+    serialize_fixture_parts, serialize_polygons, source_path,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -252,9 +256,9 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash, *, plan_
         geom = LineString(pts) if kind in ('door', 'window') else Polygon(pts)
         if not geom.is_valid or geom.is_empty:
             raise ValueError(f"Invalid annotation geometry: {r['annotation_id']}")
-        a = {'id': r['annotation_id'], 'object_id': d.get('object_id', ''), 'label': d['label'], 'type': kind,
+        a = {**benchtop_feature(r['annotation_id'], d, geom), 'object_id': d.get('object_id', ''),
              'points': pts, 'points_px': d['points_px'], 'notes': d.get('notes', ''), 'confidence': d.get('confidence', 'unknown'),
-             'photo_ids': d.get('photo_ids', []), 'revision': r['revision'], 'g': geom}
+             'photo_ids': d.get('photo_ids', []), 'revision': r['revision']}
         annotations.append(a)
     region = unary_union([s['g'] for s in spaces])
     w, h = entry['dimensions_px']
@@ -285,6 +289,12 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash, *, plan_
         warnings.append('Plan only: metric scale, building alignment and elevation remain unresolved.')
         return result
     thickness, height = config['wall_thickness_m'], config['wall_height_m']
+    benchtops, benchtop_warnings = build_benchtops(annotations, height)
+    warnings.extend(benchtop_warnings)
+    for feature in features:
+        if feature['id'] in benchtops:
+            fitted = benchtops[feature['id']]
+            feature.update(fitted, fixture_parts=serialize_fixture_parts(fitted['fixture_parts']))
     from spiral_stairs import layout, enclosure_hosts
     spiral_spec = config.get('spiral_reconstruction')
     spiral_layout = layout(spiral_spec, f['key'])
@@ -744,7 +754,7 @@ def write(root, output, bundle, scene, preview_catalog=None):
     snapshots = output / 'snapshots'; snapshots.mkdir(exist_ok=True)
     (snapshots / f'{token}.json').write_bytes(snapshot_bytes)
     (output / 'scene.json').write_bytes(json_bytes(scene))
-    build_sources = ['tools/reconstruct_building.py', 'tools/building-preview.html', 'tools/building-preview.js', 'tools/preview_navigation.py',
+    build_sources = ['tools/reconstruct_building.py', 'tools/reconstruct_benchtops.py', 'tools/building-preview.html', 'tools/building-preview.js', 'tools/preview_navigation.py',
                      'tools/spiral_stairs.py', 'tools/service_stairs.py', 'tools/building_facade.py',
                      'tools/subcellar_mechanical.py', 'tools/floor_materials.py', 'tools/floor-covering-materials.js']
     if bundle.get('floor1_study'):

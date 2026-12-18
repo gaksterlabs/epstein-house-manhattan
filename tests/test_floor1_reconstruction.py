@@ -159,6 +159,15 @@ class FloorIntegrationTests(unittest.TestCase):
         self.assertTrue(all(o['bottom_m'] == 0 for o in self.scene['openings'] if o['id'] in spec['street_door_ids']))
         self.assertEqual(scene['annotation_objects'], self.scene['annotation_objects'])
         self.assertEqual(scene['spaces'], self.scene['spaces'])
+        footprint = list(landing.buffer(.1).envelope.exterior.coords)[:-1]
+        part = {'bottom_m': .2, 'top_m': .9}
+        fixture = {'points_ft': footprint, 'bottom_m': 0, 'fixture_parts': [part]}
+        with_fixture = {**copy.deepcopy(self.scene), 'objects': [fixture]}
+        apply_entry_stairs(with_fixture, [spec])
+        lowered_part = with_fixture['objects'][0]['fixture_parts'][0]
+        self.assertAlmostEqual(lowered_part['bottom_m'], .2 - stair['drop_m'])
+        self.assertAlmostEqual(lowered_part['top_m'], .9 - stair['drop_m'])
+        self.assertEqual(fixture['fixture_parts'], [{'bottom_m': .2, 'top_m': .9}])
         for change, message in (({'stair_object_id': 'missing'}, 'evidence is missing'), ({'risers': 1}, 'Invalid entry stair')):
             with self.assertRaisesRegex(ValueError, message):
                 apply_entry_stairs(copy.deepcopy(self.scene), [{**spec, **change}])

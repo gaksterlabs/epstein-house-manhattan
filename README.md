@@ -140,9 +140,9 @@ and object markers for details and original linked photos. Turn off both
 bands reach the next slab at the drawing elevations. These bands are hidden in
 separated, cutaway and individual-floor views, retaining the room-study heights.
 Enable **Street level** in the whole-building 3D view for a large translucent
-reference plane just beneath F1. It follows F1 in separated views and lets the
-basement levels remain visible. The plane is off by default; its extent and
-height are illustrative.
+reference plane at the drawing's sidewalk elevation, 1.524 m below the F1
+finish. It follows F1 in separated views and lets the basement levels remain
+visible. The plane is off by default and its extent is illustrative.
 
 **Exterior facade**, **Cutaway** and **Separate floors** keep the current view.
 Each level in **Explore the house** has a checkbox that shows or hides it in the
@@ -506,7 +506,7 @@ No third-party Python or Node packages are required. The script refreshes naviga
 
 Click an existing object's shape on the plan to select it without switching views. When you open **Object Index**, its row is already selected and scrolls into view; if the table is already visible, it follows the selection immediately. A search that hides that object is cleared when revealing its row. Object picker and **Go to** also retain the current view. Use the photo-view button to open the photo/notes editor.
 
-**Permanent Object IDs and reference images (2.15.0):** each saved plan object has a copyable `Object_####` ID, independent of its name. Existing objects receive IDs automatically when the upgraded review server starts. New objects receive an ID on their first successful save; renaming/deletion/restoration never changes or recycles it, and duplicates receive their own IDs. Object Index searches and sorts these IDs. Select an object, click the paste field below its reference preview beside **Object notes**, and press **Ctrl+V** to paste your screenshot (including ShareX captures). Pasting an image into Object notes also targets that object's reference. **Paste…** focuses that editable field and asks for Ctrl+V (Cmd+V on Mac), avoiding Firefox's delayed clipboard-access menu. **Upload** is also available, and **Remove**/Undo support replacement and correction. Click **Save annotation** or **Save all annotations** to keep the reference change. Click the preview or index thumbnail to enlarge it; Escape closes it. Floor-covering paste requires focus on the plan or its covering controls; object-editor pastes cannot change flooring. Restart the review server and refresh the page after upgrading. The upgrade creates a database backup before assigning existing IDs; saved images are included in subsequent database backups and JSON exports. See [the identity/image contract](docs/specifications/object-references.md).
+**Permanent Object IDs and reference images (2.15.0):** each saved plan object has a copyable `Object_####` ID, independent of its name. Existing objects receive IDs automatically when the upgraded review server starts. New objects receive an ID on their first successful save. Renaming, deletion and restoration preserve the ID, and duplicates receive their own IDs. Object Index searches and sorts these IDs. Copy a screenshot, select an object, then click its empty reference preview or **Paste** beside **Object notes**. Confirm the browser's clipboard prompt if it appears. You can also focus the paste field or Object notes and use **Ctrl+V** (**Cmd+V** on Mac), or choose **Upload**. Click **Save annotation** or **Save all annotations** to keep the reference change. Click a populated preview or index thumbnail to enlarge it. Floor-covering paste requires focus on the plan or its covering controls. Restart the review server and refresh the page after upgrading. The upgrade creates a database backup before assigning existing IDs, and subsequent backups and JSON exports include saved images. See [the identity/image contract](docs/specifications/object-references.md).
 
 **Open linked photo**, the image button immediately after **Object ID**, loads the selected object's first available supporting photograph using the same photo links as the Object Index Open/Go to action. It keeps the object selected, preserves drafts and plan position, and is disabled when no linked photograph is available.
 
@@ -584,7 +584,15 @@ Select any plan object and click **Duplicate object** or press **Ctrl+D** (Cmd+D
 
 Dedicated **Toilet**, **Sink**, **Bidet**, **Stairs** and **Closet** toolbar buttons draw distinct plan symbols. Drag opposite corners to set their footprint, then move, resize or rotate them using the existing controls. Stairs show illustrative treads and an arrow pointing up the flight; the arrow rotates with the symbol. Save current edits and restart the review server after upgrading to enable these new saved annotation types, then refresh the page.
 
-For an existing rectangular closet, select its footprint, choose **Footprint type → Closet / built-in cupboard**, then **Save annotation**. This retains its ID, geometry, name, notes, photos and reference image; Undo/history can reverse the conversion. Keep doors as separate opening markers on the closet perimeter. Rebuild with `.venv\Scripts\python tools\reconstruct_building.py` (or `3d-models\preview-current.cmd`) to see hollow shells and candidate door cuts/open leaves. Heights, panel thickness and door poses are estimates; no extra descriptive text is required to establish the type. Exports use annotation schema **1.8.0**, with SQLite schema 4 unchanged. See the [closet contract and checks](docs/specifications/closets.md).
+For an existing rectangular closet, select its footprint, choose **Footprint type → Closet / built-in cupboard**, then **Save annotation**. This retains its ID, geometry, name, notes, photos and reference image; Undo/history can reverse the conversion. Keep doors as separate opening markers on the closet perimeter. Rebuild with `.venv\Scripts\python tools\reconstruct_building.py` (or `3d-models\preview-current.cmd`) to see hollow shells and candidate door cuts/open leaves. Heights, panel thickness and door poses are estimates; no extra descriptive text is required to establish the type. The closet type was introduced in annotation export schema **1.8.0**. See the [closet contract and checks](docs/specifications/closets.md).
+
+Press **K** or choose **Draw benchtop** and drag opposite corners of the worktop.
+You can also convert an existing rectangle under **Footprint type**. Enable
+**Upper cupboards** where present. Draw a **Sink** inside the benchtop for a
+recessed basin, or mark a rectangle or polygon **On benchtop** to place it on
+the worktop. Save and rebuild the 3D preview. Annotation export schema
+**1.9.0** adds these options with SQLite schema **4**. See
+[benchtop authoring and reconstruction](docs/specifications/benchtops.md).
 
 The compact floor toolbar uses icon buttons with hover labels and an active-tool highlight. **Viewing aid** sits above the plan with the drawing controls, and the floor-context canvas grows with the window height for more annotation space.
 
@@ -613,7 +621,20 @@ uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
 
 On Windows, after setup, double-click **start-server.cmd** in the project folder to start the review server. Keep its window open while using the editor; press **Ctrl+C** to stop it. The launcher uses the project's existing Python environment and works from any current directory. Server options can also be passed from a terminal, for example `start-server.cmd --port 8766`.
 
+Double-click **start-review-and-preview.cmd** in the project folder to serve the
+evidence review and current 3D building preview together. The launcher reuses an
+existing preview or tries to build it if missing. If the build fails, the evidence
+review still starts. Keep the console open and press **Ctrl+C** to stop the server.
+[Evidence review](http://127.0.0.1:8765/) ·
+[3D building preview](http://127.0.0.1:8765/.asset-work/building-reconstruction/index.html)
+
 Open [the local review page](http://127.0.0.1:8765/) after starting the server. Generated references live under `house-plan/_room-extracts/floor1/`: `contact-sheet.png`, `spaces-contact-sheet.png`, `validation-overlay.png`, `reconstruction.png`, room directories and processing reports. Generated outputs are ignored by Git; authored spatial configuration, evidence annotations and corrections are kept separately. No existing source asset is changed.
+
+[Cellar review](http://127.0.0.1:8765/?floor=cellar) opens with the editable 2019
+reconstruction. Choose **FBI-marked historic plan** in **Plan layer** to review
+the earlier boundaries and floor coverings. Rebuild both sets with
+`.venv\Scripts\python tools\rooms.py extract --floor cellar`. The [Cellar layout
+review](docs/cellar-layout-review.md) records the evidence and open questions.
 
 See [discovery and revised plan](docs/room-extraction-discovery.md), [coordinate conventions](house-plan/_spatial-reference/coordinate-system.md), and [commands, review and unresolved issues](docs/room-extraction.md). To move an EFTA photo, open its thumbnail, expand **Reassign room**, choose a room on its current floor and click **Reassign room** (save/link icon). Use **Reassign & next** to work through the current queue, change **Floor** for another level, or **Undo room reassignment** to restore its previous assignment. Room names appear alongside IDs. Changes update galleries and remaining-photo counts immediately and persist through restarts and extraction. Restart the review server and refresh to load the new controls. See the [reassignment workflow](docs/room-extraction.md#reassigning-a-photograph-to-another-room-or-floor). The unregistered original photo produces no aligned `_plan.png`; metric scale and room B's curved outline remain estimates. Photo folder placement and room-sign evidence do not establish camera location or viewing direction.
 

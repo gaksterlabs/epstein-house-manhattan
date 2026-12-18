@@ -52,6 +52,11 @@ function createRoomGeometry(THREE,data){
     return group;
   }
   function objectMesh(o) {
+    if (o.fixture_parts) {
+      const group = new THREE.Group();
+      o.fixture_parts.forEach(p => group.add(mesh(p.polygons, p.bottom_m*ft, p.top_m*ft, material(p.color))));
+      return group;
+    }
     const custom=furnishings?.render(o);if(custom)return custom;
     const group = new THREE.Group(), bottom = o.bottom_m*ft, top = (o.bottom_m+o.height_m)*ft;
     const bounds = new THREE.Box2().setFromPoints(o.points_ft.map(p => new THREE.Vector2(...p)));
