@@ -745,6 +745,34 @@ def build(bundle, root=ROOT):
             'vertical_basis': 'Drawing-derived candidate elevations; ground main finish = 0. Active adapters unchanged.'}
 
 
+def door_thresholds(display, reach=.45, margin=.6):
+    """Add display-only floor patches under door openings in thick walls.
+
+    Saved room outlines stop at the wall faces, so the slab has a gap in each
+    doorway through a thick wall. The walk-through needs a floor there.
+    """
+    def geometry(values):
+        return unary_union([Polygon(p['e'], p['h']) for p in values])
+    for floor in display['floors']:
+        if not floor.get('metric') or floor.get('slabs') or not floor.get('floor'):
+            continue
+        zones = []
+        for opening in floor['openings']:
+            if opening['type'] == 'door' and not opening.get('bottom_m', 0) < 0:
+                zones.append(LineString(opening['points']).buffer(margin))
+            elif opening['type'] == 'open_space':
+                zones.append(Polygon(opening['points']).buffer(margin / 2))
+        if not zones:
+            continue
+        slab = geometry(floor['floor'])
+        closed = slab.buffer(reach, join_style=2).buffer(-reach, join_style=2)
+        gaps = closed.difference(slab).difference(geometry(floor.get('voids', [])).buffer(.02))
+        patch = gaps.intersection(unary_union(zones))
+        parts = [g for g in getattr(patch, 'geoms', [patch]) if g.geom_type == 'Polygon' and g.area > .01]
+        if parts:
+            floor['thresholds'] = serialize_polygons(unary_union(parts))
+
+
 def write(root, output, bundle, scene, preview_catalog=None):
     from preview_navigation import STYLE, navigation
     if scene.get('focused_stair'):
@@ -754,7 +782,7 @@ def write(root, output, bundle, scene, preview_catalog=None):
     snapshots = output / 'snapshots'; snapshots.mkdir(exist_ok=True)
     (snapshots / f'{token}.json').write_bytes(snapshot_bytes)
     (output / 'scene.json').write_bytes(json_bytes(scene))
-    build_sources = ['tools/reconstruct_building.py', 'tools/reconstruct_benchtops.py', 'tools/building-preview.html', 'tools/building-preview.js', 'tools/preview_navigation.py',
+    build_sources = ['tools/reconstruct_building.py', 'tools/reconstruct_benchtops.py', 'tools/building-preview.html', 'tools/building-preview.js', 'tools/building-walk.js', 'tools/preview_navigation.py',
                      'tools/spiral_stairs.py', 'tools/service_stairs.py', 'tools/building_facade.py',
                      'tools/subcellar_mechanical.py', 'tools/floor_materials.py', 'tools/floor-covering-materials.js']
     if bundle.get('floor1_study'):
@@ -780,10 +808,12 @@ def write(root, output, bundle, scene, preview_catalog=None):
               'exterior_facade': {k: v for k, v in scene['exterior_facade'].items() if k not in ('parts', 'floor_parts', 'windows')} if scene.get('exterior_facade') else None,
               'build_sources': {p: digest((root / p).read_bytes()) for p in build_sources}}
     display = json.loads(json.dumps(scene))
-    # Floor coverings are display data: scene.json and its checksum stay unchanged.
+    # Floor coverings and door thresholds are display data: scene.json and its checksum stay unchanged.
     import floor_materials
     floor_materials.building_preview(root, display)
     floor_materials.exterior_preview(root, display)
+    if not scene.get('focused_stair'):
+        door_thresholds(display)
     if display.get('floor_covering_sources'):
         report['floor_covering_sources'] = display['floor_covering_sources']
     if display.get('exterior_material_sources'):
@@ -819,14 +849,14 @@ def write(root, output, bundle, scene, preview_catalog=None):
                    # Packaged releases stay self-contained; only working builds link to the local editor.
                    editor_url=None if preview_catalog is not None else 'http://127.0.0.1:8765/'))
     client = '\n'.join((root / p).read_text(encoding='utf-8') for p in [
-        'tools/floor-covering-materials.js', 'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js', 'tools/building-preview.js'])
+        'tools/floor-covering-materials.js', 'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js', 'tools/building-walk.js', 'tools/building-preview.js'])
     page = template.replace('/* LIBRARIES */', scripts[0] + '\n' + scripts[1]).replace('/* BUILDING_DATA */',
         'const BUILDING_STUDY = ' + json.dumps(display, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c') + ';').replace(
         '/* CLIENT */', client)
     (output / 'index.html').write_bytes(page.encode('utf-8'))
     (output / 'README.md').write_bytes(('# Building structural preview\n\n[Open preview](index.html) | [Build report](report.json)\n\n'
         f"{sum(f['metric'] for f in scene['floors'])} levels in the estimated structural model. See report.json for registration discrepancies.\n\n"
-        'Door/passages and stair cavities are reconstruction candidates. No constrained walkthrough.\n\n'
+        'Door/passages and stair cavities are reconstruction candidates. Walk stops at walls, rails and ledges.\n\n'
         f'Frozen input: `snapshots/{token}.json`. Rebuild with `--snapshot` to replay this input.\n').encode('utf-8'))
     return report
 

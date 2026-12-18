@@ -6,6 +6,19 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Added
 
+- Add a **Walk** mode to the building reconstruction: an eye-level camera
+  (1.65 m) that walls, stair rails and ledges stop. Cut door openings are open,
+  and the walker climbs the grand, spiral and service stairs. W/S or Up/Down
+  walk, A/D sidestep, Left/Right or drag look, Shift runs, Page Up/Page Down
+  change level, a double-click on a floor moves there and Esc leaves. The walk
+  joins the floors and shows full walls, then restores the study view. Furniture
+  and door leaves do not block. Doorways through thick walls get display-only
+  floor patches; `scene.json` and snapshots are unchanged. Rebuild the preview.
+
+- Add a minimap to **Walk**: the source plan of the level underfoot, with a
+  marker at the walker and an approximate view cone. It shows during a walk
+  only and stays in **Canvas only**.
+
 - Add the service entrance to the Cellar: the street door west of the main
   door, the sunken areaway with its railings, the platform and the blue stair
   down to the Cellar floor. Add the east street door as a door only. Both are
@@ -137,6 +150,13 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
   2010 Cycle 7 inspection. Add irregular rear openings on F1–F7, basement vents
   and doors, the exterior stair and a ridged skylight. Keep the existing drawing
   elevations and link the inspection report in the viewer.
+
+### Removed
+
+- Remove `house.zip`, `working.zip`, the transfer bundle and `stat.txt` from the
+  repository root. Every file in both archives exists as an identical loose
+  file. The archives remain in Git history and Git LFS. See the
+  [working-source notes](docs/working-plan-sources.md).
 
 ### Fixed
 

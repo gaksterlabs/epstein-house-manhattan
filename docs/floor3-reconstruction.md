@@ -74,6 +74,51 @@ objects include a bed. U is saved as “Bedroom,” while its main photos show
 seating. Both authored names and photo associations are preserved. This build
 does not decide a new room designation.
 
+## Master bathroom court update (2026-12-18)
+
+This update replaces the R and T rows of the table above. Sources: Alberto
+Pinto, Master Bathroom 3-18 proposals 1 and 2, 14 November 2017 (EFTA00805611,
+EFTA00522983), checked against the Despont plan (EFTA00000774), Despont A-292
+(EFTA00258301) and the 2019 photographs.
+
+The two Pinto sheets have the same walls and differ only in the bath. The walls
+agree with the Despont room numbers and with the 19 ft 2 in court dimension. The
+model treats the walls as the existing state in 2017 (probable, not surveyed).
+The two bath designs are a 2017 proposal. The 2019 photographs show the earlier
+bath, so the model keeps the 2019 bath.
+
+| Item | Records | State and confidence |
+| --- | --- | --- |
+| Passage doors to Vestibules 3-19 and 3-09 | Door_21, Door_22 | Drawn 2017, seen 2019. Probable. |
+| Toilet 3-16 door and partition | Door_23, `toilet-3-16-partition` | Drawn 2017, seen 2019. Probable. Partition thickness is an estimate. |
+| Toilet 3-07 door | Door_24 | Drawn 2017. Possible; the photograph link is an interpretation. |
+| Closet 3-23 door | Door_25, `closet-3-23-frame` | Drawn 2017. Possible. |
+| Closet 3-13, 3-14, 3-15 double doors | Door_26 to Door_28 | Drawn 2017. Probable. Swing is a guess. |
+| Shower 3-12 glass doors | Door_29 | Drawn 2017. Probable. Swing is a guess. |
+| Blind bays, court east and south walls | Window_08 to Window_11 | Drawn as recesses. Possible. Glass, mirror or panel is unverified. |
+| Open bays and bath alcove openings | OpenSpace_09 to OpenSpace_13, shell extensions | Drawn 2017. Probable. EFTA00001068 shows the Vestibule 3-19 bay. |
+| Bath, two curtains, bust | Bathtub_01, Bath_curtain_01/02, Bust_on_pedestal | 2019 photographs. Bath and curtains probable; bust position is a guess. |
+| Toilet 3-16 fixtures | Toilet_03, Bidet_01 | Drawn 2017. Possible. Bidet is an interpretation. |
+| Toilet 3-07 basin | Sink_03 | Drawn 2017. Possible. |
+| Closet rails | Closet_rail_01 to 03 | One closet photographed. Possible; size and position are a guess. |
+
+Saved outlines are unchanged. Shape changes are shell extensions, one shell
+cutout (the thick wall north of the bath) and two explicit partitions in
+`room-r.json`, `room-t.json` and `room-u.json`. Positions are scaled from the
+Pinto sheets to each saved outline. The saved outlines are about 6% smaller than
+the Pinto dimensions (court 6.70 x 5.49 m saved, 6.86 x 5.84 m drawn).
+
+Conflicts and items not modelled:
+
+- The Despont plan shows a vanity island in the court. The Pinto sheets and the
+  2019 photographs do not. It is not modelled.
+- The Pinto sheets put the pantry passage door (Door_18) about 0.8 m east of its
+  saved line. The saved line is unchanged.
+- The saved Shower region is about 0.6 m wider and 1.4 m deeper than the Pinto
+  shower. It is unchanged.
+- Toilet 3-10 is not on the Pinto sheets. It is unchanged.
+- The Pinto baths, the hollow piers and the vestibule niches are not modelled.
+
 ## Geometry and remaining review
 
 P/R retain distinct physical components. The builder also reads associated

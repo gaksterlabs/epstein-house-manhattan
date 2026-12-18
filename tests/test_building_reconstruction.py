@@ -11,10 +11,34 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from reconstruct_building import attach_court_roofs, attach_street_doors, build, clear_entry_pits, candidate_opening, connect_grand_stair, floor_scene, join_floor_walls, layers, metric, stair_core
+from reconstruct_building import attach_court_roofs, attach_street_doors, build, clear_entry_pits, candidate_opening, connect_grand_stair, door_thresholds, floor_scene, join_floor_walls, layers, metric, stair_core
 
 
 class BuildingGeometryTests(unittest.TestCase):
+    def test_door_thresholds_fill_the_slab_gap_under_doors_only(self):
+        ring = lambda g: {'e': [list(p) for p in g.exterior.coords[:-1]], 'h': []}
+        # Two rooms with a 0.4 m wall zone between them, and a shaft beside the second door.
+        floor = {'metric': True, 'floor': [ring(box(0, 0, 4, 4)), ring(box(4.4, 0, 8, 4))], 'voids': [ring(box(4, 2.6, 4.4, 4))],
+                 'openings': [{'type': 'door', 'points': [[4.2, .6], [4.2, 1.4]], 'bottom_m': 0},
+                              {'type': 'door', 'points': [[4.2, 2.9], [4.2, 3.7]], 'bottom_m': 0},
+                              {'type': 'window', 'points': [[0, 1], [0, 2]], 'bottom_m': .8}]}
+        sunken = {'metric': True, 'floor': deepcopy(floor['floor']), 'voids': [],
+                  'openings': [{'type': 'door', 'points': [[4.2, .6], [4.2, 1.4]], 'bottom_m': -1.3}]}
+        roof = {**deepcopy(floor), 'slabs': [{'polygons': [], 'bottom_m': -.2, 'top_m': 0}]}
+        plan = {'metric': False, 'floor': [], 'openings': []}
+        display = {'floors': [floor, sunken, roof, plan]}
+        before = json.dumps([floor['floor'], floor['voids']])
+        door_thresholds(display)
+        patch = unary_union([Polygon(p['e'], p['h']) for p in floor['thresholds']])
+        self.assertTrue(patch.contains(box(4.01, .6, 4.39, 1.4)), 'the doorway has a floor')
+        self.assertTrue(patch.within(box(4, 0, 4.4, 4).buffer(1e-6)), 'only the gap is filled')
+        self.assertLess(patch.intersection(box(4, 2.6, 4.4, 4)).area, 1e-6, 'a void stays open')
+        self.assertLess(patch.bounds[1], .1)
+        self.assertGreater(patch.bounds[1], -1e-9, 'the patch stays inside the building outline')
+        self.assertEqual(json.dumps([floor['floor'], floor['voids']]), before, 'slab and voids are unchanged')
+        for other in (sunken, roof, plan):
+            self.assertNotIn('thresholds', other)
+
     def test_assembled_infill_joins_each_clear_height_without_stretching_openings_or_low_walls(self):
         from reconstruct_room import serialize_polygons as polys
         def wall(geom, bottom, top, **extra):

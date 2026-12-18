@@ -21,7 +21,7 @@ NOTES = [
     'P and R retain separate physical components. Boundaries describe review regions; unverified partitions and the bathroom court remain architectural interpretations.',
     'The display elevation is 10.96645 m above F1 main finish from the third-floor drawing schedule. This does not establish clear ceiling or object heights; active editor adapters are unchanged.',
     'Furniture profiles, colours, clear heights, window levels and door poses are schematic estimates. The blue floral wallpaper and carpet motifs are not reconstructed as photo textures.',
-    'R and T photographs show work in progress. Unrecorded fixtures are not inferred. The service and spiral stair cores retain structural voids and landing regions; detailed flights are deferred.',
+    'R and T photographs show work in progress. Their doorways, bays and fixtures follow the Despont and Pinto plans; each record states its evidence and confidence. The service and spiral stair cores retain structural voids and landing regions; detailed flights are deferred.',
     'Use the room links and original photographs for review. Camera poses are illustrative and navigation has no collision constraints.'
 ]
 

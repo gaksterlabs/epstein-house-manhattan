@@ -3,6 +3,46 @@
     "F3-R-01",
     "F3-R-02"
   ],
+  "boundary_cutouts_px": [
+    [
+      [
+        365.8,
+        743
+      ],
+      [
+        583.9,
+        743
+      ],
+      [
+        583.9,
+        790
+      ],
+      [
+        365.8,
+        790
+      ]
+    ]
+  ],
+  "boundary_extensions_px": [
+    [
+      [
+        335.6,
+        813.5
+      ],
+      [
+        368,
+        813.5
+      ],
+      [
+        368,
+        920.5
+      ],
+      [
+        335.6,
+        920.5
+      ]
+    ]
+  ],
   "closet_id": null,
   "display_estimates": {
     "binding_tolerance_m": 0.6,
@@ -30,12 +70,71 @@
     "Floor 3: Bath and vestibule. Source photos and saved names retain their original associations.",
     "Drawing-schedule elevation is a preview adapter only. Wall/ceiling, mounting heights, colours and furniture profiles are estimates.",
     "P/R components and ancillary spaces preserve their current saved outlines; boundaries are not verified physical walls.",
-    "R/T photographs show work in progress; missing fixtures and detailed stair flights remain unmodelled."
+    "R/T photographs show work in progress. Detailed stair flights remain unmodelled.",
+    "Doorways, open bays and fixtures follow EFTA00805611 and EFTA00522983 (Alberto Pinto, Master Bathroom 3-18 proposals 1 and 2, 14 November 2017), checked against the Despont plan EFTA00000774 and the 2019 photographs. Each saved record states its evidence and confidence.",
+    "A shell extension carries the bath alcove 3-17 to the Vestibule 3-19 wall. A saved open passage joins the alcove to Vestibule 3-09; the two saved R parts stay separate. Saved outlines are unchanged; sizes are estimates.",
+    "A shell cutout stands for the thick wall north of the bath alcove. It follows the saved Wall_13 marker and the alcove depth in the Pinto plans (about 1.7 m); its size is an estimate.",
+    "The bath is the 2019 state (EFTA00000183, EFTA00001421). The Pinto proposals for a new bath are a 2017 design and are not modelled as built."
   ],
-  "object_ids": [],
-  "objects": {},
-  "opening_bindings": {},
-  "passage_bindings": {},
+  "object_ids": [
+    "OBJ-1A799FBBB90E",
+    "OBJ-F7ACEF9FD3BA",
+    "OBJ-9ED293AF720C",
+    "OBJ-F3CE7B781818",
+    "OBJ-2E521E5E3338",
+    "OBJ-39D8A7F9A07E",
+    "OBJ-7A16AE3BFA68",
+    "OBJ-8D8C5877BDBC",
+    "OBJ-BBDEBBDAEAA9"
+  ],
+  "objects": {
+    "OBJ-39D8A7F9A07E": {
+      "bottom_m": 0,
+      "height_m": 0.6,
+      "major": true,
+      "placement": "floor",
+      "style": "bathtub"
+    },
+    "OBJ-7A16AE3BFA68": {
+      "bottom_m": 0,
+      "height_m": 3.1,
+      "major": true,
+      "placement": "floor",
+      "style": "curtain"
+    },
+    "OBJ-8D8C5877BDBC": {
+      "bottom_m": 0,
+      "height_m": 3.1,
+      "major": true,
+      "placement": "floor",
+      "style": "curtain"
+    },
+    "OBJ-BBDEBBDAEAA9": {
+      "bottom_m": 0,
+      "height_m": 1.7,
+      "major": false,
+      "placement": "floor",
+      "style": "sculpture"
+    }
+  },
+  "opening_bindings": {
+    "OBJ-1A799FBBB90E": "perimeter-10"
+  },
+  "passage_bindings": {
+    "OBJ-2E521E5E3338": [
+      "perimeter-5",
+      "perimeter-11"
+    ],
+    "OBJ-9ED293AF720C": [
+      "perimeter-8"
+    ],
+    "OBJ-F3CE7B781818": [
+      "perimeter-1"
+    ],
+    "OBJ-F7ACEF9FD3BA": [
+      "perimeter-4"
+    ]
+  },
   "plan_only_object_ids": [],
   "presentation": {
     "accent_color": "#8e3a38",

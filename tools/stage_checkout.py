@@ -99,6 +99,7 @@ SUPPORT = [
     'docs/decisions/0009-door-window-annotations.md',
     'tools/reconstruct_room.py', 'tools/reconstruct_benchtops.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js',
     'tools/reconstruct_building.py', 'tools/building-preview.html', 'tools/building-preview.js',
+    'tools/building-walk.js', 'tests/building-walk.test.cjs', 'tests/building-walk-browser.cjs',
     'tools/reconstruct_floor1.py', 'tools/reconstruction_stairs.py', 'tools/reconstruction-furnishings.js',
     'tools/reconstruction-geometry.js',
     'tools/preview_navigation.py', 'tests/test_preview_navigation.py',

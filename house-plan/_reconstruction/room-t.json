@@ -2,6 +2,80 @@
   "alignment_space_ids": [
     "F3-T-01"
   ],
+  "boundary_extensions_px": [
+    [
+      [
+        226.3,
+        946
+      ],
+      [
+        335.6,
+        946
+      ],
+      [
+        335.6,
+        990
+      ],
+      [
+        226.3,
+        990
+      ]
+    ],
+    [
+      [
+        419.5,
+        931.2
+      ],
+      [
+        530.5,
+        931.2
+      ],
+      [
+        530.5,
+        990
+      ],
+      [
+        419.5,
+        990
+      ]
+    ],
+    [
+      [
+        613.5,
+        924
+      ],
+      [
+        723.5,
+        924
+      ],
+      [
+        723.5,
+        990
+      ],
+      [
+        613.5,
+        990
+      ]
+    ],
+    [
+      [
+        226,
+        1419.5
+      ],
+      [
+        337,
+        1419.5
+      ],
+      [
+        337,
+        1452
+      ],
+      [
+        226,
+        1452
+      ]
+    ]
+  ],
   "closet_id": null,
   "display_estimates": {
     "binding_tolerance_m": 0.6,
@@ -21,7 +95,29 @@
     "path": "house-plan/_room-evidence/level-elevations.json"
   },
   "floor_key": "floor3",
-  "hosts": [],
+  "glazed_door_ids": [
+    "OBJ-1041EE8BED32"
+  ],
+  "hosts": [
+    {
+      "endpoints_px": [
+        [
+          193,
+          739.2
+        ],
+        [
+          193,
+          948
+        ]
+      ],
+      "id": "toilet-3-16-partition",
+      "label": "Partition between Toilet 3-16 and Vestibule 3-19 (Door 23)",
+      "source_ids": [
+        "OBJ-25867EA8B8FA"
+      ],
+      "thickness_m": 0.12
+    }
+  ],
   "initial_photo_id": "EFTA00000192-000",
   "landmarks": [],
   "legacy_level_key": "3",
@@ -29,12 +125,72 @@
     "Floor 3: Vestibule and bathroom court. Source photos and saved names retain their original associations.",
     "Drawing-schedule elevation is a preview adapter only. Wall/ceiling, mounting heights, colours and furniture profiles are estimates.",
     "P/R components and ancillary spaces preserve their current saved outlines; boundaries are not verified physical walls.",
-    "R/T photographs show work in progress; missing fixtures and detailed stair flights remain unmodelled."
+    "R/T photographs show the court under scaffold and plastic sheet. Detailed stair flights remain unmodelled.",
+    "Doorways, open bays, blind bays and fixtures follow EFTA00805611 and EFTA00522983 (Alberto Pinto, Master Bathroom 3-18 proposals 1 and 2, 14 November 2017), checked against the Despont plan EFTA00000774, Despont A-292 (EFTA00258301) and the 2019 photographs. Each saved record states its evidence and confidence.",
+    "Four shell extensions form the open bays from the court to Vestibule 3-19, the bath alcove 3-17, Vestibule 3-09 and Vestibule 3-11. EFTA00001068 shows the Vestibule 3-19 bay. Saved outlines are unchanged; the extension sizes are estimates.",
+    "An explicit partition separates Toilet 3-16 from Vestibule 3-19 inside the saved T outline. Its position follows the Pinto plans; its thickness is an estimate.",
+    "The four blind bays are saved as windows. Glass, mirror or panel is unverified. The Despont plan shows a vanity island in the court; the Pinto plans and the 2019 photographs do not, so it is not modelled."
   ],
-  "object_ids": [],
-  "objects": {},
-  "opening_bindings": {},
-  "passage_bindings": {},
+  "object_ids": [
+    "OBJ-2654B52661B8",
+    "OBJ-25867EA8B8FA",
+    "OBJ-C581FFCB8451",
+    "OBJ-12EB21F2627F",
+    "OBJ-AB8828C7159C",
+    "OBJ-1041EE8BED32",
+    "OBJ-79A32AAB9935",
+    "OBJ-84896CA70D47",
+    "OBJ-BDE9D2F66AE2",
+    "OBJ-71C1BFA4D592",
+    "OBJ-F7ACEF9FD3BA",
+    "OBJ-9ED293AF720C",
+    "OBJ-A7EA3ECDB329",
+    "OBJ-F3CE7B781818",
+    "OBJ-1956809A9B92",
+    "OBJ-353C1EBFBFA4"
+  ],
+  "objects": {
+    "OBJ-1956809A9B92": {
+      "bottom_m": 0,
+      "height_m": 0.78,
+      "major": true,
+      "placement": "floor",
+      "style": "toilet"
+    },
+    "OBJ-353C1EBFBFA4": {
+      "bottom_m": 0,
+      "height_m": 0.4,
+      "major": true,
+      "placement": "floor",
+      "style": "bidet"
+    }
+  },
+  "opening_bindings": {
+    "OBJ-1041EE8BED32": "perimeter-9",
+    "OBJ-12EB21F2627F": "perimeter-4",
+    "OBJ-25867EA8B8FA": "toilet-3-16-partition",
+    "OBJ-2654B52661B8": "perimeter-23",
+    "OBJ-71C1BFA4D592": "perimeter-9",
+    "OBJ-79A32AAB9935": "perimeter-10",
+    "OBJ-84896CA70D47": "perimeter-10",
+    "OBJ-AB8828C7159C": "perimeter-4",
+    "OBJ-BDE9D2F66AE2": "perimeter-10",
+    "OBJ-C581FFCB8451": "perimeter-4"
+  },
+  "passage_bindings": {
+    "OBJ-9ED293AF720C": [
+      "perimeter-13"
+    ],
+    "OBJ-A7EA3ECDB329": [
+      "perimeter-7"
+    ],
+    "OBJ-F3CE7B781818": [
+      "perimeter-22"
+    ],
+    "OBJ-F7ACEF9FD3BA": [
+      "perimeter-17"
+    ]
+  },
   "plan_only_object_ids": [],
   "presentation": {
     "accent_color": "#8e3a38",

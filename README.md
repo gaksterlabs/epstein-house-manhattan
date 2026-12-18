@@ -9,7 +9,7 @@ reconstruct **1,501 source PDFs and 1,505 PNGs**. Plans and references live unde
 `house-plan/`; viewers and model exports live under `3d-models/`. Models use
 geometric materials without photograph textures.
 
-The owner's `house.zip` archive, large furniture-discovery EFTA batch ZIP, working plan scans/archive, staircase PSDs and latest review snapshot use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve them. See the [working-source notes](docs/research/working-plan-sources.md) for archive validation and the incomplete cellar copy. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.19.0 review snapshot](house-plan/_review-snapshots/README.md) includes saved cameras, objects, plan annotations, reference images, relevance flags and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
+The large furniture-discovery EFTA batch ZIP, working plan scans, staircase PSDs and latest review snapshot use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve them. See the [working-source notes](docs/working-plan-sources.md) for the removed `house.zip` and `working.zip` archives and the incomplete cellar copy. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.19.0 review snapshot](house-plan/_review-snapshots/README.md) includes saved cameras, objects, plan annotations, reference images, relevance flags and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
 
 The master floorplan PSD (`docs/MASTER-FLOORPLANS.psd`) and the large PDFs in
 `docs/research/millea-bros-catalogs/` also use Git LFS. Staircase PSDs now live in
@@ -132,6 +132,15 @@ preview. Its drawing-schedule elevation is 10.96645 m above F1 main finish;
 clear heights, materials and furniture profiles remain estimates. The saved V
 name is retained even though its evidence shows a bed. Editor annotations and
 active spatial adapters are preserved.
+
+Select **Walk** in the building preview to go through the house at eye height
+(1.65 m). Walls, stair rails and ledges stop you; cut door openings and the
+modelled stairs are open. Use W/S or Up/Down to walk, A/D to sidestep,
+Left/Right or drag to look, Shift to run and Page Up/Page Down to change level.
+Double-click a floor to stand there. Esc restores the study view. Furniture and
+door leaves do not block. See the
+[walk-through rules](docs/specifications/building-reconstruction.md#walk-through).
+Rebuild the preview to load it.
 
 Inspect **all ten levels, Subcellar through Roof**, together or separately, with exploded floors, cutaway/full walls,
 candidate door/window/passage cuts and estimated stair cavities. Select rooms

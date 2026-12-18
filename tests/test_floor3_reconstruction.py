@@ -79,9 +79,12 @@ class Floor3Tests(unittest.TestCase):
         tagged = {r['annotation_id'] for r in self.bundle['annotations']['furnishings']
                   if r['annotation_id'] in ids and r['data']['shape_type'] in ('door', 'window', 'open_space')}
         self.assertEqual(tagged, {o['id'] for o in self.scene['openings']})
-        # No unsupported sanitary fittings are invented for the photographed building works.
-        self.assertEqual(self.rooms['r']['objects'], [])
-        self.assertEqual(self.rooms['t']['objects'], [])
+        # R and T fittings come from saved records that state their drawing or photograph evidence.
+        for code in 'rt':
+            self.assertTrue(self.rooms[code]['objects'])
+            for obj in self.rooms[code]['objects']:
+                self.assertIn('EFTA', obj['notes'], obj['label'])
+                self.assertIn(obj['confidence'], ('possible', 'probable', 'confirmed'), obj['label'])
 
     def test_court_roof_reaches_its_room_and_the_floor_overview_only(self):
         specs = self.bundle['structural_config'].get('court_roofs', [])

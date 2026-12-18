@@ -108,6 +108,70 @@ floor and room previews the keys work while the pointer is over the 3D view or
 the canvas has focus, so that the page still scrolls elsewhere.
 `createKeyTravel` in `tools/reconstruction-geometry.js` serves all previews.
 
+## Walk-through
+
+**Walk** puts the camera at eye height, 1.65 m above the floor, with a 68 degree
+field of view. It joins the floors and shows full-height walls; **Separate
+floors** and **Cutaway** are locked until the walk ends. The walk starts on the
+selected level, or on Floor 1 at the head of the entry steps. A selected room
+or object sets the start point. The camera faces the longest clear run.
+
+| Input | Action |
+| --- | --- |
+| W / S or Up / Down | Walk forward / back at 1.4 m/s |
+| A / D | Sidestep |
+| Left / Right, or drag | Turn; drag also looks up and down |
+| Shift | Run at 3.6 m/s |
+| Page Up / Page Down | Go to the level above / below |
+| Double-click a floor | Stand at that point, where no wall hides it; outside a walk, start one there |
+| Esc, or **Walk** again | Leave and restore the study view |
+
+A level button, **Perspective**, **Top**, **Street**, **Outside view** and
+**Source plan** also end the walk.
+
+A minimap shows during a walk only, at the lower right of the view. It shows
+the source plan of the level underfoot, turned as in **Source plan**, with a
+marker at the walker and a view cone. The cone shows the heading and the
+horizontal field of view to 4.5 m; walls do not clip it. The plan changes with
+the level. The viewer fits the metre-to-pixel transform from the saved
+outlines, which the scene holds in both frames. **Canvas only** keeps the
+minimap.
+
+The body is a circle of 0.22 m radius in plan. These stop it:
+
+- Wall faces, joined wall bands and closet sides whose height band meets the
+  body between 0.32 m and 1.7 m above the feet. A wall below step height or a
+  lintel above the head does not block. Door cuts are therefore open and window
+  sills are closed.
+- Stair rails of the grand, spiral and service stairs.
+- A rise of more than 0.32 m, or a drop of more than 0.6 m. Slab openings,
+  lift shafts and the open stairwell are ledges.
+- Less than 1.75 m of headroom under a stair or landing.
+
+The floor height comes from a ray cast down onto the slabs, room surfaces,
+stair treads and landings, entry steps and street-door steps. The walker
+therefore climbs the modelled stairs, and the caption names the level and room.
+The sidewalks and roadway count as ground while **Surroundings** shows.
+
+Furniture, fixtures, door leaves, lift tubes and the exterior facade do not
+block. A door that the model could not cut through its wall stays closed. Some
+cut doors open onto a second wall layer of the next room; those stay closed
+too, as they appear.
+
+Saved room outlines stop at the wall faces, so the slab has a gap in each
+doorway through a thick wall. `door_thresholds` adds floor patches there, within
+0.6 m of a door or 0.3 m of an open-space marker, never over a void. The patches
+are display data, like the floor coverings: `scene.json`, its checksum and the
+snapshot are unchanged. Focused stair previews have neither patches nor **Walk**.
+
+`tools/building-walk.js` holds the collision (`createWalkCollision`, no
+rendering) and the controller (`createWalkMode`).
+Check the collision with `node --test tests\building-walk.test.cjs`. After a
+rebuild, `node tests\building-walk-browser.cjs` walks the built preview in
+headless Chrome or Edge: wall containment on nine levels, door openings, all
+three stair systems, the stairwell ledge, level keys, double-click, the minimap
+and the restored study view.
+
 ## Exterior facade
 
 **Exterior facade** is off by default and overlays an independent envelope on

@@ -8,6 +8,8 @@
   const hiddenLevels = new Set();
   // Set once the user moves the camera, so layout changes stop refitting it.
   let userView = false, outsideState = null;
+  // Walk-through state: the controller, the study view to restore, and the shown levels.
+  let walk = null, walkSaved = null, walkLevelCache = null;
   // Illustrative street section in metres, shared by Surroundings and the Street view.
   const street = {walk:4.6, kerb:.15, road:9.4}, studyFov = 42;
   const levelShown = key => chosen==='all' ? !hiddenLevels.has(key) : chosen===key;
@@ -43,8 +45,12 @@
   }
   function buildFloor(f,index) {
     const group=new THREE.Group(), walls=new THREE.Group(), infill=new THREE.Group(), closets=new THREE.Group(), objects=new THREE.Group(), cameras=new THREE.Group(), names=new THREE.Group();
-    groups.set(f.key,{group,walls,infill,closets,objects,cameras,names});building.add(group);group.add(walls,infill,closets,objects,cameras,names);
-    (f.slabs||[{polygons:f.floor,bottom_m:-f.slab_thickness_m,top_m:0}]).forEach(s=>group.add(mesh(s.polygons,s.bottom_m,s.top_m,slabMat)));
+    // Slabs, room surfaces and stairs: what a person can stand on in the walk-through.
+    const ground=[];
+    groups.set(f.key,{group,walls,infill,closets,objects,cameras,names,ground});building.add(group);group.add(walls,infill,closets,objects,cameras,names);
+    (f.slabs||[{polygons:f.floor,bottom_m:-f.slab_thickness_m,top_m:0}]).forEach(s=>{const m=mesh(s.polygons,s.bottom_m,s.top_m,slabMat);ground.push(m);group.add(m);});
+    // Floor under door openings in thick walls, where the saved room outlines leave a gap in the slab.
+    if(f.thresholds){const m=mesh(f.thresholds,-f.slab_thickness_m,0,slabMat);ground.push(m);group.add(m);}
     (f.floor_surfaces||[]).forEach(s=>group.add(mesh(s.polygons,.001,.008,mat(s.color))));
     // Plan-view materials from the floor-covering snips. Room selection stays on the surfaces below.
     if(f.floor_coverings?.length){
@@ -56,7 +62,7 @@
       const z=s.surface_elevation_m||0;
       const surface=mesh(s.surface_polygons||s.polygons,z+.001,z+.009,mat(s.model_role==='roof_reference'?'#a6afaa':roomColors[(i+index)%roomColors.length],.84));
       if(f.detail){surface.material.opacity=0;surface.material.depthWrite=false;}
-      identify(surface,f,{...s,type:s.model_role||'room',notes:s.model_role==='photo_mapping_sector'?'Owner photo-mapping sector within the continuous bedroom stair; its outline is not a room wall.':s.interpretation_note});group.add(surface);
+      identify(surface,f,{...s,type:s.model_role||'room',notes:s.model_role==='photo_mapping_sector'?'Owner photo-mapping sector within the continuous bedroom stair; its outline is not a room wall.':s.interpretation_note});group.add(surface);ground.push(surface);
       const ring=s.polygons[0]?.e||[];if(ring.length){const x=ring.reduce((t,p)=>t+p[0],0)/ring.length,y=ring.reduce((t,p)=>t+p[1],0)/ring.length;names.add(label(s.label,x,z+.22,-y,.90));}
     });
     buildLifts(f,index,group);
@@ -83,7 +89,7 @@
       const marker=label(s.label,s.point[0],z+.36,-s.point[1],.48);names.add(marker);
     });
     for(const [kind,stair] of [['spiral',f.spiral_staircase],['service',f.service_staircase]])if(stair){
-      const spiral=new THREE.Group();group.add(spiral);groups.get(f.key)[kind]=spiral;
+      const spiral=new THREE.Group();group.add(spiral);groups.get(f.key)[kind]=spiral;ground.push(spiral);
       const wood=mat(kind==='service'?'#987448':'#71492e'),riser=mat(kind==='service'?'#525d70':'#a47c54'),iron=mat(kind==='service'?'#606c80':'#49473e'),carpet=mat('#77797a');
       stair.solids.forEach(s=>spiral.add(mesh(s.polygons,s.bottom_m,s.top_m,s.style==='riser'?riser:s.style==='carpet'?carpet:wood)));
       const bar=(a,b,r,material)=>{
@@ -125,17 +131,17 @@
     });
     if(f.mechanical&&!data.focused_stair)buildMechanical(f,group);
     if(f.court_roofs&&!data.focused_stair)buildCourtRoofs(f,group);
-    if(!data.focused_stair)(f.street_doors||[]).forEach(s=>{const part=createStreetDoor(THREE,s);identify(part,f,s);group.add(part);});
+    if(!data.focused_stair)(f.street_doors||[]).forEach(s=>{const part=createStreetDoor(THREE,s);identify(part,f,s);group.add(part);ground.push(part);});
     if(f.detail&&!data.focused_stair){
       // Entry steps are structure. Hung sculptures follow the Objects switch.
-      (f.detail.entry_stairs||[]).forEach(s=>{const part=createEntryStair(THREE,s);identify(part,f,s);group.add(part);});
+      (f.detail.entry_stairs||[]).forEach(s=>{const part=createEntryStair(THREE,s);identify(part,f,s);group.add(part);ground.push(part);});
       (f.detail.hanging_sculptures||[]).forEach(s=>{const part=createHangingSculpture(THREE,s);identify(part,f,s);objects.add(part);});
     }
     if(f.detail){
       const geometry=createRoomGeometry(THREE,f.detail);
       const furniture=new THREE.Group(),stairs=new THREE.Group(),upper=new THREE.Group(),hall=new THREE.Group(),openings=new THREE.Group();
       [furniture,stairs,upper,hall,openings].forEach(g=>g.scale.setScalar(.3048));
-      objects.add(furniture);group.add(stairs,upper,hall,openings);
+      objects.add(furniture);group.add(stairs,upper,hall,openings);ground.push(stairs,upper);
       f.detail.objects.forEach(o=>{
         const shape=geometry.objectMesh(o),source=f.objects.find(a=>a.id===o.id)||o;
         identify(shape,f,source);furniture.add(shape);
@@ -395,7 +401,8 @@
         o.material.clippingPlanes=planes;
       }});
     });
-    building.visible=true;routes.visible=true;
+    // Stair guide lines are study aids; a walk shows the stairs themselves.
+    building.visible=true;routes.visible=!walk?.active;
     // Street, trees and neighbour massing belong to the joined outside view.
     const context=$('#surroundings');context.parentElement.hidden=!surroundings;
     context.disabled=!active||chosen!=='all'||$('#exploded').checked;
@@ -410,7 +417,7 @@
     $('#counts').hidden=false;$('#exterior-counts').hidden=!active;
     $('#exterior-note').hidden=!active;
     $('#exterior-note').textContent=active?data.exterior_facade.status:'';
-    if(chosen==='all'&&mode==='3d'){
+    if(chosen==='all'&&mode==='3d'&&!walk?.active){
       $('#view-title').textContent=active?'The house · exterior study':buildingTitle();
       $('#view-subtitle').textContent=active?'Drag to orbit · scroll to zoom · arrow keys to move':'Drag to orbit · scroll to zoom · arrow keys to move · select a room or opening';
     }
@@ -523,7 +530,7 @@
     // Heights belong to the joined building: separated floors have no true spacing.
     const mark=$('#heights');mark.parentElement.hidden=!heights;mark.disabled=!heights||chosen!=='all'||mode!=='3d';
     if(heights)heights.visible=!mark.disabled&&mark.checked&&!$('#exploded').checked;
-    updateExterior();rebuildRoutes();updateStreetLevel();dirty=true;
+    updateExterior();rebuildRoutes();updateStreetLevel();walkLevelCache=null;dirty=true;
   }
   function fit(top=false,view=null) {
     lastTop=top;userView=false;camera.fov=studyFov;
@@ -543,6 +550,132 @@
     }
     controls.target.copy(center);camera.position.copy(center).addScaledVector(direction,distance*1.12);
     camera.far=Math.max(1000,size.length()*12);camera.updateProjectionMatrix();controls.update();dirty=true;
+  }
+  // Walk-through: an eye-level camera on joined floors with full-height walls.
+  const walkHint='W/S or ↑/↓ walk · A/D sidestep · ←/→ or drag to look · Shift runs · PgUp/PgDn change level · double-click a floor to go there · Esc leaves';
+  // Wall faces, closet sides and stair rails that stop the walker, as plan segments with a height band.
+  function walkSegments(f) {
+    const out=[],ring=(r,low,high)=>{for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];out.push([a[0],a[1],b[0],b[1],low,high]);}};
+    const solid=w=>w.polygons.forEach(p=>{ring(p.e,w.bottom_m,w.top_m);p.h.forEach(h=>ring(h,w.bottom_m,w.top_m));});
+    f.walls.forEach(solid);(f.stacked_wall_infill||[]).forEach(solid);(f.closets||[]).forEach(c=>c.walls.forEach(solid));
+    // Rail points are [x,y,height]. The detailed grand stair is in feet.
+    const rails=(s,unit)=>s.rails.forEach(points=>{for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i];
+      out.push([a[0]*unit,a[1]*unit,b[0]*unit,b[1]*unit,Math.min(a[2],b[2]),Math.max(a[2],b[2])+s.rail_height_m]);}});
+    for(const s of [f.spiral_staircase,f.service_staircase])if(s)rails(s,1);
+    if(f.detail?.staircase)rails(f.detail.staircase,.3048);
+    return out;
+  }
+  const standable=new Set(['ExtrudeGeometry','BoxGeometry','BufferGeometry']);
+  function groundMeshes(key) {
+    const g=groups.get(key);
+    if(!g.groundMeshes){g.groundMeshes=[];g.ground.forEach(root=>root.traverse(m=>{if(m.isMesh&&standable.has(m.geometry.type))g.groundMeshes.push(m);}));}
+    return g.groundMeshes;
+  }
+  // Shown levels, lowest first, with the world bounds of each standing surface. Rebuilt after each layout change.
+  function walkLevels() {
+    if(!walkLevelCache){
+      scene.updateMatrixWorld(true);
+      const box=new THREE.Box3(),bounds=m=>{box.setFromObject(m);return [m,box.min.x,box.min.y,box.min.z,box.max.x,box.max.y,box.max.z];};
+      walkLevelCache=data.floors.filter(f=>f.metric&&groups.get(f.key).group.visible)
+        .map(f=>{const g=groups.get(f.key),ground=groundMeshes(f.key);return {key:f.key,floor:f,base:g.group.position.y,ground,boxes:ground.map(bounds),blockers:[g.walls,g.infill,g.closets].filter(o=>o.visible)};}).sort((a,b)=>a.base-b.base);
+    }
+    return walkLevelCache;
+  }
+  // Sidewalks and roadway, when the surroundings show. Ghost massing and trees are not ground.
+  let streetGround=null;
+  const walkStreet=()=>surroundings?.visible?streetGround||(streetGround=surroundings.children.filter(m=>m.isMesh&&m.geometry.type==='ExtrudeGeometry'&&!m.name)):[];
+  // Area centroid of a plan ring: [x, y, area].
+  const centroid=ring=>{
+    let a=0,x=0,y=0;
+    for(let i=0,j=ring.length-1;i<ring.length;j=i++){const p=ring[j],q=ring[i],c=p[0]*q[1]-q[0]*p[1];a+=c;x+=(p[0]+q[0])*c;y+=(p[1]+q[1])*c;}
+    return Math.abs(a)<1e-9?[ring[0][0],ring[0][1],0]:[x/(3*a),y/(3*a),Math.abs(a)/2];
+  };
+  // Places to start on a level: the selected feature, the head of the entry steps, then the largest rooms.
+  function walkSpots(f) {
+    const spots=[],feature=selectedMesh?.userData.floorKey===f.key?selectedMesh.userData.feature:null;
+    const ring=feature&&(feature.polygons?.[0]?.e||feature.points);
+    if(ring?.length>2)spots.push(centroid(ring));
+    (f.detail?.entry_stairs||[]).forEach(s=>{const u=s.head_m+Math.sign(s.head_m-s.foot_m)*.9,v=(s.side_m[0]+s.side_m[1])/2;spots.push(s.along==='y'?[v,u]:[u,v]);});
+    f.spaces.filter(s=>s.polygons.length).map(s=>centroid(s.polygons[0].e)).sort((a,b)=>b[2]-a[2]).forEach(c=>spots.push(c));
+    return spots;
+  }
+  // Plan pixels from building metres: [a,b,c,d,e,f] with px=a*x+b*y+c and py=d*x+e*y+f.
+  // Fitted from the saved outlines, which the scene holds in both frames.
+  const planFits=new Map();
+  function planFit(f) {
+    if(!planFits.has(f.key)){
+      const S=[[0,0,0],[0,0,0],[0,0,0]],bx=[0,0,0],by=[0,0,0];
+      const add=(m,p)=>{const v=[m[0],m[1],1];for(let i=0;i<3;i++){for(let j=0;j<3;j++)S[i][j]+=v[i]*v[j];bx[i]+=v[i]*p[0];by[i]+=v[i]*p[1];}};
+      f.spaces.forEach(s=>s.polygons.forEach((p,i)=>{const q=s.source_polygons?.[i];if(q&&q.e.length===p.e.length)p.e.forEach((m,k)=>add(m,q.e[k]));}));
+      f.objects.forEach(o=>{if(o.points_px?.length===o.points.length)o.points.forEach((m,k)=>add(m,o.points_px[k]));});
+      const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+      const d=det(S),solve=b=>[0,1,2].map(k=>det(S.map((r,i)=>r.map((v,j)=>j===k?b[i]:v)))/d);
+      planFits.set(f.key,Math.abs(d)<1e-9?null:[...solve(bx),...solve(by)]);
+    }
+    return planFits.get(f.key);
+  }
+  // Walk minimap: the source plan of the level underfoot, the walker and the view cone.
+  // The cone shows the heading and the horizontal field of view. Walls do not clip it.
+  let walkMap=null;
+  function updateWalkMap() {
+    const box=$('#walk-map'),level=walk?.active?walk.level:null,fit=level&&planFit(level.floor);
+    box.hidden=!fit;if(!fit)return;
+    const f=level.floor,px=(x,y)=>[fit[0]*x+fit[1]*y+fit[2],fit[3]*x+fit[4]*y+fit[5]];
+    if(walkMap?.key!==f.key){
+      const [w,h]=f.dimensions_px,angle=f.display_rotation_clockwise_deg||0,r=angle*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
+      // Show the level's extent with a margin, turned as in Source plan.
+      const [x0,y0,x1,y1]=f.bounds,pad=1.2,scale=Math.hypot(fit[0],fit[3]);
+      const corners=[[x0-pad,y0-pad],[x1+pad,y0-pad],[x1+pad,y1+pad],[x0-pad,y1+pad]].map(p=>px(...p)).map(([x,y])=>[c*x-s*y,s*x+c*y]);
+      const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]),left=Math.min(...xs),top=Math.min(...ys),width=Math.max(...xs)-left,height=Math.max(...ys)-top;
+      const svg=svgElement('svg',{viewBox:`${left} ${top} ${width} ${height}`,role:'img','aria-label':f.label+' source plan with your position and view'});
+      const content=svgElement('g',{transform:`rotate(${angle})`});
+      const cone=svgElement('path',{fill:'#d9622b','fill-opacity':'.3',stroke:'#b0481a','stroke-width':scale*.06,'stroke-linejoin':'round'});
+      const dot=svgElement('circle',{r:scale*.32,fill:'#b0481a',stroke:'#fff','stroke-width':scale*.1});
+      content.append(svgElement('image',{href:f.trace_url,width:w,height:h}),cone,dot);svg.append(content);
+      box.replaceChildren(svg);box.style.aspectRatio=width+' / '+height;
+      walkMap={key:f.key,cone,dot};
+    }
+    const {x,y,yaw}=walk.state,half=Math.atan(Math.tan(camera.fov*Math.PI/360)*camera.aspect),reach=4.5,points=[px(x,y)];
+    for(let i=0;i<=10;i++){const a=yaw-half+half*i/5;points.push(px(x-Math.sin(a)*reach,y+Math.cos(a)*reach));}
+    walkMap.cone.setAttribute('d','M'+points.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'Z');
+    walkMap.dot.setAttribute('cx',points[0][0].toFixed(1));walkMap.dot.setAttribute('cy',points[0][1].toFixed(1));
+  }
+  function walkLayout(exploded,cutaway) {
+    $('#exploded').checked=exploded;
+    if($('#cutaway').checked!==cutaway){$('#cutaway').checked=cutaway;data.floors.filter(f=>f.metric).forEach(rebuildWalls);}
+    updateVisibility();
+  }
+  // spot is a picked floor point: {key, x, y, offset}. Without it the walk starts on the chosen or selected level.
+  function setWalk(on,spot) {
+    if(!walk||on===walk.active)return false;
+    const button=$('#walk'),show=()=>{button.setAttribute('aria-pressed',String(walk.active));button.classList.toggle('active',walk.active);document.body.classList.toggle('walking',walk.active);updateWalkMap();};
+    if(on){
+      if(mode!=='3d')setMode('3d');
+      const metric=data.floors.filter(f=>f.metric);
+      const key=spot?.key||(chosen!=='all'?chosen:selectedMesh?.userData.floorKey)||(metric.some(f=>f.key==='floor1')?'floor1':metric[0].key);
+      const floor=metric.find(f=>f.key===key);if(!floor)return false;
+      const spots=spot?[[spot.x,spot.y]]:walkSpots(floor);
+      walkSaved={chosen,exploded:$('#exploded').checked,cutaway:$('#cutaway').checked,position:camera.position.clone(),target:controls.target.clone(),fov:camera.fov,userView,lastTop};
+      if(hiddenLevels.delete(key)){syncLevelToggles();writeRoute();}
+      if(chosen!=='all')setFloor('all');
+      walkLayout(false,false);
+      if(!walk.start(key,spots,spot?.offset)){
+        endWalk();$('#view-subtitle').textContent='No free floor to stand on at this level.';return false;
+      }
+      for(const id of ['exploded','cutaway'])$('#'+id).disabled=true;
+      controls.enabled=false;userView=true;routes.visible=false;show();button.blur();
+    }else{endWalk();show();}
+    dirty=true;return true;
+  }
+  function endWalk() {
+    const s=walkSaved;walkSaved=null;if(!s)return;
+    walk.stop();updateWalkMap();
+    for(const id of ['exploded','cutaway'])$('#'+id).disabled=false;
+    controls.enabled=true;camera.rotation.order='XYZ';
+    walkLayout(s.exploded,s.cutaway);
+    if(s.chosen!==chosen)setFloor(s.chosen);
+    camera.fov=s.fov;camera.position.copy(s.position);controls.target.copy(s.target);camera.updateProjectionMatrix();controls.update();
+    userView=s.userView;lastTop=s.lastTop;dirty=true;
   }
   function selectFeature(f,feature) {
     updatePreviewLinks(f.key);
@@ -635,6 +768,7 @@
     updateVisibility();setMode(mode);if(renderer&&metric)fit();
   }
   function setMode(value) {
+    if(value!=='3d'&&walk?.active)setWalk(false);
     if(value!=='3d'&&canvasOnly)setCanvasOnly(false);
     mode=value;$('#viewport').hidden=value!=='3d';$('#plan-view').hidden=value!=='plan';$('#view-3d').classList.toggle('active',value==='3d');$('#view-plan').classList.toggle('active',value==='plan');
     updateVisibility();
@@ -654,6 +788,8 @@
     camera.updateProjectionMatrix();
     renderer.setSize(width,height);
     if(controls&&!preserveView&&!canvasOnly&&!preserveCanvasView&&!userView&&Math.abs(camera.aspect-previous)>.05)fit(lastTop);
+    // The view cone follows the canvas shape.
+    if(walk?.active)updateWalkMap();
     dirty=true;
   }
   function renderFrame() {
@@ -691,7 +827,7 @@
     box.title=key==='all'?'Show or hide every level':'Show or hide '+label+' in the whole building';box.setAttribute('aria-label',box.title);
     b.className='floor-button';b.dataset.floor=key;b.textContent=label;
     if(!metric){const small=document.createElement('small');small.textContent='Plan only';b.append(small);}
-    b.onclick=()=>setFloor(key);
+    b.onclick=()=>{setWalk(false);setFloor(key);};
     box.onchange=()=>{
       const keys=key==='all'?data.floors.filter(f=>f.metric).map(f=>f.key):[key];
       keys.forEach(k=>box.checked?hiddenLevels.delete(k):hiddenLevels.add(k));
@@ -740,7 +876,22 @@
     });
     new ResizeObserver(()=>{resize();renderFrame();}).observe(host);
   } catch(e){$('#webgl-error').hidden=false;console.error(e);}
-  $('#view-3d').onclick=()=>setMode('3d');$('#view-plan').onclick=()=>setMode('plan');$('#overview').onclick=()=>fit();$('#top').onclick=()=>fit(true);
+  if(renderer&&controls&&!data.focused_stair){
+    const collision=createWalkCollision();
+    data.floors.filter(f=>f.metric).forEach(f=>collision.addFloor(f.key,walkSegments(f)));
+    walk=createWalkMode(THREE,{camera,dom:renderer.domElement,collision,levels:walkLevels,extraGround:walkStreet,
+      onChange:()=>{dirty=true;updateWalkMap();},onExit:()=>setWalk(false),onLevelKey:direction=>walk.changeLevel(direction,level=>walkSpots(level.floor)),
+      onStatus:s=>{$('#view-title').textContent='Walk · '+s.text;$('#view-subtitle').textContent=walkHint;}});
+    $('#walk').onclick=()=>setWalk(!walk.active);
+    // Double-click a floor to stand there. Outside a walk, this starts one.
+    renderer.domElement.addEventListener('dblclick',e=>{
+      if(mode!=='3d')return;
+      const spot=walk.pick(e.clientX,e.clientY);if(!spot)return;
+      if(walk.active)walk.moveTo(spot.key,spot.x,spot.y,spot.offset);else setWalk(true,spot);
+    });
+  }
+  $('#walk').hidden=!walk;
+  $('#view-3d').onclick=()=>setMode('3d');$('#view-plan').onclick=()=>setMode('plan');$('#overview').onclick=()=>{setWalk(false);fit();};$('#top').onclick=()=>{setWalk(false);fit(true);};
   $('#canvas-only').onclick=()=>setCanvasOnly(!canvasOnly);
   $('#cutaway').onchange=()=>{data.floors.filter(f=>f.metric).forEach(rebuildWalls);updateVisibility();};
   // Exterior, Cutaway and Separate floors keep the current view. When levels move apart or
@@ -770,6 +921,7 @@
     if(chosen!=='all')setFloor('all');else updateVisibility();
   };
   outside.onclick=()=>{
+    setWalk(false);
     showOutside(!outsideState);
     if(renderer)fit(false,outsideState?new THREE.Vector3(.62,.34,1):null);
   };
@@ -777,6 +929,7 @@
   const streetButton=$('#street-view');streetButton.hidden=!exterior;
   streetButton.onclick=()=>{
     if(!renderer)return;
+    setWalk(false);
     showOutside(true);
     const b=data.exterior_facade.bounds_m,f=data.floors.find(f=>f.key==='floor1');
     const x=(b[0]+b[3])/2,front=-b[5],ground=streetY();
@@ -791,15 +944,16 @@
   $('#mechanical').parentElement.hidden=Boolean(data.focused_stair)||!data.floors.some(f=>f.mechanical);
   $('#mechanical').onchange=updateVisibility;
   ['labels','objects','cameras'].forEach(id=>{$('#'+id).onchange=()=>{updateVisibility();if(mode==='plan')drawPlan(data.floors.find(f=>f.key===(chosen==='all'?data.floors[0].key:chosen)));};});
-  window.addEventListener('hashchange',()=>setFloor(floorFromHash()));
+  window.addEventListener('hashchange',()=>{setWalk(false);setFloor(floorFromHash());});
   setFloor(floorFromHash());resize();
   if(renderer&&controls){
     // Arrow keys travel over the ground plane. A moved view is the user's own, like a drag.
-    const travel=createKeyTravel(THREE,{camera,controls,active:()=>mode==='3d'});
+    const travel=createKeyTravel(THREE,{camera,controls,active:()=>mode==='3d'&&!walk?.active});
     // Paint at the final size before relying on animation frames, which pause in background tabs.
     function animate(){
-      if(travel.step()){userView=true;dirty=true;}
-      controls.update();
+      // The walker owns the camera; orbit controls would turn it back to their target.
+      if(walk?.active){if(walk.step())dirty=true;}
+      else{if(travel.step()){userView=true;dirty=true;}controls.update();}
       renderFrame();
       requestAnimationFrame(animate);
     }

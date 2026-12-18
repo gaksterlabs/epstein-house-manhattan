@@ -20,6 +20,24 @@
         520,
         2058
       ]
+    ],
+    [
+      [
+        243,
+        1631
+      ],
+      [
+        325,
+        1631
+      ],
+      [
+        325,
+        1663
+      ],
+      [
+        243,
+        1663
+      ]
     ]
   ],
   "closet_id": null,
@@ -41,6 +59,9 @@
     "path": "house-plan/_room-evidence/level-elevations.json"
   },
   "floor_key": "floor3",
+  "glazed_door_ids": [
+    "OBJ-1041EE8BED32"
+  ],
   "hosts": [
     {
       "endpoints_px": [
@@ -77,6 +98,24 @@
         "OBJ-2637E700084E"
       ],
       "thickness_m": 0.12
+    },
+    {
+      "endpoints_px": [
+        [
+          234,
+          1662
+        ],
+        [
+          234,
+          1735
+        ]
+      ],
+      "id": "closet-3-23-frame",
+      "label": "Closet 3-23 door frame (Door 25)",
+      "source_ids": [
+        "OBJ-20563C78A109"
+      ],
+      "thickness_m": 0.12
     }
   ],
   "initial_photo_id": "EFTA00000205-000",
@@ -86,15 +125,22 @@
     "Floor 3: Bedroom and ancillary spaces. Source photos and saved names retain their original associations.",
     "Drawing-schedule elevation is a preview adapter only. Wall/ceiling, mounting heights, colours and furniture profiles are estimates.",
     "P/R components and ancillary spaces preserve their current saved outlines; boundaries are not verified physical walls.",
-    "R/T photographs show work in progress; missing fixtures and detailed stair flights remain unmodelled.",
     "Two saved connecting-door spans justify a local U/V reveal across the coarse outline gap; this is a separate estimated shell extension.",
-    "Doors 18 and 19 close the pantry passage wall to wall. Each has an explicit door-frame partition on its saved line, trimmed clear of the outline walls; frame thickness is estimated."
+    "Doors 18 and 19 close the pantry passage wall to wall. Each has an explicit door-frame partition on its saved line, trimmed clear of the outline walls; frame thickness is estimated.",
+    "R/T photographs show work in progress. Detailed stair flights remain unmodelled.",
+    "Doorways and fixtures of the closets, Vestibule 3-11, Toilet 3-07 and Shower 3-12 follow EFTA00805611 and EFTA00522983 (Alberto Pinto, Master Bathroom 3-18 proposals 1 and 2, 14 November 2017), checked against the Despont plan EFTA00000774 and the 2019 photographs. Each saved record states its evidence and confidence.",
+    "A shell extension forms the open archway from Vestibule 3-11 to the pantry passage (EFTA00001076). Closet 3-23 has an explicit door-frame partition on its saved door line. Saved outlines are unchanged; sizes are estimates.",
+    "The Pinto plans put the pantry passage door (Door 18) about 0.8 m east of its saved line. The saved line is unchanged."
   ],
   "object_ids": [
     "OBJ-02781DAD573A",
     "OBJ-0B8E66F4BAC6",
     "OBJ-0FE7C3202A5D",
+    "OBJ-1041EE8BED32",
+    "OBJ-12EB21F2627F",
     "OBJ-1579BA27956A",
+    "OBJ-1F742F1F2FFE",
+    "OBJ-20563C78A109",
     "OBJ-254269204F17",
     "OBJ-2637E700084E",
     "OBJ-2B55190784EA",
@@ -104,19 +150,26 @@
     "OBJ-433DA35F42D2",
     "OBJ-539C2DF1BC35",
     "OBJ-63448D6F9A7D",
+    "OBJ-6AFECEA9D3C4",
     "OBJ-6BD08C6E9E25",
     "OBJ-770AB5713710",
+    "OBJ-8378B9FE879B",
     "OBJ-90C55ABAABC9",
+    "OBJ-95CC5E9E4367",
     "OBJ-972186EB1D85",
     "OBJ-972AE9F356CC",
+    "OBJ-A7EA3ECDB329",
     "OBJ-AB699C17B6B6",
+    "OBJ-AB8828C7159C",
     "OBJ-AE22E5C2154F",
     "OBJ-B56D60A30D2D",
+    "OBJ-C581FFCB8451",
     "OBJ-C79E8E4053BD",
     "OBJ-C81BC60DDDD6",
     "OBJ-D8A1857450E7",
     "OBJ-E4B602FFE144",
     "OBJ-E517855EEA72",
+    "OBJ-E8F63F701D77",
     "OBJ-E959F482483B",
     "OBJ-FD8A80D3DAFE",
     "OBJ-FE08A290C68B"
@@ -135,6 +188,13 @@
       "major": true,
       "placement": "wall",
       "style": "framed-art"
+    },
+    "OBJ-1F742F1F2FFE": {
+      "bottom_m": 0,
+      "height_m": 2.1,
+      "major": false,
+      "placement": "floor",
+      "style": "shelf"
     },
     "OBJ-2B55190784EA": {
       "bottom_m": 0,
@@ -178,6 +238,13 @@
       "placement": "floor",
       "style": "cabinet"
     },
+    "OBJ-6AFECEA9D3C4": {
+      "bottom_m": 0,
+      "height_m": 2.1,
+      "major": false,
+      "placement": "floor",
+      "style": "shelf"
+    },
     "OBJ-6BD08C6E9E25": {
       "bottom_m": 0,
       "height_m": 3.1,
@@ -192,12 +259,26 @@
       "placement": "wall",
       "style": "framed-art"
     },
+    "OBJ-8378B9FE879B": {
+      "bottom_m": 0,
+      "height_m": 0.91,
+      "major": true,
+      "placement": "floor",
+      "style": "sink"
+    },
     "OBJ-90C55ABAABC9": {
       "bottom_m": 0,
       "height_m": 0.82,
       "major": true,
       "placement": "floor",
       "style": "desk"
+    },
+    "OBJ-95CC5E9E4367": {
+      "bottom_m": 0,
+      "height_m": 2.1,
+      "major": false,
+      "placement": "floor",
+      "style": "shelf"
     },
     "OBJ-972186EB1D85": {
       "bottom_m": 0,
@@ -271,22 +352,31 @@
     }
   },
   "opening_bindings": {
-    "OBJ-1579BA27956A": "perimeter-38",
-    "OBJ-254269204F17": "perimeter-38",
+    "OBJ-1041EE8BED32": "perimeter-34",
+    "OBJ-12EB21F2627F": "perimeter-7",
+    "OBJ-1579BA27956A": "perimeter-42",
+    "OBJ-20563C78A109": "closet-3-23-frame",
+    "OBJ-254269204F17": "perimeter-42",
     "OBJ-2637E700084E": "door-19-frame",
-    "OBJ-32B268B8D271": "perimeter-35",
+    "OBJ-32B268B8D271": "perimeter-39",
     "OBJ-AB699C17B6B6": [
-      "perimeter-30",
-      "perimeter-33"
+      "perimeter-17",
+      "perimeter-37"
     ],
-    "OBJ-C81BC60DDDD6": "door-18-frame"
+    "OBJ-AB8828C7159C": "perimeter-11",
+    "OBJ-C581FFCB8451": "perimeter-3",
+    "OBJ-C81BC60DDDD6": "door-18-frame",
+    "OBJ-E8F63F701D77": "perimeter-12"
   },
   "opening_clearance_hosts": {
     "OBJ-1579BA27956A": [
-      "perimeter-39"
+      "perimeter-43"
     ],
     "OBJ-254269204F17": [
-      "perimeter-37"
+      "perimeter-41"
+    ],
+    "OBJ-E8F63F701D77": [
+      "perimeter-26"
     ]
   },
   "opening_trims_m": {
@@ -299,7 +389,11 @@
       0.03
     ]
   },
-  "passage_bindings": {},
+  "passage_bindings": {
+    "OBJ-A7EA3ECDB329": [
+      "perimeter-23"
+    ]
+  },
   "plan_only_object_ids": [
     "OBJ-0B8E66F4BAC6",
     "OBJ-FE08A290C68B"
