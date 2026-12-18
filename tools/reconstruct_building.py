@@ -523,6 +523,56 @@ def attach_court_roofs(floors, specs):
         floor.setdefault('court_roofs', []).append(court_roof(spec, bounds, floor['wall_height_m']))
 
 
+def attach_street_doors(floors, specs, street):
+    """Street doors below the ground floor, placed through their level's registration.
+
+    Plan values are building metres. Heights are metres above that level's floor.
+    """
+    doors = []
+    for spec in specs or []:
+        floor = next((f for f in floors if f['key'] == spec['floor'] and f['metric'] and f.get('registration')), None)
+        if floor is None or street is None:
+            continue
+        matrix = floor['registration']['source_to_building']
+        a, b = (point(matrix, p) for p in spec['door_px'])
+        axis = 0 if abs(b[0] - a[0]) >= abs(b[1] - a[1]) else 1
+        sidewalk = street - floor['elevation_m']
+        sill = sidewalk - spec['sill_below_street_m']
+        if spec['height_m'] <= 0 or spec['sill_below_street_m'] < 0 or sill <= 0 or math.dist(a, b) < .3:
+            raise ValueError(f"Invalid street door: {spec['id']}")
+        wall = (a[1 - axis] + b[1 - axis]) / 2
+        # The street is on the side of the wall away from the middle of the level.
+        out = -1 if wall < (floor['bounds'][1 - axis] + floor['bounds'][3 - axis]) / 2 else 1
+        record = {'id': spec['id'], 'label': spec['label'], 'type': 'street door', 'status': spec['status'],
+                  'notes': ' '.join(spec['notes']), 'sources': spec['sources'], 'photo_ids': spec.get('photo_ids', []),
+                  'along': 'xy'[axis], 'door_m': sorted([a[axis], b[axis]]), 'wall_m': wall, 'out': out,
+                  'sidewalk_m': sidewalk, 'sill_m': sill, 'height_m': spec['height_m']}
+        stair = spec.get('stair')
+        if stair:
+            def span(rect):
+                p, q = point(matrix, rect[:2]), point(matrix, rect[2:])
+                return [min(p[0], q[0]), min(p[1], q[1]), max(p[0], q[0]), max(p[1], q[1])]
+            platform, flight = span(stair['platform_px']), span(stair['flight_px'])
+            centre = (platform[axis] + platform[axis + 2]) / 2
+            # The flight ends at the platform; its other end is on the level's floor.
+            head, foot = sorted([flight[axis], flight[axis + 2]], key=lambda v: abs(v - centre))
+            end = max([platform[axis], platform[axis + 2]], key=lambda v: abs(v - head))
+            if stair['risers'] < 2 or stair['rail_height_m'] <= 0 or abs(head - foot) < .5:
+                raise ValueError(f"Invalid street door stair: {spec['id']}")
+            record['stair'] = {'foot_m': foot, 'head_m': head, 'end_m': end,
+                               'side_m': [min(flight[1 - axis], platform[1 - axis]), max(flight[3 - axis], platform[3 - axis])],
+                               'risers': stair['risers'], 'rail_height_m': stair['rail_height_m']}
+        if spec.get('areaway'):
+            if spec['sill_below_street_m'] <= 0 or spec['areaway']['risers'] < 1 or spec['areaway']['depth_m'] <= 0:
+                raise ValueError(f"Invalid street door areaway: {spec['id']}")
+            record['areaway'] = dict(spec['areaway'])
+        floor.setdefault('street_doors', []).append(record)
+        doors.append({'center_m': sum(record['door_m']) / 2, 'width_m': record['door_m'][1] - record['door_m'][0],
+                      'bottom_m': floor['elevation_m'] + sill, 'top_m': floor['elevation_m'] + sill + spec['height_m'],
+                      'label': spec['label']})
+    return doors
+
+
 def clear_entry_pits(floors):
     """Cap the walls of lower levels beneath a sunken entry landing, so that they stay below it."""
     levels = sorted((f for f in floors if f['metric']), key=lambda f: f['elevation_m'])
@@ -669,7 +719,8 @@ def build(bundle, root=ROOT):
     street = cfg.get('street_elevation_m')
     entrance = next((-s['drop_m'] for f in floors if f['key'] == 'floor1'
                      for s in f.get('detail', {}).get('entry_stairs', [])), None)
-    exterior = facade(floors, cfg.get('exterior_facade'), street, entrance)
+    street_doors = attach_street_doors(floors, cfg.get('street_doors'), street)
+    exterior = facade(floors, cfg.get('exterior_facade'), street, entrance, street_doors)
     version = next((f'1.{minor}.0' for n, minor in ((6, 10), (5, 9), (4, 8), (2, 7))
                     if bundle.get(f'floor{n}_study')), None)
     if version is None:

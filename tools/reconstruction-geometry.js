@@ -370,3 +370,48 @@ function createKeyTravel(THREE,options){
   }
   return {step,keys};
 }
+/* Street door below the ground floor, with an optional inside stair and outside areaway. Heights are metres above the level's floor. */
+function createStreetDoor(THREE,s){
+  "use strict";
+  const tone=c=>new THREE.Color(c).convertSRGBToLinear(),flat=c=>new THREE.MeshLambertMaterial({color:tone(c)});
+  const blue=flat('#2c5cab'),tread=flat('#8d9095'),stone=flat('#d9d2c0'),iron=new THREE.MeshPhongMaterial({color:tone('#1c1e21'),shininess:40,specular:tone('#55585c')});
+  const group=new THREE.Group(),[d0,d1]=s.door_m,up=new THREE.Vector3(0,1,0);
+  // u runs along the wall, v across it.
+  const at=(u,v,z)=>s.along==='x'?new THREE.Vector3(u,z,-v):new THREE.Vector3(v,z,-u);
+  const box=(u0,u1,v0,v1,z0,z1,material)=>{
+    const du=Math.abs(u1-u0),dv=Math.abs(v1-v0),m=new THREE.Mesh(new THREE.BoxGeometry(s.along==='x'?du:dv,z1-z0,s.along==='x'?dv:du),material);
+    m.position.copy(at((u0+u1)/2,(v0+v1)/2,(z0+z1)/2));group.add(m);return m;
+  };
+  const bar=(p,q,r,material)=>{
+    const d=q.clone().sub(p),m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10),material);
+    m.position.copy(p).add(q).multiplyScalar(.5);m.quaternion.setFromUnitVectors(up,d.normalize());group.add(m);
+  };
+  // The leaf stands in the wall and shows on both faces.
+  box(d0,d1,s.wall_m-.13,s.wall_m+.13,s.sill_m,s.sill_m+s.height_m,iron);
+  if(s.stair){
+    const t=s.stair,[v0,v1]=t.side_m,rise=s.sill_m/t.risers,going=(t.head_m-t.foot_m)/(t.risers-1);
+    for(let i=1;i<t.risers;i++){
+      const a=t.foot_m+(i-1)*going,b=t.foot_m+i*going;
+      box(a,b,v0,v1,0,i*rise-.03,blue);box(a,b,v0,v1,i*rise-.03,i*rise,tread);
+    }
+    box(t.head_m,t.end_m,v0,v1,0,s.sill_m-.03,blue);box(t.head_m,t.end_m,v0,v1,s.sill_m-.03,s.sill_m,tread);
+    for(const v of [v0+.07,v1-.07]){
+      const low=at(t.foot_m,v,rise+t.rail_height_m),high=at(t.head_m,v,s.sill_m+t.rail_height_m);
+      bar(low,high,.022,blue);bar(at(t.foot_m,v,0),low,.02,blue);bar(at(t.head_m,v,s.sill_m),high,.02,blue);
+    }
+  }
+  if(s.areaway){
+    // A well in the sidewalk: steps go down toward the door between two railings.
+    const w=s.areaway,face=s.wall_m+s.out*.32,end=face+s.out*w.depth_m,rise=(s.sidewalk_m-s.sill_m)/w.risers;
+    const landing=.4,going=(w.depth_m-landing)/Math.max(1,w.risers-1),base=s.sill_m-.15,a=d0-.12,b=d1+.12;
+    for(let i=1;i<w.risers;i++)box(a,b,end-s.out*(i-1)*going,end-s.out*i*going,base,s.sidewalk_m-i*rise,stone);
+    box(a,b,face+s.out*landing,face,base,s.sill_m,stone);
+    for(const u of [a-.05,b+.05]){
+      box(u-.05,u+.05,face,end,base,s.sidewalk_m,stone);
+      const top=s.sidewalk_m+.9,p=at(u,face+s.out*.05,top),q=at(u,end,top);
+      bar(p,q,.018,iron);bar(at(u,end,s.sidewalk_m+.12),at(u,face+s.out*.05,s.sidewalk_m+.12),.012,iron);
+      for(let i=0;i<=6;i++){const v=end+(face+s.out*.05-end)*i/6;bar(at(u,v,s.sidewalk_m),at(u,v,top),i%6?.008:.016,iron);}
+    }
+  }
+  return group;
+}

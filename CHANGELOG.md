@@ -6,6 +6,15 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Added
 
+- Add the service entrance to the Cellar: the street door west of the main
+  door, the sunken areaway with its railings, the platform and the blue stair
+  down to the Cellar floor. Add the east street door as a door only. Both are
+  real openings in the street front. See decision 0053.
+
+- Add a **Heights** switch to the building reconstruction. It shows each level
+  against the sidewalk, in metres and as a drawing elevation, with the storey
+  heights between floors.
+
 - Add arrow-key movement to the building, floor and room 3D previews. Up and
   Down go forward and back, Left and Right go sideways, and Shift goes faster.
   The orbit point moves with the camera. In the floor and room previews the keys
@@ -95,6 +104,12 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
   The building preview uses the same rooms with the connected stair studies.
 
 ### Changed
+
+- Correct the Cellar registration in the building reconstruction. The saved
+  1988 sheet is not isotropic, so the Cellar was about 2.5 m short front to
+  back. It now spans the Floor 1 depth. The Elevator on that sheet is the
+  service lift, not a conflict with the passenger elevator. Saved Cellar
+  regions and annotations are unchanged.
 
 - Put the street 1.524 m below the Floor 1 finish in the building
   reconstruction, as the drawings do (sidewalk EL 0 ft 0 in, Ground Floor EL

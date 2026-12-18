@@ -120,6 +120,7 @@
     });
     if(f.mechanical&&!data.focused_stair)buildMechanical(f,group);
     if(f.court_roofs&&!data.focused_stair)buildCourtRoofs(f,group);
+    if(!data.focused_stair)(f.street_doors||[]).forEach(s=>{const part=createStreetDoor(THREE,s);identify(part,f,s);group.add(part);});
     if(f.detail&&!data.focused_stair){
       // Entry steps are structure. Hung sculptures follow the Objects switch.
       (f.detail.entry_stairs||[]).forEach(s=>{const part=createEntryStair(THREE,s);identify(part,f,s);group.add(part);});
@@ -273,6 +274,40 @@
     const f=data.floors.find(f=>f.key==='floor1');
     return groups.get(f.key).group.position.y+(data.street_elevation_m??-(f.slab_thickness_m+.02));
   }
+  // Level heights beside the street front: a pole with a mark for each level and the storey heights between floors.
+  let heights=null;
+  function buildHeights() {
+    const levels=data.floors.filter(f=>f.metric).sort((a,b)=>a.elevation_m-b.elevation_m),f1=data.floors.find(f=>f.key==='floor1');
+    if(!f1||data.focused_stair||levels.length<2)return null;
+    const group=new THREE.Group(),street=data.street_elevation_m,datum=street??0,ink='#2f5d6b',material=new THREE.LineBasicMaterial({color:ink,depthTest:false});
+    const x=Math.min(...levels.map(f=>f.bounds[0]))-1.6,z=-(f1.bounds[1]-.4);
+    const signed=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2)+' m';
+    const feet=v=>{const inches=Math.round(v/.0254),a=Math.abs(inches);return (inches<0?'−':'')+Math.floor(a/12)+' ft '+a%12+' in';};
+    const stroke=points=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p))),material);l.renderOrder=11;group.add(l);};
+    // Each figure is a sprite of fixed screen size on its side of the pole, so that it stays readable at any zoom.
+    const tag=(text,y,side)=>{
+      const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),font='600 30px system-ui';
+      ctx.font=font;canvas.width=Math.ceil(ctx.measureText(text).width)+24;canvas.height=44;
+      ctx.fillStyle='#ffffffe6';ctx.fillRect(0,0,canvas.width,44);ctx.font=font;ctx.textBaseline='middle';ctx.fillStyle=ink;ctx.fillText(text,12,23);
+      const texture=new THREE.CanvasTexture(canvas);textures.push(texture);
+      const s=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:false,transparent:true,sizeAttenuation:false}));
+      s.position.set(x+side*.7,y,z);s.scale.set(.034*canvas.width/44,.034,1);s.center.set(side<0?1:0,.5);s.renderOrder=12;group.add(s);
+    };
+    const head=(y,direction)=>{const c=new THREE.Mesh(new THREE.ConeGeometry(.09,.28,10),new THREE.MeshBasicMaterial({color:ink,depthTest:false}));c.position.set(x,y-direction*.14,z);c.rotation.x=direction>0?0:Math.PI;c.renderOrder=11;group.add(c);};
+    stroke([[x,levels[0].elevation_m,z],[x,levels[levels.length-1].elevation_m,z]]);
+    levels.forEach((f,i)=>{
+      stroke([[x-.35,f.elevation_m,z],[x+.35,f.elevation_m,z]]);
+      tag(`${f.label} · ${signed(f.elevation_m-datum)}${street===undefined?'':' · EL '+feet(f.elevation_m-datum)}`,f.elevation_m,-1);
+      const next=levels[i+1];if(!next)return;
+      head(next.elevation_m,1);head(f.elevation_m,-1);
+      tag(`${(next.elevation_m-f.elevation_m).toFixed(2)} m`,(f.elevation_m+next.elevation_m)/2,1);
+    });
+    // The sidewalk is the datum. The entry landing is a little above it.
+    const extra=street===undefined?[]:[['Sidewalk · 0.00 m · EL 0 ft 0 in',street,-1],...(f1.detail?.entry_stairs||[]).map(s=>[`Entry landing · ${signed(-s.drop_m-street)}`,-s.drop_m,1])];
+    extra.forEach(([text,y,side])=>{stroke([[x-.6,y,z],[x+.6,y,z]]);tag(text,y+side*.28,side);});
+    group.userData.top=levels[levels.length-1].elevation_m;
+    group.visible=false;scene.add(group);return group;
+  }
   function visibleFloors() { return data.floors.filter(f=>f.metric&&levelShown(f.key)); }
   function buildExterior() {
     if(!data.exterior_facade||data.focused_stair)return null;
@@ -421,7 +456,13 @@
     // Opaque ground with an opening for the house, its areas and the rear yard.
     const lot=rect(west,front,east,rear+44);lot.h.push([[x0,front],[x0,rear],[x1,rear],[x1,front]]);
     slab(lot,0,'yard-paving','#8c8d86');
-    slab(rect(west,front-walk,east,front),0,'sidewalk-concrete','#b3b0a8');
+    // The near sidewalk reaches the street front. Each sunken areaway is a notch in it.
+    const face=front+.68,wells=data.floors.flatMap(l=>(l.street_doors||[]).filter(d=>d.areaway&&d.along==='x'&&d.out<0)
+      .map(d=>[d.door_m[0]-.22,d.door_m[1]+.22,d.wall_m-.32-d.areaway.depth_m])).sort((p,q)=>q[0]-p[0]);
+    const nearWalk=[[west,front-walk],[east,front-walk],[east,front],[x1,front],[x1,face]];
+    wells.forEach(([a,b,low])=>nearWalk.push([b,face],[b,low],[a,low],[a,face]));
+    nearWalk.push([x0,face],[x0,front],[west,front]);
+    slab({e:nearWalk,h:[]},0,'sidewalk-concrete','#b3b0a8');
     slab(rect(west,front-walk-kerb,east,front-walk),0,'curb-granite','#9a9a98');
     slab(rect(west,far,east,front-walk-kerb),-.15,'asphalt','#4b4d50');
     slab(rect(west,far-kerb,east,far),0,'curb-granite','#9a9a98');
@@ -473,7 +514,11 @@
       g.objects.visible=$('#objects').checked;g.cameras.visible=$('#cameras').checked;g.names.visible=$('#labels').checked;
       if(g.serviceOutlines)g.serviceOutlines.visible=$('#service-outlines').checked;
       if(g.mechanical)g.mechanical.visible=$('#mechanical').checked;
-    });updateExterior();rebuildRoutes();updateStreetLevel();dirty=true;
+    });
+    // Heights belong to the joined building: separated floors have no true spacing.
+    const mark=$('#heights');mark.parentElement.hidden=!heights;mark.disabled=!heights||chosen!=='all'||mode!=='3d';
+    if(heights)heights.visible=!mark.disabled&&mark.checked&&!$('#exploded').checked;
+    updateExterior();rebuildRoutes();updateStreetLevel();dirty=true;
   }
   function fit(top=false,view=null) {
     lastTop=top;userView=false;camera.fov=studyFov;
@@ -659,6 +704,7 @@
   scene.add(new THREE.HemisphereLight('#ffffff','#9da995',.75));const sun=new THREE.DirectionalLight('#ffffff',.35);sun.position.set(30,70,25);scene.add(sun);
   data.floors.filter(f=>f.metric).forEach(buildFloor);
   const streetLevel=buildStreetLevel();
+  heights=buildHeights();
   const exterior=buildExterior();
   const surroundings=buildSurroundings();
   try {
@@ -691,6 +737,8 @@
   };
   $('#exploded').onchange=()=>keepStorey(updateVisibility);
   $('#street-level').onchange=updateStreetLevel;
+  // Heights join the floors first; the camera stays with its storey.
+  $('#heights').onchange=()=>{if($('#heights').checked&&$('#exploded').checked){$('#exploded').checked=false;keepStorey(updateVisibility);}else updateVisibility();};
   $('#exterior').onchange=updateVisibility;
   $('#surroundings').onchange=updateVisibility;
   $('#elevator').parentElement.hidden=!mainShaft;

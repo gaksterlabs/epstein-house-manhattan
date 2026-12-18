@@ -74,7 +74,7 @@
     "All ten levels use drawing-schedule elevations rebased to F1 main finish. F1-F6 retain their existing estimated XY transforms; the four added levels use explicit preview-only registrations, without changing active editor adapters.",
     "Door/window cuts are geometric reconstruction candidates. Unsupported markers remain visible for review. Open-space rectangles remove wall volume at full preview height and never remove floor slabs.",
     "The grand stair uses the detailed room study; service stairs use an estimated common envelope with two/four flights and retained floor landings. The bedroom spiral staircase uses a separate drawing-led F2-F3-F4 interpretation with full flight-route openings, marked levels and riser counts. Its XY fit and finishes remain estimates. Service dimensions and riser counts remain estimates; the owner authorized mixed flight counts after the height assessment.",
-    "Cellar registration has a conflicting historic elevator position. Subcellar traces and all added-level registrations remain provisional. Roof surfaces are stepped estimates; roof bulkheads are capped and access routes/flights remain unresolved.",
+    "Cellar regions follow the 1988 sheet, registered with separate north-south and east-west scales; the Elevator on that sheet is the service lift. Subcellar traces and all added-level registrations remain provisional. Roof surfaces are stepped estimates; roof bulkheads are capped and access routes/flights remain unresolved.",
     "Upper arrival is provisionally placed at drawing F7 (27.229 m above Ground). The photographed ROOF LEVEL door threshold is unmeasured; no stair is asserted to the higher roof/bulkhead cap."
   ],
   "elevation_schedule": "house-plan/_room-evidence/level-elevations.json",
@@ -239,11 +239,11 @@
         0.010814416027828356,
         0,
         0,
-        -0.010814416027828356,
+        -0.01165716578396691,
         0.03486182562096651,
-        27.857948922228097
+        28.647757881520583
       ],
-      "method": "Nominal 15 ft 4 in dining-room clear width across 432.164 px; existing plan handedness retained and service-stair centroid anchored to F1. Elevator is an independent conflicting check.",
+      "method": "Width: nominal 15 ft 4 in dining-room clear width across 432.164 px. Depth: the saved sheet is not isotropic, so the north-south scale places the service-stair centroid on F1 and the street inner wall (y = 2400 px) on the F1 street inner wall. The rear inner wall and the old Elevator are independent checks.",
       "landmarks": [
         {
           "label": "Service-stair anchor (estimated)",
@@ -257,21 +257,43 @@
           ]
         },
         {
-          "label": "Independent elevator check (not fitted)",
+          "label": "Street inner wall (fitted)",
+          "source_px": [
+            700,
+            2400
+          ],
+          "building_m": [
+            7.604953045100845,
+            0.67056
+          ]
+        },
+        {
+          "label": "Rear inner wall check (not fitted)",
+          "source_px": [
+            700,
+            60
+          ],
+          "building_m": [
+            7.604953045100845,
+            27.92
+          ]
+        },
+        {
+          "label": "Old Elevator against the F1 service lift (not fitted)",
           "source_px": [
             1093.3334342861933,
             933.5241118506866
           ],
           "building_m": [
-            13.182599999999995,
-            9.96696
+            12.035,
+            17.815
           ]
         }
       ],
       "landmark_tolerance_m": 1,
       "notes": [
-        "Cellar alignment is provisional: the historic elevator is several metres from the upper-floor shaft. No vertical elevator connection is asserted for this level.",
-        "The current marked Cellar layout and older basement model have unresolved source/date differences; matching one stair anchor does not validate the historic layout."
+        "Cellar alignment is provisional. The Elevator on the 1988 sheet lies on the F1 service lift, not on the passenger elevator; the passenger shaft is not on that sheet.",
+        "The saved Cellar regions follow the 1988 Building Department sheet. The 2019 layout differs; see docs/cellar-layout-review.md."
       ],
       "evidence_paths": [
         "house-plan/_base-floorplans/cellar_trace_check.jpg",
@@ -828,6 +850,56 @@
     "trace": "house-plan/_reconstruction/subcellar-mechanical.json"
   },
   "street_elevation_m": -1.524,
+  "street_doors": [
+    {
+      "id": "CELLAR-SERVICE-ENTRANCE",
+      "label": "Service entrance: street door, platform and blue stair",
+      "floor": "cellar",
+      "door_px": [[250, 2405], [345, 2405]],
+      "sill_below_street_m": 0.5,
+      "height_m": 1.9,
+      "stair": {
+        "platform_px": [225, 2300, 350, 2400],
+        "flight_px": [350, 2300, 565, 2400],
+        "risers": 10,
+        "rail_height_m": 0.9
+      },
+      "areaway": {
+        "depth_m": 1.1,
+        "risers": 3
+      },
+      "status": "Drawing- and photo-led estimate",
+      "photo_ids": ["EFTA00001312-000", "EFTA00001311-000", "EFTA00001284-000", "EFTA00000431-000"],
+      "sources": [
+        "1988 Building Department basement plan (saved Cellar sheet): door 14, iron and glass door and frame; rubber treads, risers and platform in a 4 ft passage at the street wall",
+        "EFTA00258235: Despont A-209a, section 1: Service Entry 0-24, stair up to the west, platform about 1 ft 8 in below Grade, door at the platform",
+        "EFTA00258231: Despont A-206: the same door below Powder Room 1-20, head below the Ground Floor",
+        "Photographs EFTA00001312, 1311, 1284 and 431; street photographs supplied by the owner, 2022"
+      ],
+      "notes": [
+        "The staff door is west of the main door, under the west ground-floor window. Outside, about three steps go down from the sidewalk between two railings. Inside, a platform leads to a blue stair that goes down to the east along the street wall, to the Cellar floor 2.30 m below the sidewalk.",
+        "Plan positions come from the 1988 sheet through the Cellar registration. The platform is 0.5 m below the sidewalk, from A-209a. Ten risers inside and three outside are estimates from the photographs. Door size, railings and colours are approximate."
+      ]
+    },
+    {
+      "id": "CELLAR-EAST-STREET-DOOR",
+      "label": "East street door (use not confirmed)",
+      "floor": "cellar",
+      "door_px": [[1060, 2405], [1155, 2405]],
+      "sill_below_street_m": 0,
+      "height_m": 2.1,
+      "status": "Position from the 1988 sheet; what is behind it is not confirmed",
+      "photo_ids": [],
+      "sources": [
+        "1988 Building Department basement plan (saved Cellar sheet): opening 15 in the street wall, in front of the Servants' Sitting Room",
+        "Street photographs supplied by the owner, 2022: flush door with a louvre at the bottom and two round vents beside it"
+      ],
+      "notes": [
+        "A door at sidewalk level, east of the main door and under the east ground-floor window. The 1988 sheet draws an opening here. The 1989 Despont sections put Telephone and Security Equipment Room 0-07 behind this part of the street wall and do not draw the door.",
+        "Only the door is modelled. No stair, shaft or closet is asserted behind it."
+      ]
+    }
+  ],
   "entry_stairs": [
     {
       "id": "F1-ENTRY-STEPS",

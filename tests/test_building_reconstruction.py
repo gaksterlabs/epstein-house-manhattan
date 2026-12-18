@@ -11,7 +11,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from reconstruct_building import attach_court_roofs, build, clear_entry_pits, candidate_opening, connect_grand_stair, floor_scene, join_floor_walls, layers, metric, stair_core
+from reconstruct_building import attach_court_roofs, attach_street_doors, build, clear_entry_pits, candidate_opening, connect_grand_stair, floor_scene, join_floor_walls, layers, metric, stair_core
 
 
 class BuildingGeometryTests(unittest.TestCase):
@@ -389,6 +389,34 @@ class BuildingGeometryTests(unittest.TestCase):
                        {'lantern':{**spec['lantern'],'axes_m':[4.2,2]}}):
             with self.assertRaisesRegex(ValueError, 'Invalid court roof'):
                 attach_court_roofs([floor], [{**spec, **change}])
+
+    def test_street_doors_follow_the_level_registration_and_the_sidewalk(self):
+        floor = {'key': 'cellar', 'metric': True, 'elevation_m': -3.8, 'bounds': [0, 0, 15, 28],
+                 'registration': {'source_to_building': [.01, 0, 0, -.012, 0, 29]}}
+        spec = {'id': 'DOOR-A', 'label': 'Service door', 'floor': 'cellar', 'door_px': [[250, 2400], [350, 2400]],
+                'sill_below_street_m': .5, 'height_m': 1.9, 'status': 'Estimate', 'sources': ['Plan'], 'notes': ['One.', 'Two.'],
+                'stair': {'platform_px': [225, 2300, 350, 2400], 'flight_px': [350, 2300, 565, 2400], 'risers': 10, 'rail_height_m': .9},
+                'areaway': {'depth_m': 1.1, 'risers': 3}}
+        before = deepcopy(floor)
+        self.assertEqual(attach_street_doors([floor], [spec], None), [])
+        self.assertEqual(floor, before)
+        doors = attach_street_doors([floor], [spec, {**spec, 'floor': 'missing'}], -1.5)
+        door = floor['street_doors'][0]
+        self.assertEqual(len(floor['street_doors']), 1)
+        self.assertEqual((door['along'], door['out'], door['notes']), ('x', -1, 'One. Two.'))
+        for actual, expected in zip([*door['door_m'], door['wall_m'], door['sidewalk_m'], door['sill_m']], [2.5, 3.5, .2, 2.3, 1.8]):
+            self.assertAlmostEqual(actual, expected)
+        stair = door['stair']
+        # The flight ends at the platform beside the door; its foot is on the Cellar floor.
+        for actual, expected in zip([stair['head_m'], stair['foot_m'], stair['end_m'], *stair['side_m']], [3.5, 5.65, 2.25, .2, 1.4]):
+            self.assertAlmostEqual(actual, expected)
+        self.assertEqual(len(doors), 1)
+        for actual, expected in zip([doors[0]['center_m'], doors[0]['width_m'], doors[0]['bottom_m'], doors[0]['top_m']], [3, 1, -2, -.1]):
+            self.assertAlmostEqual(actual, expected)
+        for change in ({'height_m': 0}, {'sill_below_street_m': 3}, {'door_px': [[250, 2400], [251, 2400]]},
+                       {'stair': {**spec['stair'], 'risers': 1}}, {'sill_below_street_m': 0}):
+            with self.assertRaisesRegex(ValueError, 'Invalid street door'):
+                attach_street_doors([deepcopy(before)], [{**spec, **change}], -1.5)
 
     def test_sunken_entry_caps_the_lower_walls_beneath_it_only(self):
         square = lambda a, b, c, d: [{'e': [[a, b], [c, b], [c, d], [a, d]], 'h': []}]

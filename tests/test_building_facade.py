@@ -60,6 +60,24 @@ class FacadeTests(unittest.TestCase):
         self.assertTrue(plinth['bottom_m'] < -1.524 < plinth['top_m'])
         self.assertTrue(all(p['h'] for p in plinth['polygons']), 'The base course is a ring, not a plate through the Cellar')
 
+    def test_street_service_doors_are_voids_in_the_base_of_the_front(self):
+        floors, spec = self.fixture()
+        doors = [dict(center_m=3, width_m=1, bottom_m=-2, top_m=-.1, label='Service door'),
+                 dict(center_m=12, width_m=1, bottom_m=-1.5, top_m=.6, label='East door')]
+        plain = facade(floors, spec, -1.524, -1.3208)
+        self.assertEqual(plain, facade(floors, spec, -1.524, -1.3208, []))
+        self.assertEqual(facade(floors, spec), facade(floors, spec, None, None, doors), 'No recorded street, no service doors')
+        result = facade(floors, spec, -1.524, -1.3208, doors)
+        service = [w for w in result['windows'] if w.get('service')]
+        self.assertEqual([(w['center_m'], w['bottom_m'], w['top_m']) for w in service], [(3, -2, -.1), (12, -1.5, .6)])
+        self.assertEqual(len([w for w in result['windows'] if w['door']]), 3)
+        front = next(p for p in result['parts'] if p['label']=='Three-bay limestone street facade')
+        wall = unary_union([Polygon(p['e'], p['h']) for p in front['polygons']])
+        self.assertAlmostEqual(wall.bounds[1], -2.05)
+        for door in doors:
+            self.assertFalse(wall.intersects(Point(door['center_m'], (door['bottom_m']+door['top_m'])/2)))
+        self.assertEqual(len([p for p in result['parts'] if p['label']=='Street service door']), 2)
+
     def test_front_and_rear_openings_are_real_masonry_voids(self):
         floors, spec = self.fixture()
         result = facade(floors, spec)

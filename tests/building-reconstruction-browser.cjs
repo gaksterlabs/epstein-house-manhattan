@@ -331,6 +331,23 @@ const {pathToFileURL} = require('node:url');
       assert.deepEqual(await evaluate(pose),plan,'Arrow keys do not move the hidden 3D view');
       await evaluate('__buildingTest.setMode("3d");__buildingTest.setFloor("floor3")');
     }
+    {
+      // Heights: a pole beside the street front, shown for the joined building only.
+      const shown='(()=>{let o=null;__buildingTest.scene.traverse(n=>{if(n.userData.top!==undefined)o=n;});return o?{visible:o.visible,parts:o.children.length,top:o.userData.top}:null;})()';
+      await evaluate('__buildingTest.setFloor("all")');
+      assert.equal(await evaluate('document.querySelector("#exploded").checked&&!document.querySelector("#heights").checked'),true);
+      assert.equal((await evaluate(shown)).visible,false,'Heights start hidden');
+      await evaluate('document.querySelector("#heights").click()');
+      const marks=await evaluate(shown);
+      assert.equal(await evaluate('document.querySelector("#exploded").checked'),false,'Heights join the floors');
+      assert.ok(marks.visible&&marks.parts>40&&Math.abs(marks.top-30.565725)<1e-6,'Heights show a mark and a label for each level, up to the roof');
+      await screenshot('building-heights.png');
+      await evaluate('document.querySelector("#exploded").click()');
+      assert.equal((await evaluate(shown)).visible,false,'Separated floors hide the heights');
+      await evaluate('__buildingTest.setFloor("floor3")');
+      assert.equal(await evaluate('document.querySelector("#heights").disabled'),true,'Heights are for the whole building');
+      await evaluate('document.querySelector("#heights").click()');
+    }
     if(await evaluate('Boolean(__buildingTest.exterior)')){
       await evaluate('document.querySelector("#street-view").click()');
       assert.equal(await evaluate('(()=>{const t=__buildingTest,f=t.data.floors.find(f=>f.key==="floor1"),ground=t.groups.get(f.key).group.position.y+t.data.street_elevation_m,b=t.data.exterior_facade.bounds_m,q=id=>document.getElementById(id).checked;return q("exterior")&&!q("exploded")&&!q("cutaway")&&Math.abs(t.camera.position.y-ground-1.65)<1e-6&&-t.camera.position.z<-b[5]-12&&Math.abs(t.camera.position.x-(b[0]+b[3])/2)<1e-6&&t.controls.target.y>t.camera.position.y&&t.camera.fov>50&&t.surroundings.visible;})()'),true,'Street view stands at eye level across the roadway and faces the front');
@@ -354,7 +371,14 @@ const {pathToFileURL} = require('node:url');
       await evaluate('__buildingTest.setMode("3d")');
       assert.equal(await evaluate('[...__buildingTest.groups.values()].filter(g=>g.group.visible).length'),1);
       assert.ok(await evaluate('document.querySelector("#level-note").textContent.includes("provisional")||document.querySelector("#level-note").textContent.includes("Provisional")'));
-      if(key==='cellar')assert.ok(await evaluate('document.querySelector("#level-note").textContent.includes("landmark discrepancy")'),'Historic elevator discrepancy is visible');
+      if(key==='cellar'){
+        assert.ok(await evaluate('document.querySelector("#level-note").textContent.includes("F1 service lift")&&!document.querySelector("#level-note").textContent.includes("landmark discrepancy")'),'The Cellar note explains the old Elevator and reports no landmark conflict');
+        // The Cellar spans the Floor 1 depth, and the service entrance stands at its street wall.
+        assert.equal(await evaluate(`(()=>{const t=__buildingTest,c=t.data.floors.find(f=>f.key==="cellar"),f=t.data.floors.find(f=>f.key==="floor1"),s=c.street_doors.find(d=>d.stair),e=c.street_doors.find(d=>!d.stair);
+          const parts=t.pickable.filter(m=>m.userData.floorKey==="cellar"&&m.userData.feature?.id===s.id),box=new THREE.Box3();parts.forEach(m=>box.expandByObject(m));const y=t.groups.get("cellar").group.position.y;
+          return Math.abs(c.bounds[1]-f.bounds[1])<.1&&Math.abs(c.bounds[3]-27.92)<.15&&Math.abs(s.sidewalk_m-(t.data.street_elevation_m-c.elevation_m))<1e-9&&Math.abs(s.sidewalk_m-s.sill_m-.5)<1e-9&&e.sill_m===e.sidewalk_m
+            &&parts.length>30&&Math.abs(box.min.y-y)<.01&&Math.abs(box.max.y-y-s.sill_m-s.height_m)<.01&&s.sill_m+s.height_m>s.sidewalk_m+.9&&s.door_m[0]<s.stair.head_m&&s.stair.head_m<s.stair.foot_m;})()`),true,'Service door, platform, blue stair and areaway stand between the Cellar floor and the door head');
+      }
       if(key==='roof')assert.ok(await evaluate('__buildingTest.data.floors.find(f=>f.key==="roof").slabs.some(s=>s.top_m < -2)'),'Roof surfaces retain stepped elevations');
       await screenshot(`building-${key}-3d.png`);
       await evaluate('__buildingTest.setMode("plan")');

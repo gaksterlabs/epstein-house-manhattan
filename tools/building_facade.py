@@ -73,10 +73,11 @@ def split_by_floor(parts, floors):
     return result
 
 
-def facade(floors, spec, street=None, entrance=None):
+def facade(floors, spec, street=None, entrance=None, street_doors=()):
     """Use registered envelope/elevations; photographic bay positions are estimates.
 
     street is the sidewalk level and entrance the street-door sill, both relative to the F1 finish.
+    street_doors are small doors in the base of the street front, with their own sill and head levels.
     """
     if not spec:
         return None
@@ -157,6 +158,14 @@ def facade(floors, spec, street=None, entrance=None):
                 panel('front', -front+.05, box(cx-w/2-.29, top+.12, cx+w/2+.29, top+.30),
                       trim, .34, 'Projecting window hood')
     base = -.25 if street is None else min(-.25, street-.05)
+    for door in street_doors if street is not None else ():
+        # Service doors in the base course: a real void with a dark iron leaf set back in it.
+        hole = box(door['center_m']-door['width_m']/2, door['bottom_m'], door['center_m']+door['width_m']/2, door['top_m'])
+        panel('front', -front-.06, hole, '#1f2326', .035, 'Street service door')
+        windows.append(dict(plane='front', center_m=door['center_m'], bottom_m=door['bottom_m'], top_m=door['top_m'],
+                            width_m=door['width_m'], arched=False, door=True, service=True))
+        holes.append(hole)
+        base = min(base, door['bottom_m']-.05)
     panel('front', -front-.12, box(left, z[1]+base, right, z[5]).difference(unary_union(holes)),
           stone, .24, 'Three-bay limestone street facade')
     # Horizontal stone courses and corner rustication on the street elevation.

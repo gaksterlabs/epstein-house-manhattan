@@ -272,6 +272,40 @@ features of all its rooms. See decisions
 [0049](../decisions/0049-hanging-sculpture.md) and
 [0050](../decisions/0050-entry-steps-and-street-level.md).
 
+## Street doors, Cellar registration and Heights
+
+Optional `street_doors` in `house-plan/_reconstruction/building.json` places
+doors in the base of the street front. Each entry gives the door span in native
+pixels of its level's plan, the sill depth below the sidewalk and the door
+height. An entry can add an inside stair (platform and flight rectangles, riser
+count) and an outside areaway (depth, riser count). The builder places them
+through the level's registration, so they need `street_elevation_m`. The facade
+cuts a void for each door. The viewer draws the leaf, the stair, the areaway
+steps and railings, and a notch in the sidewalk.
+
+| Door | Model | Basis |
+| --- | --- | --- |
+| Service entrance, west | Sill 0.5 m below the sidewalk; ten risers down to the Cellar floor; three steps outside | 1988 basement plan, A-209a, A-206, EFTA00001312 |
+| East street door | Door at the sidewalk; nothing behind it | 1988 basement plan, 2010 facade elevation, street photographs |
+
+The Cellar registration is not isotropic. The saved 1988 sheet is about 8%
+shorter north-south than east-west. The north-south scale now places the
+service-stair centroid on F1 and the street inner wall of the sheet (y = 2400
+px) on the F1 street inner wall. Two checks are independent: the rear inner
+wall is 0.03 m off, and the Elevator on the 1988 sheet lies 0.18 m from the F1
+service lift. That Elevator was compared with the passenger elevator before,
+which gave a false 7.9 m conflict. The Cellar and Subcellar floor levels are
+the drawing levels, as before: 2.30 m and 5.32 m below the sidewalk. The
+Subcellar plan reaches under the sidewalk; M-100 puts the Con Edison steam
+service and meter there. Its registration is unchanged.
+
+**Heights** shows a pole beside the street front with a mark for each level:
+its height above the sidewalk in metres and as a drawing elevation, and the
+storey height between floors. It also marks the sidewalk and the entry landing.
+The labels keep a fixed screen size. Heights apply to the joined building, so
+the switch joins the floors; separated floors and single-floor views hide it.
+See decision [0053](../decisions/0053-service-entrance-cellar-registration-heights.md).
+
 ## Bedroom spiral stair
 
 Current configuration schema 1.2.0 adds the optional `spiral_reconstruction`
