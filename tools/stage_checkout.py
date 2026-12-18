@@ -95,8 +95,9 @@ SUPPORT = [
     'tests/duplicate-object.test.cjs', 'docs/decisions/0013-open-space-annotations.md',
     'tests/plan-object-controls.test.cjs', 'docs/decisions/0027-plan-object-editing-controls.md',
     'docs/room-annotation-editor.md', 'docs/decisions/0008-sqlite-review-annotations.md',
+    'docs/specifications/benchtops.md', 'docs/decisions/0046-typed-benchtops.md',
     'docs/decisions/0009-door-window-annotations.md',
-    'tools/reconstruct_room.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js',
+    'tools/reconstruct_room.py', 'tools/reconstruct_benchtops.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js',
     'tools/reconstruct_building.py', 'tools/building-preview.html', 'tools/building-preview.js',
     'tools/reconstruct_floor1.py', 'tools/reconstruction_stairs.py', 'tools/reconstruction-furnishings.js',
     'tools/reconstruction-geometry.js',
@@ -183,6 +184,7 @@ SUPPORT = [
     'house-plan/_base-floorplans/cellar_2019_aligned.png',
     'house-plan/_reconstruction/cellar-2019-layout.json',
     'tools/prepare_cellar_2019_plan.py', 'docs/cellar-layout-review.md',
+    'docs/decisions/0045-cellar-2019-room-boundaries.md',
     'house-plan/_room-corrections/cellar.json', 'docs/room-cellar-report.md',
 ]
 SUPPORT += [f'house-plan/_reconstruction/{name}.json' for name in

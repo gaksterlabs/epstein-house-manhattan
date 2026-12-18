@@ -7,7 +7,12 @@ from room_geometry import valid_geometry
 
 
 def boundary_path(root, floor):
-    return root / f"house-plan/_room-boundaries/{floor['key']}.json"
+    from rooms import authored_floor_key
+    return root / f"house-plan/_room-boundaries/{authored_floor_key(floor)}.json"
+
+
+def added_space_prefix(floor):
+    return f"{floor['floor_id']}-2019-ADDED" if floor.get("room_layout") else f"{floor['floor_id']}-ADDED"
 
 
 def boundary_snapshot(root, floor):
@@ -28,7 +33,7 @@ def apply_boundaries(root, floor, records, dimensions):
     data = boundary_snapshot(root, floor)
     ids = {s['space_id'] for s in records}
     for eid, authored in data['added_spaces'].items():
-        if eid in ids or not re.fullmatch(re.escape(floor['floor_id']) + r'-ADDED-\d{2}', eid):
+        if eid in ids or not re.fullmatch(re.escape(added_space_prefix(floor)) + r'-\d{2}', eid):
             raise ValueError('Invalid or duplicate authored space ID')
         ids.add(eid)
         records.append({'space_id': eid, 'source_index': None, 'source_label': None,
@@ -49,19 +54,23 @@ def apply_boundaries(root, floor, records, dimensions):
 
 def physical_space_ids(root, floor_key):
     """Shared by camera and floor-covering validators, including unregenerated additions."""
-    from rooms import config, read_json
+    from rooms import layout_floors, read_json, review_floor, safe
     ids = {s['space_id'] for s in read_json(root / f'house-plan/_spatial-reference/{floor_key}-spaces.json')['spaces']}
-    path = root / f'house-plan/_room-boundaries/{floor_key}.json'
-    if path.exists():
-        floor = next(f for f in config(root)[1] if f['key'] == floor_key)
+    floor = review_floor(root, floor_key)
+    if boundary_path(root, floor).exists():
         ids.update(boundary_snapshot(root, floor)['added_spaces'])
+    for variant in layout_floors(floor):
+        layout = read_json(safe(root, variant['room_layout']))
+        ids.update(f"{floor['floor_id']}-2019-{room['id']}" for room in layout['rooms'])
+        if boundary_path(root, variant).exists():
+            ids.update(boundary_snapshot(root, variant)['added_spaces'])
     return ids
 
 
 def save_boundary(root, body):
-    from rooms import config, load_spaces, save_json
+    from rooms import load_spaces, review_floor, save_json
     from review_annotations import AnnotationConflict
-    floor = next((f for f in config(root)[1] if f['key'] == body.get('floor')), None)
+    floor = review_floor(root, body.get('floor'), body.get('layout_id'))
     if not floor or not floor['extraction_enabled'] or not floor['svg_to_source']:
         raise ValueError('Choose a registered, enabled floor')
     spaces, basis, dimensions = load_spaces(root, floor)
@@ -88,8 +97,9 @@ def save_boundary(root, body):
         for space in spaces:
             if geometry.intersection(space['geometry']).area > .25:
                 raise ValueError(f"New boundary overlaps {space['space_id']}; correct the existing outline or draw in the uncovered area")
-        eid = next((f"{floor['floor_id']}-ADDED-{n:02}" for n in range(1, 100)
-                    if f"{floor['floor_id']}-ADDED-{n:02}" not in {s['space_id'] for s in spaces}), None)
+        prefix = added_space_prefix(floor)
+        ids = {space['space_id'] for space in spaces}
+        eid = next((f"{prefix}-{n:02}" for n in range(1, 100) if f"{prefix}-{n:02}" not in ids), None)
         if not eid:
             raise ValueError('No available added-space identifiers')
         from shapely.geometry import mapping

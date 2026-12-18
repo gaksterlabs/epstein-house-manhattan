@@ -44,7 +44,7 @@ The approved [fourth-floor catalogue](room-floor4-report.md) adds four logical g
 
 The [fifth-floor catalogue](room-floor5-report.md) adds AA–GG and fourteen physical regions. FF has three disconnected components; five outlines have no alphabetical label. The central radiating circle remains unresolved between stair and skylight. The handwritten utility description and inferred six-foot mansard setback do not establish room function, roof geometry or solid floor coverage. BB sign evidence remains at logical-group level.
 
-The [sixth-floor catalogue](room-floor6-report.md) retains HH/II, all three II components, open-to-below court, exterior terrace and circulation. The [cellar catalogue](room-cellar-report.md) retains JJ–OO, ten physical regions and the unlabelled green zone. Cellar registration is native-image only: source-to-floor, building transform, Z, orientation and bearings remain null. PP folder associations stay unresolved against the SVG. Review/contact-sheet legends display unresolved building alignment; metric coordinates are never synthesized.
+The [sixth-floor catalogue](room-floor6-report.md) retains HH/II, all three II components, open-to-below court, exterior terrace and circulation. The [historic Cellar catalogue](room-cellar-report.md) retains JJ–OO, ten original physical regions and the unlabelled green zone. Cellar review opens on the [2019 reconstruction](cellar-layout-review.md) with its own 21 physical outlines. Both use the original native-image frame. Source-to-floor and building transforms, elevation, orientation and bearings remain unresolved. PP folder associations stay unresolved against the SVG.
 
 ## Review workflow
 

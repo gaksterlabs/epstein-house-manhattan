@@ -19,7 +19,7 @@ from shapely.geometry import Polygon
 DEFAULT_DATABASE = 'house-plan/_review-data/annotations.sqlite3'
 CONFIDENCE = {'unknown', 'possible', 'probable', 'confirmed'}
 REVIEW_TIMEZONE = timezone(timedelta(hours=10), 'AEST')  # Australia/Brisbane; no daylight saving.
-RECTANGLE_TYPES = {'rectangle', 'wall', 'open_space', 'toilet', 'sink', 'bidet', 'stairs', 'closet'}
+RECTANGLE_TYPES = {'rectangle', 'wall', 'open_space', 'toilet', 'sink', 'bidet', 'stairs', 'closet', 'benchtop'}
 
 
 class AnnotationConflict(ValueError):
@@ -231,6 +231,13 @@ class AnnotationStore:
         shape_type = payload.get('shape_type', 'polygon')
         if shape_type not in RECTANGLE_TYPES | {'polygon', 'door', 'window'}:
             raise ValueError('Invalid plan-object type')
+        benchtop = {}
+        for flag, types in (('upper_cupboards', {'benchtop'}), ('on_benchtop', {'rectangle', 'polygon'})):
+            if flag in payload:
+                if shape_type not in types or not isinstance(payload[flag], bool):
+                    raise ValueError(f'Invalid {flag} for this plan-object type')
+                if payload[flag]:
+                    benchtop[flag] = True
         opening = shape_type in {'door', 'window'}
         points = payload.get('points_px')
         if not isinstance(points, list) or (len(points) != 2 if opening else not 3 <= len(points) <= 200):
@@ -273,7 +280,7 @@ class AnnotationStore:
         reference = payload.get('reference_image_id')
         if reference is not None:
             self.reference_image(reference)  # Only allow validated, already imported image bytes.
-        return {**common, **door, **({'reference_image_id': reference} if reference else {}),
+        return {**common, **door, **benchtop, **({'reference_image_id': reference} if reference else {}),
                 'feature_id': annotation_id, 'label': label,
                 'shape_type': shape_type, 'points_px': checked, 'photo_ids': ids,
                 'photo_sources': [{'image_id': i, 'sha256': photos[i]['sha256']} for i in ids]}
@@ -323,7 +330,7 @@ class AnnotationStore:
             location = self.path.relative_to(self.root).as_posix()
         except ValueError:
             location = str(self.path)
-        result = {'schema_version': '1.8.0', 'database': location,
+        result = {'schema_version': '1.9.0', 'database': location,
                   'photo_relevance': [{**dict(r), 'irrelevant': bool(r['irrelevant'])} for r in
                                       db.execute('SELECT * FROM photo_relevance ORDER BY image_id')],
                   'cameras': [self.record(r) for r in rows if r['kind'] == 'camera'],

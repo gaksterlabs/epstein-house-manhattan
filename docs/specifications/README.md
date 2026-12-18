@@ -9,6 +9,9 @@ The [Closet annotation contract](closets.md), version 1.0.0, defines explicit
 rectangular hollow fixtures, reversible rectangle conversion, preserved evidence,
 candidate door associations and estimated shell/door geometry.
 
+The [Benchtop annotation contract](benchtops.md), version 1.0.0, defines typed
+worktops, optional upper cupboards, recessed sinks and supported objects.
+
 The [Saved review HTML catalog contract](review-catalog.md), version 1.0.0,
 defines the portable saved-item summary, numeric Object ID ordering, embedded
 images and related records/history.
@@ -24,7 +27,7 @@ reports and checked rename undo.
 
 The [Room review interface contract](room-review-interface.md), version 1.11.0, defines the compact two-pane workspace, Object Index, Remaining photos, saved photo reassignment, closet conversion and independent annotation controls.
 
-The [Permanent object identities and reference images contract](object-references.md), version 1.0.0, defines immutable `Object_####` citations, clipboard image previews, table thumbnails, migration and backups requested 2026-12-08.
+The [Permanent object identities and reference images contract](object-references.md), version 1.1.0, defines immutable `Object_####` citations, clipboard image previews, table thumbnails, migration and backups.
 
 The [Room names contract](room-names.md), version 1.0.0, defines optional saved room names and their display beneath room letters, added in application 2.10.0.
 

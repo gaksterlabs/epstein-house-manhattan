@@ -7,6 +7,7 @@
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#e8ece6');
   const camera = new THREE.PerspectiveCamera(42, 1, .05, 1500);
   let renderer, controls;
+  let renderWidth = 0, renderHeight = 0;
   const building = new THREE.Group(), routes = new THREE.Group(); scene.add(building, routes);
   const groups = new Map(), pickable = [], textures = [], raycaster = new THREE.Raycaster();
   const roomColors = ['#e3ddca','#d6dfd1','#dfd2c2','#d0dedc','#e6d9c9','#dad6e2'];
@@ -92,6 +93,10 @@
     const rendered=new Set(f.detail?.objects.map(o=>o.id)||[]),spiralCore=f.spiral_staircase&&f.stairs.find(s=>s.system==='spiral');
     f.objects.filter(a=>!rendered.has(a.id)&&!['wall','door','window','open_space','closet'].includes(a.type)&&
       !(spiralCore&&a.type==='stairs'&&a.points.some(p=>Math.hypot(p[0]-spiralCore.point[0],p[1]-spiralCore.point[1])<2.4))).forEach(a=>{
+      if(a.fixture_parts){
+        a.fixture_parts.forEach(p=>{const shape=mesh(p.polygons,p.bottom_m,p.top_m,mat(p.color));identify(shape,f,a);objects.add(shape);});
+        return;
+      }
       const shape=mesh([{e:a.points,h:[]}],.025,.045,mat('#6e8580',.48));identify(shape,f,a);objects.add(shape);
     });
     f.cameras.forEach(c=>{
@@ -442,7 +447,22 @@
     updateExterior();
     resize();dirty=true;
   }
-  function resize(preserveView=false){if(!renderer||host.clientWidth===0)return;const previous=camera.aspect;camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix();renderer.setSize(host.clientWidth,host.clientHeight);if(controls&&!preserveView&&!canvasOnly&&!preserveCanvasView&&Math.abs(camera.aspect-previous)>.05)fit(lastTop);dirty=true;}
+  function resize(preserveView=false) {
+    const width=host.clientWidth, height=host.clientHeight;
+    if(!renderer||!width||!height||(width===renderWidth&&height===renderHeight))return;
+    renderWidth=width;renderHeight=height;
+    const previous=camera.aspect;
+    camera.aspect=width/height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width,height);
+    if(controls&&!preserveView&&!canvasOnly&&!preserveCanvasView&&Math.abs(camera.aspect-previous)>.05)fit(lastTop);
+    dirty=true;
+  }
+  function renderFrame() {
+    if(!dirty||mode!=='3d'||!renderWidth||!renderHeight)return;
+    renderer.render(scene,camera);
+    dirty=false;
+  }
   function setCanvasOnly(value) {
     if(value&&(mode!=='3d'||!renderer))return;
     preserveCanvasView=true;
@@ -488,8 +508,7 @@
       const visible=m=>{let p=m;while(p){if(!p.visible)return false;p=p.parent;}return true;};
       const hit=raycaster.intersectObjects(pickable.filter(visible))[0];if(hit){const key=hit.object.userData.floorKey;selectFeature(data.floors.find(f=>f.key===key),hit.object.userData.feature);}
     });
-    new ResizeObserver(()=>resize()).observe(host);
-    function animate(){requestAnimationFrame(animate);controls.update();if(dirty&&mode==='3d'){renderer.render(scene,camera);dirty=false;}}animate();
+    new ResizeObserver(()=>{resize();renderFrame();}).observe(host);
   } catch(e){$('#webgl-error').hidden=false;console.error(e);}
   $('#view-3d').onclick=()=>setMode('3d');$('#view-plan').onclick=()=>setMode('plan');$('#overview').onclick=()=>fit();$('#top').onclick=()=>fit(true);
   $('#canvas-only').onclick=()=>setCanvasOnly(!canvasOnly);
@@ -508,5 +527,10 @@
   ['labels','objects','cameras'].forEach(id=>{$('#'+id).onchange=()=>{updateVisibility();if(mode==='plan')drawPlan(data.floors.find(f=>f.key===(chosen==='all'?data.floors[0].key:chosen)));};});
   window.addEventListener('hashchange',()=>setFloor(floorFromHash()));
   setFloor(floorFromHash());resize();
+  if(renderer&&controls){
+    // Paint at the final size before relying on animation frames, which pause in background tabs.
+    function animate(){controls.update();renderFrame();requestAnimationFrame(animate);}
+    animate();
+  }
   // BUILDING_PREVIEW_READY
 })();

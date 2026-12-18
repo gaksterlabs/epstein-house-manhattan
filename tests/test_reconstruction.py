@@ -183,7 +183,7 @@ class SnapshotTests(unittest.TestCase):
                     'points_px':[[-50,-50],[200,300]],'text':'Hypothesis'}})
         before = self.store.path.read_bytes()
         bundle = capture(self.root,self.config,self.store.path)
-        self.assertEqual(bundle['annotations']['schema_version'],'1.8.0')
+        self.assertEqual(bundle['annotations']['schema_version'],'1.9.0')
         self.assertEqual(bundle['annotations']['markups'],self.store.snapshot()['markups'])
         self.assertEqual(build_scene(bundle,self.root)[0],build_scene(self.bundle,self.root)[0])
         self.assertEqual(before,self.store.path.read_bytes())
@@ -199,6 +199,27 @@ class SnapshotTests(unittest.TestCase):
         self.assertTrue(next(c for c in scene['cameras'] if c['outside_room'])['warnings'])
         self.assertEqual(scene['objects'][0]['placement'],'ceiling')
         self.assertEqual(scene['objects'][0]['bottom_m'],2.8)
+
+    def test_room_captures_benchtop_and_fittings_without_manual_config(self):
+        common = {'floor_key': 'floor1', 'frame_sha256': self.trace_hash, 'photo_ids': ['EFTA00000001-000']}
+        for i, label, kind, points, extra in [
+            (2, 'Kitchen bench', 'benchtop', [[1,1],[8,1],[8,3],[1,3]], {'upper_cupboards': True}),
+            (3, 'Basin', 'sink', [[3,1.3],[5,1.3],[5,2.7],[3,2.7]], {}),
+            (4, 'Tray', 'polygon', [[5.7,1.1],[7.7,1.1],[7.7,2.6]], {'on_benchtop': True}),
+            (5, 'Other room', 'benchtop', [[12,1],[14,1],[14,3],[12,3]], {}),
+        ]:
+            self.store.write({'kind': 'furnishing', 'annotation_id': f'OBJ-{i:012X}', 'expected_revision': 0,
+                              'data': {**common, **extra, 'label': label, 'shape_type': kind, 'points_px': points}})
+        bundle = capture(self.root, self.config, self.store.path)
+        scene, _ = build_scene(bundle, self.root)
+        rendered = {o['label']: o for o in scene['objects']}
+        self.assertEqual(set(rendered), {'Ceiling hatch', 'Kitchen bench', 'Basin', 'Tray'})
+        bench = rendered['Kitchen bench']
+        self.assertEqual(rendered['Basin']['benchtop_id'], bench['id'])
+        self.assertEqual(rendered['Tray']['bottom_m'], .92)
+        worktop = next(p for p in bench['fixture_parts'] if p['kind'] == 'worktop')
+        self.assertEqual(len(worktop['polygons'][0]['h']), 1)
+        self.assertEqual(self.config['object_ids'], [self.obj_id])
 
     def test_unknown_schema_and_type_are_rejected(self):
         for mutate in [lambda b:b['annotations'].update(schema_version='9.0.0'),lambda b:b['annotations']['furnishings'][0]['data'].update(shape_type='unknown')]:
@@ -315,7 +336,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertNotEqual(json_bytes(newer),json_bytes(self.bundle))
 
     def test_preview_serialization_escapes_labels_and_is_reproducible(self):
-        for name in ('reconstruction-preview.html','reconstruction-preview.js','reconstruction-geometry.js','reconstruct_room.py','preview_navigation.py'):
+        for name in ('reconstruction-preview.html','reconstruction-preview.js','reconstruction-geometry.js','reconstruct_room.py','reconstruct_benchtops.py','preview_navigation.py'):
             target=self.root/'tools'/name;target.parent.mkdir(exist_ok=True);target.write_bytes((ROOT/'tools'/name).read_bytes())
         b=copy.deepcopy(self.bundle);b['annotations']['furnishings'][0]['data']['label']='</script><script>window.evil=1</script>'
         output=self.root/'.asset-work/preview'

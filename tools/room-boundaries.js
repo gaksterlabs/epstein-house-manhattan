@@ -1,6 +1,7 @@
 'use strict';
 const boundaryEditor = {initialized: false, drafts: new Map(), saving: false};
-const boundaryDraft = () => boundaryEditor.drafts.get(floor?.key);
+const boundaryDraftKey = reference => reference?.layout_id ? reference.key+'/'+reference.layout_id : reference?.key;
+const boundaryDraft = () => boundaryEditor.drafts.get(boundaryDraftKey(floor));
 
 function boundaryStatus(text) { $('boundary-status').textContent = text; }
 function syncBoundaryControls() {
@@ -54,7 +55,7 @@ async function commitBoundary(operation) {
     boundaryStatus('Complete the required fields highlighted in red: reviewer, evidence reference and note.'); return;
   }
   const fields = {reviewer: $('boundary-reviewer').value.trim(), notes: $('boundary-notes').value.trim(), evidence: $('boundary-evidence').value.trim()};
-  const body = {operation, floor: reference.key, expected_revision: reference.boundary_edits.revision,
+  const body = {operation, floor: reference.key, layout_id: reference.layout_id, expected_revision: reference.boundary_edits.revision,
     basis_sha256: reference.boundary_edits.basis_sha256, room_label: $('boundary-room').value || null, ...fields};
   if (operation === 'add') body.geometry_px = {type: 'Polygon', coordinates: [[...draft.points, draft.points[0]]]};
   else body.space_id = selected;
@@ -62,13 +63,13 @@ async function commitBoundary(operation) {
   let saved;
   try {
     saved = await post('/api/boundaries/save', body);
-    if (operation === 'add') boundaryEditor.drafts.delete(reference.key);
+    if (operation === 'add') boundaryEditor.drafts.delete(boundaryDraftKey(reference));
     reference.boundary_edits.revision = saved.revision;
     boundaryStatus(`Saved ${saved.space_id}. Regenerating ${reference.floor_id} extracts.`);
-    await post('/api/regenerate', {floor: reference.key});
+    await post('/api/regenerate', {floor: reference.key, layout_id: reference.layout_id});
     const currentFloor = floor.key;
     await load(currentFloor);
-    if (floor.key === reference.key) { $('room').value = saved.space_id; selectRoom(); }
+    if (boundaryDraftKey(floor) === boundaryDraftKey(reference)) { $('room').value = saved.space_id; selectRoom(); }
     boundaryStatus(`Saved ${saved.space_id}. Existing IDs and annotations preserved. Previous assignments remain in authored history.`);
   } catch (error) {
     boundaryStatus(saved ? `Saved ${saved.space_id}; extracts need regeneration: ${error.message}. Use Regenerate selected floor to retry.` : error.message);
@@ -87,12 +88,12 @@ function initializeBoundaryEditor() {
     annotationEditor.mode = 'pan';
     if (floorCoverings.mode) finishFlooringMode();
     $('edit').checked = false; vertices();
-    boundaryEditor.drafts.set(floor.key, {points: [], drawing: true});
+    boundaryEditor.drafts.set(boundaryDraftKey(floor), {points: [], drawing: true});
     syncBoundaryControls(); $('plan').focus({preventScroll: true});
     boundaryStatus('Click each corner of the missed area, then Finish boundary or Enter. Backspace removes the last corner; Escape cancels.');
   };
   $('boundary-finish').onclick = finishBoundary;
-  $('boundary-cancel').onclick = () => { boundaryEditor.drafts.delete(floor.key); syncBoundaryControls(); boundaryStatus('Unsaved boundary cancelled. Saved spaces unchanged.'); };
+  $('boundary-cancel').onclick = () => { boundaryEditor.drafts.delete(boundaryDraftKey(floor)); syncBoundaryControls(); boundaryStatus('Unsaved boundary cancelled. Saved spaces unchanged.'); };
   $('boundary-save').onclick = () => commitBoundary('add');
   $('boundary-assign').onclick = () => commitBoundary('assign');
   $('boundary-reload').onclick = async () => { try { await load(floor.key); boundaryStatus('Reloaded saved boundaries; unsaved boundary and annotation drafts retained.'); } catch (error) { boundaryStatus(error.message); } };

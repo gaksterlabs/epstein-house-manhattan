@@ -6,6 +6,12 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Added
 
+- Add a **Benchtop** drawing tool (**K**) and footprint conversion. Room and
+  building previews show base cabinets, optional upper cupboards, recessed
+  sinks and objects marked **On benchtop**.
+
+- Add `start-review-and-preview.cmd` to serve the room evidence review and 3D
+  building preview together on Windows. The launcher builds a missing preview.
 - Add a reconstructed 2019 Cellar plan as the plan layer **2019 layout
   (reconstructed)** in the room evidence review. The marked Cellar sheet is the
   1988 Building Department drawing of the house before the 1989-91 renovation,
@@ -46,12 +52,22 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Changed
 
+- Open Cellar review on the reconstructed 2019 plan with 21 editable
+  room and circulation boundaries. The historic plan retains its own
+  boundaries and floor-covering assignments.
 - Trace the north facade, rooftop bulkheads and recessed east court from the
   2010 Cycle 7 inspection. Add irregular rear openings on F1–F7, basement vents
   and doors, the exterior stair and a ridged skylight. Keep the existing drawing
   elevations and link the inspection report in the viewer.
 
 ### Fixed
+
+- Paste the clipboard image into the selected object's reference when clicking
+  the empty preview or **Paste**. Keyboard paste and upload are also available.
+- Keep toolbar shortcuts active when **U** hides the top toolbars.
+
+- Paint the building preview after the canvas is sized so it appears even when
+  the browser delays animation frames.
 
 - Resolve five doors that the Floor 3 and Floor 4 studies left as unresolved
   markers. Doors 18 and 19 in Room U and Doors 07, 10 and 23 in Room Z fill

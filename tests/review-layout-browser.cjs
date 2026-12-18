@@ -68,6 +68,22 @@ const {spawn} = require('node:child_process');
     assert.equal(await evaluate('getComputedStyle(document.querySelector("#viewport")).cursor'),'crosshair','floorplan viewport defaults to a crosshair');
     assert.equal(await evaluate('getComputedStyle(document.querySelector("#floor-image")).cursor'),'crosshair','floorplan image inherits the crosshair cursor');
 
+    await evaluate(`$('plan').focus()`);
+    await key('u');
+    assert.equal(await evaluate(`$('draw-door').getClientRects().length`),0,'U hides the toolbar controls');
+    await key('1');
+    assert.equal(await evaluate('annotationEditor.mode'),'draw_door','1 selects Door while the toolbar is hidden');
+    await key('3');
+    assert.equal(await evaluate('annotationEditor.mode'),'draw_wall','3 selects Wall while the toolbar is hidden');
+    await key('c');
+    assert.equal(await evaluate('annotationEditor.mode'),'draw_wall','disabled camera controls stay disabled while hidden');
+    await key('?');
+    assert.equal(await evaluate(`$('shortcut-dialog').open`),true,'shortcut help opens while the toolbar is hidden');
+    await key('Escape');
+    await key('Escape');
+    await key('u');
+    assert.ok(await evaluate(`$('draw-door').getClientRects().length`),'U restores the toolbar');
+
     const previews=path.join(root,'.asset-work/browser-previews');await fs.mkdir(previews,{recursive:true});
     // The complete reference pane collapses without losing the current work.
     const referenceHidden = () => evaluate(`$('reference-panel').hidden`);
@@ -261,8 +277,14 @@ const {spawn} = require('node:child_process');
     // Exercise CELLAR against current configuration without regenerating the manifest.
     await selectValue('#floor','cellar');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="cellar"', 'CELLAR replacement loaded');
-    assert.match(await evaluate(`$('floor-image').getAttribute('href')`),/cellar_editor_base\.png$/,'CELLAR uses its registered replacement');
-    assert.match(await evaluate(`$('source-link').getAttribute('href')`),/cellar_editor_base\.png$/,'CELLAR full-size source matches the displayed background');
+    assert.match(await evaluate(`$('floor-image').getAttribute('href')`),/cellar_2019_aligned\.png$/,'CELLAR opens on the reconstruction');
+    assert.match(await evaluate(`$('source-link').getAttribute('href')`),/cellar_2019_aligned\.png$/,'CELLAR full-size source matches the displayed background');
+    assert.equal(await evaluate(`$('overlays').childElementCount`),21,'2019 plan displays its own room polygons');
+    assert.ok(await evaluate(`!!document.querySelector('#overlays [data-id="CELLAR-2019-CORRIDOR"]')`));
+    assert.equal(await evaluate(`!!document.querySelector('#overlays [data-id="CELLAR-ADDED-04"]')`),false,'historic outlines do not overlap the 2019 plan');
+    await selectValue('#room','CELLAR-2019-CORRIDOR');
+    assert.equal(await evaluate(`$('save').disabled`),false,'2019 physical boundaries use the correction controls');
+    assert.match(await evaluate(`$('preview').getAttribute('src')`),/reconstructed-2019\/CELLAR-2019-CORRIDOR\//);
     assert.deepEqual(await evaluate(`[$('floor-image').getAttribute('width'),$('floor-image').getAttribute('height')]`),['1400','2450'],'CELLAR canvas retains the saved frame');
     const cellarHash='7a8fab49f4bdae077e334132d8e56ac045dc180ec69811b5dac212e4ac15304b';
     assert.equal(await evaluate(`annotationFrame().frame_sha256`),cellarHash,'CELLAR annotation frame remains the original trace');
@@ -284,6 +306,7 @@ const {spawn} = require('node:child_process');
     await selectValue('#plan-layer','historic-labelled');
     await until(`$('floor-image').dataset.loadedFloor==='cellar'&&$('floor-image').getAttribute('href').endsWith('cellar_historic_aligned.png')`,'alternative Cellar drawing loaded');
     assert.equal(await evaluate('JSON.stringify({box,room:entity.entity_id,editor:annotationEditor.drafts.size,frame:annotationFrame()})'),cellarView,'layer switch preserves view, room, drafts and frame');
+    assert.ok(await evaluate(`!!document.querySelector('#overlays [data-id="CELLAR-KK-01"]')`),'historic layer restores original room geometry');
     assert.deepEqual(await snapshot(),cellarBeforeLayer,'layer switch performs no annotation writes');
     assert.match(await evaluate(`$('source-link').getAttribute('href')`),/cellar_historic_aligned\.png$/);
     assert.match(await evaluate(`$('plan-layer-original').getAttribute('href')`),/cellar_historic_source\.png$/);
@@ -300,6 +323,9 @@ const {spawn} = require('node:child_process');
     await selectValue('#plan-layer','');
     await until(`$('floor-image').dataset.loadedFloor==='cellar'&&$('floor-image').getAttribute('href').endsWith('cellar_editor_base.png')`,'current Cellar plan restored');
     assert.equal(await evaluate(`$('plan-layer-note').hidden`),true);
+    await selectValue('#plan-layer','reconstructed-2019');
+    await until(`$('floor-image').dataset.loadedFloor==='cellar'&&$('floor-image').getAttribute('href').endsWith('cellar_2019_aligned.png')`,'2019 room layout restored');
+    assert.equal(await evaluate(`$('overlays').childElementCount`),21);
     await apiPost('/api/editor/delete',{kind:'furnishing',annotation_id:'OBJ-CEABCDEF0123',expected_revision:cellarPersisted.revision});
     await navigate({url:origin});
     await until('typeof annotationEditor!=="undefined"&&annotationEditor.initialized&&document.querySelector("#floor-image").dataset.loadedFloor==="floor1"','F1 restored after CELLAR fixture');
@@ -647,10 +673,27 @@ const {spawn} = require('node:child_process');
     await evaluate(`activeAnnotation().data.photo_ids=[];annotationEditor.photoId=null;syncAnnotationUI()`);
     assert.equal(await evaluate(`document.querySelector('#object-public-id').value`),'Assigned on first save');
     const coveringsBefore=await (await fetch(origin+'/api/floor-coverings')).json();
+    await cdp('Browser.grantPermissions', {origin, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite']});
+    await evaluate(`(async()=>{
+      const canvas=document.createElement('canvas');canvas.width=40;canvas.height=30;
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+    })()`);
     await click('#object-reference-preview');
-    assert.equal(await evaluate('document.activeElement.id'),'object-reference-paste-target','empty preview focuses an editable paste field');
+    await until(`$('object-reference-image').naturalWidth===40`,'clicking the empty preview imports the browser clipboard image');
+    await click('#annotation-undo');
+    assert.equal(await evaluate('activeAnnotation().data.reference_image_id'),undefined);
+    await evaluate(`Object.defineProperty(navigator.clipboard,'read',{configurable:true,value:async()=>[
+      new ClipboardItem({'text/plain':new Blob(['text only'],{type:'text/plain'})})
+    ]})`);
     await click('#object-reference-paste');
-    assert.equal(await evaluate('document.activeElement.id'),'object-reference-paste-target','Paste focuses the native field without reading the clipboard');
+    await until(`$('object-reference-status').textContent.includes('Copy a PNG')`,'text clipboard gives an image hint');
+    assert.equal(await evaluate('activeAnnotation().data.reference_image_id'),undefined);
+    await evaluate(`Object.defineProperty(navigator.clipboard,'read',{configurable:true,value:async()=>{
+      throw new DOMException('Clipboard permission denied','NotAllowedError');
+    }})`);
+    await click('#object-reference-preview');
+    await until(`$('object-reference-status').textContent.includes('Clipboard access unavailable')`,'denied clipboard read gives a fallback');
     await evaluate(`$('object-reference-preview').focus();$('object-reference-preview').dispatchEvent(new KeyboardEvent('keydown',{key:'v',ctrlKey:true,bubbles:true}));`);
     assert.equal(await evaluate('document.activeElement.id'),'object-reference-paste-target','Ctrl+V on the preview redirects focus before the native paste');
     await evaluate(`(()=>{
@@ -670,6 +713,16 @@ const {spawn} = require('node:child_process');
     assert.equal(await evaluate('floorCoverings.importing'),false,'unscoped paste never starts a floor-covering import');
     assert.deepEqual(await (await fetch(origin+'/api/floor-coverings')).json(),coveringsBefore,'pasting elsewhere in the editor leaves flooring unchanged');
     const referenceImage=await evaluate('activeAnnotation().data.reference_image_id');
+    await evaluate(`Object.defineProperty(navigator.clipboard,'read',{configurable:true,value:async()=>{
+      const canvas=document.createElement('canvas');canvas.width=40;canvas.height=30;
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      return [new ClipboardItem({'image/png':blob})];
+    }})`);
+    await click('#object-reference-paste');
+    await until(`!annotationEditor.referenceImports.size&&activeAnnotation().data.reference_image_id!==${JSON.stringify(referenceImage)}`,'Paste button replaces an existing reference');
+    await click('#annotation-undo');
+    assert.equal(await evaluate('activeAnnotation().data.reference_image_id'),referenceImage,'undo restores the reference after a clipboard replacement');
+    await evaluate('delete navigator.clipboard.read');
     await evaluate(`(()=>{const clip=new DataTransfer();clip.setData('text/plain','ordinary text');const e=new ClipboardEvent('paste',{clipboardData:clip,bubbles:true,cancelable:true});document.querySelector('#object-notes').dispatchEvent(e);if(e.defaultPrevented)throw Error('Text paste was intercepted');})()`);
     await click('#annotation-save'); await until('!annotationDirty(activeAnnotation())','reference object saved');
     const publicId=await evaluate('activeAnnotation().data.object_id'); assert.match(publicId,/^Object_\d{4,}$/);

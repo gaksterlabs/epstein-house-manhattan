@@ -13,7 +13,7 @@ from xml.sax.saxutils import escape, quoteattr
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
 from PIL import Image, ImageDraw, ImageFont, ImageChops
-from shapely.geometry import mapping, shape
+from shapely.geometry import Polygon, mapping, shape
 from shapely.ops import unary_union
 
 from room_geometry import (read_svg, transform, valid_geometry, bbox, raster_mask,
@@ -259,6 +259,8 @@ def legacy_source_basis(root, floor, floors_snapshot=None):
 def source_basis(root, floor):
     """A floor's reviews depend on that floor's frame, never other floor registrations."""
     sources=[floor["svg"],floor["trace_image"],f"house-plan/_spatial-reference/{floor['key']}-spaces.json"]
+    if floor.get("room_layout"):
+        sources.append(floor["room_layout"])
     payload={"basis_scheme":"floor-scoped-v2","building":config(root)[0],
              "floor_frame":{key:floor[key] for key in FRAME_KEYS},
              "source_checksums":{p:sha(safe(root,p)) for p in sources}}
@@ -305,17 +307,58 @@ def migrate_correction_basis(root, selected, floors_snapshot=None):
     return audit
 
 
-def load_spaces(root, floor, correction_data=None):
+def layout_floors(floor):
+    """Reconstructed room sets share the base floor's stable annotation frame."""
+    for layer in floor.get("editor_layers", []):
+        if layer.get("room_layout"):
+            yield {**floor, "layout_id": layer["id"], "room_layout": layer["room_layout"],
+                   "extraction_image": layer["image"]}
+
+
+def review_floor(root, key, layout_id=None):
+    floor = next((floor for floor in config(root)[1] if floor["key"] == key), None)
+    if floor and layout_id:
+        floor = next((layout for layout in layout_floors(floor) if layout["layout_id"] == layout_id), None)
+    return floor
+
+
+def floor_output(root, floor):
+    folder = root / OUTPUT / floor["key"]
+    return folder / floor["layout_id"] if floor.get("layout_id") else folder
+
+
+def authored_floor_key(floor):
+    return f'{floor["key"]}-{floor["layout_id"]}' if floor.get("layout_id") else floor["key"]
+
+
+def reconstructed_spaces(root, floor, dimensions):
+    layout = read_json(safe(root, floor["room_layout"]))
+    frame = layout["trace_frame"]
+    if list(frame["dimensions_px"]) != list(dimensions) or image_size(safe(root, floor["extraction_image"])) != list(dimensions):
+        raise ValueError("Reconstructed room layout must use the saved trace frame")
+    ox, oy = frame["origin_px"]
+    sx, sy = frame["px_per_ft"]
+    labels = {s["source_label"] for s in read_json(root/f"house-plan/_spatial-reference/{floor['key']}-spaces.json")["spaces"]}
+    records = []
+    for room in layout["rooms"]:
+        geometry = valid_geometry(Polygon([(ox + sx*x, oy + sy*y) for x,y in room["polygon"]]), dimensions)
+        confidence = {"confirmed": "confirmed", "probable": "probable", "approximate": "possible", "unseen": "unknown"}[room["confidence"]]
+        records.append({"space_id": f'{floor["floor_id"]}-2019-{room["id"]}', "source_index": None,
+            "source_label": room["fbi"] if room["fbi"] in labels else None, "source_geometry": None,
+            "geometry": geometry, "correction": None, "reconstruction": room,
+            "spatial_classification": "unknown", "source_description": room["name"],
+            "classification_method": "floorplan_derived", "confidence": confidence,
+            "notes": [room["note"]] if room.get("note") else []})
+    return records
+
+
+def svg_spaces(root, floor, dimensions):
     data = read_svg(safe(root,floor["svg"]))
     bindings = read_json(root/f"house-plan/_spatial-reference/{floor['key']}-spaces.json")
     if bindings["svg_sha256"] != sha(safe(root,floor["svg"])):
         raise ValueError("SVG changed since stable space bindings were established; review bindings before extraction")
     if len(bindings["spaces"]) != len(data["spaces"]):
         raise ValueError("Unbound or missing source spaces")
-    basis = source_basis(root,floor)
-    correction_path = root/f"house-plan/_room-corrections/{floor['key']}.json"
-    corrections = correction_data if correction_data is not None else (read_json(correction_path)["corrections"] if correction_path.exists() else {})
-    dimensions = image_size(safe(root,floor["trace_image"]))
     records = []
     ids = set()
     for binding, space in zip(bindings["spaces"],data["spaces"]):
@@ -327,9 +370,20 @@ def load_spaces(root, floor, correction_data=None):
         ids.add(eid)
         g = valid_geometry(transform(space["geometry"],floor["svg_to_source"]),dimensions)
         records.append({**binding, "geometry":g,"source_geometry":space,"correction":None})
+    return records
+
+
+def load_spaces(root, floor, correction_data=None):
+    basis = source_basis(root,floor)
+    correction_path = root/f"house-plan/_room-corrections/{authored_floor_key(floor)}.json"
+    corrections = correction_data if correction_data is not None else (read_json(correction_path)["corrections"] if correction_path.exists() else {})
+    dimensions = image_size(safe(root,floor["trace_image"]))
+    records = reconstructed_spaces(root, floor, dimensions) if floor.get("room_layout") else svg_spaces(root, floor, dimensions)
     from room_boundaries import apply_boundaries
     records = apply_boundaries(root, floor, records, dimensions)
     ids = {s['space_id'] for s in records}
+    if len(ids) != len(records):
+        raise ValueError("Duplicate stable physical space IDs")
     for record in records:
         eid = record['space_id']
         correction = corrections.get(eid)
@@ -363,7 +417,7 @@ def geometry_svg(entity, floor, box):
              f'<title>{escape(entity["entity_id"])} boundary; source orientation retained</title>',
              f'<g transform="translate({-box[0]} {-box[1]})" fill="none" stroke="#007e92" stroke-width="1">']
     for s in entity["spaces"]:
-        if s.get('authored_boundary') or (s["correction"] and s["correction"].get("geometry_px") is not None):
+        if s.get('authored_boundary') or s.get("reconstruction") or (s["correction"] and s["correction"].get("geometry_px") is not None):
             parts.append(f'<path d={quoteattr(geometry_path(s["geometry"]))} fill-rule="evenodd"/>')
         else:
             source = s["source_geometry"]; element=source["element"]
@@ -476,10 +530,29 @@ def metadata(root, entity, floor, building, dimensions, basis, photos, annotatio
         "provenance":[{"method":"existing_svg","source":floor["svg"],"source_indices":[s["source_index"] for s in entity["spaces"] if s['source_index'] is not None],
             "curve_flattening_tolerance_px":0.2,"mask_rasterization":"Pillow polygon scan conversion at native resolution; binary; no source resampling"}],
         "warnings":warnings,"notes":["Feature absence is not established by an empty annotation list."]}
+    if floor.get("room_layout"):
+        reconstructed = [s for s in entity["spaces"] if s.get("reconstruction")]
+        record["source"]["extraction_image"] = floor["extraction_image"]
+        record["source"]["sha256"]["extraction_image"] = sha(safe(root, floor["extraction_image"]))
+        record["context"]["source"] = "extraction_image"
+        record["warnings"] = [
+            "Approximate 2019 reconstruction from photographs and Despont drawings. Expected position errors are 2 to 3 ft.",
+            *dict.fromkeys(n for s in reconstructed for n in s["notes"])]
+        record["classification_evidence"] = [
+            {"space_id": s["space_id"], "method": "floorplan_derived", "source": floor["room_layout"],
+             "description": s["source_description"], "confidence": s["confidence"]} for s in reconstructed]
+        record["identification"] = [
+            {"method": "floorplan_derived", "source": floor["room_layout"],
+             "layout_room_id": s["reconstruction"]["id"], "evidence": s["reconstruction"]["evidence"]}
+            for s in reconstructed] + [i for i in identities if i["method"] != "svg_derived" and i["method"] != "unresolved"]
+        record["provenance"] = [{"method": "reconstructed_layout", "source": floor["room_layout"]}]
+        if len(reconstructed) == 1:
+            record["room_name"] = reconstructed[0]["source_description"]
+            record["confidence"] = reconstructed[0]["confidence"]
     if authored_boundaries:
         record['authored_boundaries'] = authored_boundaries
-        record['provenance'] = [p for p in record['provenance'] if p['source_indices']]
-        record['provenance'].append({'method':'owner_drawn_boundary', 'source':f"house-plan/_room-boundaries/{floor['key']}.json"})
+        record['provenance'] = [p for p in record['provenance'] if p.get('source_indices') or p['method']!='existing_svg']
+        record['provenance'].append({'method':'owner_drawn_boundary', 'source':f"house-plan/_room-boundaries/{authored_floor_key(floor)}.json"})
         record['warnings'].append('Includes owner-drawn geometry; inspect its cited evidence before verification.')
     if room_assignments:
         record['room_assignments'] = room_assignments
@@ -501,14 +574,16 @@ def contact_sheet(root, floor, records, physical=False):
         draw.rectangle((x+7,y+7,x+tilew-7,y+tileh-7),fill="white")
         draw.text((x+16,y+16),r["entity_id"],fill="#162b38")
         draw.text((x+16,y+34),r["review_status"],fill="#695400")
-        crop=Image.open(root/OUTPUT/floor["key"]/r["entity_id"]/r["assets"]["trace"]).convert("RGBA")
+        crop=Image.open(floor_output(root,floor)/r["entity_id"]/r["assets"]["trace"]).convert("RGBA")
         crop.thumbnail((tilew-40,tileh-85),Image.Resampling.LANCZOS)  # presentation only
         im.paste(crop,(x+(tilew-crop.width)//2,y+63),crop)
-    save_image(root/OUTPUT/floor["key"]/("spaces-contact-sheet.png" if physical else "contact-sheet.png"),im)
+    save_image(floor_output(root,floor)/("spaces-contact-sheet.png" if physical else "contact-sheet.png"),im)
 
 
 def classify_overlaps(root, floor, spaces, overlaps):
     """Document pinned source conflicts without excusing new or edited intersections."""
+    if floor.get("room_layout"):
+        return [], overlaps
     bindings=read_json(root/f"house-plan/_spatial-reference/{floor['key']}-spaces.json")
     observations=bindings.get("source_overlap_observations",[])
     by_id={s["space_id"]:s for s in spaces};documented={}
@@ -544,7 +619,7 @@ def floor_artifacts(root, floor, source, records):
     colors=["#006fba","#c65427","#2a8f54","#873fb8","#b78c00"]
     polygons=[]
     for n,r in enumerate(physical):
-        box=r["bounding_box_px"]; folder=root/OUTPUT/floor["key"]/r["entity_id"]
+        box=r["bounding_box_px"]; folder=floor_output(root,floor)/r["entity_id"]
         crop=Image.open(folder/r["assets"]["trace"]).convert("RGBA")
         reconstruction.alpha_composite(crop,(box[0],box[1]))
         mask=Image.open(folder/r["assets"]["mask"]).convert("L")
@@ -558,8 +633,8 @@ def floor_artifacts(root, floor, source, records):
         for p in polys:
             draw.line(list(p.exterior.coords),fill="#00bda4",width=2)
         label=g.representative_point();draw.text((label.x,label.y),eid,fill="#000000",stroke_width=2,stroke_fill="white")
-    save_image(root/OUTPUT/floor["key"]/"validation-overlay.png",overlay)
-    save_image(root/OUTPUT/floor["key"]/"reconstruction.png",reconstruction)
+    save_image(floor_output(root,floor)/"validation-overlay.png",overlay)
+    save_image(floor_output(root,floor)/"reconstruction.png",reconstruction)
     # Exact byte comparison beneath the assembled masks, independent of alpha outside them.
     difference=ImageChops.difference(source.convert("RGB"),reconstruction.convert("RGB"))
     difference=ImageChops.multiply(difference,Image.merge("RGB",(reconstruction.getchannel("A"),)*3))
@@ -574,7 +649,7 @@ def floor_artifacts(root, floor, source, records):
     return overlaps
 
 
-def extract(root, selected=None, margin=32):
+def extract(root, selected=None, margin=32, layout_id=None):
     if margin < 0:
         raise ValueError("Context margin must be nonnegative")
     building,floors=config(root)
@@ -593,7 +668,13 @@ def extract(root, selected=None, margin=32):
               "bulk_extraction_status":"paused_at_per_floor_review_gates",
               "gated_floors":[f["key"] for f in floors if not f["extraction_enabled"]]}
     reports=[]
-    for floor in floors:
+    candidates = [f for base in floors for f in (base, *layout_floors(base))]
+    if layout_id:
+        candidates = [f for f in candidates if f.get("layout_id") == layout_id]
+    if selected and "-" in selected and not layout_id:
+        candidates = [f for f in candidates if selected.startswith(f'{f["floor_id"]}-')
+                      and (selected.startswith(f'{f["floor_id"]}-2019-') == bool(f.get("layout_id")))]
+    for floor in candidates:
         if selected and selected not in (floor["key"],floor["floor_id"]) and not selected.startswith(floor["floor_id"]+"-"):
             continue
         if not floor["extraction_enabled"]:
@@ -603,20 +684,21 @@ def extract(root, selected=None, margin=32):
         if not floor["svg_to_source"]:
             raise ValueError("Source SVG registration unresolved")
         spaces,basis,dimensions=load_spaces(root,floor)
-        source=Image.open(safe(root,floor["trace_image"])).convert("RGBA")
+        output = floor_output(root, floor)
+        source=Image.open(safe(root,floor.get("extraction_image",floor["trace_image"]))).convert("RGBA")
         items=entities(spaces,floor["floor_id"])
         if selected and "-" in selected and selected not in {e["entity_id"] for e in items}:
             raise ValueError(f"Unknown room/space ID {selected}")
         # Reconcile all floor indexes/aggregates after edits; unchanged asset bytes/mtimes are skipped.
         records=[];changed=0
-        state_path=root/OUTPUT/floor["key"]/"generation-state.json"
+        state_path=output/"generation-state.json"
         previous=read_json(state_path) if state_path.exists() else {}
         current={}
         code_basis=digest(json_bytes({name:sha(Path(__file__).parent/name) for name in ("rooms.py","room_geometry.py","room_collections.py")}))
         for entity in items:
             r=metadata(root,entity,floor,building,dimensions,basis,photos,annotation_data,margin)
             entity_schema(root,r)
-            folder=root/OUTPUT/floor["key"]/r["entity_id"]
+            folder=output/r["entity_id"]
             fingerprint=digest(json_bytes({"metadata":r,"code":code_basis}))
             old=previous.get(r["entity_id"],{})
             if old.get("fingerprint")==fingerprint and old.get("files") and all((folder/name).exists() and sha(folder/name)==checksum for name,checksum in old["files"].items()):
@@ -634,14 +716,16 @@ def extract(root, selected=None, margin=32):
         overlap=floor_artifacts(root,floor,source,records)
         source_overlaps,overlap=classify_overlaps(root,floor,spaces,overlap)
         contact_sheet(root,floor,records);contact_sheet(root,floor,records,physical=True)
-        save_json(root/OUTPUT/floor["key"]/"rooms.json",{"schema_version":VERSION,"floor":floor,"basis_sha256":basis,"entities":records})
+        save_json(output/"rooms.json",{"schema_version":VERSION,"floor":floor,"basis_sha256":basis,"entities":records})
         report={"floor":floor["key"],"successful_extractions":[r["entity_id"] for r in records],"logical_rooms":sum(r["entity_type"]=="logical_room" for r in records),
                 "physical_spaces":len(spaces),"recomposition_pixel_exact":True,"unexpected_overlaps":overlap,
                 "errors":[],"warnings":sorted(set(w for r in records for w in r["warnings"])),
                 "requires_manual_review":[r["entity_id"] for r in records if r["review_status"]!="verified"]}
         if source_overlaps:
             report["unresolved_source_overlaps"]=source_overlaps
-        save_json(root/OUTPUT/floor["key"]/"processing-report.json",report);reports.append(report)
+        if floor.get("layout_id"):
+            report["layout_id"] = floor["layout_id"]
+        save_json(output/"processing-report.json",report);reports.append(report)
         print(json.dumps({"event":"floor_extracted","floor":floor["key"],"entities":len(records),"changed_entity_files":changed,"review_required":len(report["requires_manual_review"])}))
     if not reports:
         raise ValueError("No enabled floor matched the requested scope")
@@ -661,17 +745,20 @@ def extract(root, selected=None, margin=32):
     return reports
 
 
-def validate(root, selected=None):
+def validate(root, selected=None, layout_id=None):
     building,floors=config(root);errors=[];warnings=[];count=0
-    for floor in floors:
+    for floor in [f for base in floors for f in (base, *layout_floors(base))]:
+        if layout_id and floor.get("layout_id") != layout_id:
+            continue
         if selected and selected not in (floor["key"],floor["floor_id"]) and not selected.startswith(floor["floor_id"]+"-"):
             continue
         if not floor["extraction_enabled"]:
             warnings.append(f"{floor['key']}: unresolved registration / extraction gated")
             continue
         try:
+            output = floor_output(root, floor)
             spaces,basis,dimensions=load_spaces(root,floor)
-            index=read_json(root/OUTPUT/floor["key"]/"rooms.json")
+            index=read_json(output/"rooms.json")
             expected_entities={e["entity_id"]:e for e in entities(spaces,floor["floor_id"])}
             expected=set(expected_entities)
             ids=[r["entity_id"] for r in index["entities"]]
@@ -695,7 +782,7 @@ def validate(root, selected=None):
                     errors.append(f"{r['entity_id']}: authored review changed; regenerate outputs")
                 if r["basis_sha256"]!=basis:
                     errors.append(f"{r['entity_id']}: stale generation basis")
-                folder=root/OUTPUT/floor["key"]/r["entity_id"]
+                folder=output/r["entity_id"]
                 if read_json(folder/"room.json")!=r:
                     errors.append(f"{r['entity_id']}: inconsistent metadata")
                 box=r["bounding_box_px"];size=(box[2]-box[0],box[3]-box[1])
@@ -711,17 +798,21 @@ def validate(root, selected=None):
                 trace=Image.open(folder/r["assets"]["trace"]).convert("RGBA")
                 if ImageChops.difference(trace.getchannel("A"),mask).getbbox(): errors.append(f"{r['entity_id']}: alpha/mask mismatch")
                 if r["source_image_dimensions_px"]!=dimensions: errors.append(f"{r['entity_id']}: source dimensions changed")
-                for key,path in [("trace_image",floor["trace_image"]),("geometry_svg",floor["svg"])]:
-                    if r["source"]["sha256"][key]!=sha(safe(root,path)): errors.append(f"{r['entity_id']}: source checksum mismatch")
-            source=Image.open(safe(root,floor["trace_image"])).convert("RGBA")
+                sources = {"trace_image": floor["trace_image"], "geometry_svg": floor["svg"]}
+                if floor.get("extraction_image"):
+                    sources["extraction_image"] = floor["extraction_image"]
+                for key,path in sources.items():
+                    if r["source"]["sha256"].get(key)!=sha(safe(root,path)): errors.append(f"{r['entity_id']}: source checksum mismatch")
+            source=Image.open(safe(root,floor.get("extraction_image",floor["trace_image"]))).convert("RGBA")
             overlaps=floor_artifacts(root,floor,source,index["entities"])
             source_overlaps,overlaps=classify_overlaps(root,floor,spaces,overlaps)
             warnings.extend(f"{floor['key']}: unresolved source overlap: {o['space_ids']}; {o['rationale']}" for o in source_overlaps)
             if overlaps: errors.append(f"{floor['key']}: unexpected physical-space overlaps: {overlaps}")
-            warnings.extend(read_json(root/OUTPUT/floor["key"]/"processing-report.json")["warnings"])
+            warnings.extend(read_json(output/"processing-report.json")["warnings"])
         except (ValueError,OSError,KeyError,ValidationError) as exc:
             errors.append(str(exc))
     if selected and "-" in selected and count==0: errors.append("Unknown room/space identifier")
+    if layout_id and not count and not errors: errors.append("No room extracts matched the selected plan layout")
     result={"schema_version":VERSION,"validated_entities":count,"errors":errors,"warnings":sorted(set(warnings))}
     save_json(root/OUTPUT/"validation-report.json",result)
     print(json.dumps({"event":"validation","entities":count,"errors":errors,"warnings":len(result["warnings"])}))
@@ -735,6 +826,7 @@ def main():
     for name in ("extract","validate","contact-sheet"):
         sub=commands.add_parser(name);scope=sub.add_mutually_exclusive_group()
         scope.add_argument("--all",action="store_true");scope.add_argument("--floor");scope.add_argument("--room")
+        sub.add_argument("--layout",help="Limit processing to a configured room layout")
         if name=="extract":sub.add_argument("--context-margin",type=int,default=32)
     review=commands.add_parser("review");review.add_argument("--port",type=int,default=8765)
     review.add_argument("--annotations-db",type=Path,help="Optional SQLite annotation file; defaults to house-plan/_review-data/annotations.sqlite3")
@@ -749,13 +841,15 @@ def main():
     args=parser.parse_args();root=args.root.resolve()
     try:
         selected=getattr(args,"floor",None) or getattr(args,"room",None)
-        if args.command=="extract":extract(root,selected,getattr(args,"context_margin",32))
-        elif args.command=="validate":return int(bool(validate(root,selected)["errors"]))
+        if args.command=="extract":extract(root,selected,args.context_margin,args.layout)
+        elif args.command=="validate":return int(bool(validate(root,selected,args.layout)["errors"]))
         elif args.command=="contact-sheet":
             _,floors=config(root)
-            for floor in floors:
+            for floor in [f for base in floors for f in (base, *layout_floors(base))]:
+                if args.layout and floor.get("layout_id") != args.layout:
+                    continue
                 if floor["extraction_enabled"] and (not selected or selected in (floor["key"],floor["floor_id"])):
-                    records=read_json(root/OUTPUT/floor["key"]/"rooms.json")["entities"]
+                    records=read_json(floor_output(root,floor)/"rooms.json")["entities"]
                     contact_sheet(root,floor,records);contact_sheet(root,floor,records,True)
         elif args.command=="annotations-validate":
             data=annotations(root)

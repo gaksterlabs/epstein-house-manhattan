@@ -11,7 +11,7 @@ from shapely.ops import unary_union
 
 import rooms
 from reconstruct_building import floor_scene, major_axis
-from reconstruct_room import (Adapter, FT, ROOT, build_scene, capture, digest, door_leaves, json_bytes,
+from reconstruct_room import (Adapter, FT, ROOT, build_scene, capture, digest, door_leaves, fixture_display, json_bytes,
                               read_annotations, read_json, serialize_polygons, source_path, write_preview)
 
 
@@ -149,6 +149,15 @@ def combined_scene(bundle, studies, reports, shared=None, *, structural=None):
          'points_ft': [[x / FT, y / FT] for x, y in o['points']], 'revision': o['revision'],
          'confidence': o['confidence'], 'photo_ids': [i for i in o['photo_ids'] if i in template['photos']], 'notes': o['notes']}
         for o in structural['objects'] if o['id'] not in existing]
+    # Resolve fittings against all benchtops on the floor, including those outside a configured room study.
+    fitted = {o['id']: o for o in structural['objects'] if 'fixture_parts' in o}
+    template['objects'] = [o for o in template['objects'] if o['id'] not in fitted and 'fixture_parts' not in o]
+    for marker in template['annotation_objects']:
+        if marker['id'] in fitted:
+            obj = fitted[marker['id']]
+            parts = [{**p, 'polygons': in_feet(p['polygons'])} for p in obj['fixture_parts']]
+            template['objects'].append({**marker, **fixture_display(parts), 'fixture_parts': parts,
+                                        **({'benchtop_id': obj['benchtop_id']} if 'benchtop_id' in obj else {})})
     adapter = Adapter(bundle['studies'][template_code]['floor'], bundle['studies'][template_code]['building'])
     pixel_scale = math.dist(adapter.plan([0, 0]), adapter.plan([1, 0])) * FT
     records = {r['annotation_id']: r for r in bundle['annotations']['furnishings'] if not r['deleted']}

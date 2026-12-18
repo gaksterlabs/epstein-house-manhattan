@@ -2,7 +2,7 @@
 
 const roomNames = {drafts: new Map(), saving: false};
 const ownRoomName = id => roomNames.drafts.get(id)?.name ?? state.room_names.names[id]?.name ?? '';
-const displayedRoomName = room => ownRoomName(room.entity_id).trim() || ownRoomName(room.logical_room_id).trim();
+const displayedRoomName = room => ownRoomName(room.entity_id).trim() || room.room_name || ownRoomName(room.logical_room_id).trim();
 
 function syncRoomNameControls() {
   const enabled = !!entity && !!state.room_names;
@@ -18,7 +18,7 @@ async function saveRoomName() {
   if (!draft || roomNames.saving) return;
   roomNames.saving = true; syncRoomNameControls();
   try {
-    const result = await post('/api/room-names/save', {floor: floor.key, entity_id: target.entity_id,
+    const result = await post('/api/room-names/save', {floor: floor.key, layout_id: floor.layout_id, entity_id: target.entity_id,
       name: draft.name, expected_revision: draft.revision});
     state.room_names.names[target.entity_id] = result.saved;
     roomNames.drafts.delete(target.entity_id);

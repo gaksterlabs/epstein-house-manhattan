@@ -16,7 +16,9 @@ const {pathToFileURL} = require('node:url');
     let html=await fs.readFile(source,'utf8');
     html=html.replace('<head>',`<head><base href="${new URL('./',pathToFileURL(source)).href}">`);
     assert.ok(html.includes('// BUILDING_PREVIEW_READY'));
-    html=html.replace('// BUILDING_PREVIEW_READY','window.__buildingTest={data,scene,camera,controls,renderer,groups,routes,streetLevel,exterior,building,pickable,setFloor,setMode,fit,selectFeature};');
+    html=html.replace('// BUILDING_PREVIEW_READY',`const firstFramePixel=new Uint8Array(4);
+      if(renderer){const gl=renderer.getContext();gl.readPixels(1,1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,firstFramePixel);}
+      window.__buildingTest={data,scene,camera,controls,renderer,groups,routes,streetLevel,exterior,building,pickable,setFloor,setMode,fit,selectFeature,firstFramePixel:[...firstFramePixel]};`);
     const page=path.join(pageDir,'index.html');await fs.writeFile(page,html);
     let executable;
     for(const p of [process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean)){try{await fs.access(p);executable=p;break;}catch{}}
@@ -36,6 +38,7 @@ const {pathToFileURL} = require('node:url');
     await cdp('Page.navigate',{url:pathToFileURL(page).href});
     for(let i=0;i<150;i++){if(await evaluate('!!window.__buildingTest'))break;await new Promise(r=>setTimeout(r,100));}
     assert.equal(await evaluate('!!window.__buildingTest?.renderer'),true,'WebGL renderer created');
+    assert.deepEqual(await evaluate('__buildingTest.firstFramePixel'),[232,236,230,255],'The canvas is painted at its final size before the first animation frame');
     assert.equal(await evaluate('document.querySelector("#webgl-error").hidden'),true);
     assert.equal(await evaluate('__buildingTest.groups.size'),10,'All ten levels have 3D groups');
     assert.equal(await evaluate('document.querySelector("#view-title").textContent'),'10 levels · three stair systems');

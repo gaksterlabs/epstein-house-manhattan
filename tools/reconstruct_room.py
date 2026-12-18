@@ -20,7 +20,7 @@ from room_geometry import compose, inverse, point, transform
 ROOT = Path(__file__).resolve().parents[1]
 FT = 0.3048
 ROOT_OFFSET = [-25, 0, 46]
-TYPES = {'rectangle', 'polygon', 'wall', 'open_space', 'door', 'window', 'toilet', 'sink', 'bidet', 'stairs', 'closet'}
+TYPES = {'rectangle', 'polygon', 'wall', 'open_space', 'door', 'window', 'toilet', 'sink', 'bidet', 'stairs', 'closet', 'benchtop'}
 
 
 def json_bytes(value):
@@ -67,7 +67,7 @@ def read_annotations(database):
                     'deleted': bool(r['deleted']), 'updated_at': r['updated_at'], 'data': data}
         rows = db.execute('SELECT * FROM annotations ORDER BY kind,annotation_id').fetchall()
         history = [{**record(r), 'operation': r['operation']} for r in db.execute('SELECT * FROM revisions ORDER BY event_id')]
-        return {'schema_version': {1: '1.4.0', 2: '1.5.0', 3: '1.6.0', 4: '1.8.0'}[version], 'cameras': [record(r) for r in rows if r['kind'] == 'camera'],
+        return {'schema_version': {1: '1.4.0', 2: '1.5.0', 3: '1.6.0', 4: '1.9.0'}[version], 'cameras': [record(r) for r in rows if r['kind'] == 'camera'],
                 'furnishings': [record(r) for r in rows if r['kind'] == 'furnishing'],
                 'markups': [record(r) for r in rows if r['kind'] == 'markup'], 'history': history}
 
@@ -78,6 +78,22 @@ def legacy_model(viewer):
     if not match:
         raise ValueError('Existing viewer model marker was not found')
     return json.loads(match[1])
+
+
+def room_benchtop_selection(config, room, records):
+    """Capture typed fixtures inside this study, alongside its reviewed selections."""
+    selected = config['object_ids']
+    plan_only = set(config.get('plan_only_object_ids', []))
+    candidates = {r['annotation_id']: r['data'] for r in records if not r['deleted']
+                  and r['data']['floor_key'] == config['floor_key'] and r['annotation_id'] not in plan_only}
+    benches = {key: Polygon(d['points_px']) for key, d in candidates.items() if d['shape_type'] == 'benchtop'}
+    if not benches:
+        return selected
+    region = shape(room['geometry_px'])
+    hosts = {key: g for key, g in benches.items() if key in selected or region.covers(g)}
+    attached = [key for key, d in candidates.items() if (d['shape_type'] == 'sink' or d.get('on_benchtop'))
+                and any(g.covers(Polygon(d['points_px'])) for g in hosts.values())]
+    return [*selected, *[key for key in [*hosts, *attached] if key not in selected]]
 
 
 def capture(root, config, database, annotations=None):
@@ -98,14 +114,6 @@ def capture(root, config, database, annotations=None):
         raise ValueError('Reconstruction requires an explicit metric/vertical adapter')
     photos = read_json(root / 'house-plan/_room-extracts/photographs.json')['photographs']
     associated = [p for p in photos if any(a.get('room_id') == config['room_id'] for a in p['associations'])]
-    needed = {i for r in annotations['furnishings'] if r['annotation_id'] in config['object_ids']
-              for i in r['data'].get('photo_ids', [])}
-    needed.update(i for unit in config.get('fitted_units', []) for i in unit['photo_ids'])
-    selected = {p['image_id']: p for p in associated}
-    extra = set(config.get('additional_photo_ids', []))
-    if extra - {p['image_id'] for p in photos}:
-        raise ValueError('Unknown additional reference photograph')
-    selected.update({p['image_id']: p for p in photos if p['image_id'] in needed | extra})
     viewer = root / '3d-models/9E71_3d_viewer_offline.html'
     level = next(l for l in legacy_model(viewer)['levels'] if l['key'] == config['legacy_level_key'])
     room = read_json(root / f"house-plan/_room-extracts/{config['floor_key']}/{config['room_id']}/room.json")
@@ -143,6 +151,15 @@ def capture(root, config, database, annotations=None):
         room['legacy_alignment_geometry'] = mapping(unary_union([
             Polygon(p['polygon']) for p in legacy_source['spaces']
             if (p.get('zone') or p.get('code')) == config['room_id'].split('-')[-1]]))
+    config = {**config, 'object_ids': room_benchtop_selection(config, room, annotations['furnishings'])}
+    needed = {i for r in annotations['furnishings'] if r['annotation_id'] in config['object_ids']
+              for i in r['data'].get('photo_ids', [])}
+    needed.update(i for unit in config.get('fitted_units', []) for i in unit['photo_ids'])
+    selected = {p['image_id']: p for p in associated}
+    extra = set(config.get('additional_photo_ids', []))
+    if extra - {p['image_id'] for p in photos}:
+        raise ValueError('Unknown additional reference photograph')
+    selected.update({p['image_id']: p for p in photos if p['image_id'] in needed | extra})
     return {'schema_version': '1.0.0', 'annotations': annotations, 'config': config, 'floor': floor,
             'building': read_json(root / 'house-plan/_spatial-reference/building.json'),
             'room': room, 'photos': selected, 'associated_photo_ids': sorted({p['image_id'] for p in associated} | set(config.get('camera_photo_ids', []))),
@@ -155,7 +172,7 @@ def finite(values):
 
 
 def validate(bundle, root):
-    if bundle['schema_version'] != '1.0.0' or bundle['annotations']['schema_version'] not in ('1.3.0', '1.4.0', '1.5.0', '1.6.0', '1.7.0', '1.8.0'):
+    if bundle['schema_version'] != '1.0.0' or bundle['annotations']['schema_version'] not in ('1.3.0', '1.4.0', '1.5.0', '1.6.0', '1.7.0', '1.8.0', '1.9.0'):
         raise ValueError('Unsupported reconstruction or annotation snapshot schema')
     config, floor = bundle['config'], bundle['floor']
     warnings, checked = [], {}
@@ -282,6 +299,16 @@ def serialize_polygons(geometry, adapter=None):
     convert = adapter.plan if adapter else lambda p: list(p)
     return [{'e': [convert(p) for p in list(g.exterior.coords)[:-1]],
              'h': [[convert(p) for p in list(r.coords)[:-1]] for r in g.interiors]} for g in polygons(geometry)]
+
+
+def serialize_fixture_parts(parts, serialize=serialize_polygons):
+    return [{**{k: v for k, v in p.items() if k != 'g'}, 'polygons': serialize(p['g'])} for p in parts]
+
+
+def fixture_display(parts):
+    bottom = min(p['bottom_m'] for p in parts)
+    return {'style': 'benchtop_fixture', 'major': True, 'placement': 'floor' if not bottom else 'benchtop',
+            'bottom_m': bottom, 'height_m': max(p['top_m'] for p in parts) - bottom}
 
 
 def line_wall(a, b, thickness):
@@ -522,12 +549,30 @@ def build_scene(bundle, root):
         landmark_checks.append({**landmark, 'mapped_legacy_xy_ft': mapped, 'error_m': math.dist(mapped, landmark['legacy_xy_ft']) * FT})
     if max((r['error_m'] for r in landmark_checks), default=0) > .001:
         raise ValueError('Landmark adapter checks failed; inspect reference transforms before generating geometry')
+    from reconstruct_benchtops import benchtop_feature, build_benchtops
+    plan_only = set(config.get('plan_only_object_ids', []))
+    benchtops, benchtop_warnings = build_benchtops([
+        benchtop_feature(r['annotation_id'], r['data'], transform(Polygon(r['data']['points_px']), adapter.matrix))
+        for r in records if r['annotation_id'] not in plan_only and
+        (r['data']['shape_type'] in ('benchtop', 'sink') or r['data'].get('on_benchtop'))
+    ], estimates['wall_height_m'])
+    warnings.extend(benchtop_warnings)
+    to_feet = [1 / FT, 0, 0, 1 / FT, 0, 0]
     scene_objects = []
     for r in records:
         d, aid = r['data'], r['annotation_id']
         if d['shape_type'] in ('wall', 'door', 'window', 'open_space'):
             continue
-        if aid in config.get('plan_only_object_ids', []):
+        if aid in plan_only:
+            continue
+        if aid in benchtops:
+            fixture = benchtops[aid]
+            parts = serialize_fixture_parts(fixture['fixture_parts'], lambda g: serialize_polygons(transform(g, to_feet)))
+            scene_objects.append({'id': aid, 'label': d['label'], 'type': d['shape_type'], 'confidence': d['confidence'],
+                                  'notes': d['notes'], 'photo_ids': d['photo_ids'], 'revision': r['revision'],
+                                  **fixture_display(parts),
+                                  'points_ft': [adapter.plan(p) for p in d['points_px']],
+                                  **fixture, 'fixture_parts': parts})
             continue
         role = config['objects'].get(aid)
         if d['shape_type'] == 'stairs' and aid in config.get('staircase', {}).get('source_ids', []):
@@ -597,10 +642,16 @@ def build_scene(bundle, root):
         if any(l['bottom_m'] <= eye <= l['top_m'] and l['geometry'].buffer(.01 / scale).covers(pos) for l in layers):
             reasons.append('Saved viewpoint intersects a reconstructed wall')
         for obj in scene_objects:
-            if obj['style'] not in ('closet', 'curtain', 'shower', 'chair', 'shelf') and obj['bottom_m'] <= eye <= obj['bottom_m'] + obj['height_m']:
-                if Polygon(obj['points_ft']).covers(plan):
-                    reasons.append('Saved viewpoint intersects an estimated object')
-                    break
+            if 'fixture_parts' in obj:
+                blocked = any(p['bottom_m'] <= eye <= p['top_m'] and
+                              any(Polygon(g['e'], g['h']).covers(plan) for g in p['polygons']) for p in obj['fixture_parts'])
+            else:
+                blocked = (obj['style'] not in ('closet', 'curtain', 'shower', 'chair', 'shelf')
+                           and obj['bottom_m'] <= eye <= obj['bottom_m'] + obj['height_m']
+                           and Polygon(obj['points_ft']).covers(plan))
+            if blocked:
+                reasons.append('Saved viewpoint intersects an estimated object')
+                break
         camera_data.append({'id': r['annotation_id'], 'revision': r['revision'], 'confidence': d['confidence'],
                             'notes': d['notes'], 'position': adapter.viewer(xy, eye),
                             'world_position': adapter.viewer(xy, eye, True), 'heading': adapter.heading(xy, d['heading_deg']),
@@ -705,7 +756,7 @@ def write_preview(root, output, scene, report, bundle, preview_catalog=None):
         template = template.replace('First floor', html.escape(scene['floor_label']))
     page = template.replace('/* EMBEDDED_LIBRARIES */', scripts[0] + '\n' + scripts[1]).replace('/* SCENE_DATA */', 'const ROOM_STUDY = ' + encoded + ';').replace('/* PREVIEW_CLIENT */', client)
     (output / 'index.html').write_text(page, encoding='utf-8')
-    build_sources = ['tools/reconstruct_room.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js', 'tools/reconstruction-geometry.js', 'tools/preview_navigation.py']
+    build_sources = ['tools/reconstruct_room.py', 'tools/reconstruct_benchtops.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js', 'tools/reconstruction-geometry.js', 'tools/preview_navigation.py']
     if 'staircase' in scene:
         build_sources.append('tools/reconstruction_stairs.py')
     if scene.get('presentation'):
