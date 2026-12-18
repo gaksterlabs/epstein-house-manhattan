@@ -315,7 +315,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertNotEqual(json_bytes(newer),json_bytes(self.bundle))
 
     def test_preview_serialization_escapes_labels_and_is_reproducible(self):
-        for name in ('reconstruction-preview.html','reconstruction-preview.js','reconstruction-geometry.js','reconstruct_room.py','preview_navigation.py'):
+        for name in ('reconstruction-preview.html','reconstruction-preview.js','reconstruction-geometry.js','reconstruct_room.py','preview_navigation.py','floor_materials.py','floor-covering-materials.js'):
             target=self.root/'tools'/name;target.parent.mkdir(exist_ok=True);target.write_bytes((ROOT/'tools'/name).read_bytes())
         b=copy.deepcopy(self.bundle);b['annotations']['furnishings'][0]['data']['label']='</script><script>window.evil=1</script>'
         output=self.root/'.asset-work/preview'

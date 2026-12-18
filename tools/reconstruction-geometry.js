@@ -157,8 +157,8 @@ function createRoomGeometry(THREE,data){
   function buildHall(hallGroup,upperGroup,cap,showUpper=true,includeUpper=true){
     if(!data.staircase)return;
     const [x0,y0,x1,y1]=data.hall_bounds_ft||data.bounds_ft;
-    // Floor insets, sampled only inside the room polygon; no photo texture invented.
-    for(let x=x0+1.2;x<x1-.8;x+=2.4)for(let y=y0+1.1;y<y1-.8;y+=2.4){
+    // Floor insets, sampled only inside the room polygon. A floor-covering texture replaces them.
+    if(!(data.hall_floor_covered||data.floor_coverings?.hall_floor_covered))for(let x=x0+1.2;x<x1-.8;x+=2.4)for(let y=y0+1.1;y<y1-.8;y+=2.4){
       const r=.19;hallGroup.add(mesh([{e:[[x-r,y],[x,y-r],[x+r,y],[x,y+r]],h:[]}],.003,.018,palette.iron));
     }
     // Fireplace at the middle of the east wall, visible in EFTA00000824.
@@ -196,4 +196,56 @@ function createRoomGeometry(THREE,data){
     return group;
   }
   return {mesh,material,palette,objectMesh,doorMesh,buildStairs,buildHall,furnishings};
+}
+/* Coved court roof with an oval glazed lantern. Metres above the room floor; plan Y maps to -Z. */
+function createCourtRoof(THREE,r,mat){
+  "use strict";
+  const [cx,cy]=r.center_m,[a,b]=r.half_m,L=r.lantern,C=r.cap;
+  const la=L.axes_m[0]/2,lb=L.axes_m[1]/2,ca=C.axes_m[0]/2,cb=C.axes_m[1]/2;
+  const roof=mat('#7c8a86'),frame=mat('#ded8c7'),wall=mat('#e2dccb'),glass=mat('#9cc3c7',.3);glass.depthWrite=false;
+  const group=new THREE.Group(),at=(x,y,z)=>new THREE.Vector3(x,z,-y);
+  const surface=(points,material)=>{const g=new THREE.BufferGeometry().setFromPoints(points);g.computeVertexNormals();const m=new THREE.Mesh(g,material);group.add(m);return m;};
+  const ellipse=(ra,rb,n)=>Array.from({length:n},(_,i)=>[cx+ra*Math.cos(i/n*Math.PI*2),cy+rb*Math.sin(i/n*Math.PI*2)]);
+  const rect=(ra,rb)=>[[cx-ra,cy-rb],[cx+ra,cy-rb],[cx+ra,cy+rb],[cx-ra,cy+rb]];
+  const ring=(outer,inner,low,high,material)=>{
+    const shape=new THREE.Shape(outer.map(p=>new THREE.Vector2(...p)));shape.holes.push(new THREE.Path(inner.map(p=>new THREE.Vector2(...p))));
+    const m=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:high-low,bevelEnabled:false}),material);m.rotation.x=-Math.PI/2;m.position.y=low;return m;
+  };
+  // The shell runs from the rectangular wall head to the oval lantern curb. Corner angles keep the hips.
+  const corner=Math.atan2(b,a),angles=[...Array.from({length:72},(_,i)=>i/72*Math.PI*2),corner,Math.PI-corner,Math.PI+corner,2*Math.PI-corner].sort((p,q)=>p-q);
+  const steps=10,rise=r.crown_m-r.spring_m;
+  const rings=Array.from({length:steps+1},(_,k)=>{
+    const t=k/steps*Math.PI/2;
+    return angles.map(v=>{
+      const c=Math.cos(v),s=Math.sin(v),edge=Math.min(a/Math.abs(c),b/Math.abs(s)),curb=1/Math.hypot(c/la,s/lb),d=curb+(edge-curb)*Math.cos(t);
+      return at(cx+d*c,cy+d*s,r.spring_m+rise*Math.sin(t));
+    });
+  });
+  const shell=[],n=angles.length;
+  for(let k=0;k<steps;k++)for(let i=0;i<n;i++){const j=(i+1)%n;shell.push(rings[k][i],rings[k][j],rings[k+1][j],rings[k][i],rings[k+1][j],rings[k+1][i]);}
+  surface(shell,roof);
+  const hip=new THREE.LineBasicMaterial({color:'#4f5b58'});
+  [corner,Math.PI-corner,Math.PI+corner,2*Math.PI-corner].forEach(v=>{
+    const i=angles.indexOf(v);group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(rings.map(points=>points[i].clone().setY(points[i].y+.012))),hip));
+  });
+  group.add(ring(rect(a+.26,b+.26),rect(a-.03,b-.03),r.spring_m-.10,r.spring_m+.03,frame));
+  // Lantern: curb, posts, glazing and head.
+  const sill=r.crown_m+.24,head=L.top_m-.12,inner=ellipse(la-.10,lb-.10,48);
+  group.add(ring(ellipse(la+.06,lb+.06,48),inner,r.crown_m-.04,sill,frame));
+  group.add(ring(ellipse(la+.08,lb+.08,48),inner,head,L.top_m,frame));
+  const glazing=ellipse(la-.02,lb-.02,48),panes=[];
+  glazing.forEach((p,i)=>{const q=glazing[(i+1)%48];panes.push(at(...p,sill),at(...q,sill),at(...q,head),at(...p,sill),at(...q,head),at(...p,head));});
+  surface(panes,glass);
+  ellipse(la-.02,lb-.02,L.posts).forEach(p=>{
+    const post=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,head-sill,8),frame);post.position.copy(at(...p,(sill+head)/2));group.add(post);
+  });
+  // Faceted conical cap with an eaves plate.
+  const eaves=ellipse(ca,cb,C.facets),cone=[];
+  group.add(ring(eaves,inner,L.top_m,C.eaves_m,frame));
+  eaves.forEach((p,i)=>cone.push(at(...p,C.eaves_m),at(...eaves[(i+1)%C.facets],C.eaves_m),at(cx,cy,C.apex_m)));
+  surface(cone,roof);
+  // Wall band between the estimated room wall height and the springing.
+  const band=r.spring_m-.10>r.wall_top_m+.01?ring(rect(a+.22,b+.22),rect(a,b),r.wall_top_m,r.spring_m-.10,wall):null;
+  if(band)group.add(band);
+  return {group,band};
 }

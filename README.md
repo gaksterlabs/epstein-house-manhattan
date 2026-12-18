@@ -144,6 +144,15 @@ reference plane just beneath F1. It follows F1 in separated views and lets the
 basement levels remain visible. The plane is off by default; its extent and
 height are illustrative.
 
+**Exterior facade**, **Cutaway** and **Separate floors** keep the current view.
+Each level in **Explore the house** has a checkbox that shows or hides it in the
+whole-building view. **Elevator** shows the lift shafts as translucent tubes.
+**Outside view** joins the floors and shows the textured exterior from the
+street with **Surroundings**: opaque ground, the street, trees and ghost massing
+of the adjoining buildings. Floors show plan-view materials made from the
+floor-covering snips; see [Floor covering references](docs/floor-coverings.md#3d-previews).
+Street layout, neighbour sizes and material sizes are illustrative.
+
 Enable **Exterior facade** in **Whole building → 3D study** to enclose the house
 in a photo-based shell: three-bay limestone front, arched entrance, balconies,
 slate mansard and dormers, setback terrace, separate roof bulkheads, east court

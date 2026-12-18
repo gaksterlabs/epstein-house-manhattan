@@ -16,7 +16,7 @@ const {pathToFileURL} = require('node:url');
     let html=await fs.readFile(source,'utf8');
     html=html.replace('<head>',`<head><base href="${new URL('./',pathToFileURL(source)).href}">`);
     assert.ok(html.includes('// BUILDING_PREVIEW_READY'));
-    html=html.replace('// BUILDING_PREVIEW_READY','window.__buildingTest={data,scene,camera,controls,renderer,groups,routes,streetLevel,exterior,building,pickable,setFloor,setMode,fit,selectFeature};');
+    html=html.replace('// BUILDING_PREVIEW_READY','window.__buildingTest={data,scene,camera,controls,renderer,groups,routes,streetLevel,exterior,surroundings,hiddenLevels,building,pickable,setFloor,setMode,fit,selectFeature};');
     const page=path.join(pageDir,'index.html');await fs.writeFile(page,html);
     let executable;
     for(const p of [process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean)){try{await fs.access(p);executable=p;break;}catch{}}
@@ -48,6 +48,37 @@ const {pathToFileURL} = require('node:url');
     const sameView=(a,b)=>assert.ok(a.every((v,i)=>Math.abs(v-b[i])<1e-6),`Canvas-only layout preserves camera position and orbit target: ${JSON.stringify({a,b})}`);
     const screenshot=async name=>{await settle();const shot=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.mkdir(output,{recursive:true});await fs.writeFile(path.join(output,name),Buffer.from(shot.data,'base64'));};
     await screenshot('building-overview.png');
+    // Plan-view floor materials, lift tubes and level switches are display features of the working build.
+    if(await evaluate('!!__buildingTest.data.floor_materials')){
+      assert.ok(await evaluate('__buildingTest.data.floors.find(f=>f.key==="floor2").floor_coverings.length>3'),'Floor 2 carries floor-covering layers');
+      assert.ok(await evaluate('(()=>{const found=[];__buildingTest.groups.get("floor2").group.traverse(o=>{if(o.userData.floorCovering)found.push(o);});return found.length>3&&found.every(m=>m.material.map&&m.geometry.attributes.uv)&&!found.some(m=>__buildingTest.pickable.includes(m));})()'),'Coverings are textured meshes that leave room selection alone');
+      assert.ok(await evaluate('__buildingTest.data.floors.find(f=>f.key==="roof").floor_coverings.every(l=>l.material.startsWith("source:"))'),'Roof regions keep their aerial snips');
+    }
+    assert.ok(await evaluate('["subcellar","cellar","floor1","floor2","floor3","floor4","floor5","floor6","floor7"].every(k=>__buildingTest.groups.get(k).lifts.children.length>=1)'),'Every level below the roof carries an elevator tube');
+    assert.equal(await evaluate('__buildingTest.groups.get("roof").lifts'),undefined,'The tube stops beneath the roof');
+    await evaluate('document.querySelector("#elevator").click()');
+    assert.equal(await evaluate('[...__buildingTest.groups.values()].some(g=>g.lifts?.visible)'),false,'Elevator switch hides the tubes');
+    await evaluate('document.querySelector("#elevator").click()');
+    const beforeLevels=await view();
+    await evaluate('document.querySelector(".level-toggle[data-level=roof]").click();document.querySelector(".level-toggle[data-level=floor7]").click()');
+    assert.equal(await evaluate('[...__buildingTest.groups].filter(([k,g])=>!g.group.visible).map(([k])=>k).sort().join()'),'floor7,roof','Level switches hide only their levels');
+    assert.equal(await evaluate('document.querySelector(".level-toggle[data-level=all]").indeterminate&&location.hash.includes("hide=roof,floor7")'),true,'Hidden levels show in the master switch and the address');
+    sameView(beforeLevels,await view());
+    await evaluate('document.querySelector(".level-toggle[data-level=all]").click();document.querySelector(".level-toggle[data-level=all]").click()');
+    assert.equal(await evaluate('[...__buildingTest.groups.values()].every(g=>g.group.visible)&&__buildingTest.hiddenLevels.size===0'),true,'Master switch restores every level');
+    // Cutaway, Exterior and Separate floors keep the current view.
+    await evaluate('(()=>{const {camera,controls}=__buildingTest;controls.enableDamping=false;controls.dispatchEvent({type:"start"});camera.position.x+=3;controls.update();})()');
+    const held=await view();
+    await evaluate('document.querySelector("#cutaway").click()');sameView(held,await view());
+    await evaluate('document.querySelector("#cutaway").click()');sameView(held,await view());
+    if(await evaluate('!!__buildingTest.exterior')){
+      await evaluate('document.querySelector("#exterior").click()');sameView(held,await view());
+      await evaluate('document.querySelector("#exterior").click()');sameView(held,await view());
+    }
+    await evaluate('document.querySelector("#exploded").click()');
+    const joined=await view();
+    assert.ok([0,2].every(i=>Math.abs(joined[i]-held[i])<1e-6&&Math.abs(joined[i+3]-held[i+3])<1e-6)&&Math.abs((joined[1]-joined[4])-(held[1]-held[4]))<1e-6,'Joining floors keeps the heading and moves only with the viewed storey');
+    await evaluate('document.querySelector("#exploded").click();__buildingTest.fit()');
     if(await evaluate('!!__buildingTest.exterior')){
       assert.equal(await evaluate('__buildingTest.exterior.visible'),false,'Exterior starts off');
       const before=await evaluate('JSON.stringify(__buildingTest.data.floors)');
@@ -65,8 +96,14 @@ const {pathToFileURL} = require('node:url');
       await evaluate('document.querySelector("#cutaway").click()');
       assert.equal(await evaluate('__buildingTest.exterior.children.every(g=>g.children.every(o=>o.material.clippingPlanes.length===0))'),true,'Full facade returns independently of separation');
       await screenshot('building-exterior-separated.png');
-      await evaluate('document.querySelector("#exploded").click()');
+      await evaluate('document.querySelector("#exploded").click();__buildingTest.fit()');
       assert.equal(await evaluate('__buildingTest.exterior.children.every(g=>Math.abs(g.position.y)<1e-8)'),true,'Facade rejoins at drawing elevations');
+      assert.equal(await evaluate('__buildingTest.surroundings.visible&&!document.querySelector("#surroundings").disabled'),true,'Joined exterior shows the street and neighbour massing');
+      assert.ok(await evaluate('__buildingTest.surroundings.children.length>20&&__buildingTest.surroundings.children.every(o=>!__buildingTest.pickable.includes(o))'),'Surroundings hold ground, street, trees and ghost massing without intercepting selection');
+      if(await evaluate('!!__buildingTest.data.exterior_materials'))assert.ok(await evaluate('(()=>{let n=0;__buildingTest.exterior.traverse(o=>{if(o.material?.map)n++;});return n>20;})()'),'Facade parts carry textures');
+      await evaluate('document.querySelector("#surroundings").click()');
+      assert.equal(await evaluate('__buildingTest.surroundings.visible'),false,'Surroundings switch off independently');
+      await evaluate('document.querySelector("#surroundings").click()');
       assert.equal(await evaluate('(()=>{const b=__buildingTest.data.exterior_facade.bounds_m;__buildingTest.camera.updateMatrixWorld();return [0,1].every(i=>[0,1].every(j=>[0,1].every(k=>{const p=new THREE.Vector3(b[i?3:0],b[j?4:1],b[k?5:2]).project(__buildingTest.camera);return Math.abs(p.x)<=1&&Math.abs(p.y)<=1})));})()'),true,'Exterior fits the viewport');
       await screenshot('building-exterior-front.png');
       await evaluate('(()=>{const {camera,controls}=__buildingTest;controls.enableDamping=false;camera.position.z=2*controls.target.z-camera.position.z;controls.update()})()');
@@ -247,6 +284,22 @@ const {pathToFileURL} = require('node:url');
     await screenshot('building-floor1-full.png');
     await evaluate('document.querySelector("#cutaway").click();__buildingTest.setFloor("floor3");document.querySelector("#labels").click()');
     await screenshot('building-floor3.png');
+    {
+      const roofs='__buildingTest.groups.get("floor3").courtRoofs';
+      assert.equal(await evaluate(roofs+'.children.length===1&&!'+roofs+'.visible'),true,'Cutaway hides the court roof');
+      await evaluate('document.querySelector("#cutaway").click()');
+      assert.equal(await evaluate('(()=>{const f=__buildingTest.data.floors.find(f=>f.key==="floor3"),r=f.court_roofs[0],box=new THREE.Box3().setFromObject('+roofs+');return '+roofs+'.visible&&Math.abs(box.max.y-r.cap.apex_m)<.01&&Math.abs(box.min.y-r.wall_top_m)<.01&&__buildingTest.pickable.some(m=>m.userData.feature?.id===r.id);})()'),true,'Full walls show the selectable court roof from the wall head to the apex');
+      await screenshot('building-floor3-court-roof.png');
+      await evaluate('document.querySelector("#cutaway").click()');
+    }
+    if(await evaluate('Boolean(__buildingTest.exterior)')){
+      await evaluate('document.querySelector("#street-view").click()');
+      assert.equal(await evaluate('(()=>{const t=__buildingTest,f=t.data.floors.find(f=>f.key==="floor1"),ground=t.groups.get(f.key).group.position.y-f.slab_thickness_m-.02,b=t.data.exterior_facade.bounds_m,q=id=>document.getElementById(id).checked;return q("exterior")&&!q("exploded")&&!q("cutaway")&&Math.abs(t.camera.position.y-ground-1.65)<1e-6&&-t.camera.position.z<-b[5]-12&&Math.abs(t.camera.position.x-(b[0]+b[3])/2)<1e-6&&t.controls.target.y>t.camera.position.y&&t.camera.fov>50&&t.surroundings.visible;})()'),true,'Street view stands at eye level across the roadway and faces the front');
+      await screenshot('building-street-view.png');
+      await evaluate('document.querySelector("#outside-view").click()');
+      assert.equal(await evaluate('__buildingTest.camera.fov===42&&document.querySelector("#cutaway").checked&&document.querySelector("#outside-view").getAttribute("aria-pressed")==="false"'),true,'Leaving the outside view restores the study camera and settings');
+      await evaluate('__buildingTest.setFloor("floor3")');
+    }
     await evaluate('(()=>{const f=__buildingTest.data.floors.find(f=>f.key==="floor1");__buildingTest.setFloor(f.key);__buildingTest.selectFeature(f,f.objects.find(o=>o.photo_ids.some(i=>__buildingTest.data.photos[i])));})()');
     await evaluate('new Promise(resolve=>{const i=document.querySelector("#evidence img");if(i.complete)resolve();else{i.onload=resolve;i.onerror=resolve;}})');
     assert.ok(await evaluate('document.querySelector("#evidence img").naturalWidth>0'),'Original linked photograph loads');

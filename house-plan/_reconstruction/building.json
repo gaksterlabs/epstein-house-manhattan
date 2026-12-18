@@ -827,6 +827,40 @@
     "floor": "subcellar",
     "trace": "house-plan/_reconstruction/subcellar-mechanical.json"
   },
+  "court_roofs": [
+    {
+      "id": "F3-BATH-COURT-ROOF",
+      "label": "Master Bath Court roof and lantern",
+      "floor": "floor3",
+      "space_id": "F3-UNLABELLED-004",
+      "spring_m": 4.85,
+      "crown_m": 6.3,
+      "lantern": {
+        "axes_m": [2.94, 2.06],
+        "top_m": 7.62,
+        "posts": 12
+      },
+      "cap": {
+        "axes_m": [4.02, 3.17],
+        "eaves_m": 7.74,
+        "apex_m": 8.82,
+        "facets": 16
+      },
+      "status": "Drawing-led estimate; not visible in the 2019 photographs",
+      "sources": [
+        "EFTA00523828: Despont section through Master Bathroom Court 3-18, 1/4 in = 1 ft",
+        "EFTA00258301: Despont A-292, Master Bathroom 3-18 east and south elevations, revised April 1991",
+        "Fourth-floor plan: oval opening marked Open to Below. Fifth-floor plan: Master Bath Court roof, see A-446",
+        "EFTA00522983: Alberto Pinto, Master Bathroom 3-18 proposal 2, 14 November 2017",
+        "EFTA01084314 p. 26: 2010 roof plan with the skylight above the light court"
+      ],
+      "notes": [
+        "Coved roof over the Master Bathroom Court with an oval glazed lantern and a faceted conical cap. The form follows the Despont section (EFTA00523828), elevations A-292 (EFTA00258301) and the fourth- and fifth-floor plans.",
+        "Heights are scaled from the 1/4 in section: springing 4.85 m, crown 6.30 m, lantern head 7.62 m and apex 8.82 m above the third-floor finish. Lantern and cap sizes are scaled from the plans. All sizes, colours and the post count are approximate.",
+        "The 2019 photographs show a scaffold deck below the ceiling, so the roof is not confirmed as built or as surviving. It stands at the foot of the light court, below the roof skylight."
+      ]
+    }
+  ],
   "exterior_facade": {
     "schema_version": "1.0.0",
     "status": "Rear and roof traced from the 2010 facade inspection. Dimensions and roof heights remain approximate.",

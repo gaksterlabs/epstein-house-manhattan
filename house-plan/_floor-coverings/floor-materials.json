@@ -1,0 +1,1087 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Plan-view materials for 3D previews. assets maps a floor-covering snip to the material that represents it; spaces holds optional overrides by floor/space or AREA id. Approximate visual references only.",
+  "texture_px": 512,
+  "materials": {
+    "carpet-rib-charcoal": {
+      "label": "Ribbed carpet, charcoal brown",
+      "pattern": "rib",
+      "size_m": [
+        0.3,
+        0.3
+      ],
+      "params": {
+        "ribs": 12,
+        "color": "#4f4744",
+        "dark": "#2c2523"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-rib-charcoal.jpg",
+      "sha256": "5e77a448f27b5d6a92c444249c36d2aa9783cddfd8627f9b8ad23f957e07e523",
+      "average_color": "#3d3633"
+    },
+    "carpet-plain-midnight": {
+      "label": "Plain carpet, midnight blue",
+      "pattern": "plain",
+      "size_m": [
+        1,
+        1
+      ],
+      "params": {
+        "color": "#1e1e27",
+        "mottle": 0.08,
+        "speckle": 0.05
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-plain-midnight.jpg",
+      "sha256": "5cba8a75bb046307c1e574f989c9bb6143ca2db5eadac9442d8cdb0b81b9f1cb",
+      "average_color": "#1e1e27"
+    },
+    "stone-verde-olive": {
+      "label": "Veined stone, dark olive",
+      "pattern": "stone",
+      "size_m": [
+        1.6,
+        1.6
+      ],
+      "params": {
+        "color": "#51473a",
+        "vein": "#7a705c",
+        "contrast": 0.2
+      },
+      "texture": "house-plan/_floor-coverings/materials/stone-verde-olive.jpg",
+      "sha256": "db6ddd4070a36fff34ae34016b5c40d68e03d891b91824b9380c4e5922d91141",
+      "average_color": "#51473a"
+    },
+    "limestone-octagon-cabochon": {
+      "label": "Cream limestone octagons with dark square insets",
+      "pattern": "octagon",
+      "size_m": [
+        1.46,
+        1.46
+      ],
+      "params": {
+        "count": 2,
+        "color": "#d2c5ae",
+        "joint_color": "#a8977f",
+        "inset": 0.055,
+        "inset_color": "#3a2418"
+      },
+      "texture": "house-plan/_floor-coverings/materials/limestone-octagon-cabochon.jpg",
+      "sha256": "607a043a759998b4d3a69133392043028e550ec8bfc190dbc9507218ca1fa319",
+      "average_color": "#cec1aa"
+    },
+    "stone-paver-umber": {
+      "label": "Stone pavers, umber",
+      "pattern": "plank",
+      "size_m": [
+        0.9,
+        0.9
+      ],
+      "params": {
+        "rows": 2,
+        "per_row": 2,
+        "stagger": 0.5,
+        "figure": "stone",
+        "color": "#5e4c3f",
+        "joint_color": "#3a2c24",
+        "variation": 0.07,
+        "grain": 0.12,
+        "joint": 0.004
+      },
+      "texture": "house-plan/_floor-coverings/materials/stone-paver-umber.jpg",
+      "sha256": "dcf43946026b63a7af53eeff1e820922a1b161d0c03b27e2ec1a0e00daa5b83e",
+      "average_color": "#5e4c3f"
+    },
+    "carpet-pinstripe-blush": {
+      "label": "Carpet with fine stripes, blush beige",
+      "pattern": "pinstripe",
+      "size_m": [
+        0.44,
+        0.44
+      ],
+      "params": {
+        "bands": 4,
+        "line": 0.012,
+        "dots": 40,
+        "color": "#b39c8e",
+        "dark": "#8d7567"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-pinstripe-blush.jpg",
+      "sha256": "fdd70b722226b83dc7c8b5dfc91dd2a8910b84fbcc80c09c1401e958909befb3",
+      "average_color": "#b19a8c"
+    },
+    "wood-plank-olive-oak": {
+      "label": "Polished oak boards, olive brown",
+      "pattern": "plank",
+      "size_m": [
+        2.4,
+        0.6
+      ],
+      "params": {
+        "rows": 4,
+        "per_row": 2,
+        "aspect": 0.25,
+        "color": "#725c3c",
+        "joint_color": "#3d2f1c"
+      },
+      "orient": "long-axis",
+      "texture": "house-plan/_floor-coverings/materials/wood-plank-olive-oak.jpg",
+      "sha256": "05614cde0d10474235195084d0d273de5d8e0ae7864a9da0985805467009b543",
+      "average_color": "#6e583a"
+    },
+    "wood-plank-walnut": {
+      "label": "Dark walnut boards",
+      "pattern": "plank",
+      "size_m": [
+        2.4,
+        0.48
+      ],
+      "params": {
+        "rows": 4,
+        "per_row": 2,
+        "aspect": 0.2,
+        "color": "#50331c",
+        "joint_color": "#2a180b"
+      },
+      "orient": "long-axis",
+      "texture": "house-plan/_floor-coverings/materials/wood-plank-walnut.jpg",
+      "sha256": "bfe5fc2742500cf1674604de84f745c6afd7275c197a413cdf65dc21a5e9e7a2",
+      "average_color": "#53351d"
+    },
+    "parquet-versailles-chestnut": {
+      "label": "Versailles parquet, chestnut",
+      "pattern": "versailles",
+      "size_m": [
+        1,
+        1
+      ],
+      "params": {
+        "color": "#6f3a1b",
+        "joint_color": "#2e1508"
+      },
+      "texture": "house-plan/_floor-coverings/materials/parquet-versailles-chestnut.jpg",
+      "sha256": "1d1d8850df13a2a2d3d3b2c99f9ff208ad5e1fec469ee07139417c98786f6a96",
+      "average_color": "#683619"
+    },
+    "parquet-versailles-oak": {
+      "label": "Versailles parquet, aged oak",
+      "pattern": "versailles",
+      "size_m": [
+        1,
+        1
+      ],
+      "params": {
+        "color": "#7a5536",
+        "joint_color": "#3b2717"
+      },
+      "texture": "house-plan/_floor-coverings/materials/parquet-versailles-oak.jpg",
+      "sha256": "4542b87199f0920d29b0f9b1c6b35d404f9c3ec2f0e72c9973a3e85de5452391",
+      "average_color": "#765234"
+    },
+    "parquet-versailles-dark": {
+      "label": "Versailles parquet, dark",
+      "pattern": "versailles",
+      "size_m": [
+        1,
+        1
+      ],
+      "params": {
+        "color": "#3a2617",
+        "joint_color": "#170d07"
+      },
+      "texture": "house-plan/_floor-coverings/materials/parquet-versailles-dark.jpg",
+      "sha256": "9d5a4d116b832777bd34dffed8fe1857dba2a16085624132e906bb62c270bbca",
+      "average_color": "#382416"
+    },
+    "carpet-grid-grey": {
+      "label": "Stair carpet, grey with a pale grid",
+      "pattern": "grid",
+      "size_m": [
+        0.32,
+        0.32
+      ],
+      "params": {
+        "count": 4,
+        "color": "#959494",
+        "line_color": "#b9b8b8",
+        "line": 0.03,
+        "line_strength": 0.8,
+        "speckle": 0.05
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-grid-grey.jpg",
+      "sha256": "abaa8bcb8b5de0e9753faaec78860ada2fa2a44be4b4836d56b45cb5219b1264",
+      "average_color": "#9c9b9b"
+    },
+    "carpet-plain-navy": {
+      "label": "Plain carpet, navy",
+      "pattern": "plain",
+      "size_m": [
+        1,
+        1
+      ],
+      "params": {
+        "color": "#24314c",
+        "mottle": 0.08,
+        "speckle": 0.05
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-plain-navy.jpg",
+      "sha256": "9caf5243e6e1c8b803a3cbedd88288e6ee7d8269d103d1c9e98731e43fe5f0f2",
+      "average_color": "#24314c"
+    },
+    "carpet-lattice-periwinkle": {
+      "label": "Trellis carpet, periwinkle blue",
+      "pattern": "lattice",
+      "size_m": [
+        0.4,
+        0.4
+      ],
+      "params": {
+        "count": 3,
+        "color": "#8da4dc",
+        "dark": "#2f3a66",
+        "line": 0.012,
+        "spot": 0.022
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-lattice-periwinkle.jpg",
+      "sha256": "a71173783cbdb37ff36fd9263ad1777723f2cb6cd4645fb0fb646940680ac510",
+      "average_color": "#849ad1"
+    },
+    "carpet-lattice-royal": {
+      "label": "Trellis carpet, royal blue",
+      "pattern": "lattice",
+      "size_m": [
+        0.4,
+        0.4
+      ],
+      "params": {
+        "count": 3,
+        "color": "#1f4273",
+        "dark": "#0e1d38",
+        "line": 0.012,
+        "spot": 0.022
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-lattice-royal.jpg",
+      "sha256": "8f6e91624f48073e3aa916db8f26f23c3644e459e94f2f19339f8aa2a4850336",
+      "average_color": "#1d3f6d"
+    },
+    "rug-persian-navy": {
+      "label": "All-over floral rug, navy and salmon",
+      "pattern": "persian",
+      "size_m": [
+        1.6,
+        1.6
+      ],
+      "params": {
+        "color": "#252b37",
+        "flower": "#b98570",
+        "light": "#cdb7a0",
+        "accent": "#8d4a3c"
+      },
+      "texture": "house-plan/_floor-coverings/materials/rug-persian-navy.jpg",
+      "sha256": "0a0e6373186d9eb8220c404ed35afc392e06fb61bd183e8c08d8acb6a0e7f5d6",
+      "average_color": "#53484a"
+    },
+    "carpet-damask-olive": {
+      "label": "Damask carpet, olive gold",
+      "pattern": "damask",
+      "size_m": [
+        0.9,
+        0.9
+      ],
+      "params": {
+        "color": "#6f5f43",
+        "motif": "#a39678"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-damask-olive.jpg",
+      "sha256": "a9d9bf6e63b605d681a33aa12fcc34a1967b6458671d608b446e57b2df458ae9",
+      "average_color": "#756549"
+    },
+    "carpet-damask-cream": {
+      "label": "Damask carpet, cream",
+      "pattern": "damask",
+      "size_m": [
+        0.9,
+        0.9
+      ],
+      "params": {
+        "color": "#d9c3ad",
+        "motif": "#eadbc8",
+        "strength": 0.7
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-damask-cream.jpg",
+      "sha256": "3eed3917241c4adaeda97fcf29bd0d09a303a38bb085cd6e1368d3c1f15e2c4a",
+      "average_color": "#dbc5af"
+    },
+    "carpet-damask-taupe": {
+      "label": "Damask carpet, taupe",
+      "pattern": "damask",
+      "size_m": [
+        0.9,
+        0.9
+      ],
+      "params": {
+        "color": "#62554e",
+        "motif": "#7d7370"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-damask-taupe.jpg",
+      "sha256": "472f74921136cd2a379afa360ab47e8a32c9898dc262e45cd0d492c45af25e1a",
+      "average_color": "#655852"
+    },
+    "carpet-plush-chocolate": {
+      "label": "Plush carpet, chocolate",
+      "pattern": "plain",
+      "size_m": [
+        1.2,
+        1.2
+      ],
+      "params": {
+        "color": "#59432f",
+        "mottle": 0.12,
+        "beta": 2.6
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-plush-chocolate.jpg",
+      "sha256": "b81d4d4fcab690c12c3bebb1723c5adcb1a9d6b9af4ffff94d38f497d545fd0a",
+      "average_color": "#59432f"
+    },
+    "carpet-grid-navy-sand": {
+      "label": "Sand relief carpet with a navy grid",
+      "pattern": "grid",
+      "size_m": [
+        1.1,
+        1.1
+      ],
+      "params": {
+        "count": 1,
+        "color": "#968c7d",
+        "line_color": "#212e4b",
+        "line": 0.065,
+        "emboss": 14,
+        "emboss_depth": 0.07
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-grid-navy-sand.jpg",
+      "sha256": "e70c6e2c5642bc8d181c95d8fdf35e91aa7e56cd188fb2a03ce26b22363acc89",
+      "average_color": "#898279"
+    },
+    "carpet-scallop-ivory": {
+      "label": "Carved carpet, ivory",
+      "pattern": "scallop",
+      "size_m": [
+        0.6,
+        0.6
+      ],
+      "params": {
+        "count": 3,
+        "color": "#dcd3ce"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-scallop-ivory.jpg",
+      "sha256": "9c57c4e89d195ba4cfae62b53e55c29fe80c8228b8cc4ac401f9a818732ef87f",
+      "average_color": "#e0d7d2"
+    },
+    "carpet-tartan-dark": {
+      "label": "Tartan carpet, dark navy and green",
+      "pattern": "tartan",
+      "size_m": [
+        0.4,
+        0.4
+      ],
+      "params": {
+        "sett": [
+          [
+            "navy",
+            10
+          ],
+          [
+            "black",
+            3
+          ],
+          [
+            "green",
+            10
+          ],
+          [
+            "yellow",
+            1
+          ],
+          [
+            "green",
+            3
+          ],
+          [
+            "black",
+            3
+          ],
+          [
+            "navy",
+            4
+          ],
+          [
+            "red",
+            1
+          ],
+          [
+            "navy",
+            4
+          ]
+        ],
+        "colors": {
+          "navy": "#1b2433",
+          "black": "#101316",
+          "green": "#2c3a33",
+          "yellow": "#b9a66a",
+          "red": "#8a3b34"
+        }
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-tartan-dark.jpg",
+      "sha256": "f9a2b6c0ce1eb37ea3d1fa89a9d7c6f3eb192c23d3addf01c4b535db285b21ce",
+      "average_color": "#262d30"
+    },
+    "carpet-tartan-light": {
+      "label": "Tartan carpet, blue grey and green",
+      "pattern": "tartan",
+      "size_m": [
+        0.4,
+        0.4
+      ],
+      "params": {
+        "sett": [
+          [
+            "navy",
+            10
+          ],
+          [
+            "black",
+            3
+          ],
+          [
+            "green",
+            10
+          ],
+          [
+            "yellow",
+            1
+          ],
+          [
+            "green",
+            3
+          ],
+          [
+            "black",
+            3
+          ],
+          [
+            "navy",
+            4
+          ],
+          [
+            "red",
+            1
+          ],
+          [
+            "navy",
+            4
+          ]
+        ],
+        "colors": {
+          "navy": "#4d5672",
+          "black": "#393d41",
+          "green": "#6c7a6c",
+          "yellow": "#cfc9a8",
+          "red": "#a65252"
+        }
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-tartan-light.jpg",
+      "sha256": "f61b85ad8a9da40891938fcc7c7206f4291cd73ec78970fddf5db10e724a9cb9",
+      "average_color": "#5a6169"
+    },
+    "resilient-tan": {
+      "label": "Sheet flooring, tan",
+      "pattern": "plain",
+      "size_m": [
+        1.5,
+        1.5
+      ],
+      "params": {
+        "color": "#b19675",
+        "mottle": 0.06,
+        "speckle": 0.015,
+        "beta": 2.8
+      },
+      "texture": "house-plan/_floor-coverings/materials/resilient-tan.jpg",
+      "sha256": "79982534e6701fb4bb8018db606ceca67e5b2f438184a09c8472ea4ea20558d9",
+      "average_color": "#b19675"
+    },
+    "wood-strip-honey": {
+      "label": "Strip wood floor, honey",
+      "pattern": "plank",
+      "size_m": [
+        1.8,
+        0.56
+      ],
+      "params": {
+        "rows": 8,
+        "per_row": 2,
+        "aspect": 0.31,
+        "color": "#a17749",
+        "joint_color": "#6b4a2a",
+        "variation": 0.06,
+        "grain": 0.06
+      },
+      "orient": "long-axis",
+      "texture": "house-plan/_floor-coverings/materials/wood-strip-honey.jpg",
+      "sha256": "476a3645a9b557514f85d26f6f02d02483b373235567db43230a85d5a30831d2",
+      "average_color": "#9e7547"
+    },
+    "wood-strip-natural": {
+      "label": "Strip wood floor, natural oak",
+      "pattern": "plank",
+      "size_m": [
+        1.8,
+        0.56
+      ],
+      "params": {
+        "rows": 8,
+        "per_row": 2,
+        "aspect": 0.31,
+        "color": "#a38b6b",
+        "joint_color": "#6f5a40",
+        "variation": 0.06,
+        "grain": 0.06
+      },
+      "orient": "long-axis",
+      "texture": "house-plan/_floor-coverings/materials/wood-strip-natural.jpg",
+      "sha256": "a61cd844f9f7a67d6d699ef54e36c9a76dfb97806a3d55d449f664c7996e9008",
+      "average_color": "#a1896a"
+    },
+    "carpet-plush-olive-gold": {
+      "label": "Plush carpet, olive gold",
+      "pattern": "plain",
+      "size_m": [
+        1.2,
+        1.2
+      ],
+      "params": {
+        "color": "#86692a",
+        "mottle": 0.12,
+        "beta": 2.6
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-plush-olive-gold.jpg",
+      "sha256": "bca9fe5ada5a267d8c6ce39db1c037cdd688ea84cf7f2a91da85af57b7a72f01",
+      "average_color": "#86692a"
+    },
+    "carpet-plush-amber": {
+      "label": "Plush carpet, amber gold",
+      "pattern": "plain",
+      "size_m": [
+        1.2,
+        1.2
+      ],
+      "params": {
+        "color": "#a98643",
+        "mottle": 0.12,
+        "beta": 2.6
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-plush-amber.jpg",
+      "sha256": "041fbc3e542282c2f41b0f9fc498967d506b286ce8c62618c284acb59800181b",
+      "average_color": "#a98643"
+    },
+    "concrete-light": {
+      "label": "Concrete, light grey",
+      "pattern": "plain",
+      "size_m": [
+        2,
+        2
+      ],
+      "params": {
+        "color": "#bdb8ac",
+        "mottle": 0.07,
+        "speckle": 0.03,
+        "beta": 2.8
+      },
+      "texture": "house-plan/_floor-coverings/materials/concrete-light.jpg",
+      "sha256": "33b508a42cc5c569655e26f34def2affdddfd83a3d372c6664cc229ecbddce0f",
+      "average_color": "#bdb8ac"
+    },
+    "concrete-warm": {
+      "label": "Concrete, warm grey",
+      "pattern": "plain",
+      "size_m": [
+        2,
+        2
+      ],
+      "params": {
+        "color": "#9d978c",
+        "mottle": 0.07,
+        "speckle": 0.03,
+        "beta": 2.8
+      },
+      "texture": "house-plan/_floor-coverings/materials/concrete-warm.jpg",
+      "sha256": "82e5d8f072b81aa8f13c5091befd37089486ec82321d52ad6bc46433d44c4489",
+      "average_color": "#9d978c"
+    },
+    "concrete-dark": {
+      "label": "Concrete, dark grey brown",
+      "pattern": "plain",
+      "size_m": [
+        2,
+        2
+      ],
+      "params": {
+        "color": "#615b50",
+        "mottle": 0.07,
+        "speckle": 0.04,
+        "beta": 2.8
+      },
+      "texture": "house-plan/_floor-coverings/materials/concrete-dark.jpg",
+      "sha256": "ddd9cf56023d82a377a79ba0e4290913d394d7f82498c095b03613483fcc93f9",
+      "average_color": "#615b50"
+    },
+    "tile-diagonal-grey": {
+      "label": "Grey floor tile, laid on the diagonal",
+      "pattern": "grid",
+      "size_m": [
+        0.6,
+        0.6
+      ],
+      "params": {
+        "count": 2,
+        "color": "#918d89",
+        "line_color": "#7c7874",
+        "line": 0.012,
+        "tile_variation": 0.03
+      },
+      "texture": "house-plan/_floor-coverings/materials/tile-diagonal-grey.jpg",
+      "sha256": "d7dd13daf7fdfe7b242ecf8607ac0c421e9d09442093c4b78d006bdeababb7fc",
+      "average_color": "#8e8a86"
+    },
+    "tile-square-white": {
+      "label": "Small square tile, white",
+      "pattern": "grid",
+      "size_m": [
+        0.4,
+        0.4
+      ],
+      "params": {
+        "count": 4,
+        "color": "#d6d6d4",
+        "line_color": "#a5a5a2",
+        "line": 0.02,
+        "tile_variation": 0.02,
+        "speckle": 0.01
+      },
+      "texture": "house-plan/_floor-coverings/materials/tile-square-white.jpg",
+      "sha256": "985c7b6c7b7cfc1fcd17082042425cf28fcf0a0bbc340122ff04870cb0594b41",
+      "average_color": "#cececc"
+    },
+    "tile-plank-grey": {
+      "label": "Long stone tile, pale grey",
+      "pattern": "plank",
+      "size_m": [
+        2.4,
+        0.6
+      ],
+      "params": {
+        "rows": 2,
+        "per_row": 2,
+        "stagger": 0.5,
+        "figure": "stone",
+        "aspect": 0.25,
+        "color": "#b0afab",
+        "joint_color": "#8b8a85",
+        "variation": 0.03,
+        "grain": 0.05
+      },
+      "orient": "long-axis",
+      "texture": "house-plan/_floor-coverings/materials/tile-plank-grey.jpg",
+      "sha256": "bbd7030c9c540b88428a5b3f9964d95a9260c541d6fbd25534beb105d3ad032a",
+      "average_color": "#afaeaa"
+    },
+    "carpet-keyfret-pearl": {
+      "label": "Diamond relief carpet, pearl grey",
+      "pattern": "keyfret",
+      "size_m": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "color": "#b3ada3"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-keyfret-pearl.jpg",
+      "sha256": "ca76c17822f13efd0f8b9051384bf569fc5fe739ac5f741f062b40b495bfbbd7",
+      "average_color": "#b3ada3"
+    },
+    "carpet-keyfret-blush": {
+      "label": "Diamond relief carpet, blush beige",
+      "pattern": "keyfret",
+      "size_m": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "color": "#b0a297"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-keyfret-blush.jpg",
+      "sha256": "751ca699bb70ac51703e24ec6ca3e6e77ef0865d84f930ff25f014fa75b68481",
+      "average_color": "#b0a297"
+    },
+    "carpet-keyfret-taupe": {
+      "label": "Diamond relief carpet, taupe",
+      "pattern": "keyfret",
+      "size_m": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "color": "#857263"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-keyfret-taupe.jpg",
+      "sha256": "c9b7a2ee9052d88b9b97b0791acdfbc15ca51941ecae974dbc9226b48f4c3e45",
+      "average_color": "#857263"
+    },
+    "carpet-keyfret-graphite": {
+      "label": "Diamond relief carpet, graphite",
+      "pattern": "keyfret",
+      "size_m": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "color": "#5a5754"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-keyfret-graphite.jpg",
+      "sha256": "5462c0c76afb09f5d94f1a9729d885899eb90b7b9183ec8fa57a9984735b259a",
+      "average_color": "#5a5754"
+    },
+    "carpet-weave-charcoal": {
+      "label": "Woven carpet, charcoal",
+      "pattern": "weave",
+      "size_m": [
+        0.2,
+        0.2
+      ],
+      "params": {
+        "count": 16,
+        "color": "#4a494a",
+        "dark": "#1f1e21"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-weave-charcoal.jpg",
+      "sha256": "8d79a89b0e67ca8c579dbe2374382cf40daaf49a479ad10559e6087256e2b6b2",
+      "average_color": "#2a292b"
+    },
+    "carpet-plain-greige": {
+      "label": "Plain carpet, greige",
+      "pattern": "plain",
+      "size_m": [
+        1,
+        1
+      ],
+      "params": {
+        "color": "#7f7867",
+        "mottle": 0.05,
+        "speckle": 0.05
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-plain-greige.jpg",
+      "sha256": "b3a2adf744b9dd5646d1537278b880af2e9318c0371c07ba1e9e5419fe258bc1",
+      "average_color": "#7f7867"
+    },
+    "carpet-medallion-crimson": {
+      "label": "Trellis carpet with roundels, crimson",
+      "pattern": "medallion",
+      "size_m": [
+        0.5,
+        0.5
+      ],
+      "params": {
+        "color": "#74141a",
+        "dark": "#1e0709"
+      },
+      "texture": "house-plan/_floor-coverings/materials/carpet-medallion-crimson.jpg",
+      "sha256": "aac74104aa816e32ea2fd35d203573dc64c7935a728d8d361fe0dfc661b217a5",
+      "average_color": "#6c1319"
+    },
+    "tile-checker-black-white": {
+      "label": "Checker tile, black and white",
+      "pattern": "checker",
+      "size_m": [
+        0.61,
+        0.61
+      ],
+      "params": {
+        "count": 2,
+        "color": "#c9c5bd",
+        "dark": "#2c2b2a"
+      },
+      "texture": "house-plan/_floor-coverings/materials/tile-checker-black-white.jpg",
+      "sha256": "63dec753b7f890bffef831a5f8c1e7b3732d2965642a7cf837432d1f5c51ed86",
+      "average_color": "#7a7773"
+    },
+    "tile-checker-black-cream": {
+      "label": "Checker tile, black and cream",
+      "pattern": "checker",
+      "size_m": [
+        0.61,
+        0.61
+      ],
+      "params": {
+        "count": 2,
+        "color": "#e2d6c6",
+        "dark": "#332c27"
+      },
+      "texture": "house-plan/_floor-coverings/materials/tile-checker-black-cream.jpg",
+      "sha256": "b57a71721c8e1afecc594b4181a9590b2cffb9cd428c28f14ed9bb81011b14ea",
+      "average_color": "#8a8076"
+    },
+    "resilient-greige": {
+      "label": "Sheet flooring, greige",
+      "pattern": "plain",
+      "size_m": [
+        1.5,
+        1.5
+      ],
+      "params": {
+        "color": "#9c9184",
+        "mottle": 0.04,
+        "speckle": 0.03
+      },
+      "texture": "house-plan/_floor-coverings/materials/resilient-greige.jpg",
+      "sha256": "15e3b85545ab187e129bd373dcef5fd719056adfb1358c4f79c6685f42fa7348",
+      "average_color": "#9c9184"
+    },
+    "resilient-pearl-grey": {
+      "label": "Sheet flooring, pearl grey",
+      "pattern": "plain",
+      "size_m": [
+        1.5,
+        1.5
+      ],
+      "params": {
+        "color": "#aba698",
+        "mottle": 0.04,
+        "speckle": 0.04
+      },
+      "texture": "house-plan/_floor-coverings/materials/resilient-pearl-grey.jpg",
+      "sha256": "f17bdbb892e237806b49a388c1e9b9ea3176e34d5d7f3b4d514d3a9e5ef79d9b",
+      "average_color": "#aba698"
+    }
+  },
+  "assets": {
+    "f3a9a00ce938beecb11135b0ffa44edab5259e1d8206da559405bec79eb33e38": {
+      "material": "carpet-weave-charcoal"
+    },
+    "341575fcffce4c63a48070a693a0e88db49d8df3b3cea7906da688ea88769f0a": {
+      "material": "tile-checker-black-white"
+    },
+    "2502c3bf088547c329315b398ea47713599a1c3c8d604192ee47fd704a341b85": {
+      "material": "tile-checker-black-white"
+    },
+    "308ab0982bfaf4a11a5a1b29699ad713a3bd74c4cd85364e99ce52291484a41c": {
+      "material": "tile-checker-black-white"
+    },
+    "a106c41f0afa5985c4716882fc6f5f2a9ac448da1e275f5ac637fadbfbdce4bb": {
+      "material": "resilient-greige"
+    },
+    "ee94121c32f7ea786d0cd523e3814bca5534800d89dc678fe73cbdca8b92469d": {
+      "material": "carpet-weave-charcoal"
+    },
+    "fd9fe5d08778791b42dd00ca4d8b5abadb69a36c157a3ef1d72ad532cb72fca9": {
+      "material": "resilient-pearl-grey"
+    },
+    "89889f7cb6c994d6bdc76229366ec20c2c8b3c2c91fc0ed6b198ac8a50640fc4": {
+      "material": "tile-checker-black-cream"
+    },
+    "05d68adb4a84ce1129cc7431c69baacff230d30e8bbf55881796501e7fcbf36c": {
+      "material": "carpet-rib-charcoal"
+    },
+    "eee438cdfb935fa11e090b12b24784289e0135a4066c1e174c4acbb4a6613000": {
+      "material": "carpet-plain-midnight"
+    },
+    "dfc8c552c445f748ad195298393bca8e09d223e665060c95e832a0df2ed07cf6": {
+      "material": "stone-verde-olive"
+    },
+    "c7b6f66435b1a7884053b8cd43392f58e45ff1825626362f1859e1c3c7fcbfcd": {
+      "material": "limestone-octagon-cabochon"
+    },
+    "790943bec421505eec6843da57668d3e221e89a031b2b1488468d7842533dcf2": {
+      "material": "stone-paver-umber"
+    },
+    "4ad514939ad9543537c92e65c4c19bff3fac927d0088c6aeba594f598540e60f": {
+      "material": "carpet-pinstripe-blush"
+    },
+    "0390442bdf66fed44906c4985b1d9e6c1fd543a2de692f764a3eff6fa167cb3a": {
+      "material": "wood-plank-olive-oak"
+    },
+    "56cc926f4ddabf62484b3b24bcbbe8262aeff7578506d19fe29696fcdc108467": {
+      "material": "wood-plank-walnut"
+    },
+    "9d63fc0467bfd453dcf611461f96c9faf6f4726e09ba14bc075fd5df38c033e2": {
+      "material": "parquet-versailles-chestnut"
+    },
+    "8ccb1a85605b08b6910b52835ba87683848143e1149538530013147e3c5497e0": {
+      "material": "wood-plank-olive-oak"
+    },
+    "f50af99c86c00ec06c74c75a7c7bb3da70eb38e82545e6109ca7beae9a4ba362": {
+      "material": "carpet-grid-grey"
+    },
+    "429ed21c9ac7cd176919172ae04cf9dd9aedc48616628256e8858cca7e237d27": {
+      "material": "carpet-plain-navy"
+    },
+    "61597b48790b6e49d563bc6145faabbed85da4e43c3be3a46cad3812ba72c74f": {
+      "material": "source",
+      "notes": "One-off abstract rug. The snip is stretched over its flooring area."
+    },
+    "b9266a02c8bd276a92e89a8af8fadd637421a2ed6239c42ecb839f7c95f77a19": {
+      "material": "parquet-versailles-chestnut"
+    },
+    "7673741e52c71a849c06c3cc870dbf6e4eb1814d5ca7e87388764e1c77cabc49": {
+      "material": "parquet-versailles-oak"
+    },
+    "e5d76ae1cae81e9fb109e5aff8d5197ec6a079ec2a7d908ab54faa89fdca2309": {
+      "material": "rug-persian-navy"
+    },
+    "4bbe694fa09deacc39cceca853a869db573795cead684193cc45c15c12153a71": {
+      "material": "parquet-versailles-dark"
+    },
+    "c11c11444356c5dd177a620beb974c581986705e4fec349d6bafb4edd2233116": {
+      "material": "carpet-damask-olive"
+    },
+    "fa1661d0de3226e6d57fb7ef6e1a7150c0ae2de78b0637106c3ae8af9323d804": {
+      "material": "carpet-damask-cream"
+    },
+    "5018cf8848b03a30bfdaed8db76c4e82ce3a5efc4aeaa2a56a71213cf3d0c6ee": {
+      "material": "carpet-plush-chocolate"
+    },
+    "9880016a61c28e6fc6139491de4df2d7d8343c1e4f9a024843341527b99c6c2c": {
+      "material": "carpet-damask-taupe"
+    },
+    "b6cfa5384c43c891907e60daa69d96048da2ca9c98290d036ccfc9a947874aae": {
+      "material": "carpet-lattice-royal"
+    },
+    "1d7d2d761eb8d0133e5105ca1ad769597f7220d07b2f3b3dc0b4cfad66043134": {
+      "material": "carpet-grid-navy-sand"
+    },
+    "e66e0c60f6fa2e9a8d63d7eaa2c18270eb9aa55900715663d648944c3196fcbc": {
+      "material": "carpet-lattice-royal"
+    },
+    "4a2833ad7a240c498a6216d6f0a17651cb774be440a34f2800f1a8c91ae90263": {
+      "material": "carpet-lattice-periwinkle"
+    },
+    "94aa96430c08ac451066571e331d6eec924d4bff3f549f4e3384fc46d7f13765": {
+      "material": "carpet-scallop-ivory"
+    },
+    "efcb1903cc125477ed5185c8f49e9a37ecabbd1095b2c6fb912b1071cffe760e": {
+      "material": "carpet-tartan-dark"
+    },
+    "64f1b2222bbf4c2c9b64ebe2c588e29d32776746bd73b7ccda1fc4966de423ff": {
+      "material": "carpet-tartan-light"
+    },
+    "33befe91e3fd46b24657a078c4702c81ed787a9bfe8cf30755124d0633febd51": {
+      "material": "resilient-tan"
+    },
+    "786914d78184b818a4b3a35d17c7bf2b626c1008f9e1e7ad3470ce80d4c28a75": {
+      "material": "wood-strip-honey"
+    },
+    "2edf736d3ed2b4ebea3ad914fd62c91a42a8ab0df57325ce2453928d6f8b4452": {
+      "material": "carpet-plush-olive-gold"
+    },
+    "12cd953fcb9154328635f3e19f447a1738c8ce77569c9e635beb55c4630dc45a": {
+      "material": "concrete-light"
+    },
+    "5423eea7b6b8dbd93b0542343c1935a11e6e2582ada5334ea0c13139a311d25b": {
+      "material": "tile-diagonal-grey",
+      "rotation_deg": 45
+    },
+    "015f226c83883aeb17f3b1ff3f7e3e5252ae5ebd88d9081fd65e78718a17b861": {
+      "material": "carpet-keyfret-pearl"
+    },
+    "167cb20b1c79a95b26a0c59cc00a2795c62c9b0e879a647420ea058ddd7e5eb3": {
+      "material": "tile-square-white"
+    },
+    "5ff18463ab0835267bf54fb9da8e3d4a29ea747140a59ecea78774afc6043599": {
+      "material": "carpet-weave-charcoal"
+    },
+    "4d5a2c15b2d7799df905ecb30306aa5f54a78b9b41b6f73d8adc7a550afcda32": {
+      "material": "carpet-plush-amber"
+    },
+    "bd2a80621aa52742e2ffc337a38060bcab3b9d801d90144d6adf64d4010ebe4d": {
+      "material": "carpet-plush-amber"
+    },
+    "02375b860bc450ae67d3edcc62f91471016f4f322092b5bc75656722453cf5ed": {
+      "material": "tile-plank-grey"
+    },
+    "69efd5fa65f288f594b350603ffaa22d8102abaa9a9ee1feab4bae6e0cd22546": {
+      "material": "carpet-plain-greige"
+    },
+    "382b6390075daaf27d58de1317dd1f1e60797af92261dfe7b37662b8ec214810": {
+      "material": "carpet-keyfret-blush"
+    },
+    "18b6bd5a0c6397d4fbad266df7b3fd401e29cd425da983d6492883de6f2bf9db": {
+      "material": "carpet-keyfret-taupe"
+    },
+    "daa355a3d979f1d580f7a3834038e2eca243f82e530e2a9a65af17f3620137d4": {
+      "material": "carpet-keyfret-graphite"
+    },
+    "62190bf5f6f027bd919d92aca5351f3ce1551ce60274951150fed785cabf2e76": {
+      "material": "concrete-warm"
+    },
+    "bf4e965c090456f0681a41ec7b696b64ffc54e8498f500e67e587d7a1adbffef": {
+      "material": "carpet-medallion-crimson"
+    },
+    "30784373d9e220a20254d43741308709270fec145a442c4857fae2da4804bb22": {
+      "material": "concrete-dark"
+    },
+    "8b9033a775cdcaff9369b17544861f689d0fc0d939b1edbd430d02f40b740e03": {
+      "material": "wood-strip-natural"
+    },
+    "e3bc5c36ac9687bf896285176df83926e45e84074198bbd40292b0b12b9a1847": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "f17b375054f5421ceb475b6ce2d49b9ec2424f016274f5b4c6ff3e7be799917b": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "bfbc6d8a1c111c0e5fed71115ef2aa61c08b889d53965a7ef291c6d8915b891b": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "c7b9c5258e16ac019c4e4efe0e49728ad4dc527d452d35b6275970945dcbdb44": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "8a4b715f3ede42df08340e787249ff4f13a9cf1b09a3bdec2b9224c82843357b": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "64a03419cf3ecf30dad814f46310829151c65c333d830be149dfab0d17c2c7e9": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "410de07a79170dbce7388ee068c866d7fd79455cb41c526b394d0590e82b932f": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "a5b1f63eba90abc74eaa92c38561d09d06fac8f57a34c2c2d0766ffeeeb2aefc": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "4b3d6625d6460d87acc409c222679c03d69d2f69a3c35331eee0939579cf17c3": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "9e0a8174a80146807c3177e12f75bb43437de047f202b405d7a986050f1009d6": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "989f562c2cdf04b7e728afa819d8c93027f37f812106e5e2311686baa7f58b89": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "8f706a43905f273bdc873a3fc2089579758fa5f607235712bc5e2dcde0a6c5f5": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    },
+    "99f33d339d95af79cc045bc65ac89fe250a0e3f8369c263532dd119cc5e95309": {
+      "material": "source",
+      "notes": "Aerial snip, already in plan view. Stretched over the roof region."
+    }
+  },
+  "spaces": {}
+}

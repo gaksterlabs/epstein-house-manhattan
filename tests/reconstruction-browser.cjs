@@ -24,7 +24,7 @@ const {pathToFileURL} = require('node:url');
     assert.ok(html.includes('// PREVIEW_READY'));
     // Resolve links against the actual review, including deeper versioned bundles.
     html = html.replace('<head>', `<head><base href="${new URL('./',pathToFileURL(source)).href}">`);
-    html = html.replace('// PREVIEW_READY', 'window.__studyTest = {data,camera,controls,scene,root,renderer,wallGroup,objectGroup,openingGroup,cameraGroup,stairGroup,upperGroup,labelGroup,selectFeature,selectPhoto,viewPhoto,overview};');
+    html = html.replace('// PREVIEW_READY', 'window.__studyTest = {data,camera,controls,scene,root,renderer,wallGroup,objectGroup,openingGroup,cameraGroup,stairGroup,upperGroup,labelGroup,roofGroup,selectFeature,selectPhoto,viewPhoto,overview};');
     const page = path.join(pageDir, 'index.html');
     await fs.writeFile(page, html);
     const candidates = [process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean);
@@ -157,6 +157,18 @@ const {pathToFileURL} = require('node:url');
     await click('#cutaway');await click('#overview');
     await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
     screenshot=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(output,`${study}-full-walls.png`),Buffer.from(screenshot.data,'base64'));
+    if(expectedScene.court_roofs){
+      const roof=expectedScene.court_roofs[0];
+      // Earlier steps leave Cutaway on in some studies; set it explicitly.
+      const cut=await evaluate('document.querySelector("#cutaway").checked');if(cut)await click('#cutaway');
+      assert.equal(await evaluate(`(()=>{const g=__studyTest.roofGroup,box=new THREE.Box3().setFromObject(g),ft=1/.3048,z=__studyTest.data.origin_z_ft;return g.visible&&g.children.length===${expectedScene.court_roofs.length}&&Math.abs(box.max.y-z-${roof.cap.apex_m}*ft)<.05&&Math.abs(box.min.y-z-${roof.wall_top_m}*ft)<.05;})()`),true,'Full walls show the court roof from the wall head to the apex');
+      await evaluate(`__studyTest.selectFeature(${JSON.stringify(roof.id)})`);
+      assert.equal(await evaluate('document.querySelector("#selection-name").textContent'),roof.label);
+      assert.ok((await evaluate('document.querySelector("#selection-description").textContent')).startsWith(roof.status));
+      await click('#cutaway');
+      assert.equal(await evaluate('__studyTest.roofGroup.visible'),false,'Cutaway hides the court roof');
+      if(!cut)await click('#cutaway');
+    }
     await click('#cutaway');await click('#overview');
     await click('#tab-alignment');
     screenshot=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(output,`${study}-alignment.png`),Buffer.from(screenshot.data,'base64'));

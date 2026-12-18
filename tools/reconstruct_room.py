@@ -126,6 +126,12 @@ def capture(root, config, database, annotations=None):
             if set(alignment_ids) - set(config['space_ids']):
                 raise ValueError('Alignment requires selected physical spaces')
             room['alignment_geometry_px'] = mapping(unary_union([s['geometry'] for s in chosen if s['space_id'] in alignment_ids]))
+        roofs = config.get('court_roofs', [])
+        if {r['space_id'] for r in roofs} - set(config['space_ids']):
+            raise ValueError('Court roof requires a selected physical space')
+        if roofs:
+            room['court_roof_regions_px'] = {r['id']: mapping(next(
+                s['geometry'] for s in chosen if s['space_id'] == r['space_id'])) for r in roofs}
         surface_colors = config.get('space_surface_colors', {})
         if set(surface_colors) - set(config['space_ids']):
             raise ValueError('Surface colour requires a selected physical space')
@@ -148,6 +154,23 @@ def capture(root, config, database, annotations=None):
             'room': room, 'photos': selected, 'associated_photo_ids': sorted({p['image_id'] for p in associated} | set(config.get('camera_photo_ids', []))),
             'legacy_level': level, 'legacy_room_polygon': legacy_room, 'reference_files': references,
             'viewer_source_sha256': digest(viewer.read_bytes())}
+
+
+def court_roof(spec, bounds_m, wall_top_m):
+    """Display record for a drawing-led court roof. Bounds are plan metres; heights are metres above the floor."""
+    x0, y0, x1, y1 = bounds_m
+    half = [(x1 - x0) / 2, (y1 - y0) / 2]
+    lantern, cap = spec['lantern'], spec['cap']
+    heights = [spec['spring_m'], spec['crown_m'], lantern['top_m'], cap['eaves_m'], cap['apex_m']]
+    if (heights[0] <= 0 or any(a >= b for a, b in zip(heights, heights[1:])) or lantern['posts'] < 3
+            or cap['facets'] < 3 or any(not 0 < l <= c < 2 * h
+                                        for l, c, h in zip(lantern['axes_m'], cap['axes_m'], half))):
+        raise ValueError(f"Invalid court roof: {spec['id']}")
+    return {'id': spec['id'], 'label': spec['label'], 'type': 'court roof', 'status': spec['status'],
+            'notes': ' '.join(spec['notes']), 'sources': spec['sources'], 'photo_ids': spec.get('photo_ids', []),
+            'space_id': spec['space_id'], 'center_m': [(x0 + x1) / 2, (y0 + y1) / 2], 'half_m': half,
+            'wall_top_m': wall_top_m, 'spring_m': spec['spring_m'], 'crown_m': spec['crown_m'],
+            'lantern': lantern, 'cap': cap}
 
 
 def finite(values):
@@ -630,6 +653,11 @@ def build_scene(bundle, root):
     if bundle['room'].get('surface_regions_px'):
         scene['floor_surfaces'] = [{'room_id': s['room_id'], 'polygons': serialize_polygons(shape(s['geometry']), adapter),
                                     'color': s['color']} for s in bundle['room']['surface_regions_px']]
+    if bundle['room'].get('court_roof_regions_px'):
+        # The roof stands on the saved region; its heights start at this room's floor.
+        scene['court_roofs'] = [court_roof(spec, transform(shape(bundle['room']['court_roof_regions_px'][spec['id']]),
+                                                           adapter.matrix).bounds, estimates['wall_height_m'])
+                                for spec in config['court_roofs']]
     if config.get('elevation_reference'):
         scene['floor_label'] = floor['key'].replace('floor', 'Floor ')
     if config.get('floor_navigation'):
@@ -693,10 +721,18 @@ def write_preview(root, output, scene, report, bundle, preview_catalog=None):
     display['report'] = report
     template = (root / 'tools/reconstruction-preview.html').read_text(encoding='utf-8')
     floor_key = bundle.get('config', {}).get('floor_key') or bundle.get('floor_entry', {}).get('config', {}).get('key')
+    # Floor coverings are display data, like photo URLs: scene.json and its checksum stay unchanged.
+    import floor_materials
+    coverings = floor_materials.room_preview(root, bundle, scene, floor_key)
+    if coverings:
+        display['floor_coverings'] = coverings
+        if coverings.get('warning'):
+            report['warnings'].append(coverings['warning'])
     template = template.replace('/* PREVIEW_NAVIGATION_STYLE */', STYLE).replace('<!-- PREVIEW_NAVIGATION -->',
         navigation(output, floor_key, catalog=preview_catalog,
                    expected=[f'{floor_key}-reconstruction'] if scene.get('floor_navigation') else []))
-    client = (root / 'tools/reconstruction-geometry.js').read_text(encoding='utf-8') + '\n' + (root / 'tools/reconstruction-preview.js').read_text(encoding='utf-8')
+    client = '\n'.join((root / p).read_text(encoding='utf-8') for p in [
+        'tools/floor-covering-materials.js', 'tools/reconstruction-geometry.js', 'tools/reconstruction-preview.js'])
     if scene.get('presentation'):
         client = (root / 'tools/reconstruction-furnishings.js').read_text(encoding='utf-8') + '\n' + client
     encoded = json.dumps(display, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c')
@@ -705,7 +741,8 @@ def write_preview(root, output, scene, report, bundle, preview_catalog=None):
         template = template.replace('First floor', html.escape(scene['floor_label']))
     page = template.replace('/* EMBEDDED_LIBRARIES */', scripts[0] + '\n' + scripts[1]).replace('/* SCENE_DATA */', 'const ROOM_STUDY = ' + encoded + ';').replace('/* PREVIEW_CLIENT */', client)
     (output / 'index.html').write_text(page, encoding='utf-8')
-    build_sources = ['tools/reconstruct_room.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js', 'tools/reconstruction-geometry.js', 'tools/preview_navigation.py']
+    build_sources = ['tools/reconstruct_room.py', 'tools/reconstruction-preview.html', 'tools/reconstruction-preview.js', 'tools/reconstruction-geometry.js', 'tools/preview_navigation.py',
+                     'tools/floor_materials.py', 'tools/floor-covering-materials.js']
     if 'staircase' in scene:
         build_sources.append('tools/reconstruction_stairs.py')
     if scene.get('presentation'):
@@ -713,6 +750,8 @@ def write_preview(root, output, scene, report, bundle, preview_catalog=None):
     report.update({'input_snapshot_sha256': snapshot_hash, 'snapshot_path': f'snapshots/{snapshot_hash}.json',
                    'scene_sha256': digest(json_bytes(scene)),
                    'build_sources': {p: digest((root / p).read_bytes()) for p in build_sources}})
+    if coverings and coverings.get('sources'):
+        report['floor_covering_sources'] = coverings['sources']
     (output / 'report.json').write_bytes(json_bytes(report))
     missing = '\n'.join(f'- {html.escape(w)}' for w in report['warnings']) or '- None.'
     summary = (f"# {scene['title']} reconstruction build\n\nInput snapshot: `{snapshot_hash}`.\n\n"

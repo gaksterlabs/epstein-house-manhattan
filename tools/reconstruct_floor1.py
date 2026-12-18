@@ -139,6 +139,10 @@ def combined_scene(bundle, studies, reports, shared=None, *, structural=None):
                            'Shared-space walls, clear heights, fittings and detailed material shapes are preview estimates. Door/window spans retain their saved sources.',
                            'The service stair and lowered entrance stair remain structural reference regions; their detailed flights and constrained walking are not reconstructed here.',
                            'The coat-room outline follows its authored correction and differs from the older legacy model. The grand stair uses its separate drawing/photo interpretation.'])
+    template.pop('court_roofs', None)
+    roofs = [r for s in studies.values() for r in s.get('court_roofs', [])]
+    if roofs:
+        template['court_roofs'] = roofs
     if bundle.get('notes'):
         template['notes'] = bundle['notes']
     template['floor_label'] = title

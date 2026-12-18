@@ -115,6 +115,10 @@ SUPPORT = [
     'docs/floor5-reconstruction.md', 'docs/decisions/0043-floor5-room-studies.md',
     'tools/reconstruct_floor6.py', 'tests/test_floor6_reconstruction.py', '3d-models/preview-floor6.cmd',
     'docs/floor6-reconstruction.md', 'docs/decisions/0044-floor6-room-studies.md',
+    'tools/floor_materials.py', 'tools/floor-covering-materials.js', 'tests/test_floor_materials.py',
+    'house-plan/_floor-coverings/floor-materials.json', 'house-plan/_reconstruction/exterior-materials.json',
+    'docs/decisions/0045-plan-view-floor-materials.md',
+    'docs/decisions/0046-building-outside-view-and-level-controls.md',
     'tools/spiral_stairs.py', 'tests/test_spiral_stairs.py', 'tests/spiral-stair-browser.cjs',
     '3d-models/preview-spiral-stairs.cmd', 'docs/stairs-reconstruction/bedroom-spiral.md',
     'docs/decisions/0036-bedroom-spiral-stair.md',
@@ -214,6 +218,10 @@ def plan(root):
             name=p.relative_to(root).as_posix()
             if name not in SUPPORT:
                 rows.append({'target':name,'sha256':sha256(p),'size_bytes':p.stat().st_size})
+    # Rendered plan-view textures for the 3D previews; snips and assignments stay a separate review.
+    for directory in ('_floor-coverings/materials', '_reconstruction/exterior-materials'):
+        for p in sorted((root/'house-plan'/directory).glob('*.jpg')):
+            rows.append({'target':p.relative_to(root).as_posix(),'sha256':sha256(p),'size_bytes':p.stat().st_size})
     names=root/'house-plan/_room-names.json'
     if names.exists():
         rows.append({'target':names.relative_to(root).as_posix(),'sha256':sha256(names),'size_bytes':names.stat().st_size})

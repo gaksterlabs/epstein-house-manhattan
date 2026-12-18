@@ -10,7 +10,7 @@ from shapely.affinity import rotate, scale
 from shapely.geometry import LineString, Point, Polygon, box
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from reconstruct_building import build, candidate_opening, connect_grand_stair, floor_scene, join_floor_walls, layers, metric, stair_core
+from reconstruct_building import attach_court_roofs, build, candidate_opening, connect_grand_stair, floor_scene, join_floor_walls, layers, metric, stair_core
 
 
 class BuildingGeometryTests(unittest.TestCase):
@@ -368,6 +368,26 @@ class BuildingGeometryTests(unittest.TestCase):
         before = floor_scene(entry, [], [], cfg, 0, 'hash')
         frozen = json.loads(json.dumps(cfg, sort_keys=True))
         self.assertEqual(before, floor_scene(entry, [], [], frozen, 0, 'hash'))
+
+    def test_court_roof_follows_saved_region_and_rejects_impossible_heights(self):
+        entry, _, cfg = self.fixture()
+        floor = floor_scene(entry, [], [], cfg, 0, 'hash')
+        before = deepcopy(floor)
+        spec = {'id':'ROOF-A','label':'Court roof','floor':'floor1','space_id':'F1-A','spring_m':4.8,'crown_m':6.3,
+                'lantern':{'axes_m':[2.9,2],'top_m':7.6,'posts':12},
+                'cap':{'axes_m':[4,3.2],'eaves_m':7.7,'apex_m':8.8,'facets':16},
+                'status':'Estimate','sources':['Section'],'notes':['One.','Two.']}
+        attach_court_roofs([floor], [spec])
+        roof = floor.pop('court_roofs')[0]
+        self.assertEqual(floor, before)
+        self.assertEqual((roof['center_m'], roof['half_m'], roof['wall_top_m']), ([3,3], [3,3], 3))
+        self.assertEqual((roof['type'], roof['notes'], roof['photo_ids']), ('court roof', 'One. Two.', []))
+        attach_court_roofs([floor], [{**spec, 'space_id':'missing'}, {**spec, 'floor':'floor9'}])
+        self.assertNotIn('court_roofs', floor)
+        for change in ({'crown_m':4.8}, {'cap':{**spec['cap'],'apex_m':7.7}}, {'cap':{**spec['cap'],'axes_m':[7,3.2]}},
+                       {'lantern':{**spec['lantern'],'axes_m':[4.2,2]}}):
+            with self.assertRaisesRegex(ValueError, 'Invalid court roof'):
+                attach_court_roofs([floor], [{**spec, **change}])
 
 
 if __name__ == '__main__':
