@@ -12,6 +12,57 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 - Add `start-review-and-preview.cmd` to serve the room evidence review and 3D
   building preview together on Windows. The launcher builds a missing preview.
+
+- Add arrow-key movement to the building, floor and room 3D previews. Up and
+  Down go forward and back, Left and Right go sideways, and Shift goes faster.
+  The orbit point moves with the camera. In the floor and room previews the keys
+  work while the pointer is over the 3D view.
+
+- Add the entry hall steps to Floor 1: a sunken street landing, eight limestone
+  steps, lining walls and bronze handrails, from Despont sections EFTA00258228,
+  A-206 and A-291. The street doors now stand on the landing, 1.32 m below the
+  floor. Plan extent follows the saved stair marker. See decision 0050.
+
+- Add the bronze figure on a rope to Room D, with its lace dress, veil and
+  twisted rope. It shows in the Room D, Floor 1 and building previews. Size is
+  from the auction listing; position and height are photo-led estimates. See
+  decision 0049.
+
+- Add a **Street** view to the building reconstruction. It shows the joined
+  exterior from eye level on the far side of the roadway, facing the street
+  front. See decision 0048.
+
+- Add the Master Bath Court roof to the building reconstruction, the Floor 3
+  overview and the Room T preview: a coved roof with an oval glazed lantern and
+  a faceted conical cap above Room T. It shows when **Cutaway** is off, and it
+  is selectable. Sizes come from the
+  Despont section (EFTA00523828), elevations A-292 and the Floor 4 and Floor 5
+  plans, in `court_roofs` of `house-plan/_reconstruction/building.json`. The
+  2019 photographs do not show the ceiling, so the roof is an estimate. See
+  decision 0047.
+
+- Show floor coverings in the room, floor and building 3D previews with correct
+  perspective. Each floor-covering snip in use now maps to a plan-view material:
+  a seamless tile with a real size, with colours from the snip and a procedural
+  pattern (parquet, boards, checker tile, trellis, damask, tartan and others).
+  `tools/floor_materials.py` renders 46 materials from
+  `house-plan/_floor-coverings/floor-materials.json`. Roof regions keep their
+  aerial snips and the Study rug keeps its snip. Scene data, snapshots, the
+  editor and saved assignments are unchanged. Materials are approximate.
+
+- Add lift shafts to the building reconstruction as translucent tubes, one
+  segment per level, with an **Elevator** switch. The passenger shaft continues
+  below F1 as an estimate.
+
+- Add a checkbox for each level in **Explore the house**. It shows or hides the
+  level in the whole-building view. The address keeps the hidden levels.
+
+- Add **Outside view** and **Surroundings** to the building reconstruction:
+  opaque ground, sidewalks, the roadway, street trees and ghost massing of the
+  adjoining buildings. Exterior parts now carry limestone, brick, slate and
+  paving textures from `house-plan/_reconstruction/exterior-materials.json`.
+  Street layout, neighbour sizes and material sizes are illustrative.
+
 - Add a reconstructed 2019 Cellar plan as the plan layer **2019 layout
   (reconstructed)** in the room evidence review. The marked Cellar sheet is the
   1988 Building Department drawing of the house before the 1989-91 renovation,
@@ -55,6 +106,18 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 - Open Cellar review on the reconstructed 2019 plan with 21 editable
   room and circulation boundaries. The historic plan retains its own
   boundaries and floor-covering assignments.
+
+- Put the street 1.524 m below the Floor 1 finish in the building
+  reconstruction, as the drawings do (sidewalk EL 0 ft 0 in, Ground Floor EL
+  5 ft 0 in). **Street level**, **Surroundings**, the **Street** view, the street
+  front base and the street door follow it. The street was just beneath the
+  Floor 1 slab before.
+
+- **Exterior facade**, **Cutaway** and **Separate floors** no longer reset the
+  building view. When floors separate or join, the camera moves with the storey
+  it is looking at. The entry hall's modelled floor insets give way to the
+  hall's floor material.
+
 - Trace the north facade, rooftop bulkheads and recessed east court from the
   2010 Cycle 7 inspection. Add irregular rear openings on F1–F7, basement vents
   and doors, the exterior stair and a ridged skylight. Keep the existing drawing

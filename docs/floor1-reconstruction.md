@@ -69,8 +69,21 @@ deliberately unbound in the dedicated rooms (OpenSpace_05/07 entrance reveals
 and OpenSpace_10/11 bay evidence) stay plan evidence rather than adding implicit
 cuts to those rooms. The overview retains all 47 saved opening/passage records,
 with 43 interpreted openings and these four plan-only records. The service stair
-and lowered entrance stair remain structural reference regions; this pass does
-not claim detailed flights or collision-safe walking through those regions.
+remains a structural reference region; this pass does not claim detailed flights
+or collision-safe walking through it.
+
+The Entry Hallway has a sunken street landing and eight limestone steps up to
+the floor. The landing is 1.32 m below the floor, from Despont sheets A-206 and
+A-291 (EL 0 ft 8 in against EL 5 ft 0 in). The steps fill the saved `Stairs_02`
+marker and the two street doors start at the landing. Landing depth, lining
+walls, handrails and the mat are estimates from the Entryway photographs. The
+saved region, markers and door records are unchanged. See decision
+[0050](decisions/0050-entry-steps-and-street-level.md).
+
+Room D shows the bronze figure that hangs on a rope in the stair well, with its
+lace dress and veil. Its size is from the auction listing; position and height
+are photo-led estimates. See decision
+[0049](decisions/0049-hanging-sculpture.md).
 
 ## Geometry choices and remaining uncertainty
 

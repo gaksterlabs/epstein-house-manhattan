@@ -83,6 +83,24 @@ class Floor3Tests(unittest.TestCase):
         self.assertEqual(self.rooms['r']['objects'], [])
         self.assertEqual(self.rooms['t']['objects'], [])
 
+    def test_court_roof_reaches_its_room_and_the_floor_overview_only(self):
+        specs = self.bundle['structural_config'].get('court_roofs', [])
+        self.assertEqual([r['id'] for r in specs], ['F3-BATH-COURT-ROOF'])
+        self.assertEqual(self.bundle['studies']['t']['config']['court_roofs'], specs)
+        roof = self.rooms['t']['court_roofs'][0]
+        self.assertEqual(self.scene['court_roofs'], [roof])
+        self.assertFalse(any('court_roofs' in self.rooms[c] for c in 'pqrsuv'))
+        court = geometry(next(s['polygons'] for s in self.scene['spaces'] if s['id'] == roof['space_id']))
+        x0, y0, x1, y1 = (v * .3048 for v in court.bounds)
+        for actual, expected in zip([*roof['center_m'], *roof['half_m']],
+                                    [(x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2]):
+            self.assertAlmostEqual(actual, expected, places=6)
+        self.assertEqual(roof['wall_top_m'], self.rooms['t']['display_estimates']['wall_height_m'])
+        older = copy.deepcopy(self.bundle['studies']['t'])
+        del older['config']['court_roofs'], older['room']['court_roof_regions_px']
+        scene, _ = build_scene({**older, 'annotations': self.bundle['annotations']}, ROOT)
+        self.assertNotIn('court_roofs', scene)
+
     def test_preview_elevation_preserves_active_frame_and_saved_names(self):
         native = next(f for f in read_json(ROOT / 'house-plan/_spatial-reference/floors.json')['floors'] if f['key'] == 'floor3')
         self.assertIsNone(native['floor_elevation_m'])

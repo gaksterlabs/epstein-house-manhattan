@@ -63,6 +63,51 @@ It does not affect room picking or camera framing. Individual floors and source
 plans hide it while retaining the checkbox choice; focused stair studies and
 older scenes without metric F1 omit the control.
 
+## View, lifts, level switches and outside view
+
+**Exterior facade**, **Cutaway** and **Separate floors** keep the current view.
+When floors separate or join, the camera moves vertically with the storey it is
+looking at. **Perspective**, **Top** and a floor selection refit the view.
+
+**Elevator** shows lift regions as translucent tubes, one segment per level:
+blue for the passenger elevator, amber for the service lift. Envelopes follow
+the saved plan regions. Below F1 the passenger shaft continues the F1 region as
+an estimate. The F1 car is schematic.
+
+Each level in **Explore the house** has a checkbox. It shows or hides that
+level in the whole-building view and keeps the camera. The level button still
+shows that level alone.
+
+**Outside view** joins the floors, shows full walls and the exterior, and
+frames the house from the street. Press it again to restore the earlier
+settings. **Surroundings** adds opaque ground, sidewalks, the roadway, trees
+and ghost massing of the adjoining buildings while the exterior is on and the
+floors are joined. Exterior parts carry textures from
+`house-plan/_reconstruction/exterior-materials.json`. Floors carry the
+plan-view materials described in [Floor covering references](../floor-coverings.md#3d-previews).
+Street layout, trees, neighbour sizes and material sizes are illustrative. See
+decisions [0045](../decisions/0045-plan-view-floor-materials.md) and
+[0046](../decisions/0046-building-outside-view-and-level-controls.md).
+
+**Street** applies the same outside settings and puts the camera at eye level,
+1.65 m above the sidewalk, on the far side of the roadway. It faces the centre
+of the street front with a 64 degree field of view. Drag to orbit as usual.
+**Perspective**, **Top** and **Outside view** return to the 42 degree study
+camera; **Outside view** also restores the earlier settings. The button is
+absent without an exterior. See decision
+[0048](../decisions/0048-street-view.md).
+
+The arrow keys move the view over the ground plane: Up and Down go forward and
+back along the horizontal view direction, Left and Right go sideways. The orbit
+point moves with the camera, so the height, heading and zoom stay the same. In
+**Top**, Up goes toward the top of the screen. Speed rises with the distance to
+the orbit point, between 1.5 and 12 m/s; Shift triples it. The keys do nothing
+in **Source plan** or while a text field or list has focus. A view that was
+moved with the keys is kept on layout changes, like a dragged view. In the
+floor and room previews the keys work while the pointer is over the 3D view or
+the canvas has focus, so that the page still scrolls elsewhere.
+`createKeyTravel` in `tools/reconstruction-geometry.js` serves all previews.
+
 ## Exterior facade
 
 **Exterior facade** is off by default and overlays an independent envelope on
@@ -159,6 +204,73 @@ Floor 2 uses the six room studies and shared fittings from `reconstruct_floor2.p
 The furnished assembly preserves the lift shaft and stair cavities. The
 connected grand, bedroom spiral and service stair geometry follows the building's
 existing stair studies. See the [Floor 2 evidence and replay report](../floor2-reconstruction.md).
+
+## Master Bath Court roof
+
+Optional `court_roofs` in `house-plan/_reconstruction/building.json` places a
+drawing-led roof over a saved region. The one entry covers the Master Bathroom
+Court (`F3-UNLABELLED-004`): a coved roof with hips, an oval glazed lantern and
+a faceted conical cap. The footprint is the bounds of the saved region. Heights
+are metres above the floor finish.
+
+| Value | Size | Source |
+| --- | --- | --- |
+| Springing | 4.85 m | Despont section, EFTA00523828, 1/4 in = 1 ft |
+| Crown and lantern curb | 6.30 m | Same section |
+| Lantern head | 7.62 m | Same section |
+| Eaves and apex | 7.74 m and 8.82 m | Same section |
+| Lantern, plan | 2.94 m by 2.06 m | Fourth-floor plan, oval marked Open to Below |
+| Cap, plan | 4.02 m by 3.17 m | Fifth-floor plan, Master Bath Court roof |
+
+Elevations A-292 (EFTA00258301, revised April 1991) show the same form. The
+section scale is checked against its 11 ft 6 in dimension. The 2019 photographs
+show a scaffold deck below the ceiling, so the roof is not confirmed as built
+or as surviving. All sizes, the post count and the colours are approximate.
+
+The viewer draws the roof on Floor 3 when **Cutaway** is off. A wall band joins
+the estimated room wall height to the springing when the floor stands alone or
+floors are separated. The roof stands at the foot of the light court, below the
+roof skylight, so hide Floors 5 to Roof to see it from above. The Floor 4 slab
+rim crosses the lower part of the shell; the saved Floor 4 region is unchanged.
+The roof is selectable and lists its sources. Focused stair views omit it.
+Snapshots without `court_roofs` build as before.
+
+The Floor 3 overview and the Room T preview draw the same roof when their
+**Cutaway** is off. `reconstruct_floor3.py` copies the entry into the frozen
+configuration of the room that holds the region, and the room snapshot keeps
+the region outline. One builder, `createCourtRoof` in
+`tools/reconstruction-geometry.js`, serves all three previews.
+
+## Entry steps, street level and hung sculpture
+
+Optional `entry_stairs` in `house-plan/_reconstruction/building.json` sinks an
+entry landing below its floor. Each entry names the hall region, the saved
+stair marker and the street doors. The Floor 1 assembly derives the rest: the
+steps descend along the axis that separates the marker from the doors, and the
+landing runs from the marker to the hall end at the doors. The assembly cuts
+the landing and steps out of the floor, lowers the street doors and any object
+on the landing, and records `entry_stairs` in the Floor 1 scene. The building
+caps Cellar walls beneath the landing so that they stay below it. The viewer
+draws the landing, steps, lining walls, handrails and a mat. Saved regions,
+markers and openings are unchanged.
+
+Optional `street_elevation_m` is the sidewalk level relative to the F1 finish:
+-1.524 m, because the drawings put the sidewalk at EL 0 ft 0 in and the Ground
+Floor at EL 5 ft 0 in. With it, **Street level**, **Surroundings** and the
+**Street** view use that level, the street front and party walls reach down to
+it, the base course is a ring at the sidewalk, and the street door stands on
+the entry landing. Without it, the street stays just beneath the F1 slab and
+the facade is as before. The rear elevation is unchanged.
+
+Optional `hanging_sculptures` in a room configuration places a hung figure:
+plan point in native pixels, feet height, figure height, ceiling height, rope
+tail, facing and colours. `createHangingSculpture` in
+`tools/reconstruction-geometry.js` builds the bronze body from simple solids,
+then the dress, veil and a three-strand rope. The building puts it with the
+objects, so the **Objects** switch hides it. The Floor 1 overview carries the
+features of all its rooms. See decisions
+[0049](../decisions/0049-hanging-sculpture.md) and
+[0050](../decisions/0050-entry-steps-and-street-level.md).
 
 ## Bedroom spiral stair
 

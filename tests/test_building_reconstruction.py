@@ -8,9 +8,10 @@ import unittest
 
 from shapely.affinity import rotate, scale
 from shapely.geometry import LineString, Point, Polygon, box
+from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from reconstruct_building import build, candidate_opening, connect_grand_stair, floor_scene, join_floor_walls, layers, metric, stair_core
+from reconstruct_building import attach_court_roofs, build, clear_entry_pits, candidate_opening, connect_grand_stair, floor_scene, join_floor_walls, layers, metric, stair_core
 
 
 class BuildingGeometryTests(unittest.TestCase):
@@ -403,6 +404,49 @@ class BuildingGeometryTests(unittest.TestCase):
         before = floor_scene(entry, [], [], cfg, 0, 'hash')
         frozen = json.loads(json.dumps(cfg, sort_keys=True))
         self.assertEqual(before, floor_scene(entry, [], [], frozen, 0, 'hash'))
+
+    def test_court_roof_follows_saved_region_and_rejects_impossible_heights(self):
+        entry, _, cfg = self.fixture()
+        floor = floor_scene(entry, [], [], cfg, 0, 'hash')
+        before = deepcopy(floor)
+        spec = {'id':'ROOF-A','label':'Court roof','floor':'floor1','space_id':'F1-A','spring_m':4.8,'crown_m':6.3,
+                'lantern':{'axes_m':[2.9,2],'top_m':7.6,'posts':12},
+                'cap':{'axes_m':[4,3.2],'eaves_m':7.7,'apex_m':8.8,'facets':16},
+                'status':'Estimate','sources':['Section'],'notes':['One.','Two.']}
+        attach_court_roofs([floor], [spec])
+        roof = floor.pop('court_roofs')[0]
+        self.assertEqual(floor, before)
+        self.assertEqual((roof['center_m'], roof['half_m'], roof['wall_top_m']), ([3,3], [3,3], 3))
+        self.assertEqual((roof['type'], roof['notes'], roof['photo_ids']), ('court roof', 'One. Two.', []))
+        attach_court_roofs([floor], [{**spec, 'space_id':'missing'}, {**spec, 'floor':'floor9'}])
+        self.assertNotIn('court_roofs', floor)
+        for change in ({'crown_m':4.8}, {'cap':{**spec['cap'],'apex_m':7.7}}, {'cap':{**spec['cap'],'axes_m':[7,3.2]}},
+                       {'lantern':{**spec['lantern'],'axes_m':[4.2,2]}}):
+            with self.assertRaisesRegex(ValueError, 'Invalid court roof'):
+                attach_court_roofs([floor], [{**spec, **change}])
+
+    def test_sunken_entry_caps_the_lower_walls_beneath_it_only(self):
+        square = lambda a, b, c, d: [{'e': [[a, b], [c, b], [c, d], [a, d]], 'h': []}]
+        upper = {'key': 'floor1', 'metric': True, 'elevation_m': 0, 'detail': {'entry_stairs': [{
+            'along': 'y', 'low_m': 0, 'foot_m': 2, 'head_m': 4, 'side_m': [0, 3], 'wall_m': .2, 'drop_m': 1.3, 'slab_m': .2}]}}
+        lower = {'key': 'cellar', 'metric': True, 'elevation_m': -4,
+                 'walls': [{'bottom_m': 0, 'top_m': 2.1, 'polygons': square(-2, 1, 8, 1.2)},
+                           {'bottom_m': 2.1, 'top_m': 3, 'polygons': square(-2, 1, 8, 1.2)},
+                           {'bottom_m': 0, 'top_m': 3, 'polygons': square(6, 6, 8, 6.2)},
+                           {'bottom_m': 0, 'top_m': 3, 'kind': 'estimated parapet', 'polygons': square(1, 2, 2, 2.2)}],
+                 'stacked_wall_infill': [{'bottom_m': 3, 'top_m': 3.8, 'polygons': square(-2, 1, 8, 1.2)}]}
+        far, parapet = deepcopy(lower['walls'][2]), deepcopy(lower['walls'][3])
+        clear_entry_pits([upper, lower])
+        cap, pit = 2.5, box(-.1, -.1, 3.1, 4.1)
+        area = lambda w: unary_union([Polygon(p['e'], p['h']) for p in w['polygons']]).intersection(pit).area
+        for wall in [*lower['walls'], *lower['stacked_wall_infill']]:
+            if not wall.get('kind'):
+                self.assertTrue(wall['top_m'] <= cap + 1e-9 or area(wall) < 1e-9, wall)
+        self.assertIn(far, lower['walls'])
+        self.assertIn(parapet, lower['walls'])
+        self.assertTrue(any(w['top_m'] == 2.1 and area(w) > .5 for w in lower['walls']))
+        self.assertTrue(any(w['top_m'] == cap and w['bottom_m'] == 2.1 and area(w) > .5 for w in lower['walls']))
+        self.assertTrue(any(w['top_m'] == 3.8 and area(w) < 1e-9 for w in lower['stacked_wall_infill']))
 
 
 if __name__ == '__main__':

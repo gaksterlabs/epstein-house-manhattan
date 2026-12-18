@@ -1,0 +1,827 @@
+{
+  "alignment": {
+    "landmarks": [
+      {
+        "error_m": 2.4213645117112605e-15,
+        "label": "Rear west corner",
+        "legacy_xy_ft": [
+          30.7,
+          26
+        ],
+        "mapped_legacy_xy_ft": [
+          30.699999999999992,
+          26.000000000000004
+        ],
+        "source_px": [
+          808.8,
+          1680
+        ]
+      },
+      {
+        "error_m": 1.0828671292983927e-15,
+        "label": "Rear east corner",
+        "legacy_xy_ft": [
+          47.3,
+          26
+        ],
+        "mapped_legacy_xy_ft": [
+          47.3,
+          26.000000000000004
+        ],
+        "source_px": [
+          1207.2,
+          1680
+        ]
+      },
+      {
+        "error_m": 5.414335646491964e-16,
+        "label": "Street east corner",
+        "legacy_xy_ft": [
+          47.3,
+          3
+        ],
+        "mapped_legacy_xy_ft": [
+          47.3,
+          3.0000000000000018
+        ],
+        "source_px": [
+          1207.2,
+          2232
+        ]
+      },
+      {
+        "error_m": 2.3130052021016775e-15,
+        "label": "Front west inset",
+        "legacy_xy_ft": [
+          30.7,
+          5
+        ],
+        "mapped_legacy_xy_ft": [
+          30.699999999999992,
+          5.000000000000003
+        ],
+        "source_px": [
+          808.8,
+          2184
+        ]
+      }
+    ],
+    "legacy_boundary_hausdorff_m": 2.4213645117112605e-15,
+    "meaning": "Adapter consistency checks; not an independent survey"
+  },
+  "annotation_schema": "1.3.0",
+  "associated_photos": 56,
+  "build_sources": {
+    "tools/reconstruct_room.py": "d8e5e04186e62494b296250947ccd6a122d8dd211f26e9052813e2de06852c80",
+    "tools/reconstruction-preview.html": "8759a4356f968a75d9aacc8c94fe96d0be7bc79011b68b99e338f5e171a956eb",
+    "tools/reconstruction-preview.js": "63829ee23f97adb29007e20950f4009d44c03b49df1e6be0cd8027e5d508c706"
+  },
+  "cameras": 52,
+  "cameras_outside_room": 6,
+  "display_estimates": {
+    "binding_tolerance_m": 0.22,
+    "camera_height_m": 1.65,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.4,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.1,
+    "door_pose_deg": 75,
+    "perimeter_thickness_m": 0.22,
+    "wall_height_m": 2.9,
+    "window_head_m": 2.3,
+    "window_sill_m": 0.8
+  },
+  "geometry_policy": "Generated Room A hosts replace legacy walls in this local preview; no legacy wall solids are added.",
+  "input_snapshot_sha256": "15288230e9323100db562639c0b69f518391c21e0b5373cb2f9b5efb0ff8cda9",
+  "navigation_policy": "Estimated camera viewpoints; no wall collision or constrained circulation.",
+  "objects_with_evidence": 32,
+  "openings": [
+    {
+      "host_id": "closet-front",
+      "id": "OBJ-21493BEBE3F2",
+      "label": "Closetdoor_left",
+      "offset_m": 0.02493994299173373,
+      "trims_m": [
+        0,
+        0
+      ],
+      "type": "door",
+      "unresolved": null
+    },
+    {
+      "host_id": "service-partition",
+      "id": "OBJ-2C0D54B618CD",
+      "label": "Door_04",
+      "offset_m": 0.14556493026117684,
+      "trims_m": [
+        0,
+        0
+      ],
+      "type": "door",
+      "unresolved": null
+    },
+    {
+      "host_id": "perimeter-0",
+      "id": "OBJ-3E21D714A317",
+      "label": "Door_01",
+      "offset_m": 0.06530082667112455,
+      "trims_m": [
+        0,
+        0
+      ],
+      "type": "door",
+      "unresolved": null
+    },
+    {
+      "host_id": "closet-front",
+      "id": "OBJ-52091A1BE3AD",
+      "label": "Closetdoor_right",
+      "offset_m": 0.025358008646106236,
+      "trims_m": [
+        0,
+        0
+      ],
+      "type": "door",
+      "unresolved": null
+    },
+    {
+      "host_id": "cross-partition",
+      "id": "OBJ-553A6DECE93F",
+      "label": "Door_02",
+      "offset_m": 0.08976313786745518,
+      "trims_m": [
+        0,
+        0
+      ],
+      "type": "door",
+      "unresolved": null
+    },
+    {
+      "host_id": "service-partition",
+      "id": "OBJ-779BF0850EC2",
+      "label": "Door_05",
+      "offset_m": 0.024964107576390025,
+      "trims_m": [
+        0,
+        0
+      ],
+      "type": "door",
+      "unresolved": null
+    },
+    {
+      "host_id": "perimeter-3",
+      "id": "OBJ-FD1FF50BAFC9",
+      "label": "Window_02",
+      "offset_m": 0.09561973276138375,
+      "trims_m": [
+        0.12,
+        0.23
+      ],
+      "type": "window",
+      "unresolved": null
+    }
+  ],
+  "rendered_objects": 27,
+  "room_id": "F1-A",
+  "scene_sha256": "accf4d74930f4a78979b1d3834601278b5d9779ceab68a9f90abac22c345594a",
+  "selected_objects": 41,
+  "selected_records": [
+    {
+      "id": "OBJ-0722D28A1E43",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-21493BEBE3F2",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-215C8FD704ED",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-266497E0FBC6",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-2C0D54B618CD",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-3811D54E167D",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-3BD9FE0446EF",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-3E21D714A317",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-4146BDC5C15A",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-44B607383C9D",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-4543D2C17C8F",
+      "kind": "furnishing",
+      "revision": 2
+    },
+    {
+      "id": "OBJ-52091A1BE3AD",
+      "kind": "furnishing",
+      "revision": 3
+    },
+    {
+      "id": "OBJ-553A6DECE93F",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-5BFAE7884500",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-60EF440E2083",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-639CA96D5299",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-76A22C95A37E",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-77681794A663",
+      "kind": "furnishing",
+      "revision": 2
+    },
+    {
+      "id": "OBJ-779BF0850EC2",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-8354D438BBE4",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-836298FCEE75",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-87C3B9DE30C5",
+      "kind": "furnishing",
+      "revision": 2
+    },
+    {
+      "id": "OBJ-9EC4C06A2CC8",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-AE35E601EB85",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-AF19AB500D12",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-B7B94555F68D",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-B83B32394089",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-BD2EB4D4590F",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-BE1A7BFB9F1B",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-C10707BAC2DE",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-C673E84AD9EB",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-CBFC50DEC4AD",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-CE0A281EAC7A",
+      "kind": "furnishing",
+      "revision": 2
+    },
+    {
+      "id": "OBJ-CF81FC807006",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-D3C0154B4553",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-D8897A5389F6",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-DD7649B6B249",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-DFF7385EAD5D",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-E36192E84F00",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-E4A305F6C68B",
+      "kind": "furnishing",
+      "revision": 1
+    },
+    {
+      "id": "OBJ-FD1FF50BAFC9",
+      "kind": "furnishing",
+      "revision": 2
+    },
+    {
+      "id": "EFTA00000014-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000015-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000016-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000017-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000018-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000019-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000020-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000021-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000022-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000023-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000024-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000026-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000027-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000028-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000029-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000030-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000813-000",
+      "kind": "camera",
+      "revision": 2
+    },
+    {
+      "id": "EFTA00000814-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000815-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000816-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000817-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000818-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000819-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000859-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000860-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000861-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000862-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000863-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000864-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000865-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000866-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000867-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000869-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000870-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000871-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000873-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000874-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000875-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000876-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000877-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000878-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000879-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000880-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000881-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000882-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000883-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000884-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00000885-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00001458-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00001459-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00001460-000",
+      "kind": "camera",
+      "revision": 1
+    },
+    {
+      "id": "EFTA00001461-000",
+      "kind": "camera",
+      "revision": 1
+    }
+  ],
+  "snapshot_path": "snapshots/15288230e9323100db562639c0b69f518391c21e0b5373cb2f9b5efb0ff8cda9.json",
+  "source_checksums": {
+    "house-plan/1st/A/EFTA00000014-000.png": "fe1a49036c97002b22854d60eb45916fe1c0c52963be08bade61b57b3447e2a9",
+    "house-plan/1st/A/EFTA00000015-000.png": "3c3c3976efe4980ad4d6205739382c4f1f3704d60aa0460607ee8a2114bfa25c",
+    "house-plan/1st/A/EFTA00000016-000.png": "42d1ef12c4a286a121b1437a1ca84e1c58f559836a52846e10a5b2ee3ee80d76",
+    "house-plan/1st/A/EFTA00000017-000.png": "87c607aaeccdb7179a220243ddc40a0ba8f1d3e6f3ba906a577355d7633ef906",
+    "house-plan/1st/A/EFTA00000018-000.png": "bac8f513dbb8f63eea725922d2ade2ad3c573fc14dbe6c0dbfef5bb7b583644a",
+    "house-plan/1st/A/EFTA00000019-000.png": "1c9c4d106c3187ddce1c98fd0dfc1a3180626565f89d5a64e1f9935173237202",
+    "house-plan/1st/A/EFTA00000020-000.png": "1917214d3c98dbfcee122dfe036189ae56d78d30032a7bbf692fe3b7ebc72da8",
+    "house-plan/1st/A/EFTA00000021-000.png": "02d62753fcceeec3939916c1576b318fd4abaf146be7f0b414eb68b05a4fedf7",
+    "house-plan/1st/A/EFTA00000022-000.png": "3859e609a9b0d0712c8f1892e174c2411db23e8fba64c8129c6e558346cced93",
+    "house-plan/1st/A/EFTA00000023-000.png": "bd436082c1fe73d792f9f35d565e52c81c32aa597e4255b8d6fd581f25a9a4af",
+    "house-plan/1st/A/EFTA00000024-000.png": "2eb52ef15467501a4a657fe381fd2013fd2861ab7336698f230136bb255140ab",
+    "house-plan/1st/A/EFTA00000025-000.png": "02c121058d0222d1e98a917533caf95207c3d3423939f366c2596d1ae6b6bb05",
+    "house-plan/1st/A/EFTA00000026-000.png": "1d2033ea60973514e858b538a4ed07c6f7dc12fefa99b96c40cdb4dea77875c4",
+    "house-plan/1st/A/EFTA00000027-000.png": "6e44d98ae9d74da7a5a73907a42a8a6844dbe2dd970a51cba120fff0b1c9b133",
+    "house-plan/1st/A/EFTA00000028-000.png": "c47eb8445996b379e0d80245f73fbbffc1b28e16f7844e2331f3533eaa1f2ba8",
+    "house-plan/1st/A/EFTA00000029-000.png": "f81a1e5c064aeb819f6321b841d9033da36d06a3f8c8c83dcff7a84c08e90709",
+    "house-plan/1st/A/EFTA00000030-000.png": "cda280a3db9bc9872b50c50ef04fc09972f1a55196514b495511ece3cbae4427",
+    "house-plan/1st/A/EFTA00000482-000.png": "a9ccd8c67c824244829a6fd5c6c9d81d74e3a46c5d8befdcb22f35b48a8de10d",
+    "house-plan/1st/A/EFTA00000813-000.png": "88c5a27f15c6ec275c3dc893f4cbe72ab0ffc098bf39d6e0731eaa88cede2147",
+    "house-plan/1st/A/EFTA00000814-000.png": "b3e1f5bf7d37574112207343d9918ff102748fd787d0349380e63c265e61645b",
+    "house-plan/1st/A/EFTA00000815-000.png": "d7658acefa3d1b2b90c51ea345730df6a574cdf49fa0757abd1171a7f0710e48",
+    "house-plan/1st/A/EFTA00000816-000.png": "0a87519217e29a103e84dccd8437c711a5d299465ec68cd8415287be039620b5",
+    "house-plan/1st/A/EFTA00000817-000.png": "a49b8f8ebeae2f98dfafe5309014fc32583328cfeac421a85e9a88af72930400",
+    "house-plan/1st/A/EFTA00000818-000.png": "6093e9976ee2d67f1416ca47221512b638c0c2966712d26da2781f29e1a45681",
+    "house-plan/1st/A/EFTA00000819-000.png": "852016a2d1d5b7a0ff3d2541f9de2a2e274b7fe76f75569ecb09c3de9187716b",
+    "house-plan/1st/A/EFTA00000859-000.png": "a3ca6c312235d3633f165ae49bdd76af26e43f903064c1c686541d8f34d3171f",
+    "house-plan/1st/A/EFTA00000860-000.png": "e73220dffb8878d527a861da38e50983dc9b0dfa2e86c1cb535208548a4aec1d",
+    "house-plan/1st/A/EFTA00000861-000.png": "8a365123b20a70a5be20c0fa3761d74f20266d28cd61fb1eb61e6b3056cc17ae",
+    "house-plan/1st/A/EFTA00000862-000.png": "eb17aceeb2ae9b507865e2a26551b345de681bc5ebd559a4e9030fc3d7eec515",
+    "house-plan/1st/A/EFTA00000863-000.png": "c6725924663cb1402e8b2b4f5e0105ae0a870d06ad6b6dced53d1885988fece9",
+    "house-plan/1st/A/EFTA00000864-000.png": "4d0748710caa18a72597d057810cb7cf101b3fc2b8e1c9e81bbced30b028ad85",
+    "house-plan/1st/A/EFTA00000865-000.png": "2e747f839dbb68a8478b01bd81d84c9f9a265bc3f66549abe1eb24e96fbf30a5",
+    "house-plan/1st/A/EFTA00000866-000.png": "45d20d5a62d2ac48494678d02df86850cdb2c9859836d53a588e70ab5a4712be",
+    "house-plan/1st/A/EFTA00000867-000.png": "a018bf4b0f90575fce3a81eaecadfdc8b45e77b64119b63ce9a65b062067c3af",
+    "house-plan/1st/A/EFTA00000868-000.png": "fa41a8f3e12da12146e700f9fc0c87c04b9b337ed947fbe79265d5c46bc6e777",
+    "house-plan/1st/A/EFTA00000869-000.png": "2bf7a6982024d330a0334a6cad277a5e48ef188ac30d217e73870098d93cef0a",
+    "house-plan/1st/A/EFTA00000870-000.png": "e58c43292a304f8488bc4d1086c86f2b0c94e697896e13ddff380cfed32cbe5a",
+    "house-plan/1st/A/EFTA00000871-000.png": "b439da422940b4014b5339bc75f5df3fb1dd018eca34012de148a438977fc8d4",
+    "house-plan/1st/A/EFTA00000872-000.png": "e6cfee85ee8256e9b2ed7d17d27c2ac1272bef95c56bdf233128907bbf9f7448",
+    "house-plan/1st/A/EFTA00000873-000.png": "1b46d6d7cf756e1b23d84a77f703f9026ca07a9916a3d1330528afea486743b2",
+    "house-plan/1st/A/EFTA00000874-000.png": "8c1832a4ca20a5195a5a05a3aa1cfea5cce1f89ef2dc663739d870f2e961abc9",
+    "house-plan/1st/A/EFTA00000875-000.png": "ac49bbcc26fa9b06ee795501776d680f5f9b24eb38d7f3a6e8860d58439aae05",
+    "house-plan/1st/A/EFTA00000876-000.png": "7a4169f19762b5d5e26ec02f619e60d885ace7c66d0656b5ab7237de25fc9610",
+    "house-plan/1st/A/EFTA00000877-000.png": "11a565feda90b01b4e26125586303b8e666c38d759dc91edbc9aac83e718635c",
+    "house-plan/1st/A/EFTA00000878-000.png": "69b63b9e612aa163ce004af398a9b98b0b40a48cdbed5a1481aaf462e372524b",
+    "house-plan/1st/A/EFTA00000879-000.png": "531aee5a4d2f75e645522860d1d2ef68787af941150d2d39099ad8d98c146c78",
+    "house-plan/1st/A/EFTA00000880-000.png": "01264e5fef623e1bea98a1d88644391977ac0112e0b2c8887dc14cdeb6861d83",
+    "house-plan/1st/A/EFTA00000881-000.png": "df91468b5c7ec7400ccdcfd8e1d0a3f0aaef2ba4dda0571b6be55dd0e9cbdbc0",
+    "house-plan/1st/A/EFTA00000882-000.png": "415175fe4f147a9ecc1fa60a43cfdc905acd5c939a493de3c20d203d3d4a29c3",
+    "house-plan/1st/A/EFTA00000883-000.png": "f3e8763a0be40107354db1ea9c8c22a54bc48d7f1580632b696ae9708d817b89",
+    "house-plan/1st/A/EFTA00000884-000.png": "e3a30539f002eccaf369a263af80c3e76f30bbb424d4b94c0f6368d3477a4a9f",
+    "house-plan/1st/A/EFTA00000885-000.png": "ddf1a1957a6b8ced7ec39044fd58981d55f6a894fc25ae24ab81ca45d2332897",
+    "house-plan/1st/A/EFTA00001458-000.png": "61eb7fa31f39be41fd8132e69d7683e9790271330652738d14cac33b2ebc839d",
+    "house-plan/1st/A/EFTA00001459-000.png": "e7893bb3c01ee94ce828ef13b095f98ed12d75288c1cc6c4229d50e2499cedb9",
+    "house-plan/1st/A/EFTA00001460-000.png": "f06388eaf5cb0cab675f7194f61d72d95273551901febe69490b58469cb127d7",
+    "house-plan/1st/A/EFTA00001461-000.png": "917a01f5e7225bced909a46d606afa19fef9e6f4b789dbe6b57f30b187edf2cd",
+    "house-plan/_base-floorplans/floor1_plan.svg": "01fba5c268144c54ac16fa12b063e3acb46e8f7e1bc5c7c1828ca7033ba594c8",
+    "house-plan/_base-floorplans/floor1_trace_check.jpg": "f5e8304754969fe8c86be93d6d41260f5a45ff9bccd7880c50796a1c7213c240"
+  },
+  "unplaced_photos": [
+    "EFTA00000025-000",
+    "EFTA00000482-000",
+    "EFTA00000868-000",
+    "EFTA00000872-000"
+  ],
+  "viewpoints_with_warnings": 6,
+  "wall_hosts": [
+    {
+      "id": "perimeter-0",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-A"
+      ]
+    },
+    {
+      "id": "perimeter-1",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-A"
+      ]
+    },
+    {
+      "id": "perimeter-2",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-A"
+      ]
+    },
+    {
+      "id": "perimeter-3",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-A"
+      ]
+    },
+    {
+      "id": "perimeter-4",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-A"
+      ]
+    },
+    {
+      "id": "perimeter-5",
+      "label": "Room outline perimeter",
+      "source_ids": [
+        "F1-A"
+      ]
+    },
+    {
+      "id": "office-partition",
+      "label": "Office partition",
+      "source_ids": [
+        "OBJ-639CA96D5299"
+      ]
+    },
+    {
+      "id": "cross-partition",
+      "label": "Office and bathroom partition",
+      "source_ids": [
+        "OBJ-266497E0FBC6",
+        "OBJ-4543D2C17C8F"
+      ]
+    },
+    {
+      "id": "service-partition",
+      "label": "Bathroom and storage partition",
+      "source_ids": [
+        "OBJ-AF19AB500D12",
+        "OBJ-CF81FC807006",
+        "OBJ-4146BDC5C15A"
+      ]
+    },
+    {
+      "id": "shower-partition",
+      "label": "Shower and storage partition",
+      "source_ids": [
+        "OBJ-AE35E601EB85"
+      ]
+    },
+    {
+      "id": "closet-back",
+      "label": "Closet back",
+      "source_ids": [
+        "OBJ-836298FCEE75"
+      ]
+    },
+    {
+      "id": "closet-right",
+      "label": "Closet right",
+      "source_ids": [
+        "OBJ-836298FCEE75"
+      ]
+    },
+    {
+      "id": "closet-front",
+      "label": "Closet front",
+      "source_ids": [
+        "OBJ-836298FCEE75"
+      ]
+    },
+    {
+      "id": "closet-left",
+      "label": "Closet left",
+      "source_ids": [
+        "OBJ-836298FCEE75"
+      ]
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,402 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Approximate exterior and street materials for the building preview. Colours and coursing follow the supplied street, terrace and aerial photographs; sizes are typical, not measured. rules match the start of an exterior part label; the first match applies.",
+  "references": [
+    "docs/images-of-building/HOUSE-FRONT.png",
+    "docs/images-of-building/11d3ed2fd8ba1a1f6c6717f5ed16842f-uncropped_scaled_within_1344_1008.webp",
+    "docs/images-of-building/back-satellite-2.webp"
+  ],
+  "texture_px": 512,
+  "materials": {
+    "limestone-ashlar": {
+      "label": "Limestone ashlar in even courses",
+      "pattern": "plank",
+      "size_m": [
+        2.4,
+        1.52
+      ],
+      "params": {
+        "rows": 4,
+        "per_row": 2,
+        "stagger": 0.5,
+        "figure": "stone",
+        "aspect": 0.63,
+        "color": "#d2cab8",
+        "joint_color": "#b0a691",
+        "variation": 0.03,
+        "grain": 0.05,
+        "joint": 0.0035,
+        "joint_strength": 0.6
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/limestone-ashlar.jpg",
+      "sha256": "4cdf675f13a73ef64b675842591f12c53f68c1589299950dbbf9056009e1d88c",
+      "average_color": "#d1c9b7"
+    },
+    "limestone-trim": {
+      "label": "Dressed limestone, plain",
+      "pattern": "plain",
+      "size_m": [
+        2,
+        2
+      ],
+      "params": {
+        "color": "#dcd4c1",
+        "mottle": 0.04,
+        "speckle": 0.02,
+        "beta": 2.6
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/limestone-trim.jpg",
+      "sha256": "554747361d9bc08e5740bcfec1a77fa52df1f5c1c082bf17aea887a73c3d3d2c",
+      "average_color": "#dcd4c1"
+    },
+    "limestone-quoin": {
+      "label": "Limestone corner blocks",
+      "pattern": "plain",
+      "size_m": [
+        2,
+        2
+      ],
+      "params": {
+        "color": "#c3baa6",
+        "mottle": 0.05,
+        "speckle": 0.03,
+        "beta": 2.6
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/limestone-quoin.jpg",
+      "sha256": "9ff489efaa7b841d45a0e5ebb70b3298ee92eabd04efe6b4fb3556a025fb7e64",
+      "average_color": "#c3baa6"
+    },
+    "brick-buff": {
+      "label": "Buff brick in running bond",
+      "pattern": "plank",
+      "size_m": [
+        1.1,
+        0.9
+      ],
+      "params": {
+        "rows": 12,
+        "per_row": 5,
+        "stagger": 0.5,
+        "figure": "stone",
+        "aspect": 0.82,
+        "color": "#b7a586",
+        "joint_color": "#9a8c73",
+        "variation": 0.05,
+        "grain": 0.04,
+        "joint": 0.004,
+        "joint_strength": 0.45
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/brick-buff.jpg",
+      "sha256": "a3750bec1c9f3063ce6546824e9735dafc435255862aecdac1d5afe43bb98392",
+      "average_color": "#b6a485"
+    },
+    "slate-mansard": {
+      "label": "Blue-grey roof slate",
+      "pattern": "plank",
+      "size_m": [
+        1.5,
+        1.0
+      ],
+      "params": {
+        "rows": 5,
+        "per_row": 6,
+        "stagger": 0.5,
+        "figure": "stone",
+        "aspect": 0.67,
+        "color": "#6d7886",
+        "joint_color": "#414853",
+        "variation": 0.1,
+        "grain": 0.06,
+        "joint": 0.004
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/slate-mansard.jpg",
+      "sha256": "a4c439f426a0dfac8253286e0adecb2d73702fbd96062d87e85acde7e141e173",
+      "average_color": "#6a7582"
+    },
+    "roof-membrane": {
+      "label": "Flat roof covering",
+      "pattern": "plain",
+      "size_m": [
+        3,
+        3
+      ],
+      "params": {
+        "color": "#a9a498",
+        "mottle": 0.07,
+        "speckle": 0.04,
+        "beta": 2.8
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/roof-membrane.jpg",
+      "sha256": "d2b1a3762587f1c76327f1ea4a5b24d13810f81d612fb3b37b68a362a9114a0c",
+      "average_color": "#a9a498"
+    },
+    "terrace-paver": {
+      "label": "Terrace pavers",
+      "pattern": "grid",
+      "size_m": [
+        1.8,
+        1.8
+      ],
+      "params": {
+        "count": 3,
+        "color": "#c1b8a6",
+        "line_color": "#9c937f",
+        "line": 0.008,
+        "tile_variation": 0.04
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/terrace-paver.jpg",
+      "sha256": "14051781f350ce7d475ef705ab8b0da42007d83da871c3c84ad82e74b657e965",
+      "average_color": "#beb5a3"
+    },
+    "sidewalk-concrete": {
+      "label": "Concrete sidewalk flags",
+      "pattern": "grid",
+      "size_m": [
+        3,
+        3
+      ],
+      "params": {
+        "count": 2,
+        "color": "#b3b0a8",
+        "line_color": "#8a8780",
+        "line": 0.006,
+        "tile_variation": 0.03,
+        "mottle": 0.05,
+        "speckle": 0.04
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/sidewalk-concrete.jpg",
+      "sha256": "a13c0fce1e395702a728cc0bb7af0b5b63df079a9795dd8e4e6bca8ad0c44f72",
+      "average_color": "#b2afa7"
+    },
+    "asphalt": {
+      "label": "Asphalt roadway",
+      "pattern": "plain",
+      "size_m": [
+        3,
+        3
+      ],
+      "params": {
+        "color": "#4b4d50",
+        "mottle": 0.06,
+        "speckle": 0.09,
+        "beta": 2.4
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/asphalt.jpg",
+      "sha256": "afc9f67e0e09efc49ec075916bbe7ae75b49377be44730b66f73ad516a24b546",
+      "average_color": "#4b4d50"
+    },
+    "curb-granite": {
+      "label": "Granite kerb",
+      "pattern": "plain",
+      "size_m": [
+        1,
+        1
+      ],
+      "params": {
+        "color": "#9a9a98",
+        "mottle": 0.04,
+        "speckle": 0.08
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/curb-granite.jpg",
+      "sha256": "d170bcd92fa22c2b69718fcbddbc872169696f75636bc678b71280fcf1d55f2c",
+      "average_color": "#9a9a98"
+    },
+    "yard-paving": {
+      "label": "Neutral ground beyond the lot",
+      "pattern": "plain",
+      "size_m": [
+        4,
+        4
+      ],
+      "params": {
+        "color": "#8c8d86",
+        "mottle": 0.05,
+        "speckle": 0.04,
+        "beta": 2.8
+      },
+      "texture": "house-plan/_reconstruction/exterior-materials/yard-paving.jpg",
+      "sha256": "d18a7639046419de8c23324fd3984fc65af696fb465d62f87acabda71f0c1e79",
+      "average_color": "#8c8d86"
+    }
+  },
+  "rules": [
+    {
+      "label": "Northeast roof volume coping",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "Northwest roof bulkhead coping",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "East court south bulkhead coping",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "East court north bulkhead coping",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "East court north return coping",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "East court south return coping",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "East court inset wall coping",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "Three-bay limestone street facade",
+      "material": "limestone-ashlar"
+    },
+    {
+      "label": "Setback terrace elevation",
+      "material": "limestone-ashlar"
+    },
+    {
+      "label": "Corner stone courses",
+      "material": "limestone-quoin"
+    },
+    {
+      "label": "Stone opening surround",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "Stone string course",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "Projecting window hood",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "Balcony ledge",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "Balcony top rail",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "Rear limestone sill",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "Arched mansard dormer",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "Sixth floor balcony parapet",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "North elevation band",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "West roof parapet",
+      "material": "limestone-trim"
+    },
+    {
+      "label": "Exterior plinth",
+      "material": "limestone-quoin"
+    },
+    {
+      "label": "Fourth-floor rear guard band",
+      "material": "limestone-quoin"
+    },
+    {
+      "label": "Slate mansard",
+      "material": "slate-mansard"
+    },
+    {
+      "label": "Dormer cheek",
+      "material": "slate-mansard"
+    },
+    {
+      "label": "North elevation brickwork",
+      "material": "brick-buff"
+    },
+    {
+      "label": "North cellar wall",
+      "material": "brick-buff"
+    },
+    {
+      "label": "North subcellar wall",
+      "material": "brick-buff"
+    },
+    {
+      "label": "East wall and court recess",
+      "material": "brick-buff"
+    },
+    {
+      "label": "West upper wall",
+      "material": "brick-buff"
+    },
+    {
+      "label": "Plain party wall",
+      "material": "brick-buff"
+    },
+    {
+      "label": "Main roof front parapet base",
+      "material": "limestone-ashlar"
+    },
+    {
+      "label": "Main roof and connecting strips",
+      "material": "roof-membrane"
+    },
+    {
+      "label": "Rear upper roof strip",
+      "material": "roof-membrane"
+    },
+    {
+      "label": "Recessed east court floor",
+      "material": "terrace-paver"
+    },
+    {
+      "label": "Sixth floor balcony deck",
+      "material": "terrace-paver"
+    },
+    {
+      "label": "North exterior stair",
+      "material": "limestone-quoin"
+    },
+    {
+      "label": "East court inset wall",
+      "material": "brick-buff"
+    },
+    {
+      "label": "East court south return",
+      "material": "brick-buff"
+    },
+    {
+      "label": "East court north return",
+      "material": "brick-buff"
+    },
+    {
+      "label": "East court north bulkhead",
+      "material": "brick-buff"
+    },
+    {
+      "label": "East court south bulkhead",
+      "material": "brick-buff"
+    },
+    {
+      "label": "Northwest roof bulkhead",
+      "material": "brick-buff"
+    },
+    {
+      "label": "Northeast roof volume",
+      "material": "brick-buff"
+    }
+  ],
+  "street": [
+    "sidewalk-concrete",
+    "asphalt",
+    "curb-granite",
+    "yard-paving"
+  ]
+}

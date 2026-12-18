@@ -827,6 +827,67 @@
     "floor": "subcellar",
     "trace": "house-plan/_reconstruction/subcellar-mechanical.json"
   },
+  "street_elevation_m": -1.524,
+  "entry_stairs": [
+    {
+      "id": "F1-ENTRY-STEPS",
+      "label": "Entry hall steps and street landing",
+      "floor": "floor1",
+      "space_id": "F1-UNLABELLED-004",
+      "stair_object_id": "OBJ-D925AFD44E45",
+      "street_door_ids": ["OBJ-1032840E1251", "OBJ-25AEE2294EF9"],
+      "drop_m": 1.3208,
+      "risers": 8,
+      "rail_height_m": 0.9,
+      "status": "Drawing-led estimate; plan extent from the saved stair marker",
+      "photo_ids": ["EFTA00000829-000", "EFTA00000853-000", "EFTA00000858-000", "EFTA00000868-000"],
+      "sources": [
+        "EFTA00258228: Despont longitudinal section, Entry Hall 1-15: floor at the sidewalk and steps up to the Ground Floor at EL 5 ft 0 in",
+        "EFTA00258231: Despont A-206 transverse section: Entry Hall finish floor at EL 0 ft 8 in",
+        "EFTA00258300: Despont A-291, Entry Hall 1-15 section and stone details: limestone steps with 6 1/2 in risers",
+        "Entryway photographs EFTA00000829, 853 and 858"
+      ],
+      "notes": [
+        "The Entry Hall floor at the street doors is 4 ft 4 in (1.32 m) below the Ground Floor: EL 0 ft 8 in on A-206 and A-291, against EL 5 ft 0 in. Eight limestone risers of 6 1/2 in join the two levels.",
+        "The steps fill the saved stair marker, so the going is about 0.33 m; A-291 draws 12 in treads. Landing depth, lining walls, handrails and the mat are estimates from the photographs.",
+        "EFTA00258228 marks the lower floor at EL 0 ft 4 in. The model uses the two other sheets. The sidewalk is EL 0 ft 0 in, 1.524 m below the Ground Floor."
+      ]
+    }
+  ],
+  "court_roofs": [
+    {
+      "id": "F3-BATH-COURT-ROOF",
+      "label": "Master Bath Court roof and lantern",
+      "floor": "floor3",
+      "space_id": "F3-UNLABELLED-004",
+      "spring_m": 4.85,
+      "crown_m": 6.3,
+      "lantern": {
+        "axes_m": [2.94, 2.06],
+        "top_m": 7.62,
+        "posts": 12
+      },
+      "cap": {
+        "axes_m": [4.02, 3.17],
+        "eaves_m": 7.74,
+        "apex_m": 8.82,
+        "facets": 16
+      },
+      "status": "Drawing-led estimate; not visible in the 2019 photographs",
+      "sources": [
+        "EFTA00523828: Despont section through Master Bathroom Court 3-18, 1/4 in = 1 ft",
+        "EFTA00258301: Despont A-292, Master Bathroom 3-18 east and south elevations, revised April 1991",
+        "Fourth-floor plan: oval opening marked Open to Below. Fifth-floor plan: Master Bath Court roof, see A-446",
+        "EFTA00522983: Alberto Pinto, Master Bathroom 3-18 proposal 2, 14 November 2017",
+        "EFTA01084314 p. 26: 2010 roof plan with the skylight above the light court"
+      ],
+      "notes": [
+        "Coved roof over the Master Bathroom Court with an oval glazed lantern and a faceted conical cap. The form follows the Despont section (EFTA00523828), elevations A-292 (EFTA00258301) and the fourth- and fifth-floor plans.",
+        "Heights are scaled from the 1/4 in section: springing 4.85 m, crown 6.30 m, lantern head 7.62 m and apex 8.82 m above the third-floor finish. Lantern and cap sizes are scaled from the plans. All sizes, colours and the post count are approximate.",
+        "The 2019 photographs show a scaffold deck below the ceiling, so the roof is not confirmed as built or as surviving. It stands at the foot of the light court, below the roof skylight."
+      ]
+    }
+  ],
   "exterior_facade": {
     "schema_version": "1.0.0",
     "status": "Rear and roof traced from the 2010 facade inspection. Dimensions and roof heights remain approximate.",

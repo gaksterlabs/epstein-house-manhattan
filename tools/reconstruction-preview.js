@@ -6,8 +6,9 @@
   const features = new Map([...data.annotation_objects, ...data.objects, ...data.openings].map(o => [o.id, o]));
   (data.spaces||[]).forEach(s=>features.set(s.id,{id:s.id,label:s.room_label?`Room ${s.room_label}`:s.label,type:'space',room_label:s.room_label,confidence:'possible',revision:null,photo_ids:[],notes:`Saved physical region ${s.id}. Classification: ${s.classification}.`}));
   if(data.staircase)features.set(data.staircase.id,data.staircase);
+  [...(data.court_roofs||[]),...(data.hanging_sculptures||[]),...(data.entry_stairs||[])].forEach(r=>features.set(r.id,{...r,revision:null}));
   let selectedPhoto = null, activeViewPhoto = null, mode = 'room', view = 'overview', renderer, camera, controls, scene, root;
-  let wallGroup, objectGroup, cameraGroup, openingGroup, stairGroup, upperGroup, hallGroup, labelGroup, dirty = true;
+  let wallGroup, objectGroup, cameraGroup, openingGroup, stairGroup, upperGroup, hallGroup, labelGroup, roofGroup, featureGroup, dirty = true;
   const [minx, miny, maxx, maxy] = data.bounds_ft;
   const center = new THREE.Vector3((minx + maxx) / 2 + data.root_offset[0], data.origin_z_ft + 3.5, -(miny + maxy) / 2 + data.root_offset[2]);
   const extent = Math.max(maxx - minx, maxy - miny);
@@ -52,6 +53,8 @@
       selectTag(group,o.id);openingGroup.add(group);
     });
     cameraGroup.visible=$('#show-cameras').checked;
+    // Court roofs stand above the walls, so they show with full-height walls only.
+    roofGroup.visible=!$('#cutaway').checked;
     labelGroup.visible=!!data.spaces&&view!=='photo'&&$('#show-room-labels').checked;
     buildStairs(stairGroup,upperGroup);buildHall(hallGroup,upperGroup,cap,$('#show-upper-floor').checked);
     if(data.staircase){selectTag(stairGroup,data.staircase.id);selectTag(upperGroup,data.staircase.id);}
@@ -67,7 +70,7 @@
     if(!renderer||!wallGroup||view==='photo'||view==='detail')return;
     controls.enableDamping=false;controls.update();scene.updateMatrixWorld(true);
     const bounds=new THREE.Box3(new THREE.Vector3(minx+data.root_offset[0],data.origin_z_ft,-maxy+data.root_offset[2]),new THREE.Vector3(maxx+data.root_offset[0],data.origin_z_ft,-miny+data.root_offset[2]));
-    [wallGroup,objectGroup,openingGroup,stairGroup,upperGroup].filter(g=>g.visible).forEach(g=>{if(g.children.length)bounds.union(new THREE.Box3().setFromObject(g));});
+    [wallGroup,objectGroup,openingGroup,stairGroup,upperGroup,roofGroup,featureGroup].filter(g=>g.visible).forEach(g=>{if(g.children.length)bounds.union(new THREE.Box3().setFromObject(g));});
     bounds.expandByScalar(.35);
     const vector=direction||camera.position.clone().sub(controls.target).normalize();
     bounds.getCenter(center);center.y=data.origin_z_ft+(bounds.max.y-data.origin_z_ft)*(data.room_id==='F1' ? .04 : data.staircase ? .48 : .28);controls.target.copy(center);
@@ -78,7 +81,7 @@
       p.sub(center).applyQuaternion(rotation);
       distance=Math.max(distance,Math.abs(p.x)/tanH+p.z,Math.abs(p.y)/tanV+p.z);
     };
-    [wallGroup,objectGroup,openingGroup,stairGroup,upperGroup].filter(g=>g.visible).forEach(g=>g.traverse(o=>{if(!o.isMesh)return;const vertices=o.geometry.getAttribute('position');for(let i=0;i<vertices.count;i++)include(new THREE.Vector3().fromBufferAttribute(vertices,i).applyMatrix4(o.matrixWorld));}));
+    [wallGroup,objectGroup,openingGroup,stairGroup,upperGroup,roofGroup,featureGroup].filter(g=>g.visible).forEach(g=>g.traverse(o=>{if(!o.isMesh)return;const vertices=o.geometry.getAttribute('position');for(let i=0;i<vertices.count;i++)include(new THREE.Vector3().fromBufferAttribute(vertices,i).applyMatrix4(o.matrixWorld));}));
     for(const x of [minx,maxx])for(const z of [-maxy,-miny])include(new THREE.Vector3(x+data.root_offset[0],data.origin_z_ft,z+data.root_offset[2]));
     camera.position.copy(center).addScaledVector(vector,distance);controls.update();controls.enableDamping=true;dirty=true;
   }
@@ -131,6 +134,7 @@
     setText('#selection-name',named(o.label));setText('#selection-confidence',o.revision===null?'Evidence-based study · dimensions estimated':`${o.confidence} · saved r${o.revision}`);
     let description=o.type==='wall'?`Saved internal wall footprint · ${data.display_estimates.wall_height_m.toFixed(2)} m estimated display height.`:o.type==='door'||o.type==='window'?(o.unresolved||`Opening in ${String(o.host_id).replaceAll('-',' ')}. Span projected ${Math.round(o.offset_m*100)} cm to its wall.`):o.placement?`${o.placement} placement · ${o.height_m.toFixed(2)} m display height (estimated).`:'Saved footprint · no solid display role assigned.';
     if(o.trims_m?.some(v=>v))description+=` Clear span shortened by ${Math.round(o.trims_m.reduce((a,b)=>a+b,0)*100)} cm at the adjoining walls; saved marker retained.`;
+    if(['court roof','hanging sculpture','entry stair'].includes(o.type))description=o.status+'.';
     if(o.id==='GRAND-STAIR')description=`Three connected flights · ${o.rise_m.toFixed(2)} m rise to floor 2 · ${o.summary.risers_estimated} estimated risers. `;
     setText('#selection-description',description+(o.notes?' '+o.notes:''));$('#evidence-links').replaceChildren();
     if(!o.photo_ids.length){const span=document.createElement('span');span.className='small';span.textContent='No photograph linked to this annotation.';$('#evidence-links').append(span);}
@@ -194,7 +198,17 @@
       color:new THREE.Color(s.color).convertSRGBToLinear(),side:THREE.DoubleSide,
       polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2
     }))));
-    wallGroup=new THREE.Group();objectGroup=new THREE.Group();openingGroup=new THREE.Group();cameraGroup=new THREE.Group();stairGroup=new THREE.Group();upperGroup=new THREE.Group();hallGroup=new THREE.Group();labelGroup=new THREE.Group();root.add(wallGroup,objectGroup,openingGroup,cameraGroup,stairGroup,upperGroup,hallGroup,labelGroup);
+    // Plan-view materials from the floor-covering snips, above the flat room colours.
+    if(data.floor_coverings?.layers.length){
+      const coverings=createFloorCoverings(THREE,data.floor_coverings.materials,()=>{dirty=true;});
+      data.floor_coverings.layers.forEach(l=>{const m=coverings.mesh(l,.004);if(m){m.position.y=data.origin_z_ft+.009+.004*l.order;root.add(m);}});
+    }
+    wallGroup=new THREE.Group();objectGroup=new THREE.Group();openingGroup=new THREE.Group();cameraGroup=new THREE.Group();stairGroup=new THREE.Group();upperGroup=new THREE.Group();hallGroup=new THREE.Group();labelGroup=new THREE.Group();roofGroup=new THREE.Group();featureGroup=new THREE.Group();root.add(wallGroup,objectGroup,openingGroup,cameraGroup,stairGroup,upperGroup,hallGroup,labelGroup,roofGroup,featureGroup);
+    // The feature builders work in metres; this scene is in feet.
+    const place=(target,built,id)=>{built.scale.setScalar(ft);built.position.multiplyScalar(ft);built.position.y+=data.origin_z_ft;selectTag(built,id);target.add(built);};
+    (data.court_roofs||[]).forEach(r=>place(roofGroup,createCourtRoof(THREE,r,material).group,r.id));
+    (data.entry_stairs||[]).forEach(s=>place(featureGroup,createEntryStair(THREE,s),s.id));
+    (data.hanging_sculptures||[]).forEach(s=>place(featureGroup,createHangingSculpture(THREE,s),s.id));
     if(data.spaces){
       $('#room-label-control').hidden=false;
       data.spaces.filter(s=>s.room_label&&(!data.label_space_ids||data.label_space_ids.includes(s.id))).forEach(s=>{
@@ -207,10 +221,14 @@
     data.cameras.forEach(c=>{const g=new THREE.Group(),dot=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),material(c.warnings.length?'#c38b52':'#a75b86'));dot.position.set(c.position[0],data.origin_z_ft+.17,c.position[2]);dot.userData.photoId=c.id;g.add(dot);const direction=new THREE.Vector3(...c.heading);g.add(new THREE.ArrowHelper(direction,new THREE.Vector3(c.position[0],data.origin_z_ft+.17,c.position[2]),.75,'#a75b86',.18,.12));cameraGroup.add(g);});
     const raycaster=new THREE.Raycaster();let down;
     renderer.domElement.addEventListener('pointerdown',ev=>{down=[ev.clientX,ev.clientY];});
-    renderer.domElement.addEventListener('pointerup',ev=>{if(!down||Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>4)return;down=null;const r=renderer.domElement.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1),camera);const hit=raycaster.intersectObjects([objectGroup,openingGroup,stairGroup,...(upperGroup.visible?[upperGroup]:[]),...(labelGroup.visible?[labelGroup]:[]),...(cameraGroup.visible?[cameraGroup]:[])],true).find(h=>h.object.userData.featureId||h.object.userData.photoId);if(hit){if(hit.object.userData.photoId)selectPhoto(hit.object.userData.photoId);else selectFeature(hit.object.userData.featureId);}});
+    renderer.domElement.addEventListener('pointerup',ev=>{if(!down||Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>4)return;down=null;const r=renderer.domElement.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1),camera);const hit=raycaster.intersectObjects([objectGroup,openingGroup,stairGroup,...(upperGroup.visible?[upperGroup]:[]),...(labelGroup.visible?[labelGroup]:[]),...(roofGroup.visible?[roofGroup]:[]),featureGroup,...(cameraGroup.visible?[cameraGroup]:[])],true).find(h=>h.object.userData.featureId||h.object.userData.photoId);if(hit){if(hit.object.userData.photoId)selectPhoto(hit.object.userData.photoId);else selectFeature(hit.object.userData.featureId);}});
     new ResizeObserver(size).observe($('#viewport'));window.addEventListener('resize',size);
     overview();size();
-    function animate(){requestAnimationFrame(animate);if(mode!=='room')return;controls.update();if(dirty){renderer.render(scene,camera);const p=center.clone().project(camera),q=center.clone().add(new THREE.Vector3(0,0,-1)).project(camera);$('#compass').style.setProperty('--compass-angle',Math.atan2(q.x-p.x,q.y-p.y)*180/Math.PI+'deg');dirty=false;}}animate();
+    // Arrow keys travel while the pointer is over the view or the canvas has focus, so the page still scrolls elsewhere.
+    let hover=false;
+    $('#viewport').addEventListener('pointerenter',()=>{hover=true;});$('#viewport').addEventListener('pointerleave',()=>{hover=false;});
+    const travel=createKeyTravel(THREE,{camera,controls,unit:ft,active:()=>mode==='room'&&(hover||document.activeElement===renderer.domElement)});
+    function animate(){requestAnimationFrame(animate);if(mode!=='room')return;if(travel.step())dirty=true;controls.update();if(dirty){renderer.render(scene,camera);const p=center.clone().project(camera),q=center.clone().add(new THREE.Vector3(0,0,-1)).project(camera);$('#compass').style.setProperty('--compass-angle',Math.atan2(q.x-p.x,q.y-p.y)*180/Math.PI+'deg');dirty=false;}}animate();
   } catch(error) {
     $('#webgl-error').hidden=false;$('#webgl-error').textContent='3D could not start: '+error.message+'. The plan comparison and original photographs are still available.';
     renderer=null;mode='alignment';showMode();

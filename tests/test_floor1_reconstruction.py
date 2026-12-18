@@ -10,7 +10,7 @@ from shapely.geometry import LineString, Point, Polygon
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from reconstruct_room import bind_opening, build_scene, json_bytes, wall_layers
-from reconstruct_floor1 import capture_floor, combined_scene, geometry, navigation
+from reconstruct_floor1 import apply_entry_stairs, capture_floor, combined_scene, geometry, navigation
 from reconstruct_building import build as build_building, detailed_floor, floor_scene, metric
 import test_reconstruction as reconstruction_fixture
 
@@ -136,6 +136,59 @@ class FloorIntegrationTests(unittest.TestCase):
         self.assertFalse(geometry(self.scene['room']).covers(geometry(shaft['polygons']).centroid))
         self.assertEqual(self.scene['staircase'], self.scenes['d']['staircase'])
         self.assertEqual(self.scene['hall_bounds_ft'], self.scenes['d']['bounds_ft'])
+
+    def test_entry_steps_sink_the_street_landing_without_changing_room_scenes(self):
+        spec = self.bundle['structural_config']['entry_stairs'][0]
+        scene, rooms_before = copy.deepcopy(self.scene), copy.deepcopy(self.scenes)
+        apply_entry_stairs(scene, [spec])
+        stair = scene['entry_stairs'][0]
+        self.assertEqual(self.scenes, rooms_before)
+        self.assertEqual((stair['along'], stair['risers'], stair['drop_m']), ('y', 8, 1.3208))
+        # The street doors are at the low end; the landing, then the steps, rise toward the hall.
+        self.assertLess(stair['low_m'], stair['foot_m'])
+        self.assertLess(stair['foot_m'], stair['head_m'])
+        self.assertTrue(stair['side_m'][0] <= stair['door_m'][0] < stair['door_m'][1] <= stair['side_m'][1])
+        ft = 1 / .3048
+        landing, upper = Point(sum(stair['side_m']) / 2 * ft, (stair['low_m'] + .5) * ft), Point(sum(stair['side_m']) / 2 * ft, (stair['head_m'] + .5) * ft)
+        for key in ('room', 'floor'):
+            self.assertTrue(geometry(self.scene[key]).covers(landing))
+            self.assertFalse(geometry(scene[key]).covers(landing))
+            self.assertTrue(geometry(scene[key]).covers(upper))
+        lowered = {o['id']: o['bottom_m'] for o in scene['openings'] if o['bottom_m'] < 0}
+        self.assertEqual(lowered, {i: -1.3208 for i in spec['street_door_ids']})
+        self.assertTrue(all(o['bottom_m'] == 0 for o in self.scene['openings'] if o['id'] in spec['street_door_ids']))
+        self.assertEqual(scene['annotation_objects'], self.scene['annotation_objects'])
+        self.assertEqual(scene['spaces'], self.scene['spaces'])
+        footprint = list(landing.buffer(.1).envelope.exterior.coords)[:-1]
+        part = {'bottom_m': .2, 'top_m': .9}
+        fixture = {'points_ft': footprint, 'bottom_m': 0, 'fixture_parts': [part]}
+        with_fixture = {**copy.deepcopy(self.scene), 'objects': [fixture]}
+        apply_entry_stairs(with_fixture, [spec])
+        lowered_part = with_fixture['objects'][0]['fixture_parts'][0]
+        self.assertAlmostEqual(lowered_part['bottom_m'], .2 - stair['drop_m'])
+        self.assertAlmostEqual(lowered_part['top_m'], .9 - stair['drop_m'])
+        self.assertEqual(fixture['fixture_parts'], [{'bottom_m': .2, 'top_m': .9}])
+        for change, message in (({'stair_object_id': 'missing'}, 'evidence is missing'), ({'risers': 1}, 'Invalid entry stair')):
+            with self.assertRaisesRegex(ValueError, message):
+                apply_entry_stairs(copy.deepcopy(self.scene), [{**spec, **change}])
+
+    def test_hanging_sculpture_is_in_room_d_and_the_floor_overview(self):
+        spec = self.bundle['studies']['d']['config']['hanging_sculptures'][0]
+        figure = self.scenes['d']['hanging_sculptures'][0]
+        self.assertEqual(self.scene['hanging_sculptures'], [figure])
+        self.assertFalse(any('hanging_sculptures' in self.scenes[c] for c in 'abcefghi'))
+        self.assertEqual((figure['type'], figure['height_m'], figure['feet_m']), ('hanging sculpture', 1.73, spec['feet_m']))
+        self.assertTrue(set(figure['photo_ids']) <= set(self.scenes['d']['photos']))
+        self.assertGreater(len(figure['photo_ids']), 3)
+        # The figure hangs in the open well: inside the hall and clear of the floor 2 gallery.
+        point = Point(*(v / .3048 for v in figure['point_m']))
+        self.assertTrue(geometry(self.scenes['d']['room']).covers(point))
+        self.assertFalse(geometry(self.scenes['d']['staircase']['upper_landing']).covers(point))
+        for change in ({'point_px': [5, 5]}, {'ceiling_m': 5}, {'tail_m': -1}):
+            item = copy.deepcopy(self.bundle['studies']['d'])
+            item['config']['hanging_sculptures'][0].update(change)
+            with self.assertRaisesRegex(ValueError, 'Invalid hanging sculpture'):
+                build_scene({**item, 'annotations': self.bundle['annotations']}, ROOT)
 
     def test_shared_transaction_and_authored_data_are_preserved(self):
         self.assertEqual(self.before, self.database.read_bytes())

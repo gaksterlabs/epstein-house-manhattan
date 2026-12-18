@@ -7,13 +7,16 @@ import re
 import sqlite3
 
 from shapely.affinity import scale
-from shapely.geometry import LineString, Point, Polygon, mapping, shape
+from shapely.geometry import LineString, Point, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 import rooms
 from room_geometry import compose, point, transform
 from reconstruct_benchtops import benchtop_feature, build_benchtops
-from reconstruct_room import FT, digest, door_leaves, json_bytes, read_annotations, read_json, relative_url, serialize_fixture_parts, serialize_polygons, source_path
+from reconstruct_room import (
+    FT, court_roof, digest, door_leaves, json_bytes, read_annotations, read_json, relative_url,
+    serialize_fixture_parts, serialize_polygons, source_path,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -519,6 +522,47 @@ def connect_grand_stair(floors, detail):
     upper['warnings'].append('Grand-stair slab opening follows the detailed Room D study; dimensions remain estimated.')
 
 
+def attach_court_roofs(floors, specs):
+    """Place drawing-led court roofs over saved regions. Heights are metres above that floor."""
+    for spec in specs or []:
+        floor = next((f for f in floors if f['key'] == spec['floor'] and f['metric']), None)
+        space = next((s for s in floor['spaces'] if s['id'] == spec['space_id']), None) if floor else None
+        if space is None or not space['polygons']:
+            continue
+        bounds = unary_union([Polygon(p['e'], p['h']) for p in space['polygons']]).bounds
+        floor.setdefault('court_roofs', []).append(court_roof(spec, bounds, floor['wall_height_m']))
+
+
+def clear_entry_pits(floors):
+    """Cap the walls of lower levels beneath a sunken entry landing, so that they stay below it."""
+    levels = sorted((f for f in floors if f['metric']), key=lambda f: f['elevation_m'])
+    for floor in levels:
+        for stair in floor.get('detail', {}).get('entry_stairs', []):
+            ends, side = sorted([stair['low_m'], stair['head_m']]), stair['side_m']
+            pit = (box(side[0], ends[0], side[1], ends[1]) if stair['along'] == 'y'
+                   else box(ends[0], side[0], ends[1], side[1])).buffer(stair['wall_m'] / 2, join_style=2)
+            underside = floor['elevation_m'] - stair['drop_m'] - stair['slab_m']
+            for lower in levels:
+                cap = underside - lower['elevation_m']
+                if lower['elevation_m'] >= floor['elevation_m']:
+                    continue
+                for key in ('walls', 'stacked_wall_infill'):
+                    layers = []
+                    for wall in lower.get(key, []):
+                        footprint = unary_union([Polygon(p['e'], p['h']) for p in wall['polygons']])
+                        inside = footprint.intersection(pit)
+                        if wall['top_m'] <= cap + 1e-9 or wall.get('kind') or inside.area < 1e-9:
+                            layers.append(wall)
+                            continue
+                        outside = footprint.difference(pit)
+                        if outside.area > 1e-9:
+                            layers.append({**wall, 'polygons': serialize_polygons(outside)})
+                        if wall['bottom_m'] < cap - 1e-9:
+                            layers.append({**wall, 'top_m': cap, 'polygons': serialize_polygons(inside)})
+                    if key in lower:
+                        lower[key] = layers
+
+
 def join_floor_walls(floors, minimum_heights):
     """Estimate upper wall bands for the assembled view without stretching room details."""
     levels = sorted((f for f in floors if f['metric']), key=lambda f: f['elevation_m'])
@@ -621,6 +665,8 @@ def build(bundle, root=ROOT):
             minimum_heights[key] = min(cfg['wall_height_m'], *[
                 s['config']['display_estimates']['wall_height_m'] for s in study['studies'].values()])
     join_floor_walls(floors, minimum_heights)
+    attach_court_roofs(floors, cfg.get('court_roofs'))
+    clear_entry_pits(floors)
     if bundle.get('subcellar_mechanical') and cfg.get('subcellar_mechanical'):
         # Traced ducts, piping and plant; plan positions approximate, heights assumed.
         from subcellar_mechanical import building_layer
@@ -630,7 +676,10 @@ def build(bundle, root=ROOT):
                                                   level['wall_height_m'])
             level['counts']['mechanical_runs'] = level['mechanical']['counts']['ducts'] + level['mechanical']['counts']['pipes']
     from building_facade import facade
-    exterior = facade(floors, cfg.get('exterior_facade'))
+    street = cfg.get('street_elevation_m')
+    entrance = next((-s['drop_m'] for f in floors if f['key'] == 'floor1'
+                     for s in f.get('detail', {}).get('entry_stairs', [])), None)
+    exterior = facade(floors, cfg.get('exterior_facade'), street, entrance)
     version = next((f'1.{minor}.0' for n, minor in ((6, 10), (5, 9), (4, 8), (2, 7))
                     if bundle.get(f'floor{n}_study')), None)
     if version is None:
@@ -639,6 +688,8 @@ def build(bundle, root=ROOT):
                    '1.2.0' if bundle.get('floor1_study') else '1.1.0')
     return {'schema_version': version, 'units': 'metres on registered floors; native pixels on plan-only floors',
             'exterior_facade': exterior,
+            # Sidewalk level relative to the F1 finish, when the configuration records it.
+            **({'street_elevation_m': street} if street is not None else {}),
             'floors': floors, 'notes': cfg['notes'], 'photos': bundle['photos'],
             'vertical_basis': 'Drawing-derived candidate elevations; ground main finish = 0. Active adapters unchanged.'}
 
@@ -654,7 +705,7 @@ def write(root, output, bundle, scene, preview_catalog=None):
     (output / 'scene.json').write_bytes(json_bytes(scene))
     build_sources = ['tools/reconstruct_building.py', 'tools/reconstruct_benchtops.py', 'tools/building-preview.html', 'tools/building-preview.js', 'tools/preview_navigation.py',
                      'tools/spiral_stairs.py', 'tools/service_stairs.py', 'tools/building_facade.py',
-                     'tools/subcellar_mechanical.py']
+                     'tools/subcellar_mechanical.py', 'tools/floor_materials.py', 'tools/floor-covering-materials.js']
     if bundle.get('floor1_study'):
         build_sources += ['tools/reconstruct_floor1.py', 'tools/reconstruct_room.py', 'tools/reconstruction_stairs.py',
                           'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js']
@@ -677,8 +728,16 @@ def write(root, output, bundle, scene, preview_catalog=None):
               'service_stair_review': {f['key']: f['service_fit'] for f in scene['floors'] if f.get('service_fit')},
               'exterior_facade': {k: v for k, v in scene['exterior_facade'].items() if k not in ('parts', 'floor_parts', 'windows')} if scene.get('exterior_facade') else None,
               'build_sources': {p: digest((root / p).read_bytes()) for p in build_sources}}
-    (output / 'report.json').write_bytes(json_bytes(report))
     display = json.loads(json.dumps(scene))
+    # Floor coverings are display data: scene.json and its checksum stay unchanged.
+    import floor_materials
+    floor_materials.building_preview(root, display)
+    floor_materials.exterior_preview(root, display)
+    if display.get('floor_covering_sources'):
+        report['floor_covering_sources'] = display['floor_covering_sources']
+    if display.get('exterior_material_sources'):
+        report['exterior_material_sources'] = display['exterior_material_sources']
+    (output / 'report.json').write_bytes(json_bytes(report))
     for f in display['floors']:
         f['trace_url'] = relative_url(root / f['trace_path'], output)
     display['photos'] = {i: relative_url(root / p, output) for i, p in display['photos'].items()}
@@ -709,7 +768,7 @@ def write(root, output, bundle, scene, preview_catalog=None):
                    # Packaged releases stay self-contained; only working builds link to the local editor.
                    editor_url=None if preview_catalog is not None else 'http://127.0.0.1:8765/'))
     client = '\n'.join((root / p).read_text(encoding='utf-8') for p in [
-        'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js', 'tools/building-preview.js'])
+        'tools/floor-covering-materials.js', 'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js', 'tools/building-preview.js'])
     page = template.replace('/* LIBRARIES */', scripts[0] + '\n' + scripts[1]).replace('/* BUILDING_DATA */',
         'const BUILDING_STUDY = ' + json.dumps(display, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c') + ';').replace(
         '/* CLIENT */', client)

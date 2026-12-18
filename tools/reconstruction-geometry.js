@@ -162,8 +162,8 @@ function createRoomGeometry(THREE,data){
   function buildHall(hallGroup,upperGroup,cap,showUpper=true,includeUpper=true){
     if(!data.staircase)return;
     const [x0,y0,x1,y1]=data.hall_bounds_ft||data.bounds_ft;
-    // Floor insets, sampled only inside the room polygon; no photo texture invented.
-    for(let x=x0+1.2;x<x1-.8;x+=2.4)for(let y=y0+1.1;y<y1-.8;y+=2.4){
+    // Floor insets, sampled only inside the room polygon. A floor-covering texture replaces them.
+    if(!(data.hall_floor_covered||data.floor_coverings?.hall_floor_covered))for(let x=x0+1.2;x<x1-.8;x+=2.4)for(let y=y0+1.1;y<y1-.8;y+=2.4){
       const r=.19;hallGroup.add(mesh([{e:[[x-r,y],[x,y-r],[x+r,y],[x,y+r]],h:[]}],.003,.018,palette.iron));
     }
     // Fireplace at the middle of the east wall, visible in EFTA00000824.
@@ -192,7 +192,8 @@ function createRoomGeometry(THREE,data){
   }
   function doorMesh(door, top){
     const finish=palette.roomDoor||palette.wood;
-    if(!door.glazed)return mesh(door.leaves,0,top*ft,finish);
+    // A door onto a sunken landing starts below the floor.
+    if(!door.glazed)return mesh(door.leaves,Math.min(0,door.bottom_m||0)*ft,top*ft,finish);
     const group=new THREE.Group();
     group.add(mesh(door.leaves,0,top*ft,palette.glass));
     for(const y of [0,door.top_m*.48,door.top_m-.07]){
@@ -201,4 +202,176 @@ function createRoomGeometry(THREE,data){
     return group;
   }
   return {mesh,material,palette,objectMesh,doorMesh,buildStairs,buildHall,furnishings};
+}
+/* Coved court roof with an oval glazed lantern. Metres above the room floor; plan Y maps to -Z. */
+function createCourtRoof(THREE,r,mat){
+  "use strict";
+  const [cx,cy]=r.center_m,[a,b]=r.half_m,L=r.lantern,C=r.cap;
+  const la=L.axes_m[0]/2,lb=L.axes_m[1]/2,ca=C.axes_m[0]/2,cb=C.axes_m[1]/2;
+  const roof=mat('#7c8a86'),frame=mat('#ded8c7'),wall=mat('#e2dccb'),glass=mat('#9cc3c7',.3);glass.depthWrite=false;
+  const group=new THREE.Group(),at=(x,y,z)=>new THREE.Vector3(x,z,-y);
+  const surface=(points,material)=>{const g=new THREE.BufferGeometry().setFromPoints(points);g.computeVertexNormals();const m=new THREE.Mesh(g,material);group.add(m);return m;};
+  const ellipse=(ra,rb,n)=>Array.from({length:n},(_,i)=>[cx+ra*Math.cos(i/n*Math.PI*2),cy+rb*Math.sin(i/n*Math.PI*2)]);
+  const rect=(ra,rb)=>[[cx-ra,cy-rb],[cx+ra,cy-rb],[cx+ra,cy+rb],[cx-ra,cy+rb]];
+  const ring=(outer,inner,low,high,material)=>{
+    const shape=new THREE.Shape(outer.map(p=>new THREE.Vector2(...p)));shape.holes.push(new THREE.Path(inner.map(p=>new THREE.Vector2(...p))));
+    const m=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:high-low,bevelEnabled:false}),material);m.rotation.x=-Math.PI/2;m.position.y=low;return m;
+  };
+  // The shell runs from the rectangular wall head to the oval lantern curb. Corner angles keep the hips.
+  const corner=Math.atan2(b,a),angles=[...Array.from({length:72},(_,i)=>i/72*Math.PI*2),corner,Math.PI-corner,Math.PI+corner,2*Math.PI-corner].sort((p,q)=>p-q);
+  const steps=10,rise=r.crown_m-r.spring_m;
+  const rings=Array.from({length:steps+1},(_,k)=>{
+    const t=k/steps*Math.PI/2;
+    return angles.map(v=>{
+      const c=Math.cos(v),s=Math.sin(v),edge=Math.min(a/Math.abs(c),b/Math.abs(s)),curb=1/Math.hypot(c/la,s/lb),d=curb+(edge-curb)*Math.cos(t);
+      return at(cx+d*c,cy+d*s,r.spring_m+rise*Math.sin(t));
+    });
+  });
+  const shell=[],n=angles.length;
+  for(let k=0;k<steps;k++)for(let i=0;i<n;i++){const j=(i+1)%n;shell.push(rings[k][i],rings[k][j],rings[k+1][j],rings[k][i],rings[k+1][j],rings[k+1][i]);}
+  surface(shell,roof);
+  const hip=new THREE.LineBasicMaterial({color:'#4f5b58'});
+  [corner,Math.PI-corner,Math.PI+corner,2*Math.PI-corner].forEach(v=>{
+    const i=angles.indexOf(v);group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(rings.map(points=>points[i].clone().setY(points[i].y+.012))),hip));
+  });
+  group.add(ring(rect(a+.26,b+.26),rect(a-.03,b-.03),r.spring_m-.10,r.spring_m+.03,frame));
+  // Lantern: curb, posts, glazing and head.
+  const sill=r.crown_m+.24,head=L.top_m-.12,inner=ellipse(la-.10,lb-.10,48);
+  group.add(ring(ellipse(la+.06,lb+.06,48),inner,r.crown_m-.04,sill,frame));
+  group.add(ring(ellipse(la+.08,lb+.08,48),inner,head,L.top_m,frame));
+  const glazing=ellipse(la-.02,lb-.02,48),panes=[];
+  glazing.forEach((p,i)=>{const q=glazing[(i+1)%48];panes.push(at(...p,sill),at(...q,sill),at(...q,head),at(...p,sill),at(...q,head),at(...p,head));});
+  surface(panes,glass);
+  ellipse(la-.02,lb-.02,L.posts).forEach(p=>{
+    const post=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,head-sill,8),frame);post.position.copy(at(...p,(sill+head)/2));group.add(post);
+  });
+  // Faceted conical cap with an eaves plate.
+  const eaves=ellipse(ca,cb,C.facets),cone=[];
+  group.add(ring(eaves,inner,L.top_m,C.eaves_m,frame));
+  eaves.forEach((p,i)=>cone.push(at(...p,C.eaves_m),at(...eaves[(i+1)%C.facets],C.eaves_m),at(cx,cy,C.apex_m)));
+  surface(cone,roof);
+  // Wall band between the estimated room wall height and the springing.
+  const band=r.spring_m-.10>r.wall_top_m+.01?ring(rect(a+.22,b+.22),rect(a,b),r.wall_top_m,r.spring_m-.10,wall):null;
+  if(band)group.add(band);
+  return {group,band};
+}
+/* Bronze figure on a hanging rope, in a lace dress and veil. Metres; the group origin is the rope at the feet. */
+function createHangingSculpture(THREE,s){
+  "use strict";
+  const tone=c=>new THREE.Color(c).convertSRGBToLinear(),k=s.height_m/1.73,B=-.16;
+  const bronze=new THREE.MeshPhongMaterial({color:tone(s.colors.bronze),shininess:55,specular:tone('#6f5a30')});
+  // A little self-light keeps the white cloth from reading as grey in shade.
+  const cloth=(opacity=1)=>{const m=new THREE.MeshLambertMaterial({color:tone(s.colors.dress),emissive:tone('#4a4844'),side:THREE.DoubleSide,transparent:opacity<1,opacity});if(opacity<1)m.depthWrite=false;return m;};
+  const cord=new THREE.MeshLambertMaterial({color:tone(s.colors.rope)});
+  const group=new THREE.Group(),body=new THREE.Group(),ball=new THREE.SphereGeometry(1,16,12),up=new THREE.Vector3(0,1,0);
+  group.position.set(s.point_m[0],s.feet_m,-s.point_m[1]);group.rotation.y=(s.facing_deg+90)*Math.PI/180;
+  body.scale.setScalar(k);group.add(body);
+  const blob=(x,y,z,sx,sy,sz,material=bronze)=>{const m=new THREE.Mesh(ball,material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);body.add(m);return m;};
+  const limb=(a,b,ra,rb)=>{
+    const u=new THREE.Vector3(...a),v=new THREE.Vector3(...b),d=v.clone().sub(u);
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(rb,ra,d.length(),12),bronze);
+    m.position.copy(u).add(v).multiplyScalar(.5);m.quaternion.setFromUnitVectors(up,d.normalize());body.add(m);
+    blob(...a,ra,ra,ra);blob(...b,rb,rb,rb);
+  };
+  const drape=(profile,z,depth,material)=>{
+    const m=new THREE.Mesh(new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(...p)),28),material);m.position.z=z;m.scale.z=depth;body.add(m);return m;
+  };
+  // Torso and head. The figure faces the rope and holds it beside the face.
+  blob(0,.95,B,.165,.125,.115);blob(0,1.10,B,.128,.15,.095);blob(0,1.30,B,.15,.15,.105);
+  limb([0,1.42,B],[.012,1.53,B+.03],.046,.042);
+  blob(.02,1.615,B+.06,.078,.105,.092).rotation.z=-.22;
+  for(const side of [1,-1]){
+    const shoulder=[side*.165,1.40,B],elbow=[side*.155,1.18,-.03],hand=[side*.035,side>0?1.52:1.45,-.005];
+    limb(shoulder,elbow,.05,.039);limb(elbow,hand,.038,.03);blob(...hand,.04,.045,.04);
+    const hip=[side*.085,.92,B+.02],knee=[side*.068,side>0?.52:.55,-.045],ankle=[-side*.03,side>0?.10:.145,side>0?-.03:.03];
+    limb(hip,knee,.08,.053);limb(knee,ankle,.05,.034);
+    limb(ankle,[ankle[0],ankle[1]-.10,ankle[2]+.035],.034,.02);
+  }
+  // Short lace dress, then the veil over the head and shoulders.
+  drape([[.168,1.37],[.166,1.30],[.146,1.12],[.186,.95],[.192,.80],[.188,.62]],B,.8,cloth());
+  drape([[.188,.62],[.194,.585],[.189,.55]],B,.8,cloth(.72));
+  drape([[.001,1.748],[.07,1.738],[.118,1.66],[.165,1.5],[.24,1.36],[.275,1.2],[.285,1.1]],B+.05,.86,cloth(.5));
+  drape([[.285,1.1],[.293,1.065],[.287,1.03]],B+.05,.86,cloth(.85));
+  // Three twisted strands from the ceiling to the tail below the feet.
+  const top=s.ceiling_m-s.feet_m,length=top+s.tail_m,turns=length/.085;
+  for(let strand=0;strand<3;strand++){
+    const curve=new THREE.Curve();
+    curve.getPoint=(t,target=new THREE.Vector3())=>{const a=t*turns*Math.PI*2+strand*Math.PI*2/3;return target.set(Math.cos(a)*.011,-s.tail_m+t*length,Math.sin(a)*.011);};
+    group.add(new THREE.Mesh(new THREE.TubeGeometry(curve,Math.ceil(turns*9),.0125,5,false),cord));
+  }
+  const whipping=new THREE.Mesh(new THREE.CylinderGeometry(.026,.026,.05,10),cord);whipping.position.y=-s.tail_m;group.add(whipping);
+  const tassel=new THREE.Mesh(new THREE.CylinderGeometry(.024,.05,.14,10),cord);tassel.position.y=-s.tail_m-.09;group.add(tassel);
+  const plate=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.02,16),bronze);plate.position.y=top-.01;group.add(plate);
+  return group;
+}
+/* Sunken entry landing, steps, lining walls and handrails. Plan metres; heights are metres above the upper floor. */
+function createEntryStair(THREE,s){
+  "use strict";
+  const tone=c=>new THREE.Color(c).convertSRGBToLinear();
+  const stone=new THREE.MeshLambertMaterial({color:tone('#ddd5c2')}),lining=new THREE.MeshLambertMaterial({color:tone('#e6dfce')});
+  const rail=new THREE.MeshPhongMaterial({color:tone('#5d4c30'),shininess:48,specular:tone('#8a7448')}),mat=new THREE.MeshLambertMaterial({color:tone('#2a2b2d')});
+  const group=new THREE.Group(),dir=Math.sign(s.head_m-s.foot_m),[a,b]=s.side_m,half=s.wall_m/2,base=-s.drop_m-s.slab_m;
+  // u runs along the stair, v across it.
+  const at=(u,v,z)=>s.along==='y'?new THREE.Vector3(v,z,-u):new THREE.Vector3(u,z,-v);
+  const box=(u0,u1,v0,v1,z0,z1,material)=>{
+    const du=Math.abs(u1-u0),dv=Math.abs(v1-v0),m=new THREE.Mesh(new THREE.BoxGeometry(s.along==='y'?dv:du,z1-z0,s.along==='y'?du:dv),material);
+    m.position.copy(at((u0+u1)/2,(v0+v1)/2,(z0+z1)/2));group.add(m);return m;
+  };
+  const bar=(p,q,r)=>{
+    const d=q.clone().sub(p),m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),10),rail);
+    m.position.copy(p).add(q).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());group.add(m);
+  };
+  const rise=s.drop_m/s.risers,going=(s.head_m-s.foot_m)/(s.risers-1);
+  box(s.low_m,s.foot_m,a,b,base,-s.drop_m,stone);
+  for(let i=1;i<s.risers;i++)box(s.foot_m+(i-1)*going,s.foot_m+i*going,a,b,base,-s.drop_m+i*rise,stone);
+  // Lining walls below the upper floor, with a gap for the street doors.
+  for(const v of [a,b])box(s.low_m-dir*half,s.head_m,v-half,v+half,base,0,lining);
+  const [d0,d1]=s.door_m;
+  if(d0-a+half>.02)box(s.low_m-dir*half,s.low_m+dir*half,a-half,d0,base,0,lining);
+  if(b+half-d1>.02)box(s.low_m-dir*half,s.low_m+dir*half,d1,b+half,base,0,lining);
+  box(s.low_m+dir*.3,s.low_m+dir*1.25,(d0+d1)/2-.8,(d0+d1)/2+.8,-s.drop_m,-s.drop_m+.012,mat);
+  // One handrail on each side, parallel to the nosings.
+  const h=s.rail_height_m,low=-s.drop_m+rise+h,ends=[s.foot_m-dir*.32,s.head_m+dir*.32];
+  for(const v of [a+half+.19,b-half-.19]){
+    const points=[at(ends[0],v,low),at(s.foot_m,v,low),at(s.head_m,v,h),at(ends[1],v,h)];
+    for(let i=0;i<3;i++)bar(points[i],points[i+1],.022);
+    points.forEach(p=>{const cap=new THREE.Mesh(new THREE.SphereGeometry(.022,10,8),rail);cap.position.copy(p);group.add(cap);});
+    bar(at(ends[0],v,-s.drop_m),points[0],.016);bar(at(ends[1],v,0),points[3],.016);
+    const mid=(s.foot_m+s.head_m)/2,tread=-s.drop_m+Math.floor((mid-s.foot_m)/going+1)*rise;
+    bar(at(mid,v,tread),at(mid,v,(low+h)/2),.016);
+  }
+  return group;
+}
+/* Arrow keys move the camera and its orbit point over the ground plane. unit is scene units for one metre. */
+function createKeyTravel(THREE,options){
+  "use strict";
+  const {camera,controls,unit=1,active}=options;
+  const moves={ArrowUp:[1,0],ArrowDown:[-1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]},keys=new Set();
+  let last=0,fast=false;
+  const typing=e=>e.target.closest?.('input:not([type=checkbox]),textarea,select,[contenteditable]:not([contenteditable="false"])');
+  addEventListener('keydown',e=>{
+    fast=e.shiftKey;
+    if(!moves[e.key]||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||typing(e)||!active(e))return;
+    e.preventDefault();keys.add(e.key);
+  });
+  addEventListener('keyup',e=>{fast=e.shiftKey;keys.delete(e.key);});
+  addEventListener('blur',()=>keys.clear());
+  // Call once for each frame. Returns true when the view moved.
+  function step(now=performance.now()){
+    const seconds=Math.min(.1,(now-last)/1000);last=now;
+    if(!keys.size||!active())return false;
+    let ahead=0,side=0;keys.forEach(k=>{ahead+=moves[k][0];side+=moves[k][1];});
+    if(!ahead&&!side)return false;
+    const forward=camera.getWorldDirection(new THREE.Vector3());forward.y=0;
+    // In a view straight down, the top of the screen is forward.
+    if(forward.lengthSq()<.0025){forward.set(0,1,0).applyQuaternion(camera.quaternion);forward.y=0;}
+    forward.normalize();
+    const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0));
+    // Travel faster from far away; Shift triples the speed.
+    const reach=camera.position.distanceTo(controls.target)/unit,speed=Math.min(12,Math.max(1.5,reach*.5))*(fast?3:1)*unit;
+    const delta=forward.multiplyScalar(ahead).addScaledVector(right,side).normalize().multiplyScalar(speed*seconds);
+    camera.position.add(delta);controls.target.add(delta);
+    return true;
+  }
+  return {step,keys};
 }

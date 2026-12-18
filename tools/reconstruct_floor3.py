@@ -51,9 +51,14 @@ def capture_floor(root, database, annotations=None):
          'authored': bool(s.get('authored_boundary')), 'corrected': bool(s.get('correction')),
          'geometry': mapping(s['geometry'])} for s in spaces]}
     studies = {}
+    structural_config = read_json(root / 'house-plan/_reconstruction/building.json')
     for code in [*LABELS, 'shared']:
         config = read_json(root / f"house-plan/_reconstruction/{'floor3' if code == 'shared' else 'room-' + code}.json")
         config['floor_navigation'] = navigation()
+        roofs = [r for r in structural_config.get('court_roofs', [])
+                 if r['floor'] == 'floor3' and r['space_id'] in config.get('space_ids', [])]
+        if roofs:
+            config['court_roofs'] = roofs
         item = capture(root, config, database, annotations)
         item.pop('annotations')
         for name, checksum in item['reference_files'].items():
@@ -66,7 +71,7 @@ def capture_floor(root, database, annotations=None):
     shared = studies.pop('shared')
     return {'schema_version': '1.0.0', 'kind': 'floor3-room-studies', 'floor_id': 'F3', 'title': 'Floor 3',
             'template_code': 'v', 'notes': NOTES, 'annotations': annotations, 'studies': studies,
-            'floor_entry': entry, 'structural_config': read_json(root / 'house-plan/_reconstruction/building.json'),
+            'floor_entry': entry, 'structural_config': structural_config,
             'shared_study': shared,
             'configuration_checksums': {p: h for p, h in references.items() if p.startswith('house-plan/_reconstruction/')},
             'reference_files': {p: h for p, h in references.items() if not p.startswith('house-plan/_reconstruction/')},

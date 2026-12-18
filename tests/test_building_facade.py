@@ -41,6 +41,25 @@ class FacadeTests(unittest.TestCase):
         self.assertAlmostEqual(max(y for p in front['polygons'] for x,y in p['e']), 19.99)
         self.assertEqual(result['bounds_m'][1], -.35, 'Shell stops at ground plinth, not basement')
 
+    def test_recorded_street_level_lowers_the_base_and_the_street_door_only(self):
+        floors, spec = self.fixture()
+        before, lowered = facade(floors, spec), facade(floors, spec, -1.524, -1.3208)
+        self.assertEqual(before, facade(floors, spec, None, None))
+        door = lambda result: next(w for w in result['windows'] if w['door'])
+        self.assertAlmostEqual(door(before)['bottom_m'], .12)
+        self.assertAlmostEqual(door(lowered)['bottom_m'], -1.3208)
+        self.assertAlmostEqual(door(lowered)['top_m'], -1.3208+5.1)
+        others = lambda result: [w for w in result['windows'] if not w['door']]
+        self.assertEqual(others(before), others(lowered))
+        def base(result):
+            front = next(p for p in result['parts'] if p['label']=='Three-bay limestone street facade')
+            return min(v[1] for p in front['polygons'] for v in p['e'])
+        self.assertAlmostEqual(base(before), -.25)
+        self.assertAlmostEqual(base(lowered), -1.574)
+        plinth = next(p for p in lowered['parts'] if p['label']=='Exterior plinth')
+        self.assertTrue(plinth['bottom_m'] < -1.524 < plinth['top_m'])
+        self.assertTrue(all(p['h'] for p in plinth['polygons']), 'The base course is a ring, not a plate through the Cellar')
+
     def test_front_and_rear_openings_are_real_masonry_voids(self):
         floors, spec = self.fixture()
         result = facade(floors, spec)

@@ -1,4 +1,4 @@
-# 0046 Typed benchtop fixtures
+# 0052 Typed benchtop fixtures
 
 Status accepted.
 
