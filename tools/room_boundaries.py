@@ -54,9 +54,13 @@ def apply_boundaries(root, floor, records, dimensions):
 
 def physical_space_ids(root, floor_key):
     """Shared by camera and floor-covering validators, including unregenerated additions."""
-    from rooms import layout_floors, read_json, review_floor, safe
+    from rooms import layout_floors, read_json, safe
     ids = {s['space_id'] for s in read_json(root / f'house-plan/_spatial-reference/{floor_key}-spaces.json')['spaces']}
-    floor = review_floor(root, floor_key)
+    # Read the floor record directly: listing IDs must not need building.json or valid matrices.
+    floors = read_json(root / 'house-plan/_spatial-reference/floors.json')['floors']
+    floor = next((f for f in floors if f['key'] == floor_key), None)
+    if floor is None:
+        return ids
     if boundary_path(root, floor).exists():
         ids.update(boundary_snapshot(root, floor)['added_spaces'])
     for variant in layout_floors(floor):

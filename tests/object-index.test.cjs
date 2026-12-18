@@ -19,7 +19,7 @@ function setup() {
     matchMedia: () => ({matches: false}),
     selectFloor: () => {context.floor = floors.find(f => f.key === elements.get('floor').value); calls.push(['floor', context.floor.key]);},
     selectSpace: id => calls.push(['space', id]), clearPhotoCollection: () => calls.push(['clearCollection']),
-    planDisplayBounds: bounds => bounds,
+    planDisplayBounds: bounds => bounds, viewedFloor: record => record,
     setBox: () => calls.push(['box', structuredClone(context.box)])});
   vm.runInContext(source + `
     syncAnnotationUI=()=>{}; fitSelectedPhoto=()=>{};
