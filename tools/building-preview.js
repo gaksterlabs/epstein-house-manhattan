@@ -59,14 +59,20 @@
       const ring=s.polygons[0]?.e||[];if(ring.length){const x=ring.reduce((t,p)=>t+p[0],0)/ring.length,y=ring.reduce((t,p)=>t+p[1],0)/ring.length;names.add(label(s.label,x,z+.22,-y,.90));}
     });
     buildLifts(f,index,group);
+    // Markers on a sunken entry landing sit on that landing, not at the floor level above it.
+    const pits=f.detail?.entry_stairs||[];
+    const sunk=p=>{
+      const pit=pits.find(s=>{const [u,v]=s.along==='y'?[p[1],p[0]]:p,ends=[s.low_m,s.foot_m].sort((a,b)=>a-b);return u>=ends[0]&&u<=ends[1]&&v>=s.side_m[0]&&v<=s.side_m[1];});
+      return pit?-pit.drop_m:0;
+    };
     f.openings.forEach(o=>{
-      const feature=f.objects.find(a=>a.id===o.id), color=o.status.startsWith('unresolved')?'#ba7045':'#2d8c79';
+      const feature=f.objects.find(a=>a.id===o.id), color=o.status.startsWith('unresolved')?'#ba7045':'#2d8c79',low=Math.min(0,o.bottom_m||0);
       if(o.type==='open_space') group.add(line(o.points,.08,color,true));
       else{
-        group.add(line(o.points,.08,color));
+        group.add(line(o.points,low+.08,color));
         const [a,b]=o.points, span=Math.hypot(b[0]-a[0],b[1]-a[1]);
         const marker=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.08,span),.07,.14),mat(color));
-        marker.position.set((a[0]+b[0])/2,.055,-(a[1]+b[1])/2);marker.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);
+        marker.position.set((a[0]+b[0])/2,low+.055,-(a[1]+b[1])/2);marker.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);
         identify(marker,f,{...feature,status:o.status,host_ids:o.host_ids});group.add(marker);
       }
     });
@@ -103,16 +109,22 @@
       });
     }
     const rendered=new Set(f.detail?.objects.map(o=>o.id)||[]),spiralCore=f.spiral_staircase&&f.stairs.find(s=>s.system==='spiral');
-    f.objects.filter(a=>!rendered.has(a.id)&&!['wall','door','window','open_space','closet'].includes(a.type)&&
+    f.objects.filter(a=>!rendered.has(a.id)&&!pits.some(s=>s.stair_object_id===a.id)&&!['wall','door','window','open_space','closet'].includes(a.type)&&
       !(spiralCore&&a.type==='stairs'&&a.points.some(p=>Math.hypot(p[0]-spiralCore.point[0],p[1]-spiralCore.point[1])<2.4))).forEach(a=>{
-      const shape=mesh([{e:a.points,h:[]}],.025,.045,mat('#6e8580',.48));identify(shape,f,a);objects.add(shape);
+      const z=sunk([a.points.reduce((t,p)=>t+p[0],0)/a.points.length,a.points.reduce((t,p)=>t+p[1],0)/a.points.length]);
+      const shape=mesh([{e:a.points,h:[]}],z+.025,z+.045,mat('#6e8580',.48));identify(shape,f,a);objects.add(shape);
     });
     f.cameras.forEach(c=>{
-      const m=new THREE.Mesh(new THREE.ConeGeometry(.07,.22,5),mat('#597c93'));m.rotation.x=Math.PI/2;m.position.set(c.point[0],.10,-c.point[1]);
+      const m=new THREE.Mesh(new THREE.ConeGeometry(.07,.22,5),mat('#597c93'));m.rotation.x=Math.PI/2;m.position.set(c.point[0],sunk(c.point)+.10,-c.point[1]);
       identify(m,f,{id:c.id,label:c.id,type:'camera',photo_ids:[c.id],notes:'Saved plan position; camera height and pitch are not calibrated.'});cameras.add(m);
     });
     if(f.mechanical&&!data.focused_stair)buildMechanical(f,group);
     if(f.court_roofs&&!data.focused_stair)buildCourtRoofs(f,group);
+    if(f.detail&&!data.focused_stair){
+      // Entry steps are structure. Hung sculptures follow the Objects switch.
+      (f.detail.entry_stairs||[]).forEach(s=>{const part=createEntryStair(THREE,s);identify(part,f,s);group.add(part);});
+      (f.detail.hanging_sculptures||[]).forEach(s=>{const part=createHangingSculpture(THREE,s);identify(part,f,s);objects.add(part);});
+    }
     if(f.detail){
       const geometry=createRoomGeometry(THREE,f.detail);
       const furniture=new THREE.Group(),stairs=new THREE.Group(),upper=new THREE.Group(),hall=new THREE.Group(),openings=new THREE.Group();
@@ -256,6 +268,11 @@
       identify(car,f,{id:'elevator-car',label:'Elevator car (schematic)',type:'elevator car',status:'illustrative',notes:'Car size and position are illustrative.'});lifts.add(car);
     }
   }
+  // Sidewalk level in display coordinates. Scenes without a recorded level put it just beneath the F1 slab.
+  function streetY() {
+    const f=data.floors.find(f=>f.key==='floor1');
+    return groups.get(f.key).group.position.y+(data.street_elevation_m??-(f.slab_thickness_m+.02));
+  }
   function visibleFloors() { return data.floors.filter(f=>f.metric&&levelShown(f.key)); }
   function buildExterior() {
     if(!data.exterior_facade||data.focused_stair)return null;
@@ -345,7 +362,7 @@
     if(surroundings){
       const f=data.floors.find(f=>f.key==='floor1');
       surroundings.visible=!context.disabled&&context.checked;
-      surroundings.position.y=groups.get(f.key).group.position.y-f.slab_thickness_m-.02;
+      surroundings.position.y=streetY();
     }
     $('#exterior-evidence').hidden=!active;
     $('#interior-evidence').hidden=false;
@@ -355,7 +372,7 @@
     $('#exterior-note').textContent=active?data.exterior_facade.status:'';
     if(chosen==='all'&&mode==='3d'){
       $('#view-title').textContent=active?'The house · exterior study':buildingTitle();
-      $('#view-subtitle').textContent=active?'Drag to orbit · scroll to zoom':'Drag to orbit · scroll to zoom · select a room or opening';
+      $('#view-subtitle').textContent=active?'Drag to orbit · scroll to zoom · arrow keys to move':'Drag to orbit · scroll to zoom · arrow keys to move · select a room or opening';
     }
   }
   function buildStreetLevel() {
@@ -374,7 +391,7 @@
     toggle.disabled=!streetLevel||chosen!=='all'||mode!=='3d';
     if(streetLevel){
       const f=data.floors.find(f=>f.key==='floor1');
-      streetLevel.position.y=groups.get(f.key).group.position.y-f.slab_thickness_m-.02;
+      streetLevel.position.y=streetY();
       streetLevel.visible=!toggle.disabled&&toggle.checked&&!surroundings?.visible;
     }
     dirty=true;
@@ -399,7 +416,7 @@
     const west=x0-46,east=x1+34,{walk,kerb,road}=street,far=front-walk-kerb-road;
     const rect=(xa,ya,xb,yb)=>({e:[[xa,ya],[xb,ya],[xb,yb],[xa,yb]],h:[]});
     // Solid earth down to the lowest level, so the areas below the street stay hidden from the side.
-    const depth=Math.min(...data.floors.filter(l=>l.metric).map(l=>l.elevation_m-l.slab_thickness_m))-f.elevation_m-.4,earth=mat('#77726a');
+    const depth=Math.min(...data.floors.filter(l=>l.metric).map(l=>l.elevation_m-l.slab_thickness_m))-f.elevation_m-.4-(data.street_elevation_m||0),earth=mat('#77726a');
     const slab=(polygon,high,id,color)=>{const m=mesh([polygon],depth,high,[texturedMaterial(id,color),earth]);group.add(m);return m;};
     // Opaque ground with an opening for the house, its areas and the rear yard.
     const lot=rect(west,front,east,rear+44);lot.h.push([[x0,front],[x0,rear],[x1,rear],[x1,front]]);
@@ -553,7 +570,7 @@
     $('#view-3d').disabled=!metric;
     $('#canvas-only').disabled=!metric||!renderer;
     $('#view-title').textContent=key==='all'?buildingTitle():f.label+(f.detail?' · detailed rooms':metric?' · structural study':' · independent plan');
-    $('#view-subtitle').textContent=metric?'Drag to orbit · scroll to zoom · select a room or opening':'Building alignment pending · native saved plan coordinates';
+    $('#view-subtitle').textContent=metric?'Drag to orbit · scroll to zoom · arrow keys to move · select a room or opening':'Building alignment pending · native saved plan coordinates';
     const fs=key==='all'?visibleFloors():[f];const count=k=>fs.reduce((n,f)=>n+(f.counts?.[k]||0),0);
     $('#counts').textContent=data.focused_stair?`${fs.reduce((n,f)=>n+((data.focused_stair==='service'?f.service_staircase:f.spiral_staircase)?.flights||[]).reduce((s,r)=>s+r.risers,0),0)} risers · ${fs.length} levels · drawing-based spacing`:metric?`${count('spaces')} areas · ${count('openings')} opening markers · ${count('stair_cavities')} stair cavities · ${count('unresolved')} unresolved`:`${f.spaces.length} areas · ${f.objects.length} saved objects`;
     $('#units').textContent=metric?'Metres · estimated geometry':'Native pixels · plan only';
@@ -656,7 +673,9 @@
       const hit=raycaster.intersectObjects(pickable.filter(visible))[0];if(hit){const key=hit.object.userData.floorKey;selectFeature(data.floors.find(f=>f.key===key),hit.object.userData.feature);}
     });
     new ResizeObserver(()=>resize()).observe(host);
-    function animate(){requestAnimationFrame(animate);controls.update();if(dirty&&mode==='3d'){renderer.render(scene,camera);dirty=false;}}animate();
+    // Arrow keys travel over the ground plane. A moved view is the user's own, like a drag.
+    const travel=createKeyTravel(THREE,{camera,controls,active:()=>mode==='3d'});
+    function animate(){requestAnimationFrame(animate);if(travel.step()){userView=true;dirty=true;}controls.update();if(dirty&&mode==='3d'){renderer.render(scene,camera);dirty=false;}}animate();
   } catch(e){$('#webgl-error').hidden=false;console.error(e);}
   $('#view-3d').onclick=()=>setMode('3d');$('#view-plan').onclick=()=>setMode('plan');$('#overview').onclick=()=>fit();$('#top').onclick=()=>fit(true);
   $('#canvas-only').onclick=()=>setCanvasOnly(!canvasOnly);
@@ -695,7 +714,7 @@
     if(!renderer)return;
     showOutside(true);
     const b=data.exterior_facade.bounds_m,f=data.floors.find(f=>f.key==='floor1');
-    const x=(b[0]+b[3])/2,front=-b[5],ground=groups.get(f.key).group.position.y-f.slab_thickness_m-.02;
+    const x=(b[0]+b[3])/2,front=-b[5],ground=streetY();
     lastTop=false;userView=true;
     camera.fov=64;camera.updateProjectionMatrix();
     camera.position.set(x,ground+1.65,-(front-street.walk-street.kerb-street.road+.6));

@@ -137,7 +137,7 @@ const {pathToFileURL} = require('node:url');
     await evaluate('document.querySelector("#street-level").click()');
     assert.equal(await evaluate('__buildingTest.streetLevel.visible'),true,'Street reference can be enabled for the whole building');
     sameView(beforeStreet,await view());
-    assert.equal(await evaluate('(()=>{const p=__buildingTest.streetLevel,f=__buildingTest.data.floors.find(f=>f.key==="floor1");return Math.abs(p.position.y-(__buildingTest.groups.get(f.key).group.position.y-f.slab_thickness_m-.02))<1e-8&&p.geometry.parameters.width>=f.bounds[2]-f.bounds[0]+16&&p.geometry.parameters.height>=f.bounds[3]-f.bounds[1]+16;})()'),true,'Plane extends beyond F1 and follows its separated slab');
+    assert.equal(await evaluate('(()=>{const p=__buildingTest.streetLevel,f=__buildingTest.data.floors.find(f=>f.key==="floor1");return Math.abs(p.position.y-(__buildingTest.groups.get(f.key).group.position.y+__buildingTest.data.street_elevation_m))<1e-8&&p.geometry.parameters.width>=f.bounds[2]-f.bounds[0]+16&&p.geometry.parameters.height>=f.bounds[3]-f.bounds[1]+16;})()'),true,'Plane extends beyond F1 and follows its separated slab');
     assert.equal(await evaluate('__buildingTest.streetLevel.material.transparent&&__buildingTest.streetLevel.material.opacity===.28&&!__buildingTest.streetLevel.material.depthWrite'),true,'Street stays translucent without hiding basement geometry');
     assert.equal(await evaluate('__buildingTest.pickable.includes(__buildingTest.streetLevel)'),false,'Street does not intercept room selection');
     await screenshot('building-street-separated.png');
@@ -150,7 +150,7 @@ const {pathToFileURL} = require('node:url');
     await evaluate('__buildingTest.setMode("3d")');
     assert.equal(await evaluate('__buildingTest.streetLevel.visible'),true,'Returning to the whole-building 3D view retains the choice');
     await evaluate('document.querySelector("#exploded").click()');
-    assert.equal(await evaluate('(()=>{const f=__buildingTest.data.floors.find(f=>f.key==="floor1");return Math.abs(__buildingTest.streetLevel.position.y-(f.elevation_m-f.slab_thickness_m-.02))<1e-8;})()'),true,'Stacked street sits just beneath the physical F1 slab');
+    assert.equal(await evaluate('(()=>{const f=__buildingTest.data.floors.find(f=>f.key==="floor1");return Math.abs(__buildingTest.streetLevel.position.y-(f.elevation_m+__buildingTest.data.street_elevation_m))<1e-8&&__buildingTest.data.street_elevation_m===-1.524;})()'),true,'Stacked street sits at the recorded sidewalk level below F1');
     await screenshot('building-street-stacked.png');
     await evaluate('document.querySelector("#street-level").click()');
     assert.equal(await evaluate('__buildingTest.streetLevel.visible'),false,'Street toggle removes the plane');
@@ -292,9 +292,48 @@ const {pathToFileURL} = require('node:url');
       await screenshot('building-floor3-court-roof.png');
       await evaluate('document.querySelector("#cutaway").click()');
     }
+    {
+      // Entry steps and the hung sculpture come from the Floor 1 study.
+      const parts=type=>`__buildingTest.pickable.filter(m=>m.userData.floorKey==="floor1"&&m.userData.feature?.type===${JSON.stringify(type)})`;
+      assert.equal(await evaluate(`(()=>{const t=__buildingTest,f=t.data.floors.find(f=>f.key==="floor1"),s=f.detail.entry_stairs[0],box=new THREE.Box3();${parts('entry stair')}.forEach(m=>box.expandByObject(m));const y=t.groups.get("floor1").group.position.y;return Math.abs(box.min.y-y+s.drop_m+s.slab_m)<.01&&box.max.y-y<s.rail_height_m+.05&&f.openings.filter(o=>o.bottom_m===-s.drop_m).length===2&&!t.pickable.some(m=>m.userData.feature?.id===s.stair_object_id);})()`),true,'Entry steps descend to the street landing; the street doors start there');
+      assert.equal(await evaluate(`(()=>{const t=__buildingTest,f=t.data.floors.find(f=>f.key==="floor1"),s=f.detail.hanging_sculptures[0],box=new THREE.Box3(),found=${parts('hanging sculpture')};found.forEach(m=>box.expandByObject(m));const y=t.groups.get("floor1").group.position.y;let p=found[0];while(p&&p!==t.groups.get("floor1").objects)p=p.parent;return found.length>20&&Boolean(p)&&Math.abs(box.max.y-y-s.ceiling_m)<.02&&Math.abs(box.min.y-y-s.feet_m+s.tail_m)<.2;})()`),true,'The hung sculpture spans the rope tail to the ceiling and follows the Objects switch');
+      await evaluate('__buildingTest.setFloor("floor1");document.querySelector("#cutaway").click()');
+      await screenshot('building-floor1-entry-and-sculpture.png');
+      await evaluate('document.querySelector("#cutaway").click();__buildingTest.setFloor("floor3")');
+    }
+    {
+      // Arrow keys move the camera and its orbit point over the ground plane.
+      const pose='(()=>{const t=__buildingTest;return [...t.camera.position.toArray(),...t.controls.target.toArray()];})()';
+      // Software rendering is slow here, so wait for frames, not for time.
+      const frames=n=>evaluate(`new Promise(r=>{let n=${n};const f=()=>--n<0?r():requestAnimationFrame(f);requestAnimationFrame(f);})`);
+      const press=async(name,target='window')=>{
+        await evaluate(`${target}.dispatchEvent(new KeyboardEvent("keydown",{key:${JSON.stringify(name)},bubbles:true,cancelable:true}))`);
+        await frames(4);
+        await evaluate(`window.dispatchEvent(new KeyboardEvent("keyup",{key:${JSON.stringify(name)},bubbles:true}))`);
+        await frames(1);
+      };
+      await evaluate('__buildingTest.setFloor("all")');
+      const start=await evaluate(pose);await press('ArrowUp');const ahead=await evaluate(pose);
+      const step=ahead.map((v,i)=>v-start[i]),view=[start[3]-start[0],start[5]-start[2]],length=Math.hypot(...view);
+      assert.ok(Math.hypot(step[0],step[2])>.2,'ArrowUp moves the camera');
+      assert.ok(Math.abs(step[1])<1e-6&&Math.abs(step[4])<1e-6,'Arrow travel keeps the height');
+      assert.ok(Math.hypot(step[0]-step[3],step[2]-step[5])<1e-6,'The orbit point moves with the camera');
+      assert.ok((step[0]*view[0]+step[2]*view[1])/length/Math.hypot(step[0],step[2])>.999,'ArrowUp moves along the horizontal view direction');
+      await press('ArrowRight');const aside=await evaluate(pose),slide=[aside[0]-ahead[0],aside[2]-ahead[2]];
+      assert.ok(Math.hypot(...slide)>.2&&Math.abs(slide[0]*view[0]+slide[1]*view[1])/length/Math.hypot(...slide)<.001&&slide[0]*-view[1]+slide[1]*view[0]>0,'ArrowRight moves to the right of the view direction');
+      await press('ArrowDown');await press('ArrowLeft');
+      assert.ok((await evaluate(pose)).every((v,i)=>Math.abs(v-start[i])<3),'ArrowDown and ArrowLeft move back');
+      await evaluate('document.querySelector("#top").click()');
+      const above=await evaluate(pose);await press('ArrowUp');const north=await evaluate(pose);
+      assert.ok(north[2]-above[2]<-.2&&Math.abs(north[0]-above[0])<.05&&Math.abs(north[1]-above[1])<1e-6,'In the top view, ArrowUp moves toward the top of the screen');
+      await evaluate('__buildingTest.setMode("plan")');
+      const plan=await evaluate(pose);await press('ArrowUp');
+      assert.deepEqual(await evaluate(pose),plan,'Arrow keys do not move the hidden 3D view');
+      await evaluate('__buildingTest.setMode("3d");__buildingTest.setFloor("floor3")');
+    }
     if(await evaluate('Boolean(__buildingTest.exterior)')){
       await evaluate('document.querySelector("#street-view").click()');
-      assert.equal(await evaluate('(()=>{const t=__buildingTest,f=t.data.floors.find(f=>f.key==="floor1"),ground=t.groups.get(f.key).group.position.y-f.slab_thickness_m-.02,b=t.data.exterior_facade.bounds_m,q=id=>document.getElementById(id).checked;return q("exterior")&&!q("exploded")&&!q("cutaway")&&Math.abs(t.camera.position.y-ground-1.65)<1e-6&&-t.camera.position.z<-b[5]-12&&Math.abs(t.camera.position.x-(b[0]+b[3])/2)<1e-6&&t.controls.target.y>t.camera.position.y&&t.camera.fov>50&&t.surroundings.visible;})()'),true,'Street view stands at eye level across the roadway and faces the front');
+      assert.equal(await evaluate('(()=>{const t=__buildingTest,f=t.data.floors.find(f=>f.key==="floor1"),ground=t.groups.get(f.key).group.position.y+t.data.street_elevation_m,b=t.data.exterior_facade.bounds_m,q=id=>document.getElementById(id).checked;return q("exterior")&&!q("exploded")&&!q("cutaway")&&Math.abs(t.camera.position.y-ground-1.65)<1e-6&&-t.camera.position.z<-b[5]-12&&Math.abs(t.camera.position.x-(b[0]+b[3])/2)<1e-6&&t.controls.target.y>t.camera.position.y&&t.camera.fov>50&&t.surroundings.visible;})()'),true,'Street view stands at eye level across the roadway and faces the front');
       await screenshot('building-street-view.png');
       await evaluate('document.querySelector("#outside-view").click()');
       assert.equal(await evaluate('__buildingTest.camera.fov===42&&document.querySelector("#cutaway").checked&&document.querySelector("#outside-view").getAttribute("aria-pressed")==="false"'),true,'Leaving the outside view restores the study camera and settings');

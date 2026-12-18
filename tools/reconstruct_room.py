@@ -173,6 +173,18 @@ def court_roof(spec, bounds_m, wall_top_m):
             'lantern': lantern, 'cap': cap}
 
 
+def hanging_sculpture(spec, adapter, boundary, photos):
+    """Display record for a hung sculpture. The plan point is in native pixels; heights are metres above the floor."""
+    if (not boundary.covers(Point(spec['point_px'])) or not 0 < spec['feet_m'] or not 0 < spec['height_m']
+            or spec['ceiling_m'] <= spec['feet_m'] + spec['height_m'] or spec['tail_m'] < 0):
+        raise ValueError(f"Invalid hanging sculpture: {spec['id']}")
+    return {'id': spec['id'], 'label': spec['label'], 'type': 'hanging sculpture', 'status': spec['status'],
+            'notes': ' '.join(spec['notes']), 'sources': spec['sources'],
+            'photo_ids': [i for i in spec.get('photo_ids', []) if i in photos],
+            'point_m': [v * FT for v in adapter.plan(spec['point_px'])],
+            **{k: spec[k] for k in ('feet_m', 'height_m', 'ceiling_m', 'tail_m', 'facing_deg', 'colors')}}
+
+
 def finite(values):
     return all(isinstance(v, (float, int)) and not isinstance(v, bool) and math.isfinite(v) for v in values)
 
@@ -653,6 +665,9 @@ def build_scene(bundle, root):
     if bundle['room'].get('surface_regions_px'):
         scene['floor_surfaces'] = [{'room_id': s['room_id'], 'polygons': serialize_polygons(shape(s['geometry']), adapter),
                                     'color': s['color']} for s in bundle['room']['surface_regions_px']]
+    if config.get('hanging_sculptures'):
+        scene['hanging_sculptures'] = [hanging_sculpture(spec, adapter, boundary, scene['photos'])
+                                       for spec in config['hanging_sculptures']]
     if bundle['room'].get('court_roof_regions_px'):
         # The roof stands on the saved region; its heights start at this room's floor.
         scene['court_roofs'] = [court_roof(spec, transform(shape(bundle['room']['court_roof_regions_px'][spec['id']]),

@@ -24,7 +24,7 @@ const {pathToFileURL} = require('node:url');
     assert.ok(html.includes('// PREVIEW_READY'));
     // Resolve links against the actual review, including deeper versioned bundles.
     html = html.replace('<head>', `<head><base href="${new URL('./',pathToFileURL(source)).href}">`);
-    html = html.replace('// PREVIEW_READY', 'window.__studyTest = {data,camera,controls,scene,root,renderer,wallGroup,objectGroup,openingGroup,cameraGroup,stairGroup,upperGroup,labelGroup,roofGroup,selectFeature,selectPhoto,viewPhoto,overview};');
+    html = html.replace('// PREVIEW_READY', 'window.__studyTest = {data,camera,controls,scene,root,renderer,wallGroup,objectGroup,openingGroup,cameraGroup,stairGroup,upperGroup,labelGroup,roofGroup,featureGroup,selectFeature,selectPhoto,viewPhoto,overview};');
     const page = path.join(pageDir, 'index.html');
     await fs.writeFile(page, html);
     const candidates = [process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean);
@@ -157,6 +157,29 @@ const {pathToFileURL} = require('node:url');
     await click('#cutaway');await click('#overview');
     await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
     screenshot=await cdp('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(output,`${study}-full-walls.png`),Buffer.from(screenshot.data,'base64'));
+    for(const feature of [...(expectedScene.hanging_sculptures||[]),...(expectedScene.entry_stairs||[])]){
+      // Sculptures and entry steps show with or without Cutaway.
+      assert.equal(await evaluate(`(()=>{let found=false;__studyTest.featureGroup.traverse(o=>{found=found||o.userData.featureId===${JSON.stringify(feature.id)};});return found&&__studyTest.featureGroup.visible;})()`),true,feature.label);
+      await evaluate(`__studyTest.selectFeature(${JSON.stringify(feature.id)})`);
+      assert.equal(await evaluate('document.querySelector("#selection-name").textContent'),feature.label);
+      assert.ok((await evaluate('document.querySelector("#selection-description").textContent')).startsWith(feature.status));
+    }
+    {
+      // Arrow keys travel while the canvas has focus or the pointer is over the view.
+      const pose='[...__studyTest.camera.position.toArray(),...__studyTest.controls.target.toArray()]';
+      const press=async()=>{
+        await evaluate('window.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowUp",bubbles:true,cancelable:true}))');
+        await evaluate('new Promise(r=>{let n=4;const f=()=>--n<0?r():requestAnimationFrame(f);requestAnimationFrame(f);})');
+        await evaluate('window.dispatchEvent(new KeyboardEvent("keyup",{key:"ArrowUp",bubbles:true}))');
+      };
+      await evaluate('document.activeElement.blur()');
+      const idle=await evaluate(pose);await press();
+      assert.deepEqual(await evaluate(pose),idle,'Arrow keys leave the view alone without focus or hover');
+      await evaluate('document.querySelector("canvas").focus()');await press();
+      const moved=await evaluate(pose),step=moved.map((v,i)=>v-idle[i]);
+      assert.ok(Math.hypot(step[0],step[2])>.5&&Math.abs(step[1])<1e-6&&Math.hypot(step[0]-step[3],step[2]-step[5])<1e-6,'ArrowUp moves the focused view and its orbit point over the ground plane');
+      await evaluate('document.activeElement.blur()');await click('#overview');
+    }
     if(expectedScene.court_roofs){
       const roof=expectedScene.court_roofs[0];
       // Earlier steps leave Cutaway on in some studies; set it explicitly.

@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import sqlite3
 
-from shapely.geometry import LineString, Polygon, mapping, shape
+from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 import rooms
@@ -137,12 +137,14 @@ def combined_scene(bundle, studies, reports, shared=None, *, structural=None):
                     notes=['Nine room studies share one frozen annotation transaction. Shared corridors, vestibules, service areas and lift regions follow current saved boundaries.',
                            'Use the room links for larger views, room-specific materials and supporting photographs. Floor 2 landing toggles the grand-stair gallery.',
                            'Shared-space walls, clear heights, fittings and detailed material shapes are preview estimates. Door/window spans retain their saved sources.',
-                           'The service stair and lowered entrance stair remain structural reference regions; their detailed flights and constrained walking are not reconstructed here.',
+                           'The service stair remains a structural reference region; its detailed flights and constrained walking are not reconstructed here. The entrance steps and street landing follow the Despont sections; their plan extent, lining walls and handrails are estimates.',
                            'The coat-room outline follows its authored correction and differs from the older legacy model. The grand stair uses its separate drawing/photo interpretation.'])
-    template.pop('court_roofs', None)
-    roofs = [r for s in studies.values() for r in s.get('court_roofs', [])]
-    if roofs:
-        template['court_roofs'] = roofs
+    # Display features belong to their rooms; the overview shows all of them.
+    for key in ('court_roofs', 'hanging_sculptures'):
+        template.pop(key, None)
+        features = [r for s in studies.values() for r in s.get(key, [])]
+        if features:
+            template[key] = features
     if bundle.get('notes'):
         template['notes'] = bundle['notes']
     template['floor_label'] = title
@@ -193,6 +195,55 @@ def combined_scene(bundle, studies, reports, shared=None, *, structural=None):
     return template, report
 
 
+def apply_entry_stairs(scene, specs):
+    """Sink an entry landing and its steps below the floor. Saved regions and annotations stay unchanged."""
+    records = []
+    for spec in specs or []:
+        hall = next((s for s in scene['spaces'] if s['id'] == spec['space_id']), None)
+        stair = next((o for o in scene['annotation_objects'] if o['id'] == spec['stair_object_id']), None)
+        doors = [o for o in scene['openings'] if o['id'] in spec['street_door_ids']]
+        if hall is None or stair is None or len(doors) != len(spec['street_door_ids']):
+            raise ValueError(f"Entry stair evidence is missing: {spec['id']}")
+        if not 0 < spec['drop_m'] or spec['risers'] < 2 or not 0 < spec['rail_height_m']:
+            raise ValueError(f"Invalid entry stair: {spec['id']}")
+        region, steps = geometry(hall['polygons']).bounds, Polygon(stair['points_ft']).bounds
+        span = unary_union([LineString(o['points_ft']) for o in doors])
+        # The steps descend toward the street doors, along the axis that separates them.
+        centre = [(steps[0] + steps[2]) / 2, (steps[1] + steps[3]) / 2]
+        axis = 1 if abs(span.centroid.y - centre[1]) >= abs(span.centroid.x - centre[0]) else 0
+        toward_min = (span.centroid.y, span.centroid.x)[1 - axis] < centre[axis]
+        low, foot, head = ((region[axis], steps[axis], steps[axis + 2]) if toward_min
+                           else (region[axis + 2], steps[axis + 2], steps[axis]))
+        side = [region[1 - axis], region[3 - axis]]
+        door = [max(side[0], span.bounds[1 - axis]), min(side[1], span.bounds[3 - axis])]
+        if (foot - low) * (head - foot) <= 0 or door[0] >= door[1]:
+            raise ValueError(f"Entry stair does not fit its hall: {spec['id']}")
+        ends = sorted([low, head])
+        pit = box(side[0], ends[0], side[1], ends[1]) if axis else box(ends[0], side[0], ends[1], side[1])
+        landing = sorted([low, foot])
+        landing = box(side[0], landing[0], side[1], landing[1]) if axis else box(landing[0], side[0], landing[1], side[1])
+        for key in ('room', 'floor'):
+            scene[key] = serialize_polygons(geometry(scene[key]).difference(pit))
+        scene['floor_surfaces'] = [{**s, 'polygons': serialize_polygons(geometry(s['polygons']).difference(pit))}
+                                   for s in scene.get('floor_surfaces', [])]
+        # Shared records also belong to the room scenes, so replace them instead of editing them.
+        scene['openings'] = [{**o, 'bottom_m': -spec['drop_m']} if o['id'] in spec['street_door_ids'] else o
+                             for o in scene['openings']]
+        scene['objects'] = [{**o, 'bottom_m': o['bottom_m'] - spec['drop_m']}
+                            if landing.covers(Polygon(o['points_ft']).centroid) else o for o in scene['objects']]
+        records.append({
+            'id': spec['id'], 'label': spec['label'], 'type': 'entry stair', 'status': spec['status'],
+            'notes': ' '.join(spec['notes']), 'sources': spec['sources'],
+            'photo_ids': [i for i in spec.get('photo_ids', []) if i in scene['photos']],
+            'space_id': spec['space_id'], 'stair_object_id': spec['stair_object_id'],
+            'along': 'y' if axis else 'x', 'low_m': low * FT, 'foot_m': foot * FT, 'head_m': head * FT,
+            'side_m': [v * FT for v in side], 'door_m': [v * FT for v in door],
+            'drop_m': spec['drop_m'], 'risers': spec['risers'], 'rail_height_m': spec['rail_height_m'],
+            'wall_m': scene['display_estimates']['perimeter_thickness_m'], 'slab_m': .18})
+    if records:
+        scene['entry_stairs'] = records
+
+
 def assemble_floor(root, bundle):
     """Build the shared assembly without writing individual preview files."""
     if bundle['schema_version'] != '1.0.0' or bundle['kind'] != 'floor1-room-studies':
@@ -209,6 +260,7 @@ def assemble_floor(root, bundle):
     if bundle.get('shared_study'):
         shared, shared_report = build_scene({**bundle['shared_study'], 'annotations': bundle['annotations']}, root)
     scene, report = combined_scene(bundle, scenes, reports, shared)
+    apply_entry_stairs(scene, bundle['structural_config'].get('entry_stairs'))
     if shared:
         report['source_checksums'].update(shared_report['source_checksums'])
     report['source_checksums'] = {**bundle.get('configuration_checksums', {}), **bundle['reference_files'], **report['source_checksums']}

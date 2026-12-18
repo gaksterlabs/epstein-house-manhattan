@@ -29,6 +29,46 @@
     "window_sill_m": 0.8
   },
   "floor_key": "floor1",
+  "hanging_sculptures": [
+    {
+      "colors": {
+        "bronze": "#6b4d22",
+        "dress": "#f4f1e8",
+        "rope": "#ece6d6"
+      },
+      "ceiling_m": 10.05,
+      "facing_deg": 60,
+      "feet_m": 3.8,
+      "height_m": 1.73,
+      "id": "D-ROPE-FIGURE",
+      "label": "Bronze figure on a rope, in a lace dress and veil",
+      "notes": [
+        "Life-size bronze of a woman who climbs a rope; the auction listing attributes it to Arnaud Kasper. In the 2019 photographs it wears a short white lace dress and a veil, and it hangs on a white twisted rope in the well of the grand staircase.",
+        "The 1.73 m height is the listing's 68 in. The plan position comes from sight lines in EFTA00000921 and the stair-hall photographs, and is within about 0.7 m. The feet are about 3.8 m above the floor, from the gallery photographs. The rope top is the drawing ceiling, 10.05 m above the floor.",
+        "The body is built from simple solids. Pose, dress, veil and rope tail are approximations."
+      ],
+      "photo_ids": [
+        "EFTA00000921-000",
+        "EFTA00000930-000",
+        "EFTA00000931-000",
+        "EFTA00000988-000",
+        "EFTA00001496-000",
+        "EFTA00000057-000",
+        "EFTA00000130-000",
+        "EFTA00000131-000"
+      ],
+      "point_px": [
+        302.4,
+        1128.0
+      ],
+      "sources": [
+        "Auction listing: Arnaud Kasper, life-size bronze sculpture, Millea Bros lot 3194, 13 June 2025; 68 in high, with its hanging rope (docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194)",
+        "Room D photographs EFTA00000057, 921, 930, 931, 988 and 1496; gallery photographs EFTA00000130 and 131"
+      ],
+      "status": "Photo-led estimate; position and height are approximate",
+      "tail_m": 0.85
+    }
+  ],
   "hosts": [],
   "initial_photo_id": "EFTA00000053-000",
   "landmarks": [],

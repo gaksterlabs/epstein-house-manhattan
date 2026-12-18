@@ -73,8 +73,11 @@ def split_by_floor(parts, floors):
     return result
 
 
-def facade(floors, spec):
-    """Use registered envelope/elevations; photographic bay positions are estimates."""
+def facade(floors, spec, street=None, entrance=None):
+    """Use registered envelope/elevations; photographic bay positions are estimates.
+
+    street is the sidewalk level and entrance the street-door sill, both relative to the F1 finish.
+    """
     if not spec:
         return None
     if spec.get('schema_version', '1.0.0') != '1.0.0':
@@ -144,18 +147,22 @@ def facade(floors, spec):
         for j, cx in enumerate(bays):
             bottom = z[i]+(.12 if i == 1 else .55)
             top = z[i]+rise*(.88 if i < 4 else .73)
+            if i == 1 and j == 1 and entrance is not None:
+                # The street door stands on the sunken entry landing.
+                bottom, top = entrance, min(top, entrance+5.1)
             w = width*(.145 if i == 1 else .133)
             holes.append(opening('front', -front, cx, bottom, w, top,
                                  arched=i == 1, door=i == 1 and j == 1))
             if i in (2, 3):
                 panel('front', -front+.05, box(cx-w/2-.29, top+.12, cx+w/2+.29, top+.30),
                       trim, .34, 'Projecting window hood')
-    panel('front', -front-.12, box(left, z[1]-.25, right, z[5]).difference(unary_union(holes)),
+    base = -.25 if street is None else min(-.25, street-.05)
+    panel('front', -front-.12, box(left, z[1]+base, right, z[5]).difference(unary_union(holes)),
           stone, .24, 'Three-bay limestone street facade')
     # Horizontal stone courses and corner rustication on the street elevation.
     for i in range(2, 6):
         panel('front', -front+.04, box(left-.14, z[i]-.23, right+.14, z[i]-.04), trim, .30, 'Stone string course')
-    for n in range(int(z[4]/.52)):
+    for n in range(math.ceil(base/.52) if street is not None else 0, int(z[4]/.52)):
         height = n*.52
         for a, b in ((left, left+.72), (right-.72, right)):
             panel('front', -front+.01, box(a, height, b, height+.46), '#bcb4a2', .06, 'Corner stone courses')
@@ -184,7 +191,7 @@ def facade(floors, spec):
             panel('rear', rear+.03, box(left, z[i]-.17, right, z[i]+.03), '#c0b49d', .20, 'Rear string course')
     # Blank party walls, with a gable profile beside the street mansard.
     setback = 1.45
-    side = Polygon([(front, -.25), (rear, -.25), (rear, z[6]),
+    side = Polygon([(front, base), (rear, base), (rear, z[6]),
                     (front+setback, z[6]), (front, z[5])])
     panel('left', -left, side, '#b6ae9b', .20, 'Plain party wall')
     panel('right', right, side, '#b6ae9b', .20, 'Plain party wall')
@@ -217,7 +224,12 @@ def facade(floors, spec):
         build_inspection_roof(z, cap, left, right, front, rear, upper_front, panel, solid, parts)
     else:
         build_photo_roof(levels['roof'], z, cap, left, right, front, rear, upper_front, panel, solid, opening, parts)
-    solid(box(left-.12, front-.12, right+.12, rear+.12), -.35, -.25, '#a39b8c', 'Exterior plinth')
+    if street is None:
+        solid(box(left-.12, front-.12, right+.12, rear+.12), -.35, -.25, '#a39b8c', 'Exterior plinth')
+    else:
+        # A base course at the sidewalk; a full plate here would cut through the Cellar.
+        outline = box(left-.12, front-.12, right+.12, rear+.12)
+        solid(outline.difference(outline.buffer(-.3, join_style=2)), street-.1, street+.3, '#a39b8c', 'Exterior plinth')
     slicing_floors = floors if inspection else [f for f in floors if f['key'] not in ('cellar','subcellar')]
     return dict(schema_version='1.1.0', status=spec['status'], sources=spec['sources'],
                 notes=spec['notes'], parts=parts, floor_parts=split_by_floor(parts, slicing_floors), windows=windows,

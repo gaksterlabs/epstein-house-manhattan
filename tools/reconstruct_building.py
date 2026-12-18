@@ -7,7 +7,7 @@ import re
 import sqlite3
 
 from shapely.affinity import scale
-from shapely.geometry import LineString, Point, Polygon, mapping, shape
+from shapely.geometry import LineString, Point, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
 import rooms
@@ -523,6 +523,36 @@ def attach_court_roofs(floors, specs):
         floor.setdefault('court_roofs', []).append(court_roof(spec, bounds, floor['wall_height_m']))
 
 
+def clear_entry_pits(floors):
+    """Cap the walls of lower levels beneath a sunken entry landing, so that they stay below it."""
+    levels = sorted((f for f in floors if f['metric']), key=lambda f: f['elevation_m'])
+    for floor in levels:
+        for stair in floor.get('detail', {}).get('entry_stairs', []):
+            ends, side = sorted([stair['low_m'], stair['head_m']]), stair['side_m']
+            pit = (box(side[0], ends[0], side[1], ends[1]) if stair['along'] == 'y'
+                   else box(ends[0], side[0], ends[1], side[1])).buffer(stair['wall_m'] / 2, join_style=2)
+            underside = floor['elevation_m'] - stair['drop_m'] - stair['slab_m']
+            for lower in levels:
+                cap = underside - lower['elevation_m']
+                if lower['elevation_m'] >= floor['elevation_m']:
+                    continue
+                for key in ('walls', 'stacked_wall_infill'):
+                    layers = []
+                    for wall in lower.get(key, []):
+                        footprint = unary_union([Polygon(p['e'], p['h']) for p in wall['polygons']])
+                        inside = footprint.intersection(pit)
+                        if wall['top_m'] <= cap + 1e-9 or wall.get('kind') or inside.area < 1e-9:
+                            layers.append(wall)
+                            continue
+                        outside = footprint.difference(pit)
+                        if outside.area > 1e-9:
+                            layers.append({**wall, 'polygons': serialize_polygons(outside)})
+                        if wall['bottom_m'] < cap - 1e-9:
+                            layers.append({**wall, 'top_m': cap, 'polygons': serialize_polygons(inside)})
+                    if key in lower:
+                        lower[key] = layers
+
+
 def join_floor_walls(floors, minimum_heights):
     """Estimate upper wall bands for the assembled view without stretching room details."""
     levels = sorted((f for f in floors if f['metric']), key=lambda f: f['elevation_m'])
@@ -626,6 +656,7 @@ def build(bundle, root=ROOT):
                 s['config']['display_estimates']['wall_height_m'] for s in study['studies'].values()])
     join_floor_walls(floors, minimum_heights)
     attach_court_roofs(floors, cfg.get('court_roofs'))
+    clear_entry_pits(floors)
     if bundle.get('subcellar_mechanical') and cfg.get('subcellar_mechanical'):
         # Traced ducts, piping and plant; plan positions approximate, heights assumed.
         from subcellar_mechanical import building_layer
@@ -635,7 +666,10 @@ def build(bundle, root=ROOT):
                                                   level['wall_height_m'])
             level['counts']['mechanical_runs'] = level['mechanical']['counts']['ducts'] + level['mechanical']['counts']['pipes']
     from building_facade import facade
-    exterior = facade(floors, cfg.get('exterior_facade'))
+    street = cfg.get('street_elevation_m')
+    entrance = next((-s['drop_m'] for f in floors if f['key'] == 'floor1'
+                     for s in f.get('detail', {}).get('entry_stairs', [])), None)
+    exterior = facade(floors, cfg.get('exterior_facade'), street, entrance)
     version = next((f'1.{minor}.0' for n, minor in ((6, 10), (5, 9), (4, 8), (2, 7))
                     if bundle.get(f'floor{n}_study')), None)
     if version is None:
@@ -644,6 +678,8 @@ def build(bundle, root=ROOT):
                    '1.2.0' if bundle.get('floor1_study') else '1.1.0')
     return {'schema_version': version, 'units': 'metres on registered floors; native pixels on plan-only floors',
             'exterior_facade': exterior,
+            # Sidewalk level relative to the F1 finish, when the configuration records it.
+            **({'street_elevation_m': street} if street is not None else {}),
             'floors': floors, 'notes': cfg['notes'], 'photos': bundle['photos'],
             'vertical_basis': 'Drawing-derived candidate elevations; ground main finish = 0. Active adapters unchanged.'}
 

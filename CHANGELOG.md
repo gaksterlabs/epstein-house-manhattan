@@ -6,6 +6,21 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Added
 
+- Add arrow-key movement to the building, floor and room 3D previews. Up and
+  Down go forward and back, Left and Right go sideways, and Shift goes faster.
+  The orbit point moves with the camera. In the floor and room previews the keys
+  work while the pointer is over the 3D view.
+
+- Add the entry hall steps to Floor 1: a sunken street landing, eight limestone
+  steps, lining walls and bronze handrails, from Despont sections EFTA00258228,
+  A-206 and A-291. The street doors now stand on the landing, 1.32 m below the
+  floor. Plan extent follows the saved stair marker. See decision 0050.
+
+- Add the bronze figure on a rope to Room D, with its lace dress, veil and
+  twisted rope. It shows in the Room D, Floor 1 and building previews. Size is
+  from the auction listing; position and height are photo-led estimates. See
+  decision 0049.
+
 - Add a **Street** view to the building reconstruction. It shows the joined
   exterior from eye level on the far side of the roadway, facing the street
   front. See decision 0048.
@@ -80,6 +95,12 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
   The building preview uses the same rooms with the connected stair studies.
 
 ### Changed
+
+- Put the street 1.524 m below the Floor 1 finish in the building
+  reconstruction, as the drawings do (sidewalk EL 0 ft 0 in, Ground Floor EL
+  5 ft 0 in). **Street level**, **Surroundings**, the **Street** view, the street
+  front base and the street door follow it. The street was just beneath the
+  Floor 1 slab before.
 
 - **Exterior facade**, **Cutaway** and **Separate floors** no longer reset the
   building view. When floors separate or join, the camera moves with the storey
