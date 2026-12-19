@@ -6,7 +6,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Point
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -71,6 +71,18 @@ class Floor2Tests(unittest.TestCase):
         self.assertLess(geometry(floor['floor']).intersection(geometry(floor['voids'])).area, 1e-7)
         grand = next(s for s in floor['stairs'] if s['system'] == 'grand')
         self.assertLess(geometry(self.scene['floor']).intersection(geometry(in_feet(grand['polygons']))).area, 1e-7)
+
+        # The Room D walls and the Floor 2 walls both meet the doorway thresholds.
+        first = next(f for f in result['floors'] if f['key'] == 'floor1')
+        for start, end in [(10.8, 12.0), (16.0, 17.7)]:
+            route = LineString([(7.5, start), (7.5, end)])
+            self.assertTrue(geometry(floor['floor']).covers(route))
+            for level in (first, floor):
+                height = floor['elevation_m'] - level['elevation_m'] + 1.65
+                for wall in level['walls']:
+                    if wall['bottom_m'] <= height < wall['top_m']:
+                        self.assertFalse(geometry(wall['polygons']).intersects(route))
+        self.assertTrue(geometry(floor['voids']).covers(Point(3, 14)))
 
     def test_frozen_replay_and_source_preservation(self):
         frozen = json.loads(json_bytes(self.bundle))

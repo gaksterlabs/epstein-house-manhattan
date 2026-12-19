@@ -14,7 +14,7 @@ import rooms
 from room_geometry import compose, point, transform
 from reconstruct_benchtops import benchtop_feature, build_benchtops
 from reconstruct_room import (
-    FT, court_roof, digest, door_leaves, json_bytes, read_annotations, read_json, relative_url,
+    FT, WALL_TYPES, court_roof, digest, door_leaves, json_bytes, read_annotations, read_json, relative_url,
     serialize_fixture_parts, serialize_polygons, source_path,
 )
 
@@ -309,8 +309,8 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash, *, plan_
             continue
         for n, line in enumerate(ring_segments(s['g'])):
             hosts.append({'id': f"{s['id']}:edge-{n}", 'line': line, 'thickness': thickness})
-    # Near authored wall rectangles, replace approximate boundary walls, rather than doubling them.
-    authored = [a for a in annotations if a['type'] == 'wall']
+    # Authored footprints replace nearby inferred boundary walls.
+    authored = [a for a in annotations if a['type'] in WALL_TYPES]
     inferred = unary_union([h['line'].buffer(thickness / 2, cap_style='square') for h in hosts])
     if spiral_layout:
         # The old whole-stair boundary and sector edges are evidence regions.
@@ -323,6 +323,9 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash, *, plan_
     if authored:
         inferred = inferred.difference(unary_union([a['g'].buffer(.10) for a in authored]))
     for a in authored:
+        if a['type'] == 'wall_polygon':
+            # A multi-sided footprint has no single reliable axis for opening projection.
+            continue
         axis, width = major_axis(a['g'])
         hosts.append({'id': a['id'], 'line': axis, 'thickness': width})
     walls = unary_union([inferred, *[a['g'] for a in authored]])
@@ -679,9 +682,20 @@ def build(bundle, root=ROOT):
         detailed_floor(next(f for f in floors if f['key'] == 'floor1'), detail, report)
         connect_grand_stair(floors, detail)
     if bundle.get('floor2_study'):
-        from reconstruct_floor2 import assemble_floor as assemble_floor2
+        from reconstruct_floor2 import assemble_floor as assemble_floor2, cut_wall_band
+        from reconstruct_floor1 import geometry
         detail, report, _, _ = assemble_floor2(root, {**bundle['floor2_study'], 'annotations': bundle['annotations']})
-        detailed_floor(next(f for f in floors if f['key'] == 'floor2'), detail, report)
+        second = next(f for f in floors if f['key'] == 'floor2')
+        detailed_floor(second, detail, report)
+        if landing := detail.get('grand_stair_landing'):
+            first = next(f for f in floors if f['key'] == 'floor1')
+            passages = geometry(metric(landing['passages']))
+            # Above the gallery floor the double-height Room D walls share the Floor 2 doorways.
+            level = second['elevation_m'] - first['elevation_m']
+            first['walls'] = cut_wall_band(first['walls'], passages, level, level + landing['head_m'])
+            second['voids'] = serialize_polygons(geometry(second['voids']).difference(passages))
+            grand = next(s for s in second['stairs'] if s['system'] == 'grand')
+            grand['polygons'] = serialize_polygons(geometry(grand['polygons']).difference(passages))
     if bundle.get('floor3_study'):
         from reconstruct_floor3 import assemble_floor as assemble_floor3
         detail, report, _, _ = assemble_floor3(root, {**bundle['floor3_study'], 'annotations': bundle['annotations']})
@@ -782,8 +796,8 @@ def write(root, output, bundle, scene, preview_catalog=None):
     snapshots = output / 'snapshots'; snapshots.mkdir(exist_ok=True)
     (snapshots / f'{token}.json').write_bytes(snapshot_bytes)
     (output / 'scene.json').write_bytes(json_bytes(scene))
-    build_sources = ['tools/reconstruct_building.py', 'tools/reconstruct_benchtops.py', 'tools/building-preview.html', 'tools/building-preview.js', 'tools/building-walk.js', 'tools/preview_navigation.py',
-                     'tools/spiral_stairs.py', 'tools/service_stairs.py', 'tools/building_facade.py',
+    build_sources = ['tools/reconstruct_building.py', 'tools/plan_object_types.py', 'tools/reconstruct_benchtops.py', 'tools/building-preview.html', 'tools/building-preview.js', 'tools/building-walk.js', 'tools/preview_navigation.py',
+                     'tools/building-issues.js', 'tools/spiral_stairs.py', 'tools/service_stairs.py', 'tools/building_facade.py',
                      'tools/subcellar_mechanical.py', 'tools/floor_materials.py', 'tools/floor-covering-materials.js']
     if bundle.get('floor1_study'):
         build_sources += ['tools/reconstruct_floor1.py', 'tools/reconstruct_room.py', 'tools/reconstruction_stairs.py',
@@ -823,6 +837,7 @@ def write(root, output, bundle, scene, preview_catalog=None):
         f['trace_url'] = relative_url(root / f['trace_path'], output)
     display['photos'] = {i: relative_url(root / p, output) for i, p in display['photos'].items()}
     display['snapshot_sha256'] = token
+    display['review_issues'] = preview_catalog is None and not scene.get('focused_stair')
     if display.get('exterior_facade'):
         for source in display['exterior_facade']['sources']:
             source['url'] = relative_url(root / source['path'], output)
@@ -849,7 +864,7 @@ def write(root, output, bundle, scene, preview_catalog=None):
                    # Packaged releases stay self-contained; only working builds link to the local editor.
                    editor_url=None if preview_catalog is not None else 'http://127.0.0.1:8765/'))
     client = '\n'.join((root / p).read_text(encoding='utf-8') for p in [
-        'tools/floor-covering-materials.js', 'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js', 'tools/building-walk.js', 'tools/building-preview.js'])
+        'tools/floor-covering-materials.js', 'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js', 'tools/building-walk.js', 'tools/building-issues.js', 'tools/building-preview.js'])
     page = template.replace('/* LIBRARIES */', scripts[0] + '\n' + scripts[1]).replace('/* BUILDING_DATA */',
         'const BUILDING_STUDY = ' + json.dumps(display, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c') + ';').replace(
         '/* CLIENT */', client)

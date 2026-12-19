@@ -15,6 +15,10 @@ The master floorplan PSD (`docs/MASTER-FLOORPLANS.psd`) and the large PDFs in
 `docs/research/millea-bros-catalogs/` also use Git LFS. Staircase PSDs now live in
 `docs/stairs-reconstruction/spiral-staircase/` and retain their Git LFS storage.
 
+**Editing the code?** The [Windows source editing guide](docs/editing-source.md)
+shows which files to change, when to reload or rebuild, and how to add and
+test a keyboard shortcut without touching saved annotations.
+
 ## Included 3D reviews
 
 Open [the 3D review catalog](3d-models/reviews/index.html) in Chrome or Edge.
@@ -22,6 +26,39 @@ The released HTML reviews require no Python build or server. Source-plan views
 use tracked project images; original photo links use the installed reference
 collection. Run `git lfs pull` for the compressed replay inputs and archived
 editor state. See [release bundle, replay and verification](docs/3d-review-release.md).
+
+## Fifth-floor calibration and exterior inspection
+
+Double-click [`3d-models\inspect-floor5.cmd`](3d-models/inspect-floor5.cmd)
+to rebuild and open the [local inspection view](.asset-work/floor5-calibration/index.html)
+in a WebGL-capable browser. Save Room Evidence Review edits first. This
+read-only pilot opens with the approved slab and uncut exterior walls over A-106.
+Use **Exterior walls → Solo**, **Iso** and **Wireframe** to inspect the envelope.
+Toggle the walls off to inspect the slab alone. Turn both off for Stage 0.
+The [exterior samples](house-plan/_reconstruction/floor5-exterior.json) are
+in original sheet pixels. The previous grid remains available
+for comparison. The furnished studies and research data stay in place.
+
+Use the existing room environment and saved annotation database. The local
+page image `house-plan\_blueprints\EFTA00258225.png` must match the blueprint
+inventory. The registered editor background and trace must match the
+[pilot configuration](house-plan/_reconstruction/floor5-calibration.json).
+See the [implementation checklist, dimensions and assumptions](docs/incremental-reconstruction.md).
+Run from the project root in CMD.
+
+```cmd
+uv pip install --python .venv\Scripts\python.exe -r requirements-rooms.txt
+.venv\Scripts\python.exe tools\inspect_calibration.py
+.venv\Scripts\python.exe -m unittest discover -s tests -p "test_plan_*.py"
+```
+
+The optional visual test uses installed Google Chrome and saves screenshots
+alongside the generated HTML and `calibration.json`.
+
+```cmd
+uv pip install --python .venv\Scripts\python.exe playwright==1.56.0
+.venv\Scripts\python.exe tests\calibration_browser.py
+```
 
 ## Rebuild the current 3D studies
 
@@ -142,6 +179,18 @@ door leaves do not block. See the
 [walk-through rules](docs/specifications/building-reconstruction.md#walk-through).
 Rebuild the preview to load it.
 
+For **3D issues**, open the building preview from the local review server. In
+**Walk** or the 3D study, choose **Issues** → **Flag an issue**, or press **M**
+from the canvas. Click the affected surface, describe what should change, and
+optionally attach up to three PNG, JPEG or WebP images (16 MiB total). The click
+records the viewpoint. Use **Move draft pin** to capture another position and
+view before saving. Select a saved issue or click its pin, then choose **Jump to
+viewpoint**. A saved Walk view resumes walking if the spot is still clear.
+Issues and photos live in the local SQLite review database and its backups.
+Rebuild the preview and restart the review server to load the issue tools.
+Run `node tests\building-issues-browser.cjs` to exercise the workflow against
+a disposable database. See [the storage and viewpoint decision](docs/decisions/0054-building-issue-reports.md).
+
 Inspect **all ten levels, Subcellar through Roof**, together or separately, with exploded floors, cutaway/full walls,
 candidate door/window/passage cuts and estimated stair cavities. Select rooms
 and object markers for details and original linked photos. Turn off both
@@ -233,7 +282,13 @@ Save drafts, restart the review server and refresh after updating. Rebuild with
 `.venv\Scripts\python tools\prepare_cellar_alternative.py`; registration and
 provenance are in `house-plan/_spatial-reference/cellar-historic-reference.json`.
 
-F5 in the room-review editor uses the clearer EFTA00025135 scan, rotated 90 degrees clockwise and aligned to the existing saved coordinates. Restart the review server and refresh the page to load it. The registered background is included in the checkout; the original trace remains the annotation frame. To rebuild the background from the local `house-plan/_Other-floorplans/F5--EFTA00025135.pdf`, install `requirements-contact-sheet.txt` into the room environment and run `.venv\Scripts\python tools\prepare_floor5_reference.py`. Source hashes and registration are recorded in `house-plan/_spatial-reference/floor5-editor-reference.json`.
+F5 in the room-review editor uses `floor5_editor_base_v2.png`, the supplied
+revised drawing registered to the existing 1344 × 2400 coordinate frame.
+Refresh the page to load the new image URL.
+Rebuild from the included `floor5_editor_source.jpg` with
+`.venv\Scripts\python tools\prepare_floor5_reference.py` in the room
+environment. Source hashes and registration are recorded in
+[`floor5-editor-reference.json`](house-plan/_spatial-reference/floor5-editor-reference.json).
 
 F2 uses the clearer EFTA00025133 scan as a registered editor background. The original 1344 x 2400 trace, SVG, transforms and saved annotation frame remain unchanged; alignment is provisional. Save drafts, restart the review server and refresh to load it. To rebuild from the local `house-plan/_Other-floorplans/F2--EFTA00025133.pdf`, install `requirements-contact-sheet.txt` and run `.venv\Scripts\python tools\prepare_floor2_reference.py`. Source/frame hashes and the replayable homography are in `house-plan/_spatial-reference/floor2-editor-reference.json`.
 
@@ -282,6 +337,11 @@ and refresh the page after updating.
 
 ## Plan object controls (unreleased)
 
+For an irregular wall, use **Draw polygon** (**9**), click the corners of its
+footprint and press **Enter**. Select **Convert to wall** in the object controls,
+then **Save annotation**. You can also convert an existing polygon. Rebuild the
+3D preview to see the saved footprint as a wall.
+
 Room Evidence Review now has separate **Arch objects** (walls, doors, windows,
 open-space markers) and **Plan objects** (furniture, fixtures, stairs) visibility
 checkboxes. Open **Plan object settings** (gear at the plan's top right) to set wall
@@ -298,6 +358,8 @@ Verify with `node --test tests/plan-object-controls.test.cjs` and
 `node tests/review-annotations-browser.cjs`.
 For focused Open Space visibility coverage, run
 `node tests/review-annotations-browser.cjs --open-space-visibility-only`.
+For polygon wall conversion and persistence, run
+`node tests/review-annotations-browser.cjs --polygon-wall-only`.
 
 ## Boundary vertex insertion (unreleased)
 
@@ -513,15 +575,17 @@ No third-party Python or Node packages are required. The script refreshes naviga
 
 ## Room extraction and review
 
-Click an existing object's shape on the plan to select it without switching views. When you open **Object Index**, its row is already selected and scrolls into view; if the table is already visible, it follows the selection immediately. A search that hides that object is cleared when revealing its row. Object picker and **Go to** also retain the current view. Use the photo-view button to open the photo/notes editor.
+Click an existing object's shape on the plan or choose it in the object picker to select it without switching views. When you open **Object Index**, its row is already selected and scrolls into view; if the table is already visible, it follows the selection immediately. A search that hides that object is cleared when revealing its row. Use **Photo and annotations** to open the selected object's editor.
 
-**Permanent Object IDs and reference images (2.15.0):** each saved plan object has a copyable `Object_####` ID, independent of its name. Existing objects receive IDs automatically when the upgraded review server starts. New objects receive an ID on their first successful save. Renaming, deletion and restoration preserve the ID, and duplicates receive their own IDs. Object Index searches and sorts these IDs. Copy a screenshot, select an object, then click its empty reference preview or **Paste** beside **Object notes**. Confirm the browser's clipboard prompt if it appears. You can also focus the paste field or Object notes and use **Ctrl+V** (**Cmd+V** on Mac), or choose **Upload**. Click **Save annotation** or **Save all annotations** to keep the reference change. Click a populated preview or index thumbnail to enlarge it. Floor-covering paste requires focus on the plan or its covering controls. Restart the review server and refresh the page after upgrading. The upgrade creates a database backup before assigning existing IDs, and subsequent backups and JSON exports include saved images. See [the identity/image contract](docs/specifications/object-references.md).
+**Permanent Object IDs and reference images (2.15.0):** each saved plan object has a copyable `Object_####` ID, independent of its name. Existing objects receive IDs automatically when the upgraded review server starts. New objects receive an ID on their first successful save. Renaming, deletion and restoration preserve the ID, and duplicates receive their own IDs. Object Index searches and sorts these IDs. Copy a screenshot, select an object, then click its empty reference preview beside **Object notes**. Confirm the browser's clipboard prompt if it appears. You can also focus the paste field or Object notes and use **Ctrl+V** (**Cmd+V** on Mac). Use the trash icon to remove the reference image. Click **Save annotation** or **Save all annotations** to keep the reference change. Click a populated preview or index thumbnail to enlarge it. Floor-covering paste requires focus on the plan or its covering controls. Restart the review server and refresh the page after upgrading. The upgrade creates a database backup before assigning existing IDs, and subsequent backups and JSON exports include saved images. See [the identity/image contract](docs/specifications/object-references.md).
 
 **Open linked photo**, the image button immediately after **Object ID**, loads the selected object's first available supporting photograph using the same photo links as the Object Index Open/Go to action. It keeps the object selected, preserves drafts and plan position, and is disabled when no linked photograph is available.
 
 **Required review fields:** geometry corrections require their own Reviewer and Review note; boundary additions/assignments require Reviewer, Evidence reference and Note. Missing or whitespace-only values turn red when saving, and focus moves to the first missing field before any request is sent. Highlights clear as values are completed. Correction save errors also appear beside its save controls.
 
-**Object Index**, the third reference-view button after **Thumbnails** (table icon), lists objects across all floors with **Floor**, **Object Name**, **Room It Is In**, word-wrapped **Object Notes**, **Object ID**, a reference **Image**, **EFTA** and **Go to**. EFTA lists linked photograph document numbers without the prefix, leading zeros or image suffix (`EFTA00000014-000` displays as `14`); multiple document numbers are separated by semicolons and objects without EFTA links show a dash. Notes retain their line breaks and include unsaved edits. Click a data-column heading to sort ascending/descending, or search for a name such as `Blue_checkered_chair`, an EFTA number/full ID, a floor, a room or notes. Duplicate names remain separate rows. Go to selects the object's floor and mapped space, prepares an available linked photo and brings the footprint into view while keeping the table visible. Use the photo-view button to open annotation controls. The index includes unsaved edits and retains drafts when switching views. Room names are estimated from footprint centres and current mapped boundaries; holes, unmapped locations and changed reference images remain unresolved. This is a viewing aid and does not save room assignments.
+**Object Index**, the third reference-view button after **Thumbnails** (table icon), lists objects across all floors with **Floor**, **Object Name**, **Room It Is In**, word-wrapped **Object Notes**, **Object ID**, a reference **Image**, **EFTA** and **Go to**. EFTA lists linked photograph document numbers without the prefix, leading zeros or image suffix (`EFTA00000014-000` displays as `14`); multiple document numbers are separated by semicolons and objects without EFTA links show a dash. Notes retain their line breaks and include unsaved edits. Click a data-column heading to sort ascending/descending, or search for a name such as `Blue_checkered_chair`, an EFTA number/full ID, a floor, a room or notes. Duplicate names remain separate rows. **Go to** selects the object's floor and mapped space, brings its footprint into view and opens **Photo and annotations** with the object selected and its first available linked photo. The index includes unsaved edits and retains drafts when switching views. Room names are estimated from footprint centres and current mapped boundaries; holes, unmapped locations and changed reference images remain unresolved. This is a viewing aid and does not save room assignments.
+
+The **Object Index** table excludes walls, doors, windows and open-space markers. Use **Arch objects** to show or hide them on the plan.
 
 Areas without a room-letter designation can also have a **Room name**. Select the physical space, enter its name and save; it displays on its own when **Room Labels** is enabled.
 
@@ -583,7 +647,9 @@ With a placed camera selected and the plan focused, use **Left/Right** to rotate
 
 After drawing a furnishing rectangle, **Object name** is focused with its suggested name selected. Start typing to replace the name, then save as usual.
 
-Select a scene object and use **Object notes** to record observations specifically about it, then click **Save annotation**. The caption identifies the object receiving the notes. Object notes stay separate from photo notes and can be saved without selecting a photograph.
+Select a scene object and use **Object notes** to record observations specifically about it, then click **Save annotation**. The **Object name** field identifies the selected object. Object notes stay separate from photo notes and can be saved without selecting a photograph.
+
+Use **Auction Ref** in **Photo and annotations** to record an optional auction lot reference, such as `#millea-select-1340`. Save it with the object. The **Auction Ref** column in **Object Index** shows both saved references and unsaved edits, and supports search and sorting. See the [Millea Bros catalog notes](docs/furniture/millea-bros-catalogs/README.md).
 
 Select any plan object and click **Duplicate object** or press **Ctrl+D** (Cmd+D on macOS) with the plan focused. The copy keeps its shape, rotation and details, receives a unique name and appears slightly offset, ready to move and save.
 
@@ -598,16 +664,21 @@ For an existing rectangular closet, select its footprint, choose **Footprint typ
 Press **K** or choose **Draw benchtop** and drag opposite corners of the worktop.
 You can also convert an existing rectangle under **Footprint type**. Enable
 **Upper cupboards** where present. Draw a **Sink** inside the benchtop for a
-recessed basin, or mark a rectangle or polygon **On benchtop** to place it on
+recessed basin, or mark a furnishing footprint **On benchtop** to place it on
 the worktop. Save and rebuild the 3D preview. Annotation export schema
 **1.9.0** adds these options with SQLite schema **4**. See
 [benchtop authoring and reconstruction](docs/specifications/benchtops.md).
+
+To classify a furnishing, draw a rectangle or select an existing rectangular
+furnishing, then set **Footprint type** in **Photo and annotations** and save.
+Use **Chair-Single** for one seat and **Chair-Couch** for two or more. See the
+[furnishing type list](docs/room-annotation-editor.md#furnishing-footprint-types).
 
 The compact floor toolbar uses icon buttons with hover labels and an active-tool highlight. **Viewing aid** sits above the plan with the drawing controls, and the floor-context canvas grows with the window height for more annotation space.
 
 Use the plan **Rotate left/right** buttons for 15° steps, or enter an exact clockwise angle in **Rotation**, to align the plan with the direction you are looking in a photograph. **Reset plan rotation** returns to 0°. The floorplan, objects, cameras, boundaries, coverings and orientation labels rotate together. **Fit plan** fits the rotated view; drawing, dragging and W/A/S/D nudges work in that view. Saved positions and camera headings stay in the original source frame. The angle stays when switching floors or reference views and resets when you reload the page.
 
-On desktop, the photograph/annotation panel matches the floor-context panel height, with spare height given to the reference photo. Images retain their aspect ratio; photo zoom scrolls inside the image area. Smaller screens keep the stacked layout.
+On desktop, the photograph/annotation panel matches the floor-context panel height, with spare height given to the reference photo. Use the mouse wheel over a detail in the photo to zoom around it. Images retain their aspect ratio and scroll within the photo area when enlarged. Smaller screens keep the stacked layout.
 
 Click the chevron on the floor-context panel's right edge, or press **P**, to hide or restore the entire photograph/annotation panel. Hiding it gives the plan the full workspace width on desktop; the same control hides the stacked panel on smaller screens. Your choice is remembered in this browser. The selected reference, photo zoom and unsaved edits are retained. **P** follows the workspace shortcut rules below and appears in the **?** reference.
 

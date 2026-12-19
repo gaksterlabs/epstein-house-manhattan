@@ -6,6 +6,43 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Added
 
+- Add a [Windows source editing guide](docs/editing-source.md) with preview
+  build commands, a keyboard shortcut example and steps for testing edits.
+- Add Stage 2 uncut exterior walls from the A-106 plan with independently
+  adjustable opacity, source inspection, wireframe and elevation views.
+- Add a read-only [fifth-floor calibration and slab viewer](docs/incremental-reconstruction.md)
+  with the original A-106 sheet, saved trace layers, reversible metric adapters,
+  measurement and inspection tools. Stage 1 uses A-106 dimensions and A-203
+  slab elevation for one neutral rectangular solid with adjustable opacity,
+  wireframe, source inspection and corner comparisons.
+- Classify rectangular plan objects with 14 new **Footprint type** options,
+  including Mirror and separate single-seat and multi-seat chairs. Reclassifying a
+  footprint preserves its geometry, object ID and linked evidence. The type
+  is saved in annotation exports and carried into reconstruction snapshots.
+
+- Cycle through the four reference views with **R** and **Shift+R**. Both
+  shortcuts appear in the keyboard help.
+
+- Cycle through editor floors with **Page Up** and **Page Down**, wrapping
+  between the roof and subcellar.
+
+- Record an optional **Auction Ref** on each plan object, such as
+  `#millea-select-1340`. Edit it in **Photo and annotations** and find it in the
+  searchable, sortable **Auction Ref** column in **Object Index**. Furnishing
+  footprints with a reference image and an auction reference are green.
+
+- Convert a plan polygon into a wall while preserving its vertices, object ID
+  and evidence. Polygon walls use the existing wall controls and keep their
+  traced outline in rebuilt 3D previews.
+
+- Zoom the selected photo in or out around the cursor by scrolling over it in
+  the evidence editor.
+
+- Flag 3D issues in the local building preview with a pin, a note, optional
+  reference photos and a saved viewpoint. Filter issues by floor and jump back
+  to the recorded Walk or 3D study view. SQLite review backups include the
+  reports and photos.
+
 - Add a **Walk** mode to the building reconstruction: an eye-level camera
   (1.65 m) that walls, stair rails and ledges stop. Cut door openings are open,
   and the walker climbs the grand, spiral and service stairs. W/S or Up/Down
@@ -125,6 +162,26 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Changed
 
+- Sort the **Object on this plan** dropdown alphabetically as object names change.
+
+- Sort the **Footprint type** dropdown alphabetically by its visible labels.
+
+- Show saved names in the **Room / space** dropdown, with IDs for unnamed spaces
+  and to distinguish duplicate labels. Saving a name updates the dropdown immediately.
+
+- Show orange outlines and translucent orange shading on plan furnishings and
+  fixture symbols without a reference thumbnail.
+
+- Triple the width and height of reference thumbnails in the **Object Index** table.
+
+- Exclude walls, doors, windows and open-space markers from the **Object Index** table.
+
+- **Go to** in Object Index now opens **Photo and annotations** for the selected object.
+- Give the right-panel photo more space by grouping navigation, object and
+  save controls into compact rows, removing help text and halving the height
+  of Object notes. Paste reference images through the preview or keyboard
+  field and remove them with the trash icon.
+
 - Correct the Cellar registration in the building reconstruction. The saved
   1988 sheet is not isotropic, so the Cellar was about 2.5 m short front to
   back. It now spans the Floor 1 depth. The Elevator on that sheet is the
@@ -159,6 +216,20 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
   [working-source notes](docs/working-plan-sources.md).
 
 ### Fixed
+
+- Restore Floor 5's original trace so authored boundaries load and room
+  extraction works again. Use the supplied revised drawing as the registered
+  background for the editor and 3D plan views at a new URL so browsers load
+  the revision.
+
+- Prevent accidental text highlighting while interacting with the room-review floor plan.
+
+- Clear the Floor 1 Walk routes from the kitchen into Room F and from the main
+  corridor to the service stairs. [Decision 0056](docs/decisions/0056-floor1-walk-passages.md)
+
+- Open both ends of the Floor 2 grand-stair gallery for Walk, remove the solid
+  wall along its railing, and drop three duplicate stair footprints from 3D.
+  [Decision 0055](docs/decisions/0055-grand-stair-gallery-passages.md)
 
 - Paste the clipboard image into the selected object's reference when clicking
   the empty preview or **Paste**. Keyboard paste and upload are also available.

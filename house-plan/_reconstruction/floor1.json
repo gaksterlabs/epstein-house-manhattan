@@ -17,6 +17,7 @@
   "landmarks": [],
   "legacy_level_key": "1",
   "schema_version": "1.0.0",
+  "service_corridor_extension_m": [11.78, 19.72, 14.51, 20.21],
   "room_id": "F1-UNLABELLED-004",
   "title": "Shared floor 1 fittings",
   "space_ids": [

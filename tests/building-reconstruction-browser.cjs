@@ -218,6 +218,10 @@ const {pathToFileURL} = require('node:url');
       assert.ok(await evaluate('__buildingTest.data.floors.find(f=>f.key==="floor5").service_staircase.solids.length>0'));
       assert.equal(await evaluate('__buildingTest.data.floors.find(f=>f.key==="floor5").spaces.find(s=>s.id==="F5-UNLABELLED-004").surface_polygons.length'),0);
       await screenshot('building-floor5.png');
+      await evaluate('__buildingTest.setMode("plan")');
+      assert.equal(await evaluate('document.querySelector("#plan-view image").getAttribute("href")'),
+        await evaluate('__buildingTest.data.floors.find(f=>f.key==="floor5").trace_url'),'F5 renders the captured building plan');
+      await evaluate('__buildingTest.setMode("3d")');
     }
     if(await evaluate('__buildingTest.data.schema_version==="1.10.0"')){
       await evaluate('__buildingTest.setFloor("floor6")');

@@ -278,6 +278,20 @@ class BuildingGeometryTests(unittest.TestCase):
         self.assertTrue(any(Polygon(p['e'],p['h']).covers(Point(2.5,.05)) for p in scene['floor']))
         self.assertFalse(any(Polygon(p['e'],p['h']).covers(Point(2.5,0)) for layer in scene['walls'] for p in layer['polygons']))
 
+    def test_polygon_wall_keeps_the_reentrant_corner_in_the_structural_wall(self):
+        entry, wall, cfg = self.fixture('wall_polygon')
+        points = [[1,1],[5,1],[5,2],[2,2],[2,5],[1,5]]
+        wall['data'].update(label='L-shaped partition', points_px=points)
+        scene = floor_scene(entry, [wall], [], cfg, 0, 'hash')
+        self.assertEqual(scene['counts']['walls'], 1)
+        self.assertEqual(scene['objects'][0]['points_px'], points)
+        layer, = scene['walls']
+        self.assertEqual((layer['bottom_m'], layer['top_m']), (0, cfg['wall_height_m']))
+        geometry = unary_union([Polygon(p['e'], p['h']) for p in layer['polygons']])
+        footprint = Polygon(points)
+        self.assertTrue(geometry.covers(footprint))
+        self.assertAlmostEqual(geometry.intersection(footprint.envelope).area, footprint.area)
+
     def test_stale_frame_is_rejected_deleted_object_ignored(self):
         entry, record, cfg = self.fixture()
         with self.assertRaisesRegex(ValueError,'Stale annotation'):

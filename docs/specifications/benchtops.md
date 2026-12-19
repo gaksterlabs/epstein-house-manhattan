@@ -10,7 +10,8 @@ its furnishing and sink symbols so those objects remain individually selectable.
 Draw separate runs for L-shaped counters.
 
 **Upper cupboards** enables overhead cabinetry on a benchtop. **On benchtop**
-marks a separate rectangle or polygon as an object supported by the worktop.
+marks a separate typed or generic furnishing rectangle or polygon as an object
+supported by the worktop.
 Both options use undo, revision history and ordinary annotation saving. Save
 the objects and rebuild the 3D previews to see the result. Annotation export
 schema 1.9.0 adds the benchtop type and optional boolean fields for both

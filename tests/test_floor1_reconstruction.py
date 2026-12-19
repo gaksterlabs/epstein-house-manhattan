@@ -9,7 +9,7 @@ from shapely.geometry import LineString, Point, Polygon
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from reconstruct_room import bind_opening, build_scene, json_bytes, wall_layers
+from reconstruct_room import FT, bind_opening, build_scene, json_bytes, serialize_polygons, wall_layers
 from reconstruct_floor1 import apply_entry_stairs, capture_floor, combined_scene, geometry, navigation
 from reconstruct_building import build as build_building, detailed_floor, floor_scene, metric
 import test_reconstruction as reconstruction_fixture
@@ -29,6 +29,24 @@ class RoomExtensionTests(unittest.TestCase):
         self.assertFalse(geometry(scene['source_boundary_px']).covers(Point(11, 5)))
         self.assertAlmostEqual(report['alignment']['legacy_boundary_hausdorff_m'], 0)
         self.assertEqual(report['warnings'], [])
+
+    def test_shared_polygon_wall_survives_the_corridor_shell_replacement(self):
+        room, report = build_scene(self.bundle, self.fixture.root)
+        polygon_ft = [[12,1],[14,1],[14,2],[13,2],[13,4],[12,4]]
+        polygon_m = [[x * FT, y * FT] for x, y in polygon_ft]
+        marker = {'id': 'wall', 'type': 'wall_polygon', 'label': 'Corridor wall',
+                  'points': polygon_m, 'points_px': polygon_ft, 'confidence': 'possible',
+                  'revision': 1, 'photo_ids': [], 'notes': ''}
+        structural = {'floor': [], 'voids': [], 'spaces': [], 'openings': [], 'objects': [marker],
+                      'walls': [{'bottom_m': 0, 'top_m': 3, 'polygons': serialize_polygons(Polygon(polygon_m))}]}
+        bundle = {'floor_entry': {'spaces': []}, 'template_code': 'a',
+                  'studies': {'a': self.bundle}, 'annotations': self.bundle['annotations'],
+                  'shared_study': {'config': {'service_corridor_extension_m': [11 * FT, 0, 15 * FT, 5 * FT]}}}
+        scene, _ = combined_scene(bundle, {'a': room}, {'a': report}, structural=structural)
+        walls = geometry([p for layer in scene['walls'] for p in layer['polygons']])
+        self.assertAlmostEqual(walls.intersection(Polygon(polygon_ft)).area, Polygon(polygon_ft).area)
+        self.assertFalse(walls.covers(Point(13.5, 3)))
+        self.assertTrue(geometry(scene['wall_footprints_px']).equals(Polygon(marker['points_px'])))
 
     def test_disconnected_extension_fails(self):
         self.bundle['config']['boundary_extensions_px'] = [[[11, 4], [12, 4], [12, 6], [11, 6]]]
@@ -110,7 +128,7 @@ class FloorIntegrationTests(unittest.TestCase):
             self.assertTrue(link['url'].endswith('/index.html'))
 
     def test_new_rooms_have_supported_openings_and_explicit_display_roles(self):
-        for code, count in [('c', 2), ('e', 2), ('f', 6), ('g', 7), ('h', 1), ('i', 1)]:
+        for code, count in [('c', 2), ('e', 2), ('f', 7), ('g', 7), ('h', 1), ('i', 1)]:
             with self.subTest(room=code):
                 self.assertEqual(sum(not o['unresolved'] for o in self.scenes[code]['openings']), count)
                 self.assertTrue(self.scenes[code]['objects'])
@@ -136,6 +154,15 @@ class FloorIntegrationTests(unittest.TestCase):
         self.assertFalse(geometry(self.scene['room']).covers(geometry(shaft['polygons']).centroid))
         self.assertEqual(self.scene['staircase'], self.scenes['d']['staircase'])
         self.assertEqual(self.scene['hall_bounds_ft'], self.scenes['d']['bounds_ft'])
+
+    def test_service_corridor_floor_reaches_kitchen_wall_with_the_partition_retained(self):
+        floor = geometry(self.scene['floor'])
+        wall = geometry([p for w in self.scene['walls'] if w['bottom_m'] < 1.5 < w['top_m'] for p in w['polygons']])
+        corridor = Point(13 / .3048, 19.96 / .3048)
+        partition = Point(13 / .3048, 20.21 / .3048)
+        self.assertTrue(floor.covers(corridor))
+        self.assertFalse(wall.covers(corridor))
+        self.assertTrue(wall.covers(partition))
 
     def test_entry_steps_sink_the_street_landing_without_changing_room_scenes(self):
         spec = self.bundle['structural_config']['entry_stairs'][0]

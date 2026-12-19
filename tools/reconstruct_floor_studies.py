@@ -10,7 +10,7 @@ from shapely.ops import unary_union
 import rooms
 from reconstruct_building import floor_scene
 from reconstruct_floor1 import combined_scene, geometry, in_feet
-from reconstruct_room import (ROOT, build_scene, capture, digest, json_bytes, read_annotations, read_json,
+from reconstruct_room import (FT, ROOT, build_scene, capture, digest, json_bytes, polygons, read_annotations, read_json,
                               serialize_polygons, source_path, write_preview)
 
 
@@ -18,9 +18,10 @@ STRUCTURE = 'house-plan/_reconstruction/building.json'
 SCHEDULE = 'house-plan/_room-evidence/level-elevations.json'
 
 
-def capture_floor(root, database, number, level_id, template_code, annotations=None):
+def capture_floor(root, database, number, level_id, template_code, annotations=None, *, use_editor_image=False):
     floor_key, floor_id, title = f'floor{number}', f'F{number}', f'Floor {number}'
     floor = next(f for f in rooms.config(root)[1] if f['key'] == floor_key)
+    plan_image = floor.get('editor_image') if use_editor_image else None
     config_path = f'house-plan/_reconstruction/{floor_key}.json'
     names_path = 'house-plan/_room-names.json'
     paths = [config_path, STRUCTURE, SCHEDULE, names_path, floor['svg'], floor['trace_image'],
@@ -61,6 +62,8 @@ def capture_floor(root, database, number, level_id, template_code, annotations=N
             'object_ids': [*spec['objects'], *spec.get('marker_ids', []), *spec.get('plan_only_object_ids', [])],
             'presentation': {**config['presentation'], **spec.get('presentation', {}), 'subtitle': spec['subtitle']},
         }
+        if plan_image:
+            room_config['plan_alignment_image'] = plan_image
         if code == 'shared':
             associated = {photo for item in studies.values() for photo in item['associated_photo_ids']}
             room_config['camera_photo_ids'] = sorted(
@@ -82,6 +85,7 @@ def capture_floor(root, database, number, level_id, template_code, annotations=N
             'template_code': template_code, 'notes': config['notes'], 'annotations': annotations, 'studies': studies,
             'shared_study': shared, 'floor_entry': entry, 'structural_config': structural_config,
             'plan_only_openings': config['plan_only_openings'],
+            **({'passage_reach_m': config['passage_reach_m']} if config.get('passage_reach_m') else {}),
             **({'shared_surface_colors': config['shared_surface_colors']} if config.get('shared_surface_colors') else {}),
             **({'structure_options': {**structure, 'plan_only_openings': sorted(config['plan_only_openings'])}}
                if structure else {}),
@@ -106,6 +110,46 @@ def paint_walls(scene, finishes):
     scene['walls'] = layers
 
 
+def connect_passages(scene, structural, reaches):
+    """Carry reviewed spans through both wall faces after merging room and corridor shells."""
+    from reconstruct_floor2 import cut_wall_band
+
+    openings = {o['id']: o for o in scene['openings']}
+    slab = geometry(scene['floor'])
+    voids = geometry(in_feet(structural['voids']))
+    for marker, reach in reaches.items():
+        opening = openings.get(marker)
+        if (not opening or opening['type'] not in ('open_space', 'door') or
+                opening.get('plan_only') or opening['unresolved'] or not 0 < reach <= 1):
+            raise ValueError(f'Review passage binding: {marker}')
+        span = LineString(opening['points_ft'])
+        threshold = span.buffer(reach / FT, cap_style='flat')
+        if threshold.intersection(voids).area > 1e-8 or not threshold.intersects(slab):
+            raise ValueError(f'Passage outside supported floor: {marker}')
+        scene['walls'] = cut_wall_band(scene['walls'], threshold, 0, opening['top_m'])
+        slab = slab.union(threshold)
+    scene['room'] = scene['floor'] = serialize_polygons(slab)
+
+
+def walk_connectivity(scene):
+    """Find connected areas available to the Walk body in the finished floor shell."""
+    walls = unary_union([geometry(w['polygons']) for w in scene['walls']
+                         if w['bottom_m'] < 1.7 and w['top_m'] > .32])
+    clear = geometry(scene['floor']).difference(walls).buffer(-.22 / FT)
+    parts = sorted(polygons(clear), key=lambda p: -p.area)
+    reachable, isolated = [], []
+    for space in scene['spaces']:
+        if not space['surface_polygons'] or space['classification'] in ('elevator_shaft', 'stairs', 'stair'):
+            continue
+        surface = geometry(space['surface_polygons'])
+        # A sliver across the wall must not count as access to the room interior.
+        areas = [part.intersection(surface).area for part in parts]
+        connected = bool(areas and areas[0] > 0 and areas[0] == max(areas))
+        (reachable if connected else isolated).append(space['id'])
+    return {'radius_m': .22, 'height_m': 1.7, 'step_up_m': .32,
+            'reachable': reachable, 'isolated': isolated}
+
+
 def assemble_floor(root, bundle, number, *, structural=None):
     title = f'Floor {number}'
     floor_id = f'F{number}'
@@ -128,6 +172,8 @@ def assemble_floor(root, bundle, number, *, structural=None):
                                  bundle['reference_files'][entry['config']['trace_image']],
                                  **bundle.get('structure_options', {}))
     scene, report = combined_scene(bundle, scenes, reports, shared, structural=structural)
+    if bundle.get('passage_reach_m'):
+        connect_passages(scene, structural, bundle['passage_reach_m'])
     shared_colors = bundle.get('shared_surface_colors', {})
     scene['floor_surfaces'] += [
         {'room_id': s['id'], 'polygons': in_feet(s['surface_polygons']), 'color': shared_colors[s['id']]}
@@ -142,6 +188,10 @@ def assemble_floor(root, bundle, number, *, structural=None):
         paint_walls(room, room_finishes)
         finishes.extend(room_finishes)
     paint_walls(scene, finishes)
+    if bundle.get('passage_reach_m'):
+        report['walk_connectivity'] = walk_connectivity(scene)
+        for space in report['walk_connectivity']['isolated']:
+            report['warnings'].append(f'{space}: isolated from the main walking area')
     walls = [(w['bottom_m'], w['top_m'], geometry(w['polygons'])) for w in scene['walls']]
     for opening in scene['openings']:
         if opening['id'] in bundle['plan_only_openings']:

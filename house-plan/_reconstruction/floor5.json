@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "reference_files": [
-    "house-plan/_base-floorplans/floor5_editor_base.png",
+    "house-plan/_base-floorplans/floor5_editor_base_v2.png",
     "house-plan/_spatial-reference/floor5-registration.json",
     "house-plan/_spatial-reference/floor5-editor-reference.json"
   ],
@@ -34,6 +34,7 @@
     "Use the building preview for the connected service stairs. The standalone overview shows the stair core and lift shaft."
   ],
   "plan_only_openings": {
+    "OBJ-23053FD05454": "Threshold for Door 01. The doorway determines the clear width and lintel height.",
     "OBJ-AC552136C795": "Central figure context. The plan does not resolve whether this is a stair or skylight.",
     "OBJ-39C5F999D23E": "Threshold context for Door 14.",
     "OBJ-B3BB95949139": "Threshold context for Door 09.",
@@ -45,6 +46,14 @@
     "OBJ-9F52887278D6": "Narrow partition annotation with unresolved function.",
     "OBJ-689CF35CE3F9": "Broad passage context for the separately marked Door 15.",
     "OBJ-F0E1DA494653": "Threshold context for Door 13 between AA and DD."
+  },
+  "passage_reach_m": {
+    "OBJ-1C6C97A98C10": 0.35,
+    "OBJ-F5EC4EDD4397": 0.38,
+    "OBJ-E37716E070C0": 0.70,
+    "OBJ-5798971A6566": 0.52,
+    "OBJ-DEA4FA25D746": 0.38,
+    "OBJ-03C26C462B05": 0.92
   },
   "structure_options": {
     "plan_reference_spaces": [
@@ -588,7 +597,14 @@
           "label": "Storage left divider",
           "axis": "vertical",
           "source_ids": [
-            "OBJ-2D3EF6A5B477",
+            "OBJ-2D3EF6A5B477"
+          ]
+        },
+        {
+          "id": "storage-left-south",
+          "label": "Storage left divider south",
+          "axis": "vertical",
+          "source_ids": [
             "OBJ-3B890011B52B"
           ]
         },
@@ -597,7 +613,14 @@
           "label": "Storage right divider",
           "axis": "vertical",
           "source_ids": [
-            "OBJ-A743861C43A6",
+            "OBJ-A743861C43A6"
+          ]
+        },
+        {
+          "id": "storage-right-north",
+          "label": "Storage right divider north",
+          "axis": "vertical",
+          "source_ids": [
             "OBJ-C652C8507955"
           ]
         },

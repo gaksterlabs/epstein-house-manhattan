@@ -1,8 +1,28 @@
 'use strict';
 
 const roomNames = {drafts: new Map(), saving: false};
-const ownRoomName = id => roomNames.drafts.get(id)?.name ?? state.room_names.names[id]?.name ?? '';
+const savedRoomName = id => state.room_names.names[id]?.name ?? '';
+const ownRoomName = id => roomNames.drafts.get(id)?.name ?? savedRoomName(id);
 const displayedRoomName = room => ownRoomName(room.entity_id).trim() || room.room_name || ownRoomName(room.logical_room_id).trim();
+
+function renderRoomOptions(selectedId) {
+  const labelCounts = new Map();
+  const options = floor.entities.map(room => {
+    const name = savedRoomName(room.entity_id) || savedRoomName(room.logical_room_id) || room.room_name || room.entity_id;
+    let scope = 'space';
+    if (room.entity_type === 'logical_room') scope = 'group';
+    else if (room.logical_room_id) scope += ` → ${room.logical_room_id}`;
+    const option = new Option(`${name} · ${scope}`, room.entity_id);
+    labelCounts.set(option.text, (labelCounts.get(option.text) || 0) + 1);
+    return option;
+  });
+  for (const option of options) {
+    if (labelCounts.get(option.text) > 1) option.text += ` · ${option.value}`;
+  }
+  const select = $('room');
+  select.replaceChildren(...options);
+  if (options.some(option => option.value === selectedId)) select.value = selectedId;
+}
 
 function syncRoomNameControls() {
   const enabled = !!entity && !!state.room_names;
@@ -22,6 +42,7 @@ async function saveRoomName() {
       name: draft.name, expected_revision: draft.revision});
     state.room_names.names[target.entity_id] = result.saved;
     roomNames.drafts.delete(target.entity_id);
+    renderRoomOptions($('room').value);
     roomNames.saving = false; syncRoomNameControls(); renderRoomLabels();
     $('room-name-status').textContent = `Saved room name for ${target.entity_id}.`;
   } catch (error) {
@@ -40,6 +61,7 @@ async function reloadRoomName() {
     if (!response.ok) throw Error(fresh.error);
     state.room_names = fresh.room_names;
     roomNames.drafts.delete(id);
+    renderRoomOptions($('room').value);
   } catch (failure) { error = failure; }
   roomNames.saving = false; syncRoomNameControls(); renderRoomLabels();
   if (error) $('room-name-status').textContent = error.message + ' Your draft is retained.';

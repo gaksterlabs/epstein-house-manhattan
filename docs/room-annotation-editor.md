@@ -38,7 +38,7 @@ through the current photo queue. Change **Floor** for another level, or use
 drafts and original images are preserved. See the [reassignment workflow](room-extraction.md#reassigning-a-photograph-to-another-room-or-floor)
 for persistence, conflict recovery and exported artifacts.
 
-The room review page supports owner estimates directly on a reference plan. Annotation/export schema **1.8.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. SQLite schema 4 adds independent research graphics alongside reversible photo relevance flags, permanent object identities and reference-image storage. Automatic upgrades back up schema-1/2/3 databases and preserve existing annotation/history rows and revision numbers. The additive Closet type requires no database-layout migration.
+The room review page supports owner estimates directly on a reference plan. Annotation/export schema **1.11.0** uses a local SQLite database through the existing Python server. This supplements the shared-space catalogue without changing original room IDs, source boundaries or photographs. SQLite schema 5 adds 3D building issues alongside the plan annotation tools. Automatic upgrades back up schema-1 through schema-4 databases and preserve existing annotation/history rows and revision numbers. Polygon walls and typed furnishings use the existing SQLite layout.
 
 Use the **Annotations** toolbar for arrows, multiline text, callouts, lines,
 rectangles and ellipses. Select enables body, endpoint, resize and rotation
@@ -71,7 +71,7 @@ Each saved plan object has a permanent **Object ID** such as `Object_0042`, with
 
 Click the **Open linked photo** image button immediately after **Object ID** to load the selected object's first available supporting photograph in the photo pane. It uses the same linked-photo selection as Object Index's Open/Go to action. The object stays selected, its unsaved notes remain intact and the plan stays in place. The button is disabled when no linked photograph is available; unsaved link changes are included.
 
-To attach a screenshot, copy it, select the object, and click the empty reference preview or **Paste**. Confirm the browser's clipboard prompt if it appears. You can also focus the paste field or **Object notes** and press **Ctrl+V** (**Cmd+V** on Mac). Text pastes normally in Object notes. ShareX screenshots work through the regular image clipboard. **Upload** accepts still PNG, JPEG and WebP images up to 16 MiB. A new image replaces the current reference. **Remove** clears it and Undo restores the previous draft. Click **Save annotation** or **Save all annotations** to keep the change. Click a populated preview or its Object Index thumbnail for the larger view. Floor-covering paste requires focus on the plan or its covering controls.
+To attach a screenshot, copy it, select the object, and click the empty reference preview. Confirm the browser's clipboard prompt if it appears. To add or replace the image with the keyboard, focus the paste field or **Object notes** and press **Ctrl+V** (**Cmd+V** on Mac). Text pastes normally in Object notes. The clipboard accepts still PNG, JPEG and WebP images up to 16 MiB. The trash icon clears the reference and Undo restores the previous draft. Click **Save annotation** or **Save all annotations** to keep the change. Click a populated preview or its Object Index thumbnail for the larger view. Floor-covering paste requires focus on the plan or its covering controls.
 
 Save existing drafts, restart the review server and refresh the page after upgrading. SQLite backups contain original/thumbnail images, the ID registry and all annotation history. JSON exports embed current and historical reference originals with their hashes. See [the identity/image contract](specifications/object-references.md) for migration and storage details.
 
@@ -159,11 +159,12 @@ frame hashes are unchanged. See `floor2-editor-reference.json` under
 `.venv\Scripts\python tools\prepare_floor2_reference.py` from the local PDF.
 Save drafts, restart the review server and refresh to load the replacement.
 
-F5 uses the clearer EFTA00025135 background, extracted and rotated clockwise into
-the existing plan frame. Saved objects, cameras, boundaries and floor coverings
-retain their coordinates and checksums. The original trace remains the frame
-used for extraction and validation. The full-size source link opens the new
-background. Restart the review server and refresh the page to load it.
+F5 uses the supplied revised drawing registered to the 1344 × 2400 plan frame.
+The full-size source link opens `floor5_editor_base_v2.png`. Extraction and validation
+use the original `floor5_trace_check.jpg`, which defines the frame for saved
+objects, cameras, boundaries and floor coverings. Rebuild the display layer
+from the included `floor5_editor_source.jpg` with
+`.venv\Scripts\python tools\prepare_floor5_reference.py`, then refresh the page.
 
 To add a missed physical area or assign an unlabelled component to U or another room group, use **Base boundaries and room assignments** below the plan. See [base-boundary authoring and preservation](base-boundaries.md). These operations retain existing space IDs and annotation coordinates.
 
@@ -201,7 +202,7 @@ door pose remain estimates; ambiguous door associations need review. See the
 
 Immediately left of **Fit plan**, **N photos without camera position** counts unique photos assigned to the selected floor by the catalogue's `candidate_floor` field. It covers the whole floor, including photos outside the selected room or gallery filter. A camera position on any floor counts as placed. Unsaved placements and undo update the count immediately, as do saving, removal and history restore. Save drafts before refreshing the page.
 
-Use the **Photo and annotations** image icon, **Thumbnails** grid icon and **Object Index** table icon at the top of the right pane to switch views. Clicking a thumbnail opens the editor. Selecting an existing plan object, using the object picker or clicking Go to retains the current view. Object Index highlights and scrolls to the selected object when opened, or immediately if already visible. Use the photo-view button to open its notes/editor. Switching retains selection, photo zoom/pan, gallery scroll, drawing mode, queue and unsaved drafts. The plan stays in place. **Close editor** (×) clears the active selection and returns to thumbnails. View switching replaces the former Collapse/Expand action and does not save edits.
+Use **Photo and annotations**, **Thumbnails**, **Object Index** and **Remaining photos** at the top of the right pane to switch views. Clicking a thumbnail opens the editor. Selecting an existing plan object or using the object picker retains the current view. **Go to** in Object Index jumps to the object on the plan and opens **Photo and annotations**. Object Index highlights and scrolls to the selected object when opened, or immediately if already visible. Switching via the view buttons retains selection, photo zoom/pan, gallery scroll, drawing mode, queue and unsaved drafts. The plan stays in place. **Close editor** (×) clears the active selection and returns to thumbnails. View switching replaces the former Collapse/Expand action and does not save edits.
 
 **Room Labels**, beside the display flags, overlays large white letters with black outlines inside each identified physical room area. Repeated/disconnected components each receive a label; owner room assignments are used, including newly identified U areas. Unassigned spaces stay unlabelled. The toggle is independent of boundary visibility/opacity and remembers its setting in this browser. Letters scale with the plan, fit smaller rooms, and leave plan selection and annotation gestures available.
 
@@ -213,7 +214,7 @@ The header keeps floor, room and photo collection selection together. Routine ca
 
 Above 900 px viewport width, both panes fill the available window height without page scrolling. The gallery scrolls independently, and the photo uses the height left by its controls. Opening notes/history borrows photo space; additional controls can scroll within their pane. The full image fits at 100% with its aspect ratio preserved; larger zoom levels scroll inside the photo area. Smaller screens use stacked panels and a photo area sized to the window. See the [interface contract](specifications/room-review-interface.md).
 
-1. Select a room or photo collection, then click a photograph or its **Place camera** button in the gallery. The enlarged original appears beside the floor context. Its initial zoom fits the whole image; use the photo zoom control or **Open original** for detail.
+1. Select a room or photo collection, then click a photograph or its **Place camera** button in the gallery. The enlarged original appears beside the floor context. Its initial zoom fits the whole image. Point at a detail and scroll up or down without modifier keys to zoom around it. You can also use the **Photo zoom** slider or choose **Open original**.
 2. Click **Place camera** above the plan, then click where you believe the photographer stood. Any plan location is allowed, independently of the selected room outline. The cone has no fill.
 3. Click toward a landmark to aim, or focus the plan and rotate with the keyboard. The marker's origin can be dragged. The cone's opening and display length are independently adjustable; opening is explicitly an illustrative field-of-view estimate.
 4. Click **Save annotation**, or **Save & next photo** to continue through the gallery queue captured when you selected the photo. Changing the plan or room keeps that queue; selecting a new photo from a different gallery starts its queue. **Previous photo** and **Next photo / skip**, beside **Open original**, move through that same queue while retaining unsaved drafts without saving them. Previous is disabled at the first photo; Next is disabled at the last. Saved placements are marked in the gallery.
@@ -253,6 +254,9 @@ Hover over a toolbar button to see its key, or press **?** / click the **Keyboar
 | + or = / − | Zoom in / out |
 | B / H / O | Toggle boundaries / other cameras / plan objects |
 | T | Toggle floor coverings |
+| R | Cycle forward through Photo and annotations, Thumbnails, Object Index and Remaining photos |
+| Shift+R | Cycle backward through the reference views |
+| Page Up / Page Down | Switch to the floor above / below, wrapping between the roof and subcellar |
 | [ / ] | Previous / next photo without saving drafts |
 | Ctrl+S | Save the active annotation |
 | Ctrl+Shift+S | Save all outstanding annotation drafts |
@@ -275,16 +279,52 @@ Use **Draw benchtop** (**K**) for a kitchen worktop or bathroom vanity. Drag
 opposite corners, or select an existing furnishing rectangle and choose
 **Footprint type → Benchtop**. Mark **Upper cupboards** if present. A **Sink**
 drawn inside the benchtop gets a recessed basin. Use **On benchtop** on a
-furnishing rectangle or polygon that fits entirely on the worktop. Save the
-annotations and rebuild the preview. [Benchtop reconstruction](specifications/benchtops.md)
+typed or generic furnishing rectangle or polygon that fits entirely on the
+worktop. Save the annotations and rebuild the preview. See
+[Benchtop reconstruction](specifications/benchtops.md).
 
 Click an object or select it from **Object on this plan**. Drag its body to move it, use arrow keys to rotate, and drag corner handles to resize. Rectangle resizing preserves its right angles even after rotation; polygon vertices move independently. A footprint can cross existing room outlines. It never edits source room geometry or establishes a walkable surface.
 
-Use the dedicated **Object notes** field for observations about the selected furnishing, wall, opening or fixture. The caption names the object receiving the notes. Click **Save annotation** or **Save all annotations** to commit them. Each object's notes are independent of the displayed photograph and other objects; no selected or linked photograph is required. Switching selections retains unsaved drafts. Undo, saved history, backups and JSON export include object notes. When a photo/camera is selected instead, its separate **Photo notes** field appears under **Photo notes and confidence**. Existing saved notes appear in the appropriate field without a data migration.
+Furnishings and fixture symbols with no reference thumbnail have an orange outline and translucent orange shading. Adding or removing the thumbnail updates the colour as you edit.
+
+Use the dedicated **Object notes** field for observations about the selected furnishing, wall, opening or fixture. The **Object name** field identifies the selected object. Click **Save annotation** or **Save all annotations** to commit them. Each object's notes are independent of the displayed photograph and other objects; no selected or linked photograph is required. Switching selections retains unsaved drafts. Undo, saved history, backups and JSON export include object notes. When a photo/camera is selected instead, its separate **Photo notes** field appears under **Photo notes and confidence**. Existing saved notes appear in the appropriate field without a data migration.
+
+Enter an optional **Auction Ref** below **Object notes**, for example `#millea-select-1340`. Use **Save annotation** or **Save all annotations** to keep it. To remove a reference, clear the field and save. **Object Index** shows the current value in a searchable, sortable **Auction Ref** column. The [Millea Bros catalog notes](furniture/millea-bros-catalogs/README.md) list the lot ranges and reference formats for the SELECT and Estate series.
 
 Click **Duplicate object**, beside Object name, or press **Ctrl+D** (Cmd+D on macOS) with the plan focused. This works for saved objects and unsaved drafts: rectangles, polygons, walls, open spaces, doors, windows and all fixture/stair symbols. The copy preserves size, rotation, type, door settings, photo links, confidence, notes and annotator. It gets a new internal ID and an available numbered name based on the original name (for example, `Desk_01` → `Desk_02`), and is offset 20 plan pixels right and down. The copy becomes selected with plan focus, ready to move or duplicate again. Save it separately, or use **Undo edit** to discard the new copy before further edits. The original stays unchanged. Duplication is unavailable for cameras, removed objects, other floors, stale reference images, unfinished drawings and while saving; typing fields retain their normal shortcuts.
 
 When a photograph is selected during drawing, it becomes supporting evidence for the object. **Link selected photo** and **Unlink selected photo** adjust that set; save the object to commit the links. Object identity persists across renaming and movement. These footprints represent a working layout. Record alternative arrangements/time interpretations in notes instead of assuming furnishings stayed in the same location across every photograph.
+
+### Furnishing footprint types
+
+Draw a rectangle or select an existing rectangular furnishing. In **Photo and
+annotations**, choose a **Footprint type** from the alphabetical dropdown, then
+select **Save annotation**.
+The type is stored separately from the name and appears when you hover over the
+footprint. Reclassification retains the footprint, ID, name and evidence and
+uses the usual undo and revision history. Generic and typed furnishing
+rectangles can carry **On benchtop**.
+
+| Footprint type | Saved `shape_type` |
+| --- | --- |
+| Bed | `bed` |
+| Cabinet | `cabinet` |
+| Chair-Couch (two or more seats) | `chair_couch` |
+| Chair-Single | `chair_single` |
+| Curtain | `curtain` |
+| Fireplace | `fireplace` |
+| Lamp | `lamp` |
+| Mirror | `mirror` |
+| Picture/Painting | `picture_painting` |
+| Sculpture | `sculpture` |
+| Shower/Bath | `shower_bath` |
+| Side-table | `side_table` |
+| Table | `table` |
+| Telephone | `telephone` |
+
+The new types use the existing four-corner rectangle controls and appear on the
+**Plan objects** layer. Reconstruction retains the classification in scene
+metadata and uses the room study's display configuration for 3D geometry.
 
 ## Toilet, sink, bidet and stairs symbols
 
@@ -315,9 +355,11 @@ The distinct `open_space` object type, introduced in annotation/export schema 1.
 
 Choose **Draw wall rectangle** (the brick-wall icon), then drag opposite corners of the internal wall footprint. The new annotation is classified as **Wall**, named `Wall_01`, `Wall_02`, etc., and drawn with a dark grey outline and translucent medium grey fill. The editor shows its type separately from its editable name.
 
-Drag the wall body to move it, drag corner handles to resize it, and use left/right arrows to rotate it while the plan has focus. Resizing preserves right angles after rotation. Walls render beneath other plan objects so doors and windows remain visible and selectable, even when a wall was drawn later. **Plan objects** toggles walls with the other objects. Save, photo links, notes/confidence, Delete and saved history work as for furnishings.
+For an irregular wall, draw a polygon (**9**, click corners, then **Enter**) or select an existing furnishing polygon. Click **Convert to wall** in the object controls and save the annotation. Conversion preserves the ordered vertices, name, ID, notes and linked evidence. A furnishing's **On benchtop** flag is cleared during conversion. **Undo edit** restores the previous draft, and **Convert to furnishing polygon** changes the classification back.
 
-These rectangles record estimated internal structure in native plan pixels. They do not modify extracted room boundaries or automatically cut openings or create 3D walls. See the [wall annotation decision](decisions/0010-wall-annotations.md).
+Hold **Ctrl** while dragging either wall type to move it or adjust a vertex. Wall rectangles keep their right angles. Wall polygon vertices move independently. Use left/right arrows to rotate with the plan focused. Both wall types follow **Arch objects**, use the same wall appearance settings and render beneath doors and windows.
+
+Wall footprints are estimates in native plan pixels. Rebuilt 3D previews use the polygon's outline at the study's estimated wall height. Trace gaps explicitly when the polygon wall needs an opening. See the [polygon wall decision](decisions/0057-polygon-wall-annotations.md).
 
 ## Doors and windows
 
@@ -353,7 +395,7 @@ Each record uses an expected revision. If another tab changes it, the server rej
 
 Successful changes refresh `latest-export.json` with complete history. The first successful write each Brisbane day creates a verified `backups/daily-...-AEST-....sqlite3` snapshot. **Project annotation storage and backups** offers a manual database backup and a portable **Download annotations and history (JSON)** snapshot. Incorporate these files in your normal project backups. Historical frames/checksums remain intact when restored; stale-reference warnings require inspection and re-placement/redrawing rather than automatic coordinate rebasing.
 
-The live `_review-data` directory, exports and backups are ignored by Git and excluded from source publication. If a snapshot is to be versioned/shared, review it and save it separately. Database schema version 2 is tracked using SQLite `user_version`; the server upgrades version 1 after creating a verified backup and refuses unknown versions or an unrelated existing database. Default journaling is retained, connections close after each operation, and backups use SQLite's live backup API. The `object_ids` registry retains numbers for deleted objects. `object_reference_images` stores immutable original bytes and thumbnails so a database backup restores the complete reference history.
+The live `_review-data` directory, exports and backups are ignored by Git and excluded from source publication. If a snapshot is to be versioned/shared, review it and save it separately. The server tracks the SQLite schema using `user_version`, backs up earlier versions before upgrading, and refuses unknown versions or an unrelated existing database. Default journaling is retained, connections close after each operation, and backups use SQLite's live backup API. The `object_ids` registry retains numbers for deleted objects. `object_reference_images` stores immutable original bytes and thumbnails so a database backup restores the complete reference history. Use the SQLite backup to preserve 3D issues and their photos. The plan annotation JSON retains its existing schema.
 
 For a different local database file:
 
@@ -368,7 +410,7 @@ Backups and automatic JSON exports are created alongside that file. Keep the liv
 The snapshot has `schema_version`, `database`, `cameras`, `furnishings` and, for exports, `history`. Every record contains `kind`, `annotation_id`, `revision`, `deleted`, `updated_at` and `data`.
 
 - Camera data: `image_id`, source photo checksum, reference `frame`, `x_px`, `y_px`, `heading_deg`, estimated `fov_deg`, visual `cone_length_px`, nullable `camera_space_id`, confidence, notes and annotator.
-- Plan-object data in the legacy `furnishings` array: stable `feature_id`, label, `shape_type`, ordered `points_px`, supporting `photo_ids` and their checksums, reference `frame`, confidence, notes and annotator. Rectangle/polygon footprints retain unclosed boundary vertices. `wall`, `open_space`, `toilet`, `sink`, `bidet` and `stairs` are distinct classifications with four rectangle vertices and perpendicular corners, including rotated rectangles. Door/window spans instead have exactly two ordered endpoints; doors add `hinge_side`, `swing_side` and `door_leaves`. Consumers must branch on `shape_type` when reading schema 1.4.0; the additional variants do not rewrite existing records. Fixture/stair symbol paths are derived from the saved rectangle at display time.
+- Plan-object data in the legacy `furnishings` array includes a stable `feature_id`, label, `shape_type`, ordered `points_px`, supporting `photo_ids` and their checksums, reference `frame`, confidence, notes and annotator. Footprints retain unclosed boundary vertices. Schema 1.11.0 adds the [rectangular furnishing types](#furnishing-footprint-types). The `wall` type has four perpendicular corners. Schema 1.10.0 adds `wall_polygon`, which uses the same 3–200 vertex validation as a furnishing polygon. Door and window spans have exactly two ordered endpoints. Doors also have `hinge_side`, `swing_side` and `door_leaves`. Fixture and stair symbol paths are derived from their saved rectangles.
 - Frame: reference floor key/ID, trace path/SHA256/dimensions, `native_trace_pixels` coordinate convention and heading clockwise from plan top. X increases right; Y increases down. Finite coordinates may extend outside the crop for exterior estimates. They are not metres or building Z.
 
 Existing evidence JSON is not silently overwritten by this editor. Exports provide an explicit input for later camera calibration, surface/texture work and 3D/VR reconstruction. See [decision 0008](decisions/0008-sqlite-review-annotations.md) and the [door/window extension](decisions/0009-door-window-annotations.md).
@@ -379,6 +421,7 @@ Existing evidence JSON is not silently overwritten by this editor. Exports provi
 .venv\Scripts\python -m unittest discover -s tests -p "test_*.py"
 node tests\rooms-browser-smoke.cjs
 node tests\review-annotations-browser.cjs
+node tests\review-annotations-browser.cjs --furnishing-types-only
 node --test tests\save-all-annotations.test.cjs
 node --test tests\duplicate-object.test.cjs
 node --test tests\walkthrough.test.cjs tests\index.test.cjs

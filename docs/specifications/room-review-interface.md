@@ -1,6 +1,6 @@
 # Room review interface contract
 
-Version: 1.11.0. Application: next minor after 2.18.0. Updated: 2026-12-13.
+Version: 1.12.0. Updated: 2026-12-19.
 
 **Draw closet** adds an explicit rectangular hollow fixture. Existing furnishing
 rectangles expose **Footprint type**, allowing an undoable in-place conversion
@@ -8,6 +8,14 @@ to Closet / built-in cupboard and back with identity and evidence preserved.
 Separate ordinary door markers remain editable on its perimeter. Closets use
 Plan objects visibility and unlocked fixture manipulation. See [Closets](closets.md)
 for annotation schema 1.8.0, reconstruction assumptions and verification.
+
+**Footprint type** also classifies a generic or already typed furnishing
+rectangle. Sort the dropdown alphabetically by its visible labels.
+The [furnishing types](../room-annotation-editor.md#furnishing-footprint-types), including Mirror,
+use the existing unlocked rectangle controls and **Plan objects** visibility.
+Conversion preserves the geometry, ID, name and evidence. **On benchtop** is
+retained when the target type supports it. Persist the selected value as
+`shape_type` in annotation exports and reconstruction snapshots.
 
 The chevron at the right edge of Floor context and the **P** workspace shortcut
 toggle the complete reference panel. Desktop collapse removes its grid column;
@@ -19,7 +27,12 @@ browser local storage, defaulting to expanded if unavailable or invalid. Preserv
 the selected reference, photo zoom, plan viewBox and all drafts. **P** follows
 existing workspace, typing, modal and active-gesture shortcut guards.
 
-**Arch objects** independently displays `wall`, `door`, `window` and `open_space` annotations;
+**Page Up** and **Page Down** select the floor above and below in the floor
+selector's order, wrapping at either end. Use the normal floor selection flow
+and return focus to the plan. Pause these shortcuts in editable controls,
+dialogs, active plan gestures and unfinished polygon drawings.
+
+**Arch objects** displays `wall`, `wall_polygon`, `door`, `window` and `open_space` annotations.
 **Plan objects** displays every other furnishing shape. Both start enabled.
 Object selection/creation reveals its own category without changing the other.
 The O shortcut operates on Plan objects. Hidden layers cannot intercept gestures.
@@ -29,6 +42,12 @@ opacity (0–100%), a labelled percentage and reset. Persist validated values in
 browser local storage with safe defaults if storage is disabled or malformed.
 Render existing walls and new drawing previews with the same style; preserve
 wall-first stacking. This changes no authored geometry or annotation revisions.
+
+For a current editable `polygon`, expose **Convert to wall**. This changes
+the draft's type to `wall_polygon`, clears `on_benchtop` and reveals
+**Arch objects**. Preserve the ordered vertices, identity, name and evidence.
+**Convert to furnishing polygon** reverses the classification.
+Conversion uses the existing undo, save and revision history.
 
 Wall, door and window pointer movement/resizing requires Ctrl throughout the
 gesture immediately after creation, including unsaved and existing objects.
@@ -148,25 +167,34 @@ schematic differences do not authorize retracing or moving authored geometry.
 
 Correction Reviewer/Review note and boundary Reviewer/Evidence reference/Note fields are labelled required and expose the HTML `required` attribute. Before a correction, boundary addition or assignment request, reject trimmed-empty values, mark every missing field with `aria-invalid="true"` and a red border/background, reveal and focus the first missing field, and show an explanatory message. Clear each invalid highlight as its value is completed. Correction save success/failure messages also appear locally beside its save controls. Optional room assignments and unrelated annotation notes remain optional. Server validation remains authoritative.
 
-Clicking an existing object's shape selects it while retaining the current reference view. When Object Index opens, highlight and scroll to the selected row; if already visible, follow selection immediately. Clear the search only if it excludes that object when revealing its row; retain sorting and drafts. Object picker selection and Go to also retain the current view; the photo-view button opens the editor, and drawing a new object opens its controls. Table selection persists through rerenders and view switches.
+The **Object on this plan** dropdown lists objects on the current floor alphabetically by their current names, ignoring case and sorting numbers naturally. Renaming an object updates the order and keeps it selected.
+
+Clicking an existing object's shape or using the object picker selects it while retaining the current reference view. When Object Index opens, highlight and scroll to the selected object if it belongs in the table. When the table is open, follow selection immediately. Clear the search only when it hides a row for the selected object. Retain sorting and drafts. The photo-view button opens the editor, and drawing a new object opens its controls. Table selection persists through rerenders and view switches.
 
 - Above 900 px, the plan occupies the left pane and reference views share the right pane. Both fit the available viewport height; the gallery and overflow controls scroll internally. Smaller windows stack the panes without horizontal overflow.
-- A persistent photo/grid/table switch chooses photo annotations, thumbnails or Object Index, in that order. Exactly one reference view is displayed. Selecting a thumbnail automatically opens the large photo; selecting an object on the plan retains the current view, while drawing an object opens its annotation controls.
+- A persistent switch chooses Photo and annotations, Thumbnails, Object Index or Remaining photos, in that order. Exactly one reference view is displayed. Selecting a thumbnail automatically opens the large photo; selecting an object on the plan retains the current view, while drawing an object opens its annotation controls.
+- **R** and **Shift+R** activate the next and previous reference-view buttons, wrapping at either end. Both shortcuts appear in the keyboard help and follow the workspace, typing, modal and active-gesture guards.
+- Within the main photo viewport, an unmodified vertical mouse wheel adjusts the Photo zoom slider by one step per event. Wheel up increases zoom and wheel down decreases it, within the slider limits. The viewport keeps the same image point under the cursor as far as the scroll bounds allow.
 - Switching views preserves the selected photo/object, unsaved drafts, drawing mode, photo queue, photo zoom/pan, gallery scroll and plan viewBox. It does not save, discard or recreate annotations. Close explicitly clears the active selection and returns to thumbnails.
 - Room names, authored boundary controls, floor coverings, optional extracts/collection details and reference links sit below the plan. Routine guidance lives in a collapsed disclosure. Save status, errors, conflicts and loading failures remain available.
 - Save, save-and-next, undo, remove and save-all keep their existing behavior and order below photo navigation. Save-all displays the pending count. Existing storage contracts, source files and geometry are unaffected.
+- The selected photo fills the available editor height above the controls. When there is room, the object name and duplicate action share the photo navigation row, footprint controls share the save row, and the object ID sits beside the supporting-photo controls. Controls wrap as the pane narrows. Object notes start at about 63 px high beside the reference preview.
 
-Object Index lists every live furnishing/plan object across every floor, independent of the room, floor and photo-collection filters. Local drafts override saved records by stable annotation ID; deleted/undone objects are excluded and duplicate names remain separate. The default order is object name ascending, with natural numeric and case-insensitive text comparison. Floor, Object Name, Room It Is In and Object Notes headings are keyboard-accessible buttons that toggle ascending/descending sort and expose `aria-sort`. Floors sort from cellar upwards. Object Notes displays the object's current notes verbatim, including unsaved edits, with preserved line breaks and word wrapping; long unbroken text wraps within the cell and missing notes display blank. Go to is an action column. Search matches names, floors, room descriptions and notes without case sensitivity. Sort/search choices and index scroll survive view switches; empty results have an explicit message.
+Object Index lists live plan objects from every floor, independent of plan visibility, room, floor and photo-collection filters. The table excludes the shapes controlled by **Arch objects** (walls, polygon walls, doors, windows and open-space markers). Local drafts override saved records by stable annotation ID, including when a draft changes an object's shape type. Deleted or undone objects are excluded, and duplicate names remain separate. The default order is object name ascending, with natural numeric and case-insensitive text comparison. Floor, Object Name, Room It Is In and Object Notes headings are keyboard-accessible buttons that toggle ascending/descending sort and expose `aria-sort`. Floors sort from cellar upwards. Object Notes displays the object's current notes verbatim, including unsaved edits, with preserved line breaks and word wrapping. Long unbroken text wraps within the cell, and missing notes display blank. Go to is an action column. Search matches names, floors, room descriptions and notes without case sensitivity. Sort/search choices and index scroll survive view switches. Empty results have an explicit message.
 
 Room descriptions derive from the arithmetic centre of the object's footprint points in physical-space Polygon/MultiPolygon geometry, excluding holes and including polygon edges. Show the logical room ID (physical-space ID when unassigned) and effective authored room name. If more than one space contains the centre, list distinct room descriptions. Unmapped centres and stale image frames have explicit unresolved descriptions. These estimates do not alter annotation or room data.
 
-Go to switches floors if necessary, selects the first containing physical space, prepares the first linked photo present in the catalogue and selects the object without changing the reference view. Without a linked photo it clears the unrelated photo selection. The photo-view button explicitly opens object controls. Current-frame footprints are centred with context padding; stale footprints are not used to zoom or infer a room. Existing drafts remain in memory. No save or storage migration occurs.
+Go to switches floors if necessary, selects the first containing physical space and opens Photo and annotations with the object selected. It shows the first linked photo present in the catalogue or clears the photo selection if no linked photo is available. Current-frame footprints are centred with context padding; stale footprints are not used to zoom or infer a room. Existing drafts remain in memory. No save or storage migration occurs.
 
 The editor also shows a permanent, copyable `Object_####` ID and one reference-image preview beside Object notes. Object Index adds Object ID as a searchable/sortable column and a reference thumbnail; clicking the thumbnail opens the original image in a modal. The ID sequence, migration, object-scoped clipboard handling, normal annotation-save behavior and image backup/export are defined in [the object-reference contract](object-references.md). Opening the upgraded server performs the documented storage migration; switching reference views still does not save or migrate data.
 
 Immediately after the Object ID field, an accessible **Open linked photo** image button loads the selected object's first `photo_ids` entry present in the photo catalogue, sharing the lookup used by Object Index. Use current draft links. Switch to the photo pane while retaining furnishing selection, unsaved edits, the current floor/space and plan viewBox. Disable the button without a selected object or available photograph. Clicking this button does not save annotations.
 
 Object Index also has a searchable/sortable **EFTA** column derived from each object's current `photo_ids`, including unsaved edits. Extract each linked EFTA document number, remove the `EFTA` prefix, leading zeros and image suffix, deduplicate documents and list them in numeric order separated by semicolons. For example, `EFTA00000014-000` displays as `14`. Missing/non-EFTA links contribute no number; show a dash when none remain. Search accepts shortened numbers and original photo IDs. Formatting never modifies stored links.
+
+The object editor accepts an optional **Auction Ref**, stored as `data.auction_ref` on furnishing records. It is single-line text of up to 100 characters, such as `#millea-select-1340`. Saving trims surrounding whitespace and omits the property when blank. Object Index shows the current draft or saved value in a searchable, sortable **Auction Ref** column. Existing records without the property display a blank cell. Furnishing outlines and selection handles turn green when the object has both a reference image and an auction reference. Rectangular and polygonal footprints also get translucent green shading. The existing object save, undo, history and JSON export flows carry this field.
+
+Plan objects in the furnishings layer without a reference thumbnail (`data.reference_image_id`) have orange outlines, selection handles and translucent orange shading. The editor uses the current draft, so attaching, removing or undoing a reference image updates the plan immediately. Linked photographs are tracked separately. Walls, doors, windows and open-space markers continue to use their own plan styling.
 
 Validation: `node tests\review-layout-browser.cjs` checks viewport containment at 1540 × 1150, 1216 × 944 and 1024 × 768, internal gallery scrolling, view/state preservation, empty results, accessible icons and compact-screen overflow. It also checks index search/sorting, duplicate names, cross-floor navigation, linked/unlinked photos, draft retention, permanent IDs, clipboard image import, upload/replacement/removal/undo, fixed previews, thumbnails/enlargement, backup export and restart. `node --test tests\object-index.test.cjs` covers saved/draft merging, deletion, geometric room lookup, natural sorting, EFTA formatting/search/sort and navigation. Existing annotation and floor-covering browser suites cover authoring and persistence.
 

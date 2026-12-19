@@ -127,12 +127,12 @@
       const t=svg('text',{x,y,fill:'#233d39','font-size':s.room_label?22:11,'text-anchor':'middle','pointer-events':'none'},host);t.textContent=s.room_label||s.label;
     }));
     if($('#show-cameras').checked)data.annotation_cameras.forEach(c=>{const a=c.heading_deg*Math.PI/180,g=svg('g',{'data-photo-id':c.id,tabindex:0,role:'button','aria-label':c.id},host);svg('circle',{cx:c.x_px,cy:c.y_px,r:3,fill:'#b24d8c'},g);svg('path',{d:`M${c.x_px},${c.y_px}l${18*Math.sin(a)},${-18*Math.cos(a)}`,stroke:'#b24d8c','stroke-width':1.5},g);g.addEventListener('click',()=>selectPhoto(c.id));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'){selectPhoto(c.id);}});});
-    setText('#view-name','Plan alignment');setText('#view-caption','Compare the original trace, existing model and new annotations. Agreement checks coordinate mapping; it does not verify a survey.');
+    setText('#view-name','Plan alignment');setText('#view-caption','Compare the reference plan, existing model and saved annotations in the same coordinate frame.');
   }
   function selectFeature(id){
     const o=features.get(id);if(!o)return;
     setText('#selection-name',named(o.label));setText('#selection-confidence',o.revision===null?'Evidence-based study · dimensions estimated':`${o.confidence} · saved r${o.revision}`);
-    let description=o.type==='wall'?`Saved internal wall footprint · ${data.display_estimates.wall_height_m.toFixed(2)} m estimated display height.`:o.type==='door'||o.type==='window'?(o.unresolved||`Opening in ${String(o.host_id).replaceAll('-',' ')}. Span projected ${Math.round(o.offset_m*100)} cm to its wall.`):o.placement?`${o.placement} placement · ${o.height_m.toFixed(2)} m display height (estimated).`:'Saved footprint · no solid display role assigned.';
+    let description=['wall','wall_polygon'].includes(o.type)?`Saved internal wall footprint · ${data.display_estimates.wall_height_m.toFixed(2)} m estimated display height.`:o.type==='door'||o.type==='window'?(o.unresolved||`Opening in ${String(o.host_id).replaceAll('-',' ')}. Span projected ${Math.round(o.offset_m*100)} cm to its wall.`):o.placement?`${o.placement} placement · ${o.height_m.toFixed(2)} m display height (estimated).`:'Saved footprint · no solid display role assigned.';
     if(o.trims_m?.some(v=>v))description+=` Clear span shortened by ${Math.round(o.trims_m.reduce((a,b)=>a+b,0)*100)} cm at the adjoining walls; saved marker retained.`;
     if(['court roof','hanging sculpture','entry stair'].includes(o.type))description=o.status+'.';
     if(o.id==='GRAND-STAIR')description=`Three connected flights · ${o.rise_m.toFixed(2)} m rise to floor 2 · ${o.summary.risers_estimated} estimated risers. `;

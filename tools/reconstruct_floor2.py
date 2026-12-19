@@ -4,12 +4,16 @@ import json
 from pathlib import Path
 import sqlite3
 
-from shapely.geometry import LineString, mapping, shape
+from shapely.geometry import LineString, Polygon, box, mapping, shape
+from shapely.ops import unary_union
 
 import rooms
 from reconstruct_building import connect_grand_stair, floor_scene
-from reconstruct_floor1 import combined_scene, geometry
-from reconstruct_room import Adapter, ROOT, build_scene, capture, digest, json_bytes, read_annotations, read_json, source_path, write_preview
+from reconstruct_floor1 import combined_scene, geometry, in_feet
+from reconstruct_room import (
+    Adapter, ROOT, build_scene, capture, digest, json_bytes, read_annotations, read_json,
+    serialize_polygons, source_path, write_preview,
+)
 from reconstruction_stairs import build_staircase
 
 
@@ -50,6 +54,7 @@ def capture_floor(root, database, annotations=None, *, grand_study=None):
          'authored': bool(s.get('authored_boundary')), 'corrected': bool(s.get('correction')),
          'geometry': mapping(s['geometry'])} for s in spaces]}
     studies = {}
+    landing = config.get('grand_stair_landing')
     for code, spec in config['studies'].items():
         room_id = f'F2-{code.upper()}' if code != 'shared' else 'F2-UNLABELLED-001'
         room_config = {'schema_version': '1.0.0', 'floor_key': FLOOR, 'room_id': room_id, 'legacy_level_key': '2',
@@ -88,8 +93,54 @@ def capture_floor(root, database, annotations=None, *, grand_study=None):
             'template_code': 'o', 'notes': NOTES, 'annotations': annotations, 'studies': studies, 'shared_study': shared,
             'floor_entry': entry, 'structural_config': structural_config, 'grand_opening': grand_opening,
             'plan_only_openings': config['plan_only_openings'],
+            **({'grand_stair_landing': landing} if landing else {}),
             'configuration_checksums': {p: references.pop(p) for p in [CONFIG, STRUCTURE]},
             'reference_files': references, 'viewer_source_sha256': studies['o']['viewer_source_sha256']}
+
+
+def cut_wall_band(walls, cut, bottom, top):
+    """Take a footprint out of a height band while keeping the wall above and below it."""
+    result = []
+    for wall in walls:
+        low, high = wall['bottom_m'], wall['top_m']
+        if high <= bottom or low >= top:
+            result.append(wall)
+            continue
+        footprint = geometry(wall['polygons'])
+        if not footprint.intersects(cut):
+            result.append(wall)
+            continue
+        if low < bottom:
+            result.append({**wall, 'top_m': bottom})
+        remaining = footprint.difference(cut)
+        if not remaining.is_empty:
+            result.append({**wall, 'bottom_m': max(low, bottom), 'top_m': min(high, top),
+                           'polygons': serialize_polygons(remaining)})
+        if high > top:
+            result.append({**wall, 'bottom_m': top})
+    return result
+
+
+def apply_grand_landing(scene, structural, spec):
+    markers = {o['id']: o for o in structural['objects']}
+    guard_wall = Polygon(markers[spec['guard_wall_id']]['points'])
+    head, extension = spec['passage_head_m'], spec['passage_extension_m']
+    # The plan spans set the widths. Extend along travel to meet both wall faces and the landing slab.
+    thresholds = []
+    for passage_id in spec['passage_ids']:
+        left, start, right, end = Polygon(markers[passage_id]['points']).bounds
+        thresholds.append(box(left, start - extension, right, end + extension))
+    passage_polygons = in_feet(serialize_polygons(unary_union(thresholds)))
+    passages = geometry(passage_polygons)
+    guard = geometry(in_feet(serialize_polygons(guard_wall)))
+    scene['walls'] = cut_wall_band(scene['walls'], guard, 0, float('inf'))
+    scene['walls'] = cut_wall_band(scene['walls'], passages, 0, head)
+    scene['floor'] = scene['room'] = serialize_polygons(geometry(scene['floor']).union(passages))
+    for opening in scene['openings']:
+        if opening['id'] in spec['passage_ids']:
+            opening['top_m'] = head
+    scene['grand_stair_landing'] = {'passages': passage_polygons, 'head_m': head,
+                                   'plan_only_stair_ids': spec['stair_marker_ids']}
 
 
 def assemble_floor(root, bundle):
@@ -108,6 +159,8 @@ def assemble_floor(root, bundle):
                              bundle['reference_files'][entry['config']['trace_image']])
     connect_grand_stair([structural], {'staircase': {'opening': bundle['grand_opening']}})
     scene, report = combined_scene(bundle, scenes, reports, shared, structural=structural)
+    if spec := bundle.get('grand_stair_landing'):
+        apply_grand_landing(scene, structural, spec)
     walls = [(w['bottom_m'], w['top_m'], geometry(w['polygons'])) for w in scene['walls']]
     for opening in scene['openings']:
         if opening['id'] in bundle['plan_only_openings']:

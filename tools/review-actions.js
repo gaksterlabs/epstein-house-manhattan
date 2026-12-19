@@ -60,6 +60,7 @@ function initializeReviewActions() {
     'annotation-remove':'remove','annotation-save-all':'save copy','annotation-save-all-editor':'save copy',
     'annotation-previous':'previous','annotation-next':'next','annotation-close':'close',
     'room-name-save':'save','room-name-reload':'reload','object-duplicate':'copy','object-open-photo':'photo',
+    'object-reference-remove':'remove',
     'photo-assignment-save':'save link','photo-assignment-next':'save next',
     'photo-assignment-undo':'undo','photo-assignment-reload':'reload',
     'annotation-link-photo':'link','annotation-unlink-photo':'unlink','opening-rotate-left':'rotateLeft',

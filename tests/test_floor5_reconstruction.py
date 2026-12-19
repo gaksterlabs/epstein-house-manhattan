@@ -66,6 +66,7 @@ class Floor5ReconstructionTests(unittest.TestCase):
                                  self.bundle['structural_config'], elevation,
                                  self.bundle['reference_files'][entry['config']['trace_image']],
                                  **self.bundle['structure_options'])
+        self.assertEqual(structural['trace_path'], entry['config']['editor_image'])
         court = next(s for s in structural['spaces'] if s['id'] == 'F5-UNLABELLED-004')
         self.assertEqual(court['classification'], 'unknown')
         self.assertEqual(court['model_role'], 'plan_reference')
@@ -79,6 +80,18 @@ class Floor5ReconstructionTests(unittest.TestCase):
         self.assertEqual(structural['counts']['detailed_rooms'], 7)
         self.assertEqual(structural['detail']['origin_z_ft'], 0)
         self.assertFalse(court['surface_polygons'])
+
+    def test_plan_alignment_uses_the_registered_background_in_the_trace_frame(self):
+        floor = self.bundle['floor_entry']['config']
+        background = floor['editor_image']
+        frame = floor['trace_image']
+        for scene in [self.scene, *self.rooms.values()]:
+            self.assertEqual(scene['trace_path'], background)
+            self.assertEqual(scene['trace_dimensions'], self.bundle['floor_entry']['dimensions_px'])
+        for references in [self.report['source_checksums'],
+                           *(room['reference_files'] for room in self.bundle['studies'].values())]:
+            for path in (background, frame):
+                self.assertEqual(references[path], digest((ROOT / path).read_bytes()))
 
     def test_supported_openings_remain_clear(self):
         openings = {opening['label']: opening for opening in self.scene['openings']}

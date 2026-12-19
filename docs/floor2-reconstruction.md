@@ -46,6 +46,10 @@ The standalone overview preserves the Room D upper opening, stair cores and lift
 shaft. Its service core is schematic. The [building study](specifications/building-reconstruction.md)
 documents the connected stair geometry.
 
+Both ends of the grand-stair gallery have openings and continuous floor across
+their thresholds in Walk. The gallery edge follows the stair rail.
+[Decision 0055](decisions/0055-grand-stair-gallery-passages.md)
+
 ```cmd
 .venv\Scripts\python tools\reconstruct_building.py
 ```

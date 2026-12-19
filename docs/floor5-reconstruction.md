@@ -12,7 +12,8 @@ build from the project root.
 
 Choose a room label or a room link to inspect the individual reconstruction.
 Use **Top view** for layout, **Cutaway** for wall height, **Small details** for
-small fittings, and **Plan alignment** for the saved trace and annotations.
+small fittings, and **Plan alignment** for the revised registered drawing
+and saved annotations.
 The gallery links to original photographs and saved camera estimates.
 
 | Room | Modelled features | Representative local photographs |
@@ -25,7 +26,7 @@ The gallery links to original photographs and saved camera estimates.
 | FF · Office, anterooms and bath | Desk, computer, wide-format printer, bookcase, vanities and shower | EFTA00000324–330 |
 | GG · Closet and filing room | Binder shelves, drawers, boxes and work surface | EFTA00000333–337, EFTA00000582 |
 
-The captured overview contains 20 saved regions, 129 schematic furnishings
+The captured overview contains 20 saved regions, 133 schematic furnishings
 and fittings, and 167 original photograph references. FF retains three
 source components. Its main component has the saved name Bedroom and is
 shown with the office furnishings visible in the photographs.

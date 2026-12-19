@@ -25,7 +25,7 @@ EFTA tools 0.2.0 package: canonical-stamp filename correction, transactional pag
 splitting, combined processing, PNG page exports, terminal previews, review
 reports and checked rename undo.
 
-The [Room review interface contract](room-review-interface.md), version 1.11.0, defines the compact two-pane workspace, Object Index, Remaining photos, saved photo reassignment, closet conversion and independent annotation controls.
+The [Room review interface contract](room-review-interface.md), version 1.12.0, defines the compact two-pane workspace, Object Index, Remaining photos, saved photo reassignment, furnishing footprint classification and independent annotation controls.
 
 The [Permanent object identities and reference images contract](object-references.md), version 1.1.0, defines immutable `Object_####` citations, clipboard image previews, table thumbnails, migration and backups.
 

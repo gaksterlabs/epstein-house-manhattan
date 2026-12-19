@@ -14,6 +14,7 @@ from room_names import RoomNameStore
 from photo_assignments import PhotoAssignmentStore
 from room_collections import related_photographs
 from review_catalog import build_catalog
+from building_issues import list_issues, save_issue
 
 from rooms import (APP_VERSION, OUTPUT, read_json, save_json, config, source_basis, load_spaces,
                    validate_correction, safe, extract, annotations, authored_floor_key,
@@ -88,6 +89,8 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
             if self.headers.get("Host")!=f"127.0.0.1:{self.server.server_port}":
                 return self.reply(403,{"error":"Use the displayed loopback URL"})
             path=unquote(urlsplit(self.path).path)
+            if path=='/api/building-issues':
+                return self.reply(200,{'token':token,'issues':list_issues(annotation_store)})
             image_prefix='/api/editor/reference-images/'
             if path.startswith(image_prefix):
                 try:
@@ -195,9 +198,12 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
             try:
                 length=int(self.headers.get("Content-Length","0"))
                 route=urlsplit(self.path).path
-                limit=MAX_IMAGE_BYTES*4//3+4096 if route in {'/api/floor-coverings/import','/api/editor/reference-images/import'} else 2_000_000
+                limit=MAX_IMAGE_BYTES*4//3+65536 if route=='/api/building-issues/save' else (
+                    MAX_IMAGE_BYTES*4//3+4096 if route in {'/api/floor-coverings/import','/api/editor/reference-images/import'} else 2_000_000)
                 if not 0<length<=limit:raise ValueError("Invalid request size")
                 body=json.loads(self.rfile.read(length))
+                if route=='/api/building-issues/save':
+                    return self.reply(200,save_issue(annotation_store,body))
                 if route in {'/api/photo-assignments/save','/api/photo-assignments/undo'}:
                     with mutation_lock:
                         return self.reply(200,photo_store.write(body,route.rsplit('/',1)[-1]))

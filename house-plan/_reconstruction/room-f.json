@@ -39,7 +39,7 @@
   ],
   "closet_id": null,
   "display_estimates": {
-    "binding_tolerance_m": 0.33,
+    "binding_tolerance_m": 0.34,
     "camera_height_m": 1.65,
     "camera_pitch_deg": 0,
     "closet_height_m": 2.4,
@@ -96,6 +96,7 @@
     "OBJ-BCB1D106A2D3",
     "OBJ-C491D1F95D4D",
     "OBJ-D75D375178FB",
+    "OBJ-DFBA84BFF3B1",
     "OBJ-E0A2D24F59E8",
     "OBJ-E5B3371388A3",
     "OBJ-EB58419322EF",
@@ -334,7 +335,8 @@
     "OBJ-5745066CA576": "perimeter-17",
     "OBJ-73E386D5DD47": "perimeter-11",
     "OBJ-B3DEF64FF1FC": "perimeter-11",
-    "OBJ-B9CABE8D16DC": "perimeter-1"
+    "OBJ-B9CABE8D16DC": "perimeter-1",
+    "OBJ-DFBA84BFF3B1": "perimeter-12"
   },
   "opening_clearance_hosts": {
     "OBJ-4F4C0B237B42": [

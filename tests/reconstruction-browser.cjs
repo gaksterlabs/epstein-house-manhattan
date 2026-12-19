@@ -70,6 +70,10 @@ const {pathToFileURL} = require('node:url');
     assert.notDeepEqual(await evaluate('__studyTest.camera.position.toArray()'),before,'Native pointer drag orbits the room');
     await click('#tab-alignment');
     assert.equal(await evaluate('getComputedStyle(document.querySelector("#alignment")).display'), 'block');
+    if(floorKey==='floor5'){
+      const alignmentUrl=await evaluate('document.querySelector("#alignment image").getAttribute("href")');
+      assert.ok(alignmentUrl.endsWith(expectedScene.trace_path),'F5 renders the captured alignment image');
+    }
     assert.ok((await evaluate('document.querySelectorAll("#alignment [data-feature-id]").length'))>=expectedScene.annotation_objects.length);
     await click('#show-cameras');
     assert.equal(await evaluate('document.querySelectorAll("#alignment [data-photo-id]").length'),expectedScene.annotation_cameras.length);

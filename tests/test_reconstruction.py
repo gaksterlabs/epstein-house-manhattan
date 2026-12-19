@@ -183,7 +183,7 @@ class SnapshotTests(unittest.TestCase):
                     'points_px':[[-50,-50],[200,300]],'text':'Hypothesis'}})
         before = self.store.path.read_bytes()
         bundle = capture(self.root,self.config,self.store.path)
-        self.assertEqual(bundle['annotations']['schema_version'],'1.9.0')
+        self.assertEqual(bundle['annotations']['schema_version'],'1.11.0')
         self.assertEqual(bundle['annotations']['markups'],self.store.snapshot()['markups'])
         self.assertEqual(build_scene(bundle,self.root)[0],build_scene(self.bundle,self.root)[0])
         self.assertEqual(before,self.store.path.read_bytes())
@@ -221,14 +221,49 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(len(worktop['polygons'][0]['h']), 1)
         self.assertEqual(self.config['object_ids'], [self.obj_id])
 
+    def test_polygon_wall_is_captured_and_built_as_a_room_wall(self):
+        points = [[1,1],[7,1],[7,2],[2,2],[2,7],[1,7]]
+        common = {'floor_key': 'floor1', 'frame_sha256': self.trace_hash, 'shape_type': 'wall_polygon'}
+        for suffix, footprint in [('2', points), ('3', [[12,1],[14,1],[14,3],[12,3]])]:
+            self.store.write({'kind': 'furnishing', 'annotation_id': 'OBJ-' + suffix.zfill(12),
+                              'expected_revision': 0,
+                              'data': {**common, 'label': 'Wall ' + suffix, 'points_px': footprint}})
+        bundle = capture(self.root, self.config, self.store.path)
+        wall_id = 'OBJ-000000000002'
+        self.assertEqual(bundle['config']['object_ids'], [self.obj_id, wall_id])
+        scene, _ = build_scene(bundle, self.root)
+        marker = next(o for o in scene['annotation_objects'] if o['id'] == wall_id)
+        self.assertEqual(marker['points_px'], points)
+        self.assertFalse(any(o['id'] == wall_id for o in scene['objects']))
+        footprint = Polygon(marker['points_ft'])
+        wall_layer, = scene['walls']
+        wall = next(Polygon(p['e'], p['h']) for p in wall_layer['polygons'] if Polygon(p['e'], p['h']).intersects(footprint))
+        self.assertAlmostEqual(wall.symmetric_difference(footprint).area, 0)
+
     def test_unknown_schema_and_type_are_rejected(self):
         for mutate in [lambda b:b['annotations'].update(schema_version='9.0.0'),lambda b:b['annotations']['furnishings'][0]['data'].update(shape_type='unknown')]:
             b=copy.deepcopy(self.bundle);mutate(b)
             with self.assertRaises(ValueError):validate(b,self.root)
 
     def test_older_annotation_snapshot_remains_supported(self):
-        older=copy.deepcopy(self.bundle);older['annotations']['schema_version']='1.3.0'
-        self.assertEqual(build_scene(older,self.root)[0],build_scene(self.bundle,self.root)[0])
+        for version in ('1.3.0', '1.10.0'):
+            older = copy.deepcopy(self.bundle)
+            older['annotations']['schema_version'] = version
+            self.assertEqual(build_scene(older, self.root)[0], build_scene(self.bundle, self.root)[0])
+
+    def test_typed_furnishing_preserves_its_explicit_display_role(self):
+        data = {**self.bundle['annotations']['furnishings'][0]['data'], 'frame_sha256': self.trace_hash,
+                'shape_type': 'mirror'}
+        self.store.write({'kind': 'furnishing', 'annotation_id': self.obj_id, 'expected_revision': 1, 'data': data})
+        bundle = capture(self.root, self.config, self.store.path)
+        original = build_scene(self.bundle, self.root)[0]['objects'][0]
+        typed = build_scene(bundle, self.root)[0]['objects'][0]
+        self.assertEqual(typed, {**original, 'type': 'mirror', 'revision': 2})
+
+        bundle['config']['objects'] = {}
+        scene, _ = build_scene(bundle, self.root)
+        self.assertFalse(scene['objects'])
+        self.assertEqual(scene['annotation_objects'][0]['type'], 'mirror')
 
     def test_typed_closet_keeps_the_pilots_reviewed_shell_and_old_snapshots(self):
         original=copy.deepcopy(self.bundle)
@@ -337,7 +372,7 @@ class SnapshotTests(unittest.TestCase):
 
     def test_preview_serialization_escapes_labels_and_is_reproducible(self):
         for name in ('reconstruction-preview.html', 'reconstruction-preview.js', 'reconstruction-geometry.js',
-                     'reconstruct_room.py', 'reconstruct_benchtops.py', 'preview_navigation.py',
+                     'reconstruct_room.py', 'plan_object_types.py', 'reconstruct_benchtops.py', 'preview_navigation.py',
                      'floor_materials.py', 'floor-covering-materials.js'):
             target=self.root/'tools'/name;target.parent.mkdir(exist_ok=True);target.write_bytes((ROOT/'tools'/name).read_bytes())
         b=copy.deepcopy(self.bundle);b['annotations']['furnishings'][0]['data']['label']='</script><script>window.evil=1</script>'

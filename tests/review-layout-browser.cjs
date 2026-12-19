@@ -55,7 +55,14 @@ const {spawn} = require('node:child_process');
       await clickAt(point);
     };
     const planPoint = async (x, y) => evaluate(`(()=>{document.querySelector('#viewport').scrollIntoView({block:'center'});const p=new DOMPoint(${x},${y}).matrixTransform(document.querySelector('#plan-content').getScreenCTM());return {x:p.x,y:p.y};})()`);
-    const key = async (name, shift = false, text, modifiers = 0) => { for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', {type, key: name, modifiers: modifiers | (shift ? 8 : 0), ...({Enter:13,Escape:27}[name] ? {windowsVirtualKeyCode: {Enter:13,Escape:27}[name]} : modifiers && /^[a-z]$/i.test(name) ? {windowsVirtualKeyCode:name.toUpperCase().charCodeAt(0)} : {}), ...(type === 'keyDown' && text ? {text} : {})}); };
+    const key = async (name, shift = false, text, modifiers = 0) => {
+      const keyCode = {Enter:13, Escape:27, PageUp:33, PageDown:34}[name] ||
+        (modifiers && /^[a-z]$/i.test(name) ? name.toUpperCase().charCodeAt(0) : 0);
+      for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', {
+        type, key: name, modifiers: modifiers | (shift ? 8 : 0),
+        ...(keyCode ? {windowsVirtualKeyCode: keyCode} : {}), ...(type === 'keyDown' && text ? {text} : {})
+      });
+    };
     const selectValue = (selector, value) => evaluate(`document.querySelector(${JSON.stringify(selector)}).value=${JSON.stringify(value)};document.querySelector(${JSON.stringify(selector)}).dispatchEvent(new Event('change'))`);
     const snapshot = async () => (await fetch(origin + '/api/editor')).json();
     const apiPost = async (route, body) => { const state = await (await fetch(origin + '/api/state')).json(); const response = await fetch(origin + route, {method: 'POST', headers: {'Content-Type': 'application/json', 'Origin': origin, 'X-Review-Token': state.token}, body: JSON.stringify(body)}); const value = await response.json(); assert.equal(response.status, 200, JSON.stringify(value)); return value; };
@@ -67,6 +74,23 @@ const {spawn} = require('node:child_process');
 
     assert.equal(await evaluate('getComputedStyle(document.querySelector("#viewport")).cursor'),'crosshair','floorplan viewport defaults to a crosshair');
     assert.equal(await evaluate('getComputedStyle(document.querySelector("#floor-image")).cursor'),'crosshair','floorplan image inherits the crosshair cursor');
+    assert.equal(await evaluate(`getComputedStyle($('viewport')).userSelect`), 'none', 'floorplan interactions cannot start text selection');
+    assert.notEqual(await evaluate(`getComputedStyle($('object-notes')).userSelect`), 'none', 'annotation notes remain selectable');
+
+    await evaluate(`$('fit').focus()`);
+    await key('PageUp');
+    await until(`$('floor-image').dataset.loadedFloor==='floor2'`, 'Page Up loads F2');
+    assert.deepEqual(await evaluate(`[$('floor').value, location.search, document.activeElement.id]`),
+      ['floor2', '?floor=floor2', 'plan'], 'shortcut updates the normal floor controls and focuses the plan');
+    await key('PageDown');
+    await until(`$('floor-image').dataset.loadedFloor==='floor1'`, 'Page Down returns to F1');
+    await selectValue('#floor','roof');
+    await key('PageUp');
+    await until(`$('floor-image').dataset.loadedFloor==='subcellar'`, 'Page Up wraps from the roof to the subcellar');
+    await key('PageDown');
+    await until(`$('floor-image').dataset.loadedFloor==='roof'`, 'Page Down wraps from the subcellar to the roof');
+    await selectValue('#floor','floor1');
+    await until(`$('floor-image').dataset.loadedFloor==='floor1'`, 'F1 restored after keyboard floor navigation');
 
     await evaluate(`$('plan').focus()`);
     await key('u');
@@ -79,6 +103,9 @@ const {spawn} = require('node:child_process');
     assert.equal(await evaluate('annotationEditor.mode'),'draw_wall','disabled camera controls stay disabled while hidden');
     await key('?');
     assert.equal(await evaluate(`$('shortcut-dialog').open`),true,'shortcut help opens while the toolbar is hidden');
+    assert.match(await evaluate(`$('shortcut-list').textContent`),/Page Up \/ Page DownSwitch to the floor above/);
+    await key('PageUp');
+    assert.equal(await evaluate(`$('floor').value`),'floor1','floor shortcuts pause while a dialog is open');
     await key('Escape');
     await key('Escape');
     await key('u');
@@ -110,6 +137,11 @@ const {spawn} = require('node:child_process');
       await evaluate(`document.querySelector(${JSON.stringify(selector)}).focus()`);
       await key('p');assert.equal(await referenceHidden(),false,'P stays inactive in '+selector);
     }
+    await evaluate(`$('object-notes').focus()`);
+    await key('PageDown');
+    assert.equal(await evaluate(`$('floor').value`),'floor1','floor shortcuts leave text fields alone');
+    await key('r');
+    assert.equal(await evaluate('annotationEditor.referenceView'),'photo','R leaves text fields alone');
     await evaluate(`$('reference-photo').focus()`);
     const draftState = await evaluate(`[...annotationEditor.drafts]`);
     await key('p');
@@ -117,9 +149,25 @@ const {spawn} = require('node:child_process');
     assert.equal(await evaluate(`document.activeElement.id`),'plan','focus is not left inside the hidden pane');
     await key('p');
     assert.deepEqual(await evaluate(`[...annotationEditor.drafts]`),draftState,'toggle retains every unsaved draft');
+    const referenceContext = () => evaluate(`[annotationEditor.photoId,annotationEditor.objectId,$('photo-zoom').value,$('plan').getAttribute('viewBox')]`);
+    const beforeCycle = await referenceContext();
+    await evaluate(`$('reference-photo').focus()`);
+    for (const [shift, views] of [[false,['thumbnails','objects','remaining','photo']], [true,['remaining','objects','thumbnails','photo']]]) {
+      for (const view of views) {
+        await key(shift ? 'R' : 'r', shift);
+        assert.equal(await evaluate(`document.querySelector('.view-switch [aria-pressed="true"]').id`),`reference-${view}`);
+        assert.equal(await evaluate(`$($('reference-${view}').getAttribute('aria-controls')).hidden`),false);
+      }
+    }
+    assert.deepEqual(await referenceContext(),beforeCycle,'cycling preserves the photo, object, zoom and plan position');
+    assert.deepEqual(await evaluate(`[...annotationEditor.drafts]`),draftState,'cycling retains every unsaved draft');
     await click('#show-shortcuts');await key('p');
     assert.equal(await referenceHidden(),false,'shortcut is inactive in the help dialog');
     assert.match(await evaluate(`$('shortcut-list').textContent`),/PToggle reference panel/);
+    await key('r');
+    assert.equal(await evaluate('annotationEditor.referenceView'),'photo','R pauses while the shortcut dialog is open');
+    assert.match(await evaluate(`$('shortcut-list').textContent`),/RSwitch to the next reference view/);
+    assert.match(await evaluate(`$('shortcut-list').textContent`),/Shift \+ RSwitch to the previous reference view/);
     await click('#close-shortcuts');
     await click('#show-plan-object-settings');await key('p');
     assert.equal(await referenceHidden(),false,'shortcut is inactive in the plan settings dialog');
@@ -422,10 +470,19 @@ const {spawn} = require('node:child_process');
     await until('typeof annotationEditor!=="undefined"&&annotationEditor.initialized&&document.querySelector("#floor-image").dataset.loadedFloor==="floor1"','F1 restored after F6 fixture');
     await selectValue('#floor','floor5');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor5"', 'F5 replacement loaded');
-    assert.match(await evaluate(`$('floor-image').getAttribute('href')`),/floor5_editor_base\.png$/,'F5 uses the new background');
-    assert.match(await evaluate(`$('source-link').getAttribute('href')`),/floor5_editor_base\.png$/,'full-size source opens the displayed background');
+    assert.match(await evaluate(`$('floor-image').getAttribute('href')`),/floor5_editor_base_v2\.png$/,'F5 uses a new URL for the revised background');
+    assert.match(await evaluate(`$('source-link').getAttribute('href')`),/floor5_editor_base_v2\.png$/,'full-size source opens the revised background');
     assert.deepEqual(await evaluate(`[$('floor-image').getAttribute('width'),$('floor-image').getAttribute('height')]`),['1344','2400'],'F5 keeps its saved coordinate frame');
     assert.equal(await evaluate(`annotationFrame().frame_sha256`),'9904b6b7bbdcafdb309dd6436725efb18e31620ba347fb5ba343cb358f754abd','F5 saved annotations retain the original frame checksum');
+    const f5StateResponse = await fetch(origin + '/api/state');
+    assert.equal(f5StateResponse.status,200);
+    const f5State = (await f5StateResponse.json()).floors.find(f => f.key === 'floor5');
+    const f5Authored = JSON.parse(await fs.readFile(path.join(root,'house-plan/_room-boundaries/floor5.json'),'utf8'));
+    assert.deepEqual(f5State.boundary_edits,f5Authored,'F5 loads the authored boundaries in the restored trace frame');
+    const f5Source = await fetch(new URL(await evaluate(`$('source-link').getAttribute('href')`),origin));
+    assert.equal(f5Source.status,200);
+    assert.deepEqual(Buffer.from(await f5Source.arrayBuffer()),await fs.readFile(path.join(root,f5State.editor_image)),
+      'F5 serves the registered background at the full-size source link');
     await fs.writeFile(path.join(previews,'review-floor5-reference.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
     await selectValue('#floor','floor1');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"', 'F1 registered background restored');
@@ -648,15 +705,23 @@ const {spawn} = require('node:child_process');
     assert.equal(await evaluate('entity.entity_id'),await evaluate('indexFixture.room'));
     assert.equal(await evaluate('annotationEditor.objectId'),'OBJ-INDEX-F2');
     assert.equal(await evaluate('annotationEditor.activeKind'),'furnishing');
-    assert.equal(await evaluate('annotationEditor.referenceView'),'objects');
+    assert.equal(await evaluate('annotationEditor.referenceView'),'photo','Go to opens annotations on a narrow screen');
     assert.equal(await evaluate('annotationEditor.photoId'),await evaluate('indexFixture.photo||null'));
     assert.equal(await evaluate('annotationDraft("furnishing","OBJ-INDEX-F1").data.notes'),'Index test draft','other-floor draft survives navigation');
     await click('#reference-objects'); await click('#object-index-body tr[data-object-id="OBJ-INDEX-F1"] button');
+    assert.equal(await evaluate('annotationEditor.referenceView'),'photo','Go to opens annotations for an unlinked object');
     assert.equal(await evaluate('annotationEditor.photoId'),null,'unlinked object clears unrelated photo');
     // Object reference images use the same clipboard image event as screenshot tools.
     await cdp('Emulation.setDeviceMetricsOverride',{width:1540,height:1150,deviceScaleFactor:1,mobile:false});
     await evaluate(`newEditorObject([[500,700],[700,700],[700,850],[500,850]],'rectangle');activeAnnotation().data.label='Reference statue';activeAnnotation().data.notes='A permanent reference for my documentation';syncAnnotationUI()`);
     const referenceObject=await evaluate('annotationEditor.objectId');
+    const footprintColours=()=>evaluate(`(()=>{
+      const {stroke,fill}=getComputedStyle(document.querySelector('#annotation-layer [data-object-id="${referenceObject}"] > polygon'));
+      return [stroke,fill];
+    })()`);
+    const missingImageColours=['rgb(198, 93, 0)','rgba(255, 140, 0, 0.2)'];
+    const referenceImageColours=['rgb(129, 82, 199)','rgba(170, 130, 255, 0.133)'];
+    assert.deepEqual(await footprintColours(),missingImageColours,'a new object has an orange outline and shading');
     assert.equal(await evaluate(`$('object-open-photo').disabled`),true,'Open linked photo is disabled without a usable link');
     const linkedPhoto=await evaluate(`(()=>{const p=state.photographs.find(p=>p.image_id!==annotationEditor.photoId);activeAnnotation().data.photo_ids=['missing-photo',p.image_id];syncAnnotationUI();return p.image_id;})()`);
     const planBeforePhoto=await evaluate('JSON.stringify(box)');
@@ -666,6 +731,21 @@ const {spawn} = require('node:child_process');
     assert.equal(await evaluate('annotationEditor.objectId'),referenceObject,'photo loading retains selected object');
     assert.equal(await evaluate('annotationEditor.activeKind'),'furnishing');
     assert.equal(await evaluate('annotationEditor.referenceView'),'photo');
+    assert.deepEqual(await footprintColours(),missingImageColours,'a linked photo alone leaves the footprint orange');
+    const objectLayout=await evaluate(`(()=>{
+      const rect=id=>$(id).getBoundingClientRect();
+      const photo=rect('selected-photo-wrap'),next=rect('annotation-next'),name=rect('object-name'),queue=rect('annotation-queue');
+      const save=rect('annotation-save'),footprint=rect('object-footprint-type'),links=rect('annotation-link-photo'),identity=rect('object-public-id');
+      return {
+        photoFirst:photo.bottom<=next.top,
+        nameByNavigation:Math.abs(name.top-next.top)<3&&name.left>next.right&&queue.left>name.right,
+        footprintBySave:Math.abs(footprint.top-save.top)<3&&footprint.left>save.right,
+        identityByLinks:identity.left>links.right&&identity.top<links.bottom&&identity.bottom>links.top,
+        photoShare:$('selected-photo').parentElement.clientHeight/rect('annotation-editor').height
+      };
+    })()`);
+    assert.ok(objectLayout.photoFirst&&objectLayout.nameByNavigation&&objectLayout.footprintBySave&&objectLayout.identityByLinks,JSON.stringify(objectLayout));
+    assert.ok(objectLayout.photoShare>0.6,'the photo gets most of the desktop editor height: '+objectLayout.photoShare);
     assert.equal(await evaluate('activeAnnotation().data.notes'),'A permanent reference for my documentation','unsaved notes survive photo loading');
     assert.equal(await evaluate('JSON.stringify(box)'),planBeforePhoto,'photo loading leaves plan zoom/pan unchanged');
     await evaluate(`activeAnnotation().data.photo_ids=['missing-photo'];syncAnnotationUI()`);
@@ -681,12 +761,14 @@ const {spawn} = require('node:child_process');
     })()`);
     await click('#object-reference-preview');
     await until(`$('object-reference-image').naturalWidth===40`,'clicking the empty preview imports the browser clipboard image');
+    assert.deepEqual(await footprintColours(),referenceImageColours,'adding a thumbnail restores the usual colours before save');
     await click('#annotation-undo');
     assert.equal(await evaluate('activeAnnotation().data.reference_image_id'),undefined);
+    assert.deepEqual(await footprintColours(),missingImageColours,'undoing the image import restores orange');
     await evaluate(`Object.defineProperty(navigator.clipboard,'read',{configurable:true,value:async()=>[
       new ClipboardItem({'text/plain':new Blob(['text only'],{type:'text/plain'})})
     ]})`);
-    await click('#object-reference-paste');
+    await click('#object-reference-preview');
     await until(`$('object-reference-status').textContent.includes('Copy a PNG')`,'text clipboard gives an image hint');
     assert.equal(await evaluate('activeAnnotation().data.reference_image_id'),undefined);
     await evaluate(`Object.defineProperty(navigator.clipboard,'read',{configurable:true,value:async()=>{
@@ -713,13 +795,14 @@ const {spawn} = require('node:child_process');
     assert.equal(await evaluate('floorCoverings.importing'),false,'unscoped paste never starts a floor-covering import');
     assert.deepEqual(await (await fetch(origin+'/api/floor-coverings')).json(),coveringsBefore,'pasting elsewhere in the editor leaves flooring unchanged');
     const referenceImage=await evaluate('activeAnnotation().data.reference_image_id');
-    await evaluate(`Object.defineProperty(navigator.clipboard,'read',{configurable:true,value:async()=>{
-      const canvas=document.createElement('canvas');canvas.width=40;canvas.height=30;
+    await evaluate(`(async()=>{
+      const canvas=document.createElement('canvas');canvas.width=320;canvas.height=500;
       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-      return [new ClipboardItem({'image/png':blob})];
-    }})`);
-    await click('#object-reference-paste');
-    await until(`!annotationEditor.referenceImports.size&&activeAnnotation().data.reference_image_id!==${JSON.stringify(referenceImage)}`,'Paste button replaces an existing reference');
+      const clip=new DataTransfer();
+      clip.items.add(new File([blob],'replacement.png',{type:'image/png'}));
+      $('object-reference-paste-target').dispatchEvent(new ClipboardEvent('paste',{clipboardData:clip,bubbles:true,cancelable:true}));
+    })()`);
+    await until(`!annotationEditor.referenceImports.size&&activeAnnotation().data.reference_image_id!==${JSON.stringify(referenceImage)}`,'pasting in the field replaces an existing reference');
     await click('#annotation-undo');
     assert.equal(await evaluate('activeAnnotation().data.reference_image_id'),referenceImage,'undo restores the reference after a clipboard replacement');
     await evaluate('delete navigator.clipboard.read');
@@ -732,17 +815,15 @@ const {spawn} = require('node:child_process');
     await click('#object-reference-preview'); await until(`document.querySelector('#object-reference-large').naturalWidth===800`,'large reference loaded');
     assert.equal(await evaluate(`document.querySelector('#object-reference-dialog').open`),true);
     await key('Escape'); assert.equal(await evaluate(`document.querySelector('#object-reference-dialog').open`),false);
-    const uploadPath=path.join(temp,'replacement.png');
-    const replacement=await evaluate(`(()=>{const c=document.createElement('canvas');c.width=320;c.height=500;const x=c.getContext('2d');x.fillStyle='#367882';x.fillRect(0,0,320,500);return c.toDataURL('image/png').split(',')[1]})()`);
-    await fs.writeFile(uploadPath,Buffer.from(replacement,'base64'));
-    const documentRoot=await cdp('DOM.getDocument');
-    const input=await cdp('DOM.querySelector',{nodeId:documentRoot.root.nodeId,selector:'#object-reference-file'});
-    await cdp('DOM.setFileInputFiles',{nodeId:input.nodeId,files:[uploadPath]});
-    await until(`!annotationEditor.referenceImports.size&&activeAnnotation().data.reference_image_id!=='${referenceImage}'`,'upload replaces single image');
-    await click('#annotation-undo');
-    assert.equal(await evaluate('activeAnnotation().data.reference_image_id'),referenceImage,'undo restores previous reference');
+    assert.equal(await evaluate(`$('object-reference-remove').dataset.reviewIcons`),'remove','reference removal uses the trash icon');
+    assert.equal(await evaluate(`$('object-reference-remove').getAttribute('aria-label')`),'Remove reference image');
     await click('#object-reference-remove'); assert.equal(await evaluate('activeAnnotation().data.reference_image_id'),undefined);
+    assert.deepEqual(await footprintColours(),missingImageColours,'removing the saved thumbnail makes the draft orange');
     await click('#annotation-undo'); assert.equal(await evaluate('activeAnnotation().data.reference_image_id'),referenceImage);
+    assert.deepEqual(await footprintColours(),referenceImageColours,'undoing removal restores the usual colours');
+    await click('#object-auction-ref'); await cdp('Input.insertText',{text:'#millea-select-1340'});
+    assert.deepEqual(await footprintColours(),['rgb(0, 128, 0)','rgba(74, 222, 128, 0.133)'],'a footprint with both references is green');
+    await click('#annotation-undo');
     await evaluate(`activeAnnotation().data.label='Renamed reference statue';syncAnnotationUI()`);
     await click('#annotation-save');await until('!annotationDirty(activeAnnotation())','rename saved');
     assert.equal(await evaluate(`document.querySelector('#object-public-id').value`),publicId,'renaming retains permanent ID');
@@ -757,6 +838,18 @@ const {spawn} = require('node:child_process');
     assert.deepEqual(await indexNames(),['Renamed reference statue']);
     assert.equal(await evaluate(`document.querySelector('#object-index-body tr').cells[4].textContent`),publicId);
     await until(`document.querySelector('#object-index-body .object-reference-thumbnail img')?.naturalWidth>0`,'index reference thumbnail loaded');
+    for (const [width, height] of [[1540, 1150], [430, 1000]]) {
+      await cdp('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: 1, mobile: width < 900});
+      const thumbnail = await evaluate(`(() => {
+        const button = document.querySelector('#object-index-body .object-reference-thumbnail');
+        const preview = button.getBoundingClientRect();
+        const cell = button.closest('td').getBoundingClientRect();
+        return {width: preview.width, height: preview.height, fits: preview.right <= cell.right && preview.bottom <= cell.bottom};
+      })()`);
+      assert.deepEqual(thumbnail, {width: 162, height: 144, fits: true}, 'the larger thumbnail fits its cell');
+      assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'enlarged thumbnails keep horizontal overflow inside the index');
+    }
+    await cdp('Emulation.setDeviceMetricsOverride', {width: 1540, height: 1150, deviceScaleFactor: 1, mobile: false});
     await click('#object-index-body .object-reference-thumbnail');
     assert.equal(await evaluate(`document.querySelector('#object-reference-dialog').open`),true);
     await until(`$('object-reference-large').naturalWidth===800`,'index reference dialog finished sizing');
@@ -781,9 +874,11 @@ const {spawn} = require('node:child_process');
       await selectValue('#object-list',referenceObject);
       assert.equal(await evaluate('annotationEditor.referenceView'),'objects','object picker keeps the table visible');
       await click('#object-index-body tr.selected-object td:last-child button');
-      assert.equal(await evaluate('annotationEditor.referenceView'),'objects','Go to keeps the table visible');
+      assert.equal(await evaluate('annotationEditor.referenceView'),'photo','Go to opens Photo and annotations');
+      assert.equal(await evaluate(`$('reference-photo').getAttribute('aria-pressed')`),'true');
+      assert.equal(await evaluate(`$('annotation-editor').hidden`),false);
+      assert.equal(await evaluate('annotationEditor.objectId'),referenceObject);
     }
-    await click('#reference-photo');
     await evaluate(`selectEditorObject('${referenceObject}');duplicateEditorObject()`);
     assert.equal(await evaluate('activeAnnotation().data.object_id'),undefined,'copy waits for its own ID');
     await click('#annotation-save');await until('!annotationDirty(activeAnnotation())','duplicate saved with reference');
@@ -814,7 +909,7 @@ const {spawn} = require('node:child_process');
     await key('Escape');assert.equal(await evaluate(`document.querySelector('#image-viewer').open`),false);
     await fs.writeFile(path.join(previews,'review-saved-catalog.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
     assert.deepEqual(errors,[]);
-    console.log('Plan rotation, compact review layout, permanent object IDs and reference images passed: rotated drawing/dragging, screen-direction nudges, fit/pan/zoom, unchanged saved coordinates, bounded panes, table search/sort, clipboard paste, upload/replacement/removal/undo, thumbnails/enlargement, duplication, export and server restart.');
+    console.log('Plan rotation, compact review layout, permanent object IDs and reference images passed: rotated drawing/dragging, screen-direction nudges, fit/pan/zoom, unchanged saved coordinates, bounded panes, table search/sort, clipboard paste/replacement/removal/undo, thumbnails/enlargement, duplication, export and server restart.');
   } finally {
     if(closeBrowser)await closeBrowser().catch(()=>{});ws?.close();browser?.unref();await stopServer();
     const resolved = path.resolve(temp), tempRoot = path.resolve(os.tmpdir()) + path.sep;

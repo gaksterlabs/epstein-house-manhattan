@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "id": "F5-EXTERIOR-001",
+  "floor_key": "floor5",
+  "page_id": "EFTA00258225",
+  "slab_id": "F5-SLAB-001",
+  "source": "A-106 external hatch faces, read on the registered sheet. Side names face the rear.",
+  "thickness_samples_px": {
+    "left": [[1110, 1472], [1110, 1452]],
+    "right": [[1120, 417], [1120, 438]],
+    "rear": [[604, 465], [625, 465]],
+    "front": [[2304, 521], [2291, 521]]
+  },
+  "end_returns_px": {
+    "left": [2332, 1442],
+    "right": [2321, 441]
+  },
+  "projections_px": [
+    [[2365, 1290], [2365, 1275], [2365, 1194], [2365, 1178]],
+    [[2363, 992], [2363, 975], [2363, 895], [2363, 879]],
+    [[2361, 693], [2361, 676], [2361, 596], [2361, 580]]
+  ],
+  "notes": [
+    "Each projection lists outer left, inner left, inner right and outer right along the return tips.",
+    "Straighten the returns perpendicular to the main front. Bridge future windows at the outside tip using front thickness.",
+    "Height to the provisional ceiling is uniform. Projection support, local pilasters, slopes and dormer detailing are unresolved."
+  ]
+}

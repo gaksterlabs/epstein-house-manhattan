@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exterior wall inspection</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<header>
+  <svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6H26V30M6 2V26H30M6 16H16V6M16 20V26M21 16H26"/></svg>
+  <h1>9 East 71st Street</h1><span id="level"></span>
+  <span class="title">Stage 2 &nbsp; / &nbsp; Exterior walls</span>
+  <span class="badge">Awaiting visual review</span>
+</header>
+<main>
+<aside class="left">
+  <div class="section">
+    <h2>Layers</h2>
+    <div class="row"><button id="show">Show all</button><button id="hide">Hide all</button></div>
+    <div id="paper"></div>
+    <select id="source" aria-label="Blueprint source"></select>
+    <label class="range">Opacity <input type="range" id="paper-alpha" min="0" max="100" value="90"><output></output></label>
+    <button id="sheet" aria-pressed="false">View full sheet</button>
+  </div>
+  <div class="section">
+    <div id="model"></div>
+    <label class="range">Slab opacity <input type="range" id="model-alpha" min="0" max="100" value="44"><output></output></label>
+    <div id="envelope"></div>
+    <label class="range">Wall opacity <input type="range" id="wall-alpha" min="0" max="100" value="85"><output></output></label>
+    <div class="row" id="style">
+      <button id="solid" aria-pressed="true">Solid</button>
+      <button id="wire" aria-pressed="false">Wireframe</button>
+    </div>
+    <p id="model-note" hidden>Switch to the drawing dimensions to inspect the model.</p>
+  </div>
+  <div class="section">
+    <label class="master"><input id="traces" type="checkbox">2D geometry</label>
+    <label class="range">Opacity <input type="range" id="trace-alpha" min="0" max="100" value="90"><output></output></label>
+    <div id="traced"></div>
+  </div>
+  <div class="section">
+    <h3>Guides</h3><div id="guides"></div>
+    <p>Solo shows one layer. Click it again to restore the previous view.</p>
+  </div>
+  <div class="section">
+    <h3>Saved evidence</h3>
+    <select id="object" aria-label="Inspect a source object"></select>
+    <p>Pick a trace or choose an ID. Save corrections in Room Evidence Review, then rebuild this view.</p>
+    <a id="review" target="_blank" rel="noopener">Open Room Evidence Review ↗</a>
+  </div>
+</aside>
+<section class="stage">
+  <nav>
+    <select id="projection" aria-label="Projection"><option>Orthographic</option><option>Perspective</option></select>
+    <button id="top">Top</button><button id="iso">Iso</button>
+    <select id="elevation" aria-label="Elevation view"><option value="">Elevation</option><option>Front</option><option>Rear</option><option>Left</option><option>Right</option></select>
+    <button id="fit">Fit</button><button id="reset">Reset</button>
+    <button id="measure" aria-pressed="false">Measure</button>
+  </nav>
+  <div id="viewport">
+    <svg id="lines" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <div class="corner" id="hint"></div>
+    <div id="measurement" hidden><span></span> <button id="clear">Clear</button></div>
+    <div id="failure" role="alert" hidden></div>
+  </div>
+  <footer><span id="position">Move over the plan for coordinates</span><span id="height"></span></footer>
+</section>
+<aside class="right">
+  <div class="section" id="selection" hidden>
+    <button class="close" aria-label="Close selection" id="dismiss">×</button>
+    <h3>Source object</h3><div id="properties"></div>
+  </div>
+  <div class="section">
+    <h2>Plan dimensions</h2>
+    <select id="frame" aria-label="Calibration frame"><option value="drawing">Drawing · approved</option><option value="shared">Shared grid · comparison only</option></select>
+    <div id="wall-info">
+      <h3 id="wall-id"></h3>
+      <div id="wall-values"></div>
+      <p>Thicknesses estimated from A-106 hatching. Uniform height and closed window spans are provisional. The three projections extend beyond the approved slab.</p>
+    </div>
+    <div id="slab-info">
+      <h3 id="slab-id"></h3>
+      <div id="slab-values"></div>
+      <p id="slab-sources"></p>
+      <details><summary>Inspect footprint corners</summary>
+        <p>Choose a corner to compare its position to the corresponding sheet mark.</p>
+        <div id="corners"></div>
+      </details>
+    </div>
+  </div>
+  <div class="section">
+    <h3>Calibration</h3>
+    <div id="metrics"></div>
+    <p id="datum"></p>
+  </div>
+  <div class="section">
+    <h3>Reference distances · m</h3>
+    <table><thead><tr><th>Span</th><th>Initial</th><th>Print</th><th>View</th></tr></thead><tbody id="distances"></tbody></table>
+    <p>Click a span to measure its sheet marks. The sheet fit uses the first two spans as controls.</p>
+    <details><summary>Check the original SVG grid</summary><div id="grid-values"></div>
+    <p>These are construction lines in the redrawn plan. The printed marks above use different endpoints.</p></details>
+    <div class="notice" id="warning"></div>
+  </div>
+  <div class="section">
+    <h3>Image registration</h3>
+    <div id="quality"></div>
+    <details id="residuals"><summary>Inspect held-out checks</summary><div id="check-list"></div></details>
+    <p>Blue marks locate the trace. Orange marks locate the registered sheet. Residuals describe image alignment only.</p>
+    <a href="calibration.json" target="_blank" rel="noopener">View calibration data ↗</a>
+  </div>
+</aside>
+</main>
+<!-- VIEWER -->
+</body>
+</html>

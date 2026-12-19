@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.2.0",
+  "exterior": "house-plan/_reconstruction/floor5-exterior.json",
+  "floor_key": "floor5",
+  "primary_frame": "drawing",
+  "slab": {
+    "id": "F5-SLAB-001",
+    "footprint": "dimension_chain_rectangle",
+    "section_evidence": "house-plan/_room-evidence/vertical-dimensions.json",
+    "left_chain_marks_px": {
+      "front": [2311, 1462],
+      "rear": [610, 1475]
+    }
+  },
+  "sheet": "A-106",
+  "page_id": "EFTA00258225",
+  "frame_basis": "c398de3c937f331b20e3b5eb33ea6b178641435a8c82d3338ac5ff02c1a4b1da",
+  "editor_sha256": "50e48e4f144f339bf25bd0d7fbd4f0c43dfb95fa21b5034c6bca6456e16c869d",
+  "reference_m": {
+    "width": 15.24,
+    "main_depth": 28.194,
+    "floor_depth": 26.365,
+    "setback": 1.829
+  },
+  "provisional_m": {
+    "ceiling_height": 3.0,
+    "slab_thickness": 0.3,
+    "exterior_wall": 0.45,
+    "structural_wall": 0.3,
+    "partition_wall": 0.15
+  },
+  "grid_svg_px": {
+    "origin": [215, 2178.4],
+    "right": [1215, 2178.4],
+    "rear": [215, 328.4],
+    "front": [215, 2058.4]
+  },
+  "drawing_inches": {
+    "width": 600,
+    "main_depth": 1106,
+    "front_offset": 86,
+    "rear_offset": 46,
+    "rear_segment": 507,
+    "front_segment": 467
+  },
+  "outer_dimension_intersections_px": {
+    "front_left": [2460, 1461],
+    "front_right": [2453, 408],
+    "rear_right": [523, 420],
+    "rear_left": [531, 1476]
+  },
+  "chain_marks_px": {
+    "rear": [603, 419],
+    "centre": [1489, 415],
+    "front": [2303, 409]
+  },
+  "notes": [
+    "The drawing comparison tentatively places the front end of the overall dimension at the building line. The shared grid remains independent.",
+    "The transverse and longitudinal chains reference drawing extension lines. Neither establishes wall faces, dormer extent or slab coverage.",
+    "Patch pairs are [trace x, trace y, sheet x, sheet y]. See docs/incremental-reconstruction.md for selection and limitations."
+  ],
+  "control_pairs": [
+    [225, 605, 1043.796, 1334.624],
+    [225, 795, 1195.752, 1332.127],
+    [225, 1365, 1657.699, 1327.187],
+    [130, 1555, 1810.482, 1410.454],
+    [320, 320, 809.567, 1255.869],
+    [320, 795, 1194.815, 1249.359],
+    [415, 1080, 1425.121, 1163.421],
+    [605, 225, 727.399, 1006.905],
+    [510, 985, 1354.593, 1082.074],
+    [510, 1270, 1578.977, 1080.082],
+    [510, 1935, 2113.878, 1078.805],
+    [700, 415, 883.346, 918.721],
+    [700, 700, 1114.453, 916.952],
+    [700, 1365, 1655.269, 912.811],
+    [795, 1745, 1959.876, 829.393],
+    [795, 2125, 2268.568, 827.213],
+    [985, 795, 1187.395, 666.179],
+    [985, 1175, 1497.553, 664.371],
+    [890, 1745, 1959.415, 745.59],
+    [890, 1840, 2036.769, 745.092],
+    [1080, 225, 718.724, 588.546],
+    [1080, 415, 876.355, 586.837],
+    [1175, 1175, 1496.069, 499.186],
+    [1175, 1365, 1652.04, 499.344],
+    [1080, 2030, 2190.604, 581.702]
+  ],
+  "check_pairs": [
+    [225, 225, 733.986, 1340.561],
+    [225, 985, 1349.812, 1330.48],
+    [130, 2030, 2192.913, 1410.442],
+    [320, 605, 1042.762, 1251.766],
+    [415, 1270, 1579.672, 1162.827],
+    [605, 795, 1191.986, 999.553],
+    [605, 1650, 1882.692, 996.456],
+    [795, 225, 724.087, 838.999],
+    [700, 1175, 1499.789, 913.127],
+    [795, 2030, 2189.121, 828.645],
+    [985, 415, 878.308, 669.744],
+    [985, 1365, 1654.146, 665.211],
+    [1175, 700, 1108.705, 502.739],
+    [1175, 1650, 1881.29, 500.915]
+  ]
+}

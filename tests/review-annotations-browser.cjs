@@ -80,6 +80,110 @@ const {spawn} = require('node:child_process');
     await navigate( {url: origin});
     await until('typeof annotationEditor!=="undefined"&&annotationEditor.initialized&&document.querySelectorAll("#gallery .annotate-photo").length>0', 'current room photos selectable');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"', 'reference image loaded');
+    if (process.argv.includes('--furnishing-types-only')) {
+      await click('#gallery .annotate-photo');
+      await evaluate('box=[100,700,1300,1400];setBox()');
+      await click('#draw-rectangle');
+      const start = await planPoint(250, 1050), end = await planPoint(450, 1250);
+      await mouse('mousePressed', start, {button:'left', buttons:1, clickCount:1});
+      await mouse('mouseMoved', end, {button:'left', buttons:1});
+      await mouse('mouseReleased', end, {button:'left', buttons:0, clickCount:1});
+      await evaluate("$('plan').focus()");
+      await key('ArrowRight');
+      await click('#on-benchtop');
+      await click('#annotation-save');
+      await until('activeAnnotation().revision===1&&!annotationDirty(activeAnnotation())', 'rectangle saved');
+      const original = (await snapshot()).furnishings[0];
+      const id = original.annotation_id;
+      const select = '#object-footprint-type';
+      const options = await evaluate(`Array.from(document.querySelector('${select}').options, o => [o.value, o.textContent])`);
+      assert.deepEqual(options, [
+        ['bed', 'Bed'], ['benchtop', 'Benchtop'], ['cabinet', 'Cabinet'], ['chair_couch', 'Chair-Couch'],
+        ['chair_single', 'Chair-Single'], ['closet', 'Closet / built-in cupboard'], ['curtain', 'Curtain'],
+        ['fireplace', 'Fireplace'], ['rectangle', 'Furnishing rectangle'], ['lamp', 'Lamp'], ['mirror', 'Mirror'],
+        ['picture_painting', 'Picture/Painting'], ['sculpture', 'Sculpture'], ['shower_bath', 'Shower/Bath'],
+        ['side_table', 'Side-table'], ['table', 'Table'], ['telephone', 'Telephone']
+      ]);
+      for (const [type, label] of options.filter(([type]) => !['rectangle', 'closet', 'benchtop'].includes(type))) {
+        await selectValue(select, type);
+        assert.deepEqual(await evaluate('activeAnnotation().data'), {...original.data, shape_type: type});
+        assert.equal(await evaluate(`document.querySelector('#annotation-layer [data-object-id="${id}"] > title').textContent`), label);
+      }
+      await selectValue(select, 'mirror');
+      await click('#annotation-undo');
+      assert.equal(await evaluate('activeAnnotation().data.shape_type'), 'telephone');
+      await selectValue(select, 'mirror');
+      const corner = await planPoint(...original.data.points_px[0]);
+      const resized = {x: corner.x - 15, y: corner.y - 10};
+      await mouse('mousePressed', corner, {button:'left', buttons:1, clickCount:1});
+      await mouse('mouseMoved', resized, {button:'left', buttons:1});
+      await mouse('mouseReleased', resized, {button:'left', buttons:0});
+      const points = await evaluate('activeAnnotation().data.points_px');
+      assert.notDeepEqual(points, original.data.points_px);
+      assert.deepEqual(points[2], original.data.points_px[2]);
+      const [a, b, , d] = points;
+      assert.ok(Math.abs((b[0] - a[0]) * (d[0] - a[0]) + (b[1] - a[1]) * (d[1] - a[1])) < 1e-6);
+      await click('#annotation-undo');
+      assert.deepEqual(await evaluate('activeAnnotation().data.points_px'), original.data.points_px);
+      await click('#annotation-save');
+      await until('activeAnnotation().revision===2&&!annotationDirty(activeAnnotation())', 'typed footprint saved');
+      await stopServer(); await startServer(); await navigate({url: origin});
+      await until('typeof annotationEditor!=="undefined"&&annotationEditor.initialized', 'typed footprints reloaded');
+      await selectValue('#object-list', id);
+      assert.equal(await evaluate(`document.querySelector('${select}').value`), 'mirror');
+      assert.deepEqual((await snapshot()).furnishings[0].data, {...original.data, shape_type: 'mirror'});
+      assert.deepEqual(errors, []);
+      console.log('Furnishing types browser passed');
+      return;
+    }
+    if (process.argv.includes('--polygon-wall-only')) {
+      await click('#gallery .annotate-photo');
+      await evaluate(`box=[100,700,1300,1400];setBox();$('plan').focus()`);
+      await key('9');
+      for (const point of [[280,1070],[720,1070],[720,1160],[410,1160],[410,1410],[280,1410]]) {
+        await clickAt(await planPoint(...point));
+      }
+      await key('Enter');
+      const id = await evaluate('activeAnnotation().id');
+      const object = `#annotation-layer [data-object-id="${id}"]`;
+      assert.equal(await evaluate('activeAnnotation().data.shape_type'), 'polygon');
+      await click('#on-benchtop');
+      await click('#annotation-save');
+      await until('activeAnnotation().revision===1&&!annotationDirty(activeAnnotation())', 'furnishing polygon saved');
+      const original = (await snapshot()).furnishings.find(r => r.annotation_id === id);
+      assert.equal(original.data.points_px.length, 6);
+      assert.equal(original.data.photo_ids.length, 1);
+
+      await click('#show-architecture');
+      await click('#object-convert-polygon');
+      assert.equal(await evaluate('activeAnnotation().id'), id);
+      assert.equal(await evaluate('activeAnnotation().data.on_benchtop'), undefined);
+      assert.equal(await evaluate(`document.querySelector('${object}').dataset.locked`), 'true');
+      assert.equal(await evaluate(`document.querySelector('${object} polygon').getAttribute('fill')`), '#80808066');
+      await click('#show-furnishings');
+      assert.ok(await evaluate(`!!document.querySelector('${object}')`));
+      await click('#annotation-undo');
+      assert.equal(await evaluate('activeAnnotation().data.shape_type'), 'polygon');
+      assert.equal(await evaluate('activeAnnotation().data.on_benchtop'), true);
+
+      await click('#object-convert-polygon');
+      await lockedDrag(id);
+      await click('#annotation-save');
+      await until('activeAnnotation().revision===2&&!annotationDirty(activeAnnotation())', 'polygon wall saved');
+      const {on_benchtop, ...data} = original.data;
+      const converted = (await snapshot()).furnishings.find(r => r.annotation_id === id);
+      assert.deepEqual(converted.data, {...data, shape_type: 'wall_polygon'});
+      await stopServer(); await startServer(); await navigate({url: origin});
+      await until('annotationEditor.initialized', 'polygon wall reloaded');
+      assert.deepEqual((await snapshot()).furnishings, [converted]);
+      await selectValue('#object-list', id);
+      await click('#object-convert-polygon');
+      assert.equal(await evaluate('activeAnnotation().data.shape_type'), 'polygon');
+      assert.equal(await evaluate(`document.querySelector('${object}').dataset.locked`), 'false');
+      assert.deepEqual(errors, []);
+      console.log('Polygon wall editor passed: native drawing, conversion, wall style and lock, undo, save and server restart.');
+      return;
+    }
     if (process.argv.includes('--benchtop-only')) {
       await evaluate(`box=[100,700,1300,1400];setBox();$('plan').focus()`);
       const draw = async (shortcut, a, b) => {
@@ -135,7 +239,7 @@ const {spawn} = require('node:child_process');
       const id=await evaluate('annotationEditor.objectId'), before=await evaluate('structuredClone(activeAnnotation().data)');
       await selectValue('#object-footprint-type','closet');
       assert.deepEqual(await evaluate('activeAnnotation().data'),{...before,shape_type:'closet'});
-      assert.equal(await evaluate('document.querySelector("#closet-help").hidden'),false);
+      assert.equal(await evaluate('document.querySelector("#object-footprint-type").value'),'closet');
       assert.equal(await evaluate(`document.querySelector('[data-object-id="${id}"] .plan-symbol').dataset.symbolType`),'closet');
       await click('#annotation-undo');assert.deepEqual(await evaluate('activeAnnotation().data'),before);
       await selectValue('#object-footprint-type','closet');await click('#annotation-save');
@@ -437,12 +541,51 @@ const {spawn} = require('node:child_process');
       const fit=Math.min((viewport.clientWidth-2)/image.naturalWidth,(viewport.clientHeight-2)/image.naturalHeight);
       return Math.abs(image.getBoundingClientRect().width-image.naturalWidth*fit)<2;})()`,'photo refits after window resize');
     const fittedPhoto=await photoLayout();
+    const photoPoint = await evaluate(`(() => {
+      const image = $('selected-photo').getBoundingClientRect();
+      return {x: Math.round(image.left + image.width * 0.65), y: Math.round(image.top + image.height * 0.4)};
+    })()`);
+    const photoZoom = () => evaluate("$('photo-zoom').valueAsNumber");
+    const wheelPhoto = deltaY => mouse('mouseWheel', photoPoint, {deltaX: 0, deltaY});
+    await wheelPhoto(100);
+    assert.equal(await photoZoom(), 100, 'wheel down respects minimum photo zoom');
+    await wheelPhoto(-100);
+    assert.equal(await photoZoom(), 125, 'wheel up advances the photo zoom slider');
+    assert.ok((await photoLayout()).imageWidth > fittedPhoto.imageWidth, 'wheel zoom enlarges the photo');
+    const modifiedWheelDefaults = await evaluate(`['altKey', 'ctrlKey', 'metaKey', 'shiftKey'].map(key =>
+      document.querySelector('.photo-view').dispatchEvent(new WheelEvent('wheel', {
+        deltaY: -100, [key]: true, bubbles: true, cancelable: true
+      })))`);
+    assert.deepEqual(modifiedWheelDefaults, [true, true, true, true], 'modified wheels keep their default behavior');
+    await evaluate(`$('photo-navigation').dispatchEvent(new WheelEvent('wheel', {deltaY: -100, bubbles: true}))`);
+    assert.equal(await photoZoom(), 125, 'modified or outside wheel events leave photo zoom alone');
+    await wheelPhoto(100);
+    assert.equal(await photoZoom(), 100, 'wheel down reduces photo zoom by one step');
     await evaluate('document.querySelector("#photo-zoom").value="400";document.querySelector("#photo-zoom").dispatchEvent(new Event("input"))');
+    await evaluate(`(() => {
+      const view = $('selected-photo').parentElement;
+      view.scrollLeft = (view.scrollWidth - view.clientWidth) * 0.4;
+      view.scrollTop = (view.scrollHeight - view.clientHeight) * 0.4;
+    })()`);
+    await wheelPhoto(-100);
+    assert.equal(await photoZoom(), 400, 'wheel up respects maximum photo zoom');
     const zoomedPhoto=await photoLayout();
     assert.ok(Math.abs(zoomedPhoto.editorHeight-fittedPhoto.editorHeight)<2,'photo zoom does not change panel height');
     assert.ok(Math.abs(zoomedPhoto.photoHeight-fittedPhoto.photoHeight)<2,'photo zoom stays within its allocated viewport');
-    // Scrollbars appearing at 400% can reduce the fitted width by a few percent.
-    assert.ok(zoomedPhoto.imageWidth>fittedPhoto.imageWidth*3.8&&zoomedPhoto.imageWidth<=fittedPhoto.imageWidth*4+2,'photo zoom enlarges the image inside the viewport: '+JSON.stringify({fittedPhoto,zoomedPhoto}));
+    assert.ok(Math.abs(zoomedPhoto.imageWidth-fittedPhoto.imageWidth*4)<2,'scrollbars do not change the photo zoom scale');
+    const imageRect = () => evaluate(`new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {
+      resolve($('selected-photo').getBoundingClientRect().toJSON());
+    })))`);
+    const beforeWheel = await imageRect();
+    const imageX = (photoPoint.x - beforeWheel.left) / beforeWheel.width;
+    const imageY = (photoPoint.y - beforeWheel.top) / beforeWheel.height;
+    for (const [delta, zoom] of [[100, 375], [-100, 400]]) {
+      await wheelPhoto(delta);
+      assert.equal(await photoZoom(), zoom, 'wheel zoom adjusts the panned photo');
+      const image = await imageRect();
+      assert.ok(Math.abs(image.left + imageX * image.width - photoPoint.x) < 2, 'wheel zoom keeps the horizontal point under the cursor');
+      assert.ok(Math.abs(image.top + imageY * image.height - photoPoint.y) < 2, 'wheel zoom keeps the vertical point under the cursor');
+    }
     await evaluate('document.querySelector("#photo-zoom").value="100";document.querySelector("#photo-zoom").dispatchEvent(new Event("input"))');
     await evaluate('document.querySelector("#plan-panel").scrollIntoView({block:"start"})');
     await fs.writeFile(path.join(previews,'annotation-matched-panels-desktop.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
@@ -722,6 +865,7 @@ const {spawn} = require('node:child_process');
     assert.equal(await evaluate('activeAnnotation().data.label'),'Wall_01');
     assert.ok(await evaluate('document.querySelector("#object-type").textContent.includes("Type: Wall · Locked")'));
     assert.equal(await evaluate(`document.querySelector('[data-object-id="${wallId}"] polygon').getAttribute('stroke')`),'#3f3f3f');
+    assert.equal(await evaluate(`getComputedStyle(document.querySelector('[data-object-id="${wallId}"] polygon')).stroke`),'rgb(63, 63, 63)','walls keep their architectural colour');
     assert.equal(await evaluate(`document.querySelector('[data-object-id="${wallId}"] polygon').getAttribute('fill')`),'#80808066');
     await clickAt(await planPoint(900,1700));
     assert.equal(await evaluate('annotationEditor.objectId'),doorId,'door remains selectable over a wall drawn later');
@@ -778,6 +922,11 @@ const {spawn} = require('node:child_process');
       assert.equal(await evaluate('activeAnnotation().data.label'),type[0].toUpperCase()+type.slice(1)+'_01');
       assert.equal(await evaluate('document.querySelector("#object-type").textContent'),'Type: '+type[0].toUpperCase()+type.slice(1));
       symbolPaths.push(await evaluate(`Array.from(document.querySelectorAll('[data-object-id="${id}"] .plan-symbol path'),p=>p.getAttribute('d')).join('|')`));
+      const symbolColour=await evaluate(`(()=>{
+        const {stroke,fill}=getComputedStyle(document.querySelector('[data-object-id="${id}"] .plan-symbol path'));
+        return [stroke,fill];
+      })()`);
+      assert.deepEqual(symbolColour,['rgb(198, 93, 0)','rgba(255, 140, 0, 0.2)'],`${type} without a thumbnail has an orange outline and shading`);
       const beforeMove=await evaluate('activeAnnotation().data.points_px');
       const center=await evaluate(`(()=>{const p=activeAnnotation().data.points_px;const c=new DOMPoint((p[0][0]+p[2][0])/2,(p[0][1]+p[2][1])/2).matrixTransform(document.querySelector('#plan').getScreenCTM());return {x:c.x,y:c.y};})()`);
       const movedCenter={x:center.x+6,y:center.y+4};
@@ -824,7 +973,7 @@ const {spawn} = require('node:child_process');
     assert.deepEqual((await snapshot()).furnishings.find(r=>r.annotation_id===wallId),savedWall,'wall classification and geometry survive restart');
     assert.equal((await snapshot()).furnishings.find(r=>r.annotation_id===doorId).data.door_leaves,2,'door swing survives restart');
     assert.equal((await snapshot()).furnishings.find(r=>r.annotation_id===windowId).data.shape_type,'window','window survives restart');
-    assert.equal((await snapshot()).schema_version,'1.9.0');
+    assert.equal((await snapshot()).schema_version,'1.11.0');
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"', 'restarted source plan ready');
     await evaluate('document.querySelector("#plan").focus()');await key('Enter',false,undefined,2);
     await until('annotationEditor.photoId===' + JSON.stringify(image2), 'save and next selects the next shown photo');
@@ -983,8 +1132,8 @@ const {spawn} = require('node:child_process');
     await fs.writeFile(path.join(previews,'annotation-open-space-desktop.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
     const beforeObjectNotes=await snapshot(),objectNote='Drawer unit with three compartments.\nMaterial and dimensions remain estimates.',doorNote='Check the door swing against the corridor photograph.';
     await selectValue('#object-list',objectId);
-    assert.ok(await evaluate('document.querySelector("#object-notes").getBoundingClientRect().height>0'),'object notes are visible without expanding photo notes');
-    assert.ok(await evaluate('document.querySelector("#object-notes-context").textContent.includes("Desk_01")'),'notes identify the selected object');
+    assert.equal(await evaluate('document.querySelector("#object-notes").getBoundingClientRect().height'),62.5,'object notes start at half height');
+    assert.equal(await evaluate('document.querySelector("#object-name").value'),'Desk_01','the name field identifies the selected object');
     assert.equal(await evaluate('document.querySelector("#photo-notes-field").hidden'),true,'photo notes are hidden while editing an object');
     await click('#object-notes');await key('a',false,undefined,2);await cdp('Input.insertText',{text:objectNote});
     assert.equal(await evaluate('activeAnnotation().data.notes'),objectNote,'native typing edits object notes');
@@ -994,14 +1143,41 @@ const {spawn} = require('node:child_process');
     await evaluate(`selectEditorPhoto(${JSON.stringify(imageId)},false,true)`);
     const originalPhotoNote=beforeObjectNotes.cameras.find(c=>c.annotation_id===imageId).data.notes;
     assert.equal(await evaluate('document.querySelector("#annotation-notes").value'),originalPhotoNote,'switching to a photo restores its own notes');
-    assert.equal(await evaluate('document.querySelector("#object-notes-field").hidden'),true,'object note field is hidden for photo selection');
+    assert.equal(await evaluate('document.querySelector("#object-notes").getClientRects().length'),0,'object note field is hidden for photo selection');
     await selectValue('#object-list',objectId);
     assert.equal(await evaluate('document.querySelector("#object-notes").value'),objectNote,'object note draft survives object and photo selection changes');
     await click('#annotation-undo');
     assert.equal(await evaluate('document.querySelector("#object-notes").value'),beforeObjectNotes.furnishings.find(r=>r.annotation_id===objectId).data.notes,'Undo restores the previous object note');
     await click('#object-notes');await key('a',false,undefined,2);await cdp('Input.insertText',{text:objectNote});
-    await click('#annotation-save');await until('!annotationDirty(activeAnnotation())','object notes saved');
+    const auctionRef = '#millea-select-1340';
+    const objectStroke = (part = 'polygon') => evaluate(`getComputedStyle(document.querySelector('#annotation-layer [data-object-id="${objectId}"] > ${part}')).stroke`);
+    const objectFill = () => evaluate(`getComputedStyle(document.querySelector('#annotation-layer [data-object-id="${objectId}"] > polygon')).fill`);
+    const missingImageStroke = 'rgb(198, 93, 0)', missingImageFill = 'rgba(255, 140, 0, 0.2)';
+    assert.equal(await evaluate("$('object-auction-ref').value"), '', 'older objects start with a blank auction ref');
+    assert.equal(await objectStroke(), missingImageStroke, 'an object without a reference image has an orange outline');
+    assert.equal(await objectFill(), missingImageFill, 'an object without a reference image has translucent orange shading');
+    await click('#object-auction-ref'); await cdp('Input.insertText', {text: auctionRef});
+    assert.equal(await evaluate('activeAnnotation().data.auction_ref'), auctionRef);
+    assert.equal(await objectStroke(), missingImageStroke, 'an auction ref keeps the outline orange while the image is missing');
+    assert.equal(await objectFill(), missingImageFill, 'an auction ref keeps the shading orange while the image is missing');
+    assert.equal(await objectStroke('circle[data-vertex="0"]'), missingImageStroke, 'selection handles use the same colour');
+    await click('#annotation-undo');
+    assert.equal(await evaluate("$('object-auction-ref').value"), '', 'undo restores the blank auction ref');
+    await click('#object-auction-ref'); await cdp('Input.insertText', {text: auctionRef});
+    await click('#reference-objects');
+    const indexAuctionRef = id => evaluate(`document.querySelector('#object-index-body tr[data-object-id="${id}"]').cells[$('object-index-sort-auctionRef').closest('th').cellIndex].textContent`);
+    assert.equal(await indexAuctionRef(objectId), auctionRef, 'the index shows the unsaved auction ref');
+    assert.equal(await evaluate(`document.querySelector('#object-index-body tr[data-object-id="${doorId}"]') === null`), true, 'visible doors are excluded from the index');
+    await evaluate(`$('object-index-search').value = 'no matching object'; $('object-index-search').dispatchEvent(new Event('input'))`);
+    await selectValue('#object-list', doorId);
+    assert.equal(await evaluate('annotationEditor.objectId'), doorId, 'doors remain selectable in the plan object picker');
+    assert.equal(await evaluate("$('object-index-search').value"), 'no matching object', 'selecting a door preserves the index search');
+    await selectValue('#object-list', objectId);
+    await click('#reference-photo');
+    assert.equal(await evaluate("$('object-auction-ref').value"), auctionRef, 'view switches retain the auction ref draft');
+    await click('#annotation-save');await until('!annotationDirty(activeAnnotation())','object notes and auction ref saved');
     await click('#annotation-close');await selectValue('#object-list',doorId);
+    assert.equal(await objectStroke(), missingImageStroke, 'the object stays orange when unselected');
     assert.equal(await evaluate('annotationEditor.photoId'),null,'an object can be edited without a selected photo');
     await click('#object-notes');await key('a',false,undefined,2);await cdp('Input.insertText',{text:doorNote});
     await click('#annotation-save');await until('!annotationDirty(activeAnnotation())','door notes saved without a selected photo');
@@ -1009,7 +1185,7 @@ const {spawn} = require('node:child_process');
     assert.deepEqual(afterObjectNotes.cameras,beforeObjectNotes.cameras,'object notes leave all saved photo annotations unchanged');
     for(const [id,note] of [[objectId,objectNote],[doorId,doorNote]]){
       const before=beforeObjectNotes.furnishings.find(r=>r.annotation_id===id),after=afterObjectNotes.furnishings.find(r=>r.annotation_id===id);
-      assert.deepEqual(after.data,{...before.data,notes:note},'saving object notes preserves geometry, names and photo links');
+      assert.deepEqual(after.data,{...before.data,notes:note,...(id===objectId ? {auction_ref:auctionRef} : {})},'saving object metadata preserves geometry, names and photo links');
       const history=await (await fetch(origin+`/api/editor/history?kind=furnishing&id=${id}`)).json();
       assert.ok(history.history.some(r=>r.data.notes===note),'object note is recorded in saved history');
     }
@@ -1025,7 +1201,10 @@ const {spawn} = require('node:child_process');
     for(const [id,note] of [[objectId,objectNote],[doorId,doorNote]]){
       await selectValue('#object-list',id);
       assert.equal(await evaluate('document.querySelector("#object-notes").value'),note,'each object note survives a server restart and page reload');
+      assert.equal(await evaluate("$('object-auction-ref').value"),id===objectId ? auctionRef : '', 'the editor reloads each object’s own auction ref');
     }
+    assert.equal(await objectStroke(), missingImageStroke, 'the orange outline survives a server restart');
+    assert.equal(await objectFill(), missingImageFill, 'the orange shading survives a server restart');
     const notesExport=await (await fetch(origin+'/api/editor/export')).json();
     assert.equal(notesExport.furnishings.find(r=>r.annotation_id===objectId).data.notes,objectNote,'object notes are included in JSON export');
     assert.deepEqual(errors, []);

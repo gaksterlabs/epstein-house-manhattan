@@ -12,7 +12,7 @@ function setup() {
   const floors = ['cellar', 'floor1', 'floor2', 'floor6', 'floor10'].map((key, i) => ({key, floor_id: key === 'cellar' ? 'Cellar' : 'F' + key.slice(5),
     trace_sha256: 'current', dimensions_px: [1344, 2400], entities: [space(`F${i}-A-S1`, [ring(0,0,100,100), ring(40,40,20,20)]),
       space(`F${i}-B-S1`, [[ring(200,0,100,100)], [ring(400,0,100,100)]], 'MultiPolygon')]}));
-  const context = vm.createContext({structuredClone, URLSearchParams, Option: class {}, state: {floors, photographs}, floor: floors[1], box: [0,0,1344,2400],
+  const context = vm.createContext({structuredClone, URLSearchParams, Option: class { constructor(text, value) { this.text = text; this.value = value; } }, state: {floors, photographs}, floor: floors[1], box: [0,0,1344,2400],
     displayedRoomName: r => r.entity_id.endsWith('A-S1') ? 'Study' : '',
     location: {search: '?floor=floor1&photo=old'}, history: {replaceState: (...args) => calls.push(['history', args[2]])},
     $: id => {if (!elements.has(id)) elements.set(id, {value: '', checked: false, replaceChildren() {}}); return elements.get(id);},
@@ -25,13 +25,38 @@ function setup() {
     syncAnnotationUI=()=>{}; fitSelectedPhoto=()=>{};
     selectEditorPhoto=(id)=>{annotationEditor.photoId=id;globalThis.calls.push(['photo',id]);};
     revealSelectedObjectIndex=()=>{};
-    globalThis.api={e:annotationEditor,rows:objectIndexRows,filtered:filteredObjectIndexRows,spaces:objectIndexSpaces,go:goToIndexedObject,openPhoto:openSelectedObjectPhoto};`, context);
+    globalThis.api={e:annotationEditor,rows:objectIndexRows,filtered:filteredObjectIndexRows,spaces:objectIndexSpaces,go:goToIndexedObject,openPhoto:openSelectedObjectPhoto,renderPicker:renderObjectPicker};`, context);
   context.calls = calls;
   const a = context.api;
   const data = (label, floor_key = 'floor1', points_px = ring(10,10,10,10)) => ({label, floor_key, points_px, frame_sha256: 'current', photo_ids: []});
   const record = (id, value, deleted = false) => a.e.records.set('furnishing:' + id, {kind: 'furnishing', annotation_id: id, data: value, deleted});
   return {a, floors, data, record, calls, elements};
 }
+
+test('object picker sorts current-floor labels alphabetically and retains selection after a rename', () => {
+  const {a, data, record, elements} = setup();
+  record('ten', data('Chair 10'));
+  record('two', data('chair 2'));
+  record('bench', data('Bench'));
+  record('duplicate', data('Bench'));
+  record('other-floor', data('Armchair', 'floor2'));
+  const picker = {
+    replaceChildren(...options) { this.options = options; },
+    append(option) { this.options.push(option); }
+  };
+  elements.set('object-list', picker);
+  a.e.activeKind = 'furnishing';
+  a.e.objectId = 'ten';
+  const ids = () => picker.options.map(option => option.value);
+  a.renderPicker();
+  assert.deepEqual(ids(), ['', 'bench', 'duplicate', 'two', 'ten']);
+
+  a.e.drafts.get('furnishing:ten').data.label = 'Armchair';
+  a.renderPicker();
+  assert.deepEqual(ids(), ['', 'ten', 'bench', 'duplicate', 'two']);
+  assert.equal(picker.options[1].text, 'Armchair *');
+  assert.equal(picker.value, 'ten');
+});
 
 test('index merges all floors and live drafts by ID, retaining duplicate names and excluding deletions/cameras', () => {
   const {a, data, record} = setup();
@@ -46,6 +71,29 @@ test('index merges all floors and live drafts by ID, retaining duplicate names a
   assert.deepEqual(Array.from(a.rows(), r => [r.id, r.name, r.floor]), [['first','Renamed chair','F6'], ['second','Blue_checkered_chair','F2'], ['new','Unsaved chair','F1']]);
   a.e.drafts.get('furnishing:first').data = null;
   assert.equal(a.rows().length, 2);
+});
+
+test('index excludes every Arch objects shape using the current draft regardless of plan visibility', () => {
+  const {a, data, record, elements} = setup();
+  for (const shape_type of ['wall', 'wall_polygon', 'door', 'window', 'open_space']) {
+    record(shape_type, {...data(`Architecture ${shape_type}`, 'floor2'), shape_type});
+  }
+  record('chair', {...data('Chair'), shape_type: 'rectangle'});
+  record('converted-wall', {...data('Converted wall'), shape_type: 'polygon'});
+  record('converted-furnishing', {...data('Converted furnishing'), shape_type: 'wall_polygon'});
+  for (const [id, shape_type] of [['converted-wall', 'wall_polygon'], ['converted-furnishing', 'polygon'], ['new-open-space', 'open_space']]) {
+    a.e.drafts.set('furnishing:' + id, {kind: 'furnishing', id, data: {...data(id), shape_type}});
+  }
+
+  const search = {value: ''};
+  const architecture = {checked: true};
+  elements.set('object-index-search', search);
+  elements.set('show-architecture', architecture);
+  assert.deepEqual(Array.from(a.filtered(), r => r.id), ['chair', 'converted-furnishing']);
+  architecture.checked = false;
+  assert.deepEqual(Array.from(a.filtered(), r => r.id), ['chair', 'converted-furnishing']);
+  search.value = 'Architecture';
+  assert.equal(a.filtered().length, 0);
 });
 
 test('permanent IDs stay searchable after renaming and sort numerically', () => {
@@ -104,6 +152,22 @@ test('notes include saved values and live edits, support searching/sorting, and 
   assert.deepEqual(Array.from(a.filtered(), r => r.id), ['saved', 'draft', 'blank']);
 });
 
+test('auction refs display saved values and draft edits, and can be searched and sorted', () => {
+  const {a, data, record, elements} = setup();
+  record('saved', {...data('Chair'), auction_ref: '#millea-select-1340'});
+  record('draft', {...data('Desk'), auction_ref: '#millea-estate-1200'});
+  record('blank', data('Lamp'));
+  const edited = {...data('Desk'), auction_ref: '#millea-select-1300'};
+  a.e.drafts.set('furnishing:draft', {kind: 'furnishing', id: 'draft', data: edited});
+  assert.deepEqual(Array.from(a.rows(), r => r.auctionRef), ['#millea-select-1340', '#millea-select-1300', '']);
+  elements.set('object-index-search', {value: 'MILLEA-SELECT-1300'});
+  assert.deepEqual(Array.from(a.filtered(), r => r.id), ['draft']);
+  elements.get('object-index-search').value = ''; a.e.objectIndexSort = 'auctionRef';
+  assert.deepEqual(Array.from(a.filtered(), r => r.id), ['blank', 'draft', 'saved']);
+  delete edited.auction_ref;
+  assert.equal(a.rows().find(r => r.id === 'draft').auctionRef, '');
+});
+
 test('EFTA numbers come from linked photos, strip prefixes/zeros/page suffixes and deduplicate documents', () => {
   const {a, data, record} = setup();
   const photos = ['EFTA00000124-000', 'EFTA00000014-000', 'EFTA00000124-001', 'other-photo', 'efta00000002', 'EFTA00000000-000'];
@@ -131,19 +195,22 @@ test('EFTA column searches both shortened numbers and full IDs and sorts natural
   assert.deepEqual(Array.from(a.filtered(), r => r.id), ['ten', 'two', 'blank']);
 });
 
-test('Go to selects the floor, space, linked photo and object while retaining the table and drafts', () => {
+test('Go to selects the floor, space, linked photo and object and opens annotations with drafts intact', () => {
   const {a, data, record, calls} = setup();
   record('chair', {...data('Blue_checkered_chair', 'floor2'), photo_ids: ['missing-photo', 'linked-photo']});
   a.e.drafts.set('camera:other', {kind:'camera', id:'other', data:{notes:'Keep this draft'}});
   a.e.referenceView = 'objects';
   a.go('chair');
-  assert.equal(a.e.referenceView, 'objects'); assert.equal(a.e.activeKind, 'furnishing'); assert.equal(a.e.objectId, 'chair');
+  assert.equal(a.e.referenceView, 'photo'); assert.equal(a.e.activeKind, 'furnishing'); assert.equal(a.e.objectId, 'chair');
   assert.equal(a.e.photoId, 'linked-photo');
   assert.deepEqual(structuredClone(calls.slice(0,3)), [['floor','floor2'], ['space','F2-A-S1'], ['photo','linked-photo']]);
   assert.ok(calls.some(c => c[0] === 'box'));
   assert.equal(a.e.drafts.get('camera:other').data.notes, 'Keep this draft');
   record('unlinked', data('No photo'));
-  a.go('unlinked'); assert.equal(a.e.photoId, null);
+  a.e.referenceView = 'objects';
+  a.go('unlinked');
+  assert.equal(a.e.referenceView, 'photo');
+  assert.equal(a.e.photoId, null);
   assert.ok(calls.some(c => c[0] === 'history' && !c[1].includes('photo=')));
   a.go('missing'); assert.equal(a.e.objectId, 'unlinked');
   record('outside', data('Outside', 'floor1', ring(150,150,5,5)));

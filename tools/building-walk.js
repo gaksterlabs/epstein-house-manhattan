@@ -197,16 +197,18 @@ function createWalkMode(THREE,options){
     }
   }
   // spots: plan points to try in order. Returns false when none is free.
-  function start(key,spots,offset){
+  function start(key,spots,offset,facing){
     const level=levels().find(l=>l.key===key);if(!level)return false;
     let placed=spots.some(p=>place(key,p[0],p[1],offset));
+    if(facing&&(!placed||Math.hypot(state.x-spots[0][0],state.y-spots[0][1])>.02||Math.abs(state.feet-level.base-offset)>.05))return false;
     if(!placed){
       const [x0,y0,x1,y1]=level.floor.bounds;
       scan:for(let x=x0+.5;x<x1;x+=.5)for(let y=y0+.5;y<y1;y+=.5)if(place(key,x,y)){placed=true;break scan;}
     }
     if(!placed)return false;
     active=true;keys.clear();drag=null;status='';last=performance.now();
-    state.pitch=0;faceOpen();
+    state.pitch=facing?.pitch??0;
+    if(facing)state.yaw=facing.yaw;else faceOpen();
     camera.fov=fov;camera.updateProjectionMatrix();apply();
     return true;
   }

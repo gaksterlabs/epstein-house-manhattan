@@ -13,13 +13,13 @@ import uuid
 
 from PIL import Image, ImageOps
 from image_assets import decode_image
+from plan_object_types import ANNOTATION_EXPORT_VERSION, BENCHTOP_ITEM_TYPES, PLAN_OBJECT_TYPES, RECTANGLE_TYPES
 from shapely.geometry import Polygon
 
 
 DEFAULT_DATABASE = 'house-plan/_review-data/annotations.sqlite3'
 CONFIDENCE = {'unknown', 'possible', 'probable', 'confirmed'}
 REVIEW_TIMEZONE = timezone(timedelta(hours=10), 'AEST')  # Australia/Brisbane; no daylight saving.
-RECTANGLE_TYPES = {'rectangle', 'wall', 'open_space', 'toilet', 'sink', 'bidet', 'stairs', 'closet', 'benchtop'}
 
 
 class AnnotationConflict(ValueError):
@@ -44,6 +44,16 @@ def short_text(value, name, limit=4000):
     if not isinstance(value, str) or len(value) > limit:
         raise ValueError(f'Invalid {name}')
     return value.strip()
+
+
+def prepare_reference_image(body):
+    original, _, media_type, width, height = decode_image(body)
+    preview = io.BytesIO()
+    with Image.open(io.BytesIO(original)) as image:
+        thumb = ImageOps.exif_transpose(image).convert('RGBA')
+        thumb.thumbnail((320, 240))
+        thumb.save(preview, format='PNG')
+    return hashlib.sha256(original).hexdigest(), original, preview.getvalue(), media_type, width, height
 
 
 def validate_markup(annotation_id, payload, floor_key, frame):
@@ -106,11 +116,11 @@ class AnnotationStore:
         self.path = Path(database).resolve() if database else self.root / DEFAULT_DATABASE
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
-            if db.execute('PRAGMA user_version').fetchone()[0] in (1, 2, 3):
+            if db.execute('PRAGMA user_version').fetchone()[0] in (1, 2, 3, 4):
                 self.backup()  # Keep a complete pre-upgrade database, including revision history.
             db.execute('BEGIN IMMEDIATE')
             version = db.execute('PRAGMA user_version').fetchone()[0]
-            if version not in (0, 1, 2, 3, 4):
+            if version not in (0, 1, 2, 3, 4, 5):
                 raise ValueError('Unsupported annotation database version; existing data was not modified')
             if version == 0:
                 if db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchone():
@@ -156,6 +166,10 @@ class AnnotationStore:
                 db.execute('DROP TABLE annotations')
                 db.execute('ALTER TABLE annotations_v4 RENAME TO annotations')
                 db.execute('PRAGMA user_version=4')
+            if version < 5:
+                db.execute('''CREATE TABLE IF NOT EXISTS building_issues (
+                    issue_id TEXT PRIMARY KEY, payload TEXT NOT NULL, created_at TEXT NOT NULL)''')
+                db.execute('PRAGMA user_version=5')
 
     @contextmanager
     def connect(self):
@@ -229,10 +243,10 @@ class AnnotationStore:
         if not label:
             raise ValueError('Give the plan object a name')
         shape_type = payload.get('shape_type', 'polygon')
-        if shape_type not in RECTANGLE_TYPES | {'polygon', 'door', 'window'}:
+        if shape_type not in PLAN_OBJECT_TYPES:
             raise ValueError('Invalid plan-object type')
         benchtop = {}
-        for flag, types in (('upper_cupboards', {'benchtop'}), ('on_benchtop', {'rectangle', 'polygon'})):
+        for flag, types in (('upper_cupboards', {'benchtop'}), ('on_benchtop', BENCHTOP_ITEM_TYPES)):
             if flag in payload:
                 if shape_type not in types or not isinstance(payload[flag], bool):
                     raise ValueError(f'Invalid {flag} for this plan-object type')
@@ -280,7 +294,11 @@ class AnnotationStore:
         reference = payload.get('reference_image_id')
         if reference is not None:
             self.reference_image(reference)  # Only allow validated, already imported image bytes.
+        auction_ref = short_text(payload.get('auction_ref', ''), 'auction ref', 100)
+        if '\r' in auction_ref or '\n' in auction_ref:
+            raise ValueError('Invalid auction ref')
         return {**common, **door, **benchtop, **({'reference_image_id': reference} if reference else {}),
+                **({'auction_ref': auction_ref} if auction_ref else {}),
                 'feature_id': annotation_id, 'label': label,
                 'shape_type': shape_type, 'points_px': checked, 'photo_ids': ids,
                 'photo_sources': [{'image_id': i, 'sha256': photos[i]['sha256']} for i in ids]}
@@ -298,16 +316,10 @@ class AnnotationStore:
         return {r['annotation_id']: f"Object_{r['sequence']:04d}" for r in db.execute('SELECT * FROM object_ids')}
 
     def import_reference_image(self, body):
-        original, _, media_type, width, height = decode_image(body)
-        image_id = hashlib.sha256(original).hexdigest()
-        preview = io.BytesIO()
-        with Image.open(io.BytesIO(original)) as image:
-            thumb = ImageOps.exif_transpose(image).convert('RGBA')
-            thumb.thumbnail((320, 240))
-            thumb.save(preview, format='PNG')
+        image = prepare_reference_image(body)
+        image_id, _, _, _, width, height = image
         with self.connect() as db:
-            db.execute('INSERT OR IGNORE INTO object_reference_images VALUES(?,?,?,?,?,?)',
-                       (image_id, original, preview.getvalue(), media_type, width, height))
+            db.execute('INSERT OR IGNORE INTO object_reference_images VALUES(?,?,?,?,?,?)', image)
         return {'image_id': image_id, 'width_px': width, 'height_px': height}
 
     def reference_image(self, image_id, thumbnail=False):
@@ -330,7 +342,7 @@ class AnnotationStore:
             location = self.path.relative_to(self.root).as_posix()
         except ValueError:
             location = str(self.path)
-        result = {'schema_version': '1.9.0', 'database': location,
+        result = {'schema_version': ANNOTATION_EXPORT_VERSION, 'database': location,
                   'photo_relevance': [{**dict(r), 'irrelevant': bool(r['irrelevant'])} for r in
                                       db.execute('SELECT * FROM photo_relevance ORDER BY image_id')],
                   'cameras': [self.record(r) for r in rows if r['kind'] == 'camera'],

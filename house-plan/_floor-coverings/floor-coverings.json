@@ -714,6 +714,97 @@
       "width_px": 126,
       "height_px": 199,
       "media_type": "image/png"
+    },
+    "bf07039d5cb80f0b56700de2559e73d03d24c64aa9854dd564486e008fcbb6db": {
+      "sha256": "bf07039d5cb80f0b56700de2559e73d03d24c64aa9854dd564486e008fcbb6db",
+      "path": "house-plan/_floor-coverings/images/bf07039d5cb80f0b56700de2559e73d03d24c64aa9854dd564486e008fcbb6db.png",
+      "width_px": 407,
+      "height_px": 566,
+      "media_type": "image/png"
+    },
+    "ca4f78b0086ee7d2c5c50c1fc6a2a33479d63f50e36776ec0fe8ef41a5375d7c": {
+      "sha256": "ca4f78b0086ee7d2c5c50c1fc6a2a33479d63f50e36776ec0fe8ef41a5375d7c",
+      "path": "house-plan/_floor-coverings/images/ca4f78b0086ee7d2c5c50c1fc6a2a33479d63f50e36776ec0fe8ef41a5375d7c.png",
+      "width_px": 710,
+      "height_px": 387,
+      "media_type": "image/png"
+    },
+    "11abe60599c4e6d951811309715ab063942d90670ed9323cc430941cee946bcd": {
+      "sha256": "11abe60599c4e6d951811309715ab063942d90670ed9323cc430941cee946bcd",
+      "path": "house-plan/_floor-coverings/images/11abe60599c4e6d951811309715ab063942d90670ed9323cc430941cee946bcd.png",
+      "width_px": 112,
+      "height_px": 158,
+      "media_type": "image/png"
+    },
+    "de685c75238d69b3e7a623c52df96de8a5ae4e22eb2a382b5dfa9274d39278f8": {
+      "sha256": "de685c75238d69b3e7a623c52df96de8a5ae4e22eb2a382b5dfa9274d39278f8",
+      "path": "house-plan/_floor-coverings/images/de685c75238d69b3e7a623c52df96de8a5ae4e22eb2a382b5dfa9274d39278f8.png",
+      "width_px": 212,
+      "height_px": 123,
+      "media_type": "image/png"
+    },
+    "e958e791ef6f47102173fc8428126a6d2c4fd28d62fd58ed324394cf2deafe5b": {
+      "sha256": "e958e791ef6f47102173fc8428126a6d2c4fd28d62fd58ed324394cf2deafe5b",
+      "path": "house-plan/_floor-coverings/images/e958e791ef6f47102173fc8428126a6d2c4fd28d62fd58ed324394cf2deafe5b.png",
+      "width_px": 223,
+      "height_px": 238,
+      "media_type": "image/png"
+    },
+    "af433a97e191d82338e1d66f64cffeca9cc54639dd90409aaa6e17bc3f96c54f": {
+      "sha256": "af433a97e191d82338e1d66f64cffeca9cc54639dd90409aaa6e17bc3f96c54f",
+      "path": "house-plan/_floor-coverings/images/af433a97e191d82338e1d66f64cffeca9cc54639dd90409aaa6e17bc3f96c54f.png",
+      "width_px": 308,
+      "height_px": 168,
+      "media_type": "image/png"
+    },
+    "5790f26bdd835e953f314c96440674eff95dd5658a099a63505d42263ec174c6": {
+      "sha256": "5790f26bdd835e953f314c96440674eff95dd5658a099a63505d42263ec174c6",
+      "path": "house-plan/_floor-coverings/images/5790f26bdd835e953f314c96440674eff95dd5658a099a63505d42263ec174c6.png",
+      "width_px": 189,
+      "height_px": 277,
+      "media_type": "image/png"
+    },
+    "7f5925a5abea6120b297efd7930af76eeba65d212e34a07648ddc07ce65774f5": {
+      "sha256": "7f5925a5abea6120b297efd7930af76eeba65d212e34a07648ddc07ce65774f5",
+      "path": "house-plan/_floor-coverings/images/7f5925a5abea6120b297efd7930af76eeba65d212e34a07648ddc07ce65774f5.png",
+      "width_px": 162,
+      "height_px": 256,
+      "media_type": "image/png"
+    },
+    "c626e1757c930511007cb78c9b02f2e333b69b6854a7b86fc205b610654b2908": {
+      "sha256": "c626e1757c930511007cb78c9b02f2e333b69b6854a7b86fc205b610654b2908",
+      "path": "house-plan/_floor-coverings/images/c626e1757c930511007cb78c9b02f2e333b69b6854a7b86fc205b610654b2908.png",
+      "width_px": 326,
+      "height_px": 331,
+      "media_type": "image/png"
+    },
+    "1928ee1787642e2b607decd70e8f0a6f227b7a3b9ea29642682bcfb312bab96a": {
+      "sha256": "1928ee1787642e2b607decd70e8f0a6f227b7a3b9ea29642682bcfb312bab96a",
+      "path": "house-plan/_floor-coverings/images/1928ee1787642e2b607decd70e8f0a6f227b7a3b9ea29642682bcfb312bab96a.png",
+      "width_px": 92,
+      "height_px": 137,
+      "media_type": "image/png"
+    },
+    "d949281581d6f671d9c8e21b93145c3a3e6dda14f0f25866af2c31c2cfc96a44": {
+      "sha256": "d949281581d6f671d9c8e21b93145c3a3e6dda14f0f25866af2c31c2cfc96a44",
+      "path": "house-plan/_floor-coverings/images/d949281581d6f671d9c8e21b93145c3a3e6dda14f0f25866af2c31c2cfc96a44.png",
+      "width_px": 288,
+      "height_px": 437,
+      "media_type": "image/png"
+    },
+    "223dad8b8c2e4730811606ad9f4c1e8ee361ab6be2375f89321f78ef34f2fa94": {
+      "sha256": "223dad8b8c2e4730811606ad9f4c1e8ee361ab6be2375f89321f78ef34f2fa94",
+      "path": "house-plan/_floor-coverings/images/223dad8b8c2e4730811606ad9f4c1e8ee361ab6be2375f89321f78ef34f2fa94.png",
+      "width_px": 238,
+      "height_px": 191,
+      "media_type": "image/png"
+    },
+    "08c6fba886501fc9759b70defe9c2c9518d03b28be9fa49ac2d99d05b0ca860d": {
+      "sha256": "08c6fba886501fc9759b70defe9c2c9518d03b28be9fa49ac2d99d05b0ca860d",
+      "path": "house-plan/_floor-coverings/images/08c6fba886501fc9759b70defe9c2c9518d03b28be9fa49ac2d99d05b0ca860d.png",
+      "width_px": 148,
+      "height_px": 321,
+      "media_type": "image/png"
     }
   },
   "assignments": {
@@ -783,7 +874,7 @@
         ],
         "coordinate_frame": "native_trace_pixels"
       },
-      "asset_id": "e5d76ae1cae81e9fb109e5aff8d5197ec6a079ec2a7d908ab54faa89fdca2309",
+      "asset_id": "ca4f78b0086ee7d2c5c50c1fc6a2a33479d63f50e36776ec0fe8ef41a5375d7c",
       "settings": {
         "image_fit": "stretch",
         "tile_scale": 1,
@@ -799,7 +890,7 @@
         "confidence": "speculative"
       },
       "method": "approximate_source_image_reference",
-      "revision": 2
+      "revision": 4
     },
     "floor3/F3-P-01": {
       "floor_key": "floor3",
@@ -963,7 +1054,7 @@
         ],
         "coordinate_frame": "native_trace_pixels"
       },
-      "asset_id": "1d7d2d761eb8d0133e5105ca1ad769597f7220d07b2f3b3dc0b4cfad66043134",
+      "asset_id": "5790f26bdd835e953f314c96440674eff95dd5658a099a63505d42263ec174c6",
       "settings": {
         "image_fit": "stretch",
         "tile_scale": 0.83,
@@ -979,7 +1070,7 @@
         "confidence": "speculative"
       },
       "method": "approximate_source_image_reference",
-      "revision": 8
+      "revision": 9
     },
     "floor3/F3-S-01": {
       "floor_key": "floor3",
@@ -1378,7 +1469,7 @@
         ],
         "coordinate_frame": "native_trace_pixels"
       },
-      "asset_id": "dfc8c552c445f748ad195298393bca8e09d223e665060c95e832a0df2ed07cf6",
+      "asset_id": "c626e1757c930511007cb78c9b02f2e333b69b6854a7b86fc205b610654b2908",
       "settings": {
         "image_fit": "stretch",
         "tile_scale": 1,
@@ -1394,7 +1485,7 @@
         "confidence": "speculative"
       },
       "method": "approximate_source_image_reference",
-      "revision": 3
+      "revision": 7
     },
     "floor1/F1-H-01": {
       "floor_key": "floor1",
@@ -1438,8 +1529,9 @@
         ],
         "coordinate_frame": "native_trace_pixels"
       },
-      "asset_id": "9d63fc0467bfd453dcf611461f96c9faf6f4726e09ba14bc075fd5df38c033e2",
+      "asset_id": "223dad8b8c2e4730811606ad9f4c1e8ee361ab6be2375f89321f78ef34f2fa94",
       "settings": {
+        "image_fit": "tile",
         "tile_scale": 1,
         "rotation_deg": 0,
         "opacity": 1,
@@ -1453,7 +1545,7 @@
         "confidence": "speculative"
       },
       "method": "approximate_source_image_reference",
-      "revision": 1
+      "revision": 3
     },
     "floor1/F1-UNLABELLED-003": {
       "floor_key": "floor1",
@@ -2154,7 +2246,7 @@
         ],
         "coordinate_frame": "native_trace_pixels"
       },
-      "asset_id": "94aa96430c08ac451066571e331d6eec924d4bff3f549f4e3384fc46d7f13765",
+      "asset_id": "de685c75238d69b3e7a623c52df96de8a5ae4e22eb2a382b5dfa9274d39278f8",
       "settings": {
         "image_fit": "stretch",
         "tile_scale": 1,
@@ -2170,7 +2262,7 @@
         "confidence": "speculative"
       },
       "method": "approximate_source_image_reference",
-      "revision": 1
+      "revision": 3
     },
     "floor4/F4-X-01": {
       "floor_key": "floor4",
@@ -2184,7 +2276,7 @@
         ],
         "coordinate_frame": "native_trace_pixels"
       },
-      "asset_id": "efcb1903cc125477ed5185c8f49e9a37ecabbd1095b2c6fb912b1071cffe760e",
+      "asset_id": "af433a97e191d82338e1d66f64cffeca9cc54639dd90409aaa6e17bc3f96c54f",
       "settings": {
         "image_fit": "stretch",
         "tile_scale": 1,
@@ -2200,7 +2292,7 @@
         "confidence": "speculative"
       },
       "method": "approximate_source_image_reference",
-      "revision": 1
+      "revision": 3
     },
     "floor4/F4-Y-01": {
       "floor_key": "floor4",
@@ -3405,6 +3497,36 @@
         "coordinate_frame": "native_trace_pixels"
       },
       "asset_id": "8b9033a775cdcaff9369b17544861f689d0fc0d939b1edbd430d02f40b740e03",
+      "settings": {
+        "image_fit": "stretch",
+        "tile_scale": 1,
+        "rotation_deg": 0,
+        "opacity": 1,
+        "offset_x_px": 0,
+        "offset_y_px": 0
+      },
+      "provenance": {
+        "efta_id": "",
+        "source_filename": "",
+        "notes": "",
+        "confidence": "speculative"
+      },
+      "method": "approximate_source_image_reference",
+      "revision": 1
+    },
+    "floor2/F2-J-01": {
+      "floor_key": "floor2",
+      "space_id": "F2-J-01",
+      "frame": {
+        "trace_image": "house-plan/_base-floorplans/floor2_trace_check.jpg",
+        "trace_sha256": "624fc4af61a4d3e308879f7aeee3cdce2d284f66453029993910de6783081791",
+        "dimensions_px": [
+          1344,
+          2400
+        ],
+        "coordinate_frame": "native_trace_pixels"
+      },
+      "asset_id": "08c6fba886501fc9759b70defe9c2c9518d03b28be9fa49ac2d99d05b0ca860d",
       "settings": {
         "image_fit": "stretch",
         "tile_scale": 1,

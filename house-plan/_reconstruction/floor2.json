@@ -20,6 +20,13 @@
     "wood_color": "#63402d",
     "door_color": "#e3d9c6"
   },
+  "grand_stair_landing": {
+    "guard_wall_id": "OBJ-3D82AC6840DD",
+    "passage_ids": ["OBJ-2BF1786E34A6", "OBJ-386F4FA23B45"],
+    "stair_marker_ids": ["OBJ-237E0C840923", "OBJ-7EE6D2A2B4AC", "OBJ-AD8DC8BFFD32"],
+    "passage_head_m": 2.6,
+    "passage_extension_m": 0.25
+  },
   "plan_only_openings": [
     "OBJ-6223FEEEEFE1",
     "OBJ-677F24B3D59D",
@@ -1056,14 +1063,11 @@
       "object_ids": [
         "OBJ-007186017A7E",
         "OBJ-151D2C257251",
-        "OBJ-237E0C840923",
         "OBJ-28C87D1AA3D1",
         "OBJ-2DA64C8F60EE",
         "OBJ-4160C0453E12",
         "OBJ-4C735D2C3E90",
         "OBJ-772136470E27",
-        "OBJ-7EE6D2A2B4AC",
-        "OBJ-AD8DC8BFFD32",
         "OBJ-AE5F674FED77",
         "OBJ-B95309994C77",
         "OBJ-BF98865FE7A3",
@@ -1175,10 +1179,7 @@
       ],
       "plan_only_object_ids": [
         "OBJ-151D2C257251",
-        "OBJ-237E0C840923",
         "OBJ-4160C0453E12",
-        "OBJ-7EE6D2A2B4AC",
-        "OBJ-AD8DC8BFFD32",
         "OBJ-D2F62EACFD08"
       ]
     }

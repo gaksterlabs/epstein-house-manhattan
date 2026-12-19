@@ -11,7 +11,7 @@ from shapely.ops import unary_union
 
 import rooms
 from reconstruct_building import floor_scene, major_axis
-from reconstruct_room import (Adapter, FT, ROOT, build_scene, capture, digest, door_leaves, fixture_display, json_bytes,
+from reconstruct_room import (Adapter, FT, ROOT, ROOM_SHELL_MARGIN_FT, build_scene, capture, digest, door_leaves, fixture_display, json_bytes,
                               read_annotations, read_json, serialize_polygons, source_path, write_preview)
 
 
@@ -92,11 +92,25 @@ def combined_scene(bundle, studies, reports, shared=None, *, structural=None):
     region = unary_union([geometry(s['room']) for s in studies.values()])
     # The original F1 building floor already distinguishes the elevator shaft.
     outline = outline.union(region)
+    mask = region.buffer(ROOM_SHELL_MARGIN_FT)
+    corridor_bounds = bundle.get('shared_study', {}).get('config', {}).get('service_corridor_extension_m')
+    if corridor_bounds:
+        # The kitchen study supplies this corridor wall. Clear the duplicate shell wall
+        # and finish the corridor floor up to the kitchen wall.
+        corridor_extension = box(*(value / FT for value in corridor_bounds))
+        outline = outline.union(corridor_extension)
+        mask = mask.union(corridor_extension)
     shaft = unary_union([geometry(in_feet(s['polygons'])) for s in structural['spaces'] if s['classification'] == 'elevator_shaft'])
     outline = outline.difference(shaft.buffer(-.25))
     if preserve_voids:
         outline = outline.difference(geometry(in_feet(structural['voids'])))
-    mask = region.buffer(.65)
+    # A replacement area may extend past the footprints captured by the room studies.
+    polygon_walls = [obj for obj in structural['objects'] if obj['type'] == 'wall_polygon']
+    room_hosts = {host['id'] for report in reports.values() for host in report.get('wall_hosts', [])}
+    shared_walls = [Polygon([(x / FT, y / FT) for x, y in obj['points']])
+                    for obj in polygon_walls if obj['id'] not in room_hosts]
+    if shared_walls:
+        mask = mask.difference(unary_union(shared_walls))
     wall_inputs, parapets = [], []
     for layer in structural['walls']:
         if layer.get('kind') == 'estimated parapet':
@@ -190,8 +204,9 @@ def combined_scene(bundle, studies, reports, shared=None, *, structural=None):
             'leaves': [p for leaf in leaves for p in serialize_polygons(leaf, adapter)]})
     template['openings'] += shared_openings
     plan_references = {s['id'] for s in structural['spaces'] if s.get('model_role') == 'plan_reference'}
-    template['wall_footprints_px'] = serialize_polygons(unary_union([
-        shape(s['geometry']).boundary.buffer(7) for s in entry['spaces'] if s['id'] not in plan_references]))
+    footprints = [shape(s['geometry']).boundary.buffer(7) for s in entry['spaces'] if s['id'] not in plan_references]
+    footprints.extend(Polygon(obj['points_px']) for obj in polygon_walls)
+    template['wall_footprints_px'] = serialize_polygons(unary_union(footprints))
     warnings = [f"Room {code.upper()}: {warning}" for code, report in reports.items() for warning in report['warnings']]
     warnings += [f"Shared opening {o['label']}: {o['unresolved']}" for o in shared_openings if o['unresolved']]
     report = {'room_id': floor_id, 'selected_objects': len(template['annotation_objects']), 'rendered_objects': len(template['objects']),

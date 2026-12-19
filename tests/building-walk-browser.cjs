@@ -130,6 +130,31 @@ const {pathToFileURL} = require('node:url');
     const ledge=await evaluate(`(()=>{const W=__buildingTest.walk,p=T.floor('floor1').stairs.find(s=>s.system==='grand').point,r=W.walkTo(p[0],p[1]);return {reached:r.reached,feet:r.feet,base:T.base('floor2')};})()`);
     assert.ok(!ledge.reached&&ledge.feet>ledge.base-.7,`The stairwell edge holds the walker: ${JSON.stringify(ledge)}`);
 
+    const gallery=await evaluate(`(()=>{const {walk,groups}=__buildingTest,floor=T.floor('floor2');
+      const removed=floor.detail.grand_stair_landing.plan_only_stair_ids;
+      const rendered=[];groups.get(floor.key).objects.traverse(o=>{if(removed.includes(o.userData.feature?.id))rendered.push(o.userData.feature.id);});
+      const placed=walk.moveTo(floor.key,7.5,14.3);
+      const route=T.follow([[6.0,14.3],[7.5,14.3],[7.5,17.65],[7.5,10.8],[7.5,14.3]]);
+      return {placed,rendered,removed,base:T.base(floor.key),...route};})()`);
+    assert.ok(gallery.placed&&gallery.reached===gallery.count&&Math.abs(gallery.feet-gallery.base)<.06,
+      `Both gallery doorways have a clear, supported Walk route: ${JSON.stringify(gallery)}`);
+    assert.equal(gallery.removed.length,3);
+    assert.deepEqual(gallery.rendered,[],'Duplicate stair footprints are absent from 3D');
+
+    // Start at the two Floor 1 issue viewpoints and cross each repaired threshold on foot.
+    const floor1Passages=await evaluate(`(()=>{const W=__buildingTest.walk,f=T.floor('floor1');
+      const run=(start,points)=>{const placed=W.moveTo(f.key,...start);return {placed,...T.follow(points)};};
+      const samples=f.service_staircase.samples.slice(0,2).map(s=>s.point);
+      return {
+        dining:run([9.60446,21.51172],[[8.65,21.48],[9.62,21.48]]),
+        service:run([10.68479,19.82187],[[10.8,19.36],[12.12,19.36],[12.12,19.79],[13.73,19.79],[13.73,19.12],...samples]),
+        stairHeight:T.base(f.key)+f.service_staircase.samples[1].z_m};})()`);
+    assert.ok(floor1Passages.dining.placed&&floor1Passages.dining.reached===floor1Passages.dining.count,
+      `Walk passes between the kitchen and Room F in both directions: ${JSON.stringify(floor1Passages.dining)}`);
+    assert.ok(floor1Passages.service.placed&&floor1Passages.service.reached===floor1Passages.service.count&&
+      Math.abs(floor1Passages.service.feet-floor1Passages.stairHeight)<.04,
+      `Walk reaches the service stair treads from the corridor: ${JSON.stringify(floor1Passages.service)}`);
+
     // Service flights join every level from the Subcellar to Floor 7.
     const service=await evaluate(`(()=>{const W=__buildingTest.walk,out=[];
       for(const l of __buildingTest.walkLevels()){
@@ -189,7 +214,7 @@ const {pathToFileURL} = require('node:url');
     await evaluate('document.querySelector(".floor-button[data-floor=floor3]").click()');await settle();
     assert.equal(await evaluate('!__buildingTest.walk.active&&location.hash.includes("floor=floor3")&&document.querySelector("#cutaway").checked'),true,'A level button leaves the walk and shows that level');
     assert.deepEqual(exceptions,[],'No browser runtime exceptions');
-    console.log('PASS: walk-through entry, eye height, keys, wall containment on nine levels, door openings, grand, service and spiral stairs, stairwell ledge, level keys, double-click, minimap, and restored study view.');
+    console.log('PASS: Walk controls, wall containment on nine levels, Floor 1 dining room and service stair access, Floor 2 gallery, all three stair systems, minimap, and restored study view.');
     console.log(JSON.stringify({doors,service:service.map(s=>s.key),spiral:spiral.map(s=>s.key)}));
   }finally{
     if(cdp&&ws?.readyState===WebSocket.OPEN){try{await cdp('Browser.close');}catch{}}

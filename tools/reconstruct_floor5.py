@@ -5,7 +5,7 @@ from reconstruct_room import read_annotations
 
 def capture_floor(root, database, annotations=None):
     annotations = read_annotations(database) if annotations is None else annotations
-    return studies.capture_floor(root, database, 5, 'fifth', 'ff', annotations)
+    return studies.capture_floor(root, database, 5, 'fifth', 'ff', annotations, use_editor_image=True)
 
 
 def assemble_floor(root, bundle, *, structural=None):

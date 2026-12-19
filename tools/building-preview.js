@@ -1,7 +1,9 @@
-/* Local, read-only building preview. Source annotations are never edited. */
+/* Building preview and local issue reports. */
 (() => {
   'use strict';
   const data = BUILDING_STUDY, $ = s => document.querySelector(s), host = $('#viewport');
+  const isWall = type => type === 'wall' || type === 'wall_polygon';
+  const isArchitectural = type => isWall(type) || ['door','window','open_space','closet'].includes(type);
   const buildingTitle = () => data.title || `${data.floors.filter(f=>f.metric).length} levels · three stair systems`;
   let chosen = 'all', mode = '3d', dirty = true, selectedMesh = null, lastTop = false, canvasOnly = false, preserveCanvasView = false;
   // Levels switched off in Explore the house; they apply to the whole-building view.
@@ -15,7 +17,7 @@
   const levelShown = key => chosen==='all' ? !hiddenLevels.has(key) : chosen===key;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#e8ece6');
   const camera = new THREE.PerspectiveCamera(studyFov, 1, .05, 1500);
-  let renderer, controls, coverings;
+  let renderer, controls, coverings, issueUI;
   let renderWidth = 0, renderHeight = 0;
   const building = new THREE.Group(), routes = new THREE.Group(); scene.add(building, routes);
   const groups = new Map(), pickable = [], textures = [], raycaster = new THREE.Raycaster();
@@ -116,7 +118,8 @@
       });
     }
     const rendered=new Set(f.detail?.objects.map(o=>o.id)||[]),spiralCore=f.spiral_staircase&&f.stairs.find(s=>s.system==='spiral');
-    f.objects.filter(a=>!rendered.has(a.id)&&!pits.some(s=>s.stair_object_id===a.id)&&!['wall','door','window','open_space','closet'].includes(a.type)&&
+    const planOnlyStairs=new Set(f.detail?.grand_stair_landing?.plan_only_stair_ids);
+    f.objects.filter(a=>!rendered.has(a.id)&&!planOnlyStairs.has(a.id)&&!pits.some(s=>s.stair_object_id===a.id)&&!isArchitectural(a.type)&&
       !(spiralCore&&a.type==='stairs'&&a.points.some(p=>Math.hypot(p[0]-spiralCore.point[0],p[1]-spiralCore.point[1])<2.4))).forEach(a=>{
       const z=sunk([a.points.reduce((t,p)=>t+p[0],0)/a.points.length,a.points.reduce((t,p)=>t+p[1],0)/a.points.length]);
       if(a.fixture_parts){
@@ -659,7 +662,7 @@
       if(hiddenLevels.delete(key)){syncLevelToggles();writeRoute();}
       if(chosen!=='all')setFloor('all');
       walkLayout(false,false);
-      if(!walk.start(key,spots,spot?.offset)){
+      if(!walk.start(key,spots,spot?.offset,spot?.facing)){
         endWalk();$('#view-subtitle').textContent='No free floor to stand on at this level.';return false;
       }
       for(const id of ['exploded','cutaway'])$('#'+id).disabled=true;
@@ -711,9 +714,9 @@
       const title=svgElement('title',{});title.textContent=s.label;p.append(title);p.onclick=()=>selectFeature(f,{...s,type:'room'});p.onkeydown=e=>{if(e.key==='Enter')p.onclick();};content.append(p);
     });
     f.objects.forEach(a=>{
-      if(!$('#objects').checked&&!['wall','door','window','open_space','closet'].includes(a.type))return;
+      if(!$('#objects').checked&&!isArchitectural(a.type))return;
       const lineShape=['door','window'].includes(a.type), points=a.points_px||a.points;
-      const el=svgElement(lineShape?'polyline':'polygon',{points:points.map(p=>p.join(',')).join(' '),fill:lineShape?'none':a.type==='wall'?'#335e5e':'#c19a55','fill-opacity':'.25',stroke:a.type==='door'?'#2d8c79':'#8a633a','stroke-width':lineShape?6:2,tabindex:0});
+      const el=svgElement(lineShape?'polyline':'polygon',{points:points.map(p=>p.join(',')).join(' '),fill:lineShape?'none':isWall(a.type)?'#335e5e':'#c19a55','fill-opacity':'.25',stroke:a.type==='door'?'#2d8c79':'#8a633a','stroke-width':lineShape?6:2,tabindex:0});
       el.onclick=e=>{e.stopPropagation();selectFeature(f,a);};el.onkeydown=e=>{if(e.key==='Enter')el.onclick(e);};content.append(el);
     });container.append(svg);
   }
@@ -768,6 +771,7 @@
     updateVisibility();setMode(mode);if(renderer&&metric)fit();
   }
   function setMode(value) {
+    if(value!=='3d')issueUI?.cancelPlacement();
     if(value!=='3d'&&walk?.active)setWalk(false);
     if(value!=='3d'&&canvasOnly)setCanvasOnly(false);
     mode=value;$('#viewport').hidden=value!=='3d';$('#plan-view').hidden=value!=='plan';$('#view-3d').classList.toggle('active',value==='3d');$('#view-plan').classList.toggle('active',value==='plan');
@@ -777,7 +781,7 @@
     if(value==='plan'){const f=data.floors.find(f=>f.key===(chosen==='all'?data.floors[0].key:chosen));drawPlan(f);$('#view-title').textContent=f.label+' · source plan';}
     else {const f=data.floors.find(f=>f.key===chosen);$('#view-title').textContent=chosen==='all'?buildingTitle():f.label+(f.detail?' · detailed rooms':' · structural study');}
     updateExterior();
-    resize();dirty=true;
+    issueUI?.render();resize();dirty=true;
   }
   function resize(preserveView=false) {
     const width=host.clientWidth, height=host.clientHeight;
@@ -811,6 +815,50 @@
     const finished=()=>{resize(true);requestAnimationFrame(()=>{preserveCanvasView=false;});};
     Promise.resolve(transition).then(finished,finished); // Keep canvas-only layout if fullscreen is unavailable.
   }
+  function issueHit(placing) {
+    scene.updateMatrixWorld(true);
+    const candidates=new Map();
+    for(const [key,{group}] of groups)group.traverseVisible(object=>{
+      if(object.isMesh&&(!placing||!object.userData.issueId)&&
+        [object.material].flat().some(material=>material.visible&&material.opacity>0))candidates.set(object,key);
+    });
+    const hit=raycaster.intersectObjects([...candidates.keys()])[0];
+    if(!hit)return null;
+    const floor=candidates.get(hit.object);
+    return {hit,floor};
+  }
+  function issuePin({hit,floor}) {
+    const viewFloor=walk?.active?walk.level.key:floor, group=groups.get(viewFloor).group;
+    const target=walk?.active?camera.getWorldDirection(new THREE.Vector3()).add(camera.position):controls.target.clone();
+    const view={floor:viewFloor,selection:chosen,hidden:[...hiddenLevels],
+      position:group.worldToLocal(camera.position.clone()).toArray(),target:group.worldToLocal(target).toArray(),
+      fov:camera.fov,exploded:$('#exploded').checked,cutaway:$('#cutaway').checked};
+    if(walk?.active){
+      const {feet,yaw,pitch}=walk.state;
+      view.walk={offset:feet-walk.level.base,yaw,pitch};
+    }
+    return {floor,point:groups.get(floor).group.worldToLocal(hit.point).toArray(),view};
+  }
+  function restoreIssueView({view}) {
+    if(!groups.has(view.floor)||(view.selection!=='all'&&!groups.has(view.selection)))return 'This viewpoint needs a level absent from the preview.';
+    setWalk(false);
+    hiddenLevels.clear();view.hidden.forEach(key=>hiddenLevels.add(key));
+    syncLevelToggles();setFloor(view.selection);setMode('3d');walkLayout(view.exploded,view.cutaway);
+    const [x,,z]=view.position;
+    if(view.walk&&setWalk(true,{key:view.floor,x,y:-z,offset:view.walk.offset,facing:view.walk}))return 'Walkthrough viewpoint restored.';
+    const group=groups.get(view.floor).group;
+    scene.updateMatrixWorld(true);
+    const damping=controls.enableDamping;
+    controls.enableDamping=false;controls.update();
+    camera.position.copy(group.localToWorld(new THREE.Vector3().fromArray(view.position)));
+    controls.target.copy(group.localToWorld(new THREE.Vector3().fromArray(view.target)));
+    camera.fov=view.fov;camera.updateProjectionMatrix();controls.update();controls.enableDamping=damping;
+    userView=true;dirty=true;
+    return view.walk?'Saved view restored. Walk mode needs clear floor at this spot.':'Viewpoint restored.';
+  }
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&issueUI?.cancelPlacement())event.preventDefault();
+  },true);
   document.addEventListener('fullscreenchange',()=>{
     if(!document.fullscreenElement&&canvasOnly)setCanvasOnly(false);
     resize(true);
@@ -819,6 +867,9 @@
     if(event.defaultPrevented||event.repeat||event.ctrlKey||event.altKey||event.metaKey||event.target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'))return;
     if(event.key==='Escape'&&canvasOnly){event.preventDefault();setCanvasOnly(false);}
     else if(event.key.toLowerCase()==='f'&&mode==='3d'&&renderer){event.preventDefault();setCanvasOnly(!canvasOnly);}
+    else if(event.key.toLowerCase()==='m'&&mode==='3d'&&issueUI){
+      event.preventDefault();if(canvasOnly)setCanvasOnly(false);issueUI.startPlacement();
+    }
   });
   // Each level has a button (inspect it alone) and a switch (show it in the whole building).
   const levelRow=(key,label,metric)=>{
@@ -863,14 +914,24 @@
   heights=buildHeights();
   const exterior=buildExterior();
   const surroundings=buildSurroundings();
+  let lastIssuePin=-Infinity;
   try {
     renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.localClippingEnabled=true;renderer.outputEncoding=THREE.sRGBEncoding;renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.append(renderer.domElement);
     controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.12;controls.addEventListener('change',()=>{dirty=true;});controls.addEventListener('start',()=>{userView=true;});
     let down;
     renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
     renderer.domElement.addEventListener('pointerup',e=>{
-      if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+      if(e.button!==0||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+      camera.updateMatrixWorld();
       const r=renderer.domElement.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((e.clientX-r.x)/r.width*2-1,-(e.clientY-r.y)/r.height*2+1),camera);
+      if(issueUI?.open){
+        const picked=issueHit(issueUI.placing), issueId=picked?.hit.object.userData.issueId;
+        if(issueUI.placing){
+          lastIssuePin=performance.now();
+          issueUI.place(picked?issuePin(picked):null);return;
+        }
+        if(issueId){issueUI.select(issueId);return;}
+      }
       const visible=m=>{let p=m;while(p){if(!p.visible)return false;p=p.parent;}return true;};
       const hit=raycaster.intersectObjects(pickable.filter(visible))[0];if(hit){const key=hit.object.userData.floorKey;selectFeature(data.floors.find(f=>f.key===key),hit.object.userData.feature);}
     });
@@ -885,12 +946,16 @@
     $('#walk').onclick=()=>setWalk(!walk.active);
     // Double-click a floor to stand there. Outside a walk, this starts one.
     renderer.domElement.addEventListener('dblclick',e=>{
-      if(mode!=='3d')return;
+      if(mode!=='3d'||issueUI?.placing||performance.now()-lastIssuePin<550)return;
       const spot=walk.pick(e.clientX,e.clientY);if(!spot)return;
       if(walk.active)walk.moveTo(spot.key,spot.x,spot.y,spot.offset);else setWalk(true,spot);
     });
   }
   $('#walk').hidden=!walk;
+  if(renderer&&data.review_issues&&location.protocol==='http:'&&location.hostname==='127.0.0.1'){
+    issueUI=createBuildingIssues(THREE,{floors:data.floors.filter(f=>f.metric),snapshot:data.snapshot_sha256,
+      groupForFloor:key=>groups.get(key)?.group,restoreView:restoreIssueView,repaint:()=>{dirty=true;},canPlace:()=>mode==='3d'});
+  }
   $('#view-3d').onclick=()=>setMode('3d');$('#view-plan').onclick=()=>setMode('plan');$('#overview').onclick=()=>{setWalk(false);fit();};$('#top').onclick=()=>{setWalk(false);fit(true);};
   $('#canvas-only').onclick=()=>setCanvasOnly(!canvasOnly);
   $('#cutaway').onchange=()=>{data.floors.filter(f=>f.metric).forEach(rebuildWalls);updateVisibility();};

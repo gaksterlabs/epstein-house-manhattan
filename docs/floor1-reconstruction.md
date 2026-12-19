@@ -68,9 +68,11 @@ their structural candidate cuts and illustrative leaf poses. Four markers
 deliberately unbound in the dedicated rooms (OpenSpace_05/07 entrance reveals
 and OpenSpace_10/11 bay evidence) stay plan evidence rather than adding implicit
 cuts to those rooms. The overview retains all 47 saved opening/passage records,
-with 43 interpreted openings and these four plan-only records. The service stair
-remains a structural reference region; this pass does not claim detailed flights
-or collision-safe walking through it.
+with 43 interpreted openings and these four plan-only records. The kitchen-to-
+dining door cuts through both room walls. The service corridor finish extends to
+the kitchen partition so the building preview's Walk mode can reach the service
+stair landing. See [decision 0056](decisions/0056-floor1-walk-passages.md).
+The standalone Floor 1 overview shows the service stair as a reference region.
 
 The Entry Hallway has a sunken street landing and eight limestone steps up to
 the floor. The landing is 1.32 m below the floor, from Despont sheets A-206 and

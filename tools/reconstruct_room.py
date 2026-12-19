@@ -15,12 +15,14 @@ from PIL import Image
 from shapely.geometry import LineString, Point, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
+from plan_object_types import ANNOTATION_EXPORT_VERSION, PLAN_OBJECT_TYPES
 from room_geometry import compose, inverse, point, transform
 
 ROOT = Path(__file__).resolve().parents[1]
 FT = 0.3048
 ROOT_OFFSET = [-25, 0, 46]
-TYPES = {'rectangle', 'polygon', 'wall', 'open_space', 'door', 'window', 'toilet', 'sink', 'bidet', 'stairs', 'closet', 'benchtop'}
+WALL_TYPES = {'wall', 'wall_polygon'}
+ROOM_SHELL_MARGIN_FT = .65
 
 
 def json_bytes(value):
@@ -56,7 +58,7 @@ def read_annotations(database):
         db.execute('PRAGMA query_only=ON')
         db.execute('BEGIN')
         version = db.execute('PRAGMA user_version').fetchone()[0]
-        if version not in (1, 2, 3, 4):
+        if version not in (1, 2, 3, 4, 5):
             raise ValueError('Unsupported annotation database schema')
         object_ids = {r['annotation_id']: f"Object_{r['sequence']:04d}" for r in db.execute('SELECT * FROM object_ids')} if version >= 2 else {}
         def record(r):
@@ -67,7 +69,7 @@ def read_annotations(database):
                     'deleted': bool(r['deleted']), 'updated_at': r['updated_at'], 'data': data}
         rows = db.execute('SELECT * FROM annotations ORDER BY kind,annotation_id').fetchall()
         history = [{**record(r), 'operation': r['operation']} for r in db.execute('SELECT * FROM revisions ORDER BY event_id')]
-        return {'schema_version': {1: '1.4.0', 2: '1.5.0', 3: '1.6.0', 4: '1.9.0'}[version], 'cameras': [record(r) for r in rows if r['kind'] == 'camera'],
+        return {'schema_version': {1: '1.4.0', 2: '1.5.0', 3: '1.6.0', 4: '1.9.0', 5: ANNOTATION_EXPORT_VERSION}[version], 'cameras': [record(r) for r in rows if r['kind'] == 'camera'],
                 'furnishings': [record(r) for r in rows if r['kind'] == 'furnishing'],
                 'markups': [record(r) for r in rows if r['kind'] == 'markup'], 'history': history}
 
@@ -80,20 +82,26 @@ def legacy_model(viewer):
     return json.loads(match[1])
 
 
-def room_benchtop_selection(config, room, records):
-    """Capture typed fixtures inside this study, alongside its reviewed selections."""
+def room_object_selection(config, room, records, floor):
+    """Capture authored polygon walls and fitted fixtures near this study."""
     selected = config['object_ids']
     plan_only = set(config.get('plan_only_object_ids', []))
     candidates = {r['annotation_id']: r['data'] for r in records if not r['deleted']
                   and r['data']['floor_key'] == config['floor_key'] and r['annotation_id'] not in plan_only}
     benches = {key: Polygon(d['points_px']) for key, d in candidates.items() if d['shape_type'] == 'benchtop'}
-    if not benches:
+    walls = {key: Polygon(d['points_px']) for key, d in candidates.items() if d['shape_type'] == 'wall_polygon'}
+    if not benches and not walls:
         return selected
     region = shape(room['geometry_px'])
     hosts = {key: g for key, g in benches.items() if key in selected or region.covers(g)}
     attached = [key for key, d in candidates.items() if (d['shape_type'] == 'sink' or d.get('on_benchtop'))
                 and any(g.covers(Polygon(d['points_px'])) for g in hosts.values())]
-    return [*selected, *[key for key in [*hosts, *attached] if key not in selected]]
+    polygon_walls = []
+    if walls:
+        matrix = compose(floor['floor_to_building'], floor['source_to_floor'])
+        shell = transform(region, matrix).buffer(ROOM_SHELL_MARGIN_FT * FT)
+        polygon_walls = [key for key, g in walls.items() if shell.intersects(transform(g, matrix))]
+    return [*selected, *[key for key in [*hosts, *attached, *polygon_walls] if key not in selected]]
 
 
 def capture(root, config, database, annotations=None):
@@ -122,6 +130,8 @@ def capture(root, config, database, annotations=None):
         references[elevation_reference['path']] = digest(schedule_bytes)
     for name in config.get('reference_files', []):
         references[name] = digest(source_path(root, name).read_bytes())
+    if plan_image := config.get('plan_alignment_image'):
+        references[plan_image] = digest(source_path(root, plan_image).read_bytes())
     if config.get('space_ids'):
         import rooms
         spaces, _, _ = rooms.load_spaces(root, native_floor)
@@ -157,7 +167,7 @@ def capture(root, config, database, annotations=None):
         room['legacy_alignment_geometry'] = mapping(unary_union([
             Polygon(p['polygon']) for p in legacy_source['spaces']
             if (p.get('zone') or p.get('code')) == config['room_id'].split('-')[-1]]))
-    config = {**config, 'object_ids': room_benchtop_selection(config, room, annotations['furnishings'])}
+    config = {**config, 'object_ids': room_object_selection(config, room, annotations['furnishings'], floor)}
     needed = {i for r in annotations['furnishings'] if r['annotation_id'] in config['object_ids']
               for i in r['data'].get('photo_ids', [])}
     needed.update(i for unit in config.get('fitted_units', []) for i in unit['photo_ids'])
@@ -207,7 +217,8 @@ def finite(values):
 
 
 def validate(bundle, root):
-    if bundle['schema_version'] != '1.0.0' or bundle['annotations']['schema_version'] not in ('1.3.0', '1.4.0', '1.5.0', '1.6.0', '1.7.0', '1.8.0', '1.9.0'):
+    if bundle['schema_version'] != '1.0.0' or bundle['annotations']['schema_version'] not in (
+            '1.3.0', '1.4.0', '1.5.0', '1.6.0', '1.7.0', '1.8.0', '1.9.0', '1.10.0', ANNOTATION_EXPORT_VERSION):
         raise ValueError('Unsupported reconstruction or annotation snapshot schema')
     config, floor = bundle['config'], bundle['floor']
     warnings, checked = [], {}
@@ -232,6 +243,12 @@ def validate(bundle, root):
         raise ValueError('Room extraction is stale relative to its trace or SVG; regenerate and capture a new input')
     with Image.open(source_path(root, floor['trace_image'])) as im:
         dimensions = list(im.size)
+    if plan_image := config.get('plan_alignment_image'):
+        if plan_image not in bundle['reference_files']:
+            raise ValueError('Missing plan alignment image checksum')
+        with Image.open(source_path(root, plan_image)) as im:
+            if list(im.size) != dimensions:
+                raise ValueError('Plan alignment image dimensions differ from the trace frame')
     selected_ids = config['object_ids']
     if len(set(selected_ids)) != len(selected_ids):
         raise ValueError('Duplicate selected object ID')
@@ -272,7 +289,7 @@ def validate(bundle, root):
         if is_object:
             kind = d['shape_type']
             pts = d['points_px']
-            if kind not in TYPES or not all(len(p) == 2 and finite(p) for p in pts):
+            if kind not in PLAN_OBJECT_TYPES or not all(len(p) == 2 and finite(p) for p in pts):
                 raise ValueError('Unknown object type or nonfinite footprint')
             if kind in {'door', 'window'}:
                 if len(pts) != 2 or math.dist(*pts) < 1:
@@ -372,7 +389,7 @@ def wall_hosts(config, objects, boundary, adapter):
             a, b = host['endpoints_px']
             if (not boundary.buffer(1).covers(LineString([a, b])) or math.dist(a, b) < 1
                     or not 0 < host['thickness_m'] <= 1 or not host['source_ids']
-                    or any(objects[i]['data']['shape_type'] not in ('door', 'wall')
+                    or any(objects[i]['data']['shape_type'] not in WALL_TYPES | {'door'}
                            for i in host['source_ids'])):
                 raise ValueError(f"Invalid explicit partition: {host['id']}")
             add(host['id'], host['label'], a, b, host['thickness_m'] / scale, host['source_ids'])
@@ -396,6 +413,12 @@ def wall_hosts(config, objects, boundary, adapter):
         lo, hi = min(p[long] for p in pts), max(p[long] for p in pts)
         a, b = ([mid, lo], [mid, hi]) if vertical else ([lo, mid], [hi, mid])
         add(host['id'], host['label'], a, b, sum(widths) / len(widths), host['source_ids'])
+    plan_only = set(config.get('plan_only_object_ids', []))
+    for aid, record in objects.items():
+        data = record['data']
+        if data['shape_type'] == 'wall_polygon' and aid not in plan_only:
+            hosts[aid] = {'id': aid, 'label': data['label'], 'polygon': Polygon(data['points_px']),
+                          'source_ids': [aid], 'height_m': estimates['wall_height_m']}
     for aid, closet in objects.items():
         if aid != config['closet_id'] and closet['data']['shape_type'] != 'closet':
             continue
@@ -416,6 +439,8 @@ def bind_opening(record, hosts, host_id, tolerance_px):
         group = [hosts[i] for i in host_id if i in hosts]
         if not group or len(group) != len(set(host_id)):
             return None, 'Missing or duplicate supporting walls'
+        if any('line' not in h for h in group):
+            return None, 'Polygon wall requires an explicit passage footprint'
         axes = unary_union([h['line'] for h in group])
         offset = max(line.interpolate(t, normalized=True).distance(axes) for t in (0, .25, .5, .75, 1))
         ux, uy = line.coords[-1][0] - line.coords[0][0], line.coords[-1][1] - line.coords[0][1]
@@ -432,6 +457,8 @@ def bind_opening(record, hosts, host_id, tolerance_px):
     host = hosts.get(host_id)
     if host is None:
         return None, 'No explicit supporting wall'
+    if 'line' not in host:
+        return None, 'Polygon wall requires an explicit passage footprint'
     axis = host['line']
     a, b = (axis.interpolate(axis.project(Point(p))) for p in d['points_px'])
     offset = max(Point(p).distance(q) for p, q in zip(d['points_px'], (a, b)))
@@ -596,7 +623,7 @@ def build_scene(bundle, root):
     scene_objects = []
     for r in records:
         d, aid = r['data'], r['annotation_id']
-        if d['shape_type'] in ('wall', 'door', 'window', 'open_space'):
+        if d['shape_type'] in WALL_TYPES | {'door', 'window', 'open_space'}:
             continue
         if aid in plan_only:
             continue
@@ -699,7 +726,8 @@ def build_scene(bundle, root):
     scene = {'room_id': config['room_id'], 'title': title, 'origin_z_ft': adapter.origin_z, 'root_offset': ROOT_OFFSET,
              'bounds_ft': [minx, miny, maxx, maxy], 'room': serialize_polygons(room_plan),
              'floor': serialize_polygons(context_slab), 'legacy_alignment_px': serialize_polygons(legacy_px),
-             'trace_path': floor['trace_image'], 'trace_dimensions': bundle['room']['source_image_dimensions_px'],
+             'trace_path': config.get('plan_alignment_image', floor['trace_image']),
+             'trace_dimensions': bundle['room']['source_image_dimensions_px'],
              'room_px': serialize_polygons(boundary),
              'wall_footprints_px': serialize_polygons(unary_union([h['polygon'] for h in hosts.values()])),
              'annotation_objects': [{'id': r['annotation_id'], 'label': r['data']['label'], 'type': r['data']['shape_type'],
@@ -807,7 +835,7 @@ def write_preview(root, output, scene, report, bundle, preview_catalog=None):
         template = template.replace('First floor', html.escape(scene['floor_label']))
     page = template.replace('/* EMBEDDED_LIBRARIES */', scripts[0] + '\n' + scripts[1]).replace('/* SCENE_DATA */', 'const ROOM_STUDY = ' + encoded + ';').replace('/* PREVIEW_CLIENT */', client)
     (output / 'index.html').write_text(page, encoding='utf-8')
-    build_sources = ['tools/reconstruct_room.py', 'tools/reconstruct_benchtops.py', 'tools/reconstruction-preview.html',
+    build_sources = ['tools/reconstruct_room.py', 'tools/plan_object_types.py', 'tools/reconstruct_benchtops.py', 'tools/reconstruction-preview.html',
                      'tools/reconstruction-preview.js', 'tools/reconstruction-geometry.js', 'tools/preview_navigation.py',
                      'tools/floor_materials.py', 'tools/floor-covering-materials.js']
     if 'staircase' in scene:
