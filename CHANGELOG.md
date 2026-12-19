@@ -217,6 +217,9 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Fixed
 
+- Restore the [published EFTA contact sheet](docs/efta-contact-sheet.pdf)
+  at its original path so the README and catalogue links work again.
+
 - Restore Floor 5's original trace so authored boundaries load and room
   extraction works again. Use the supplied revised drawing as the registered
   background for the editor and 3D plan views at a new URL so browsers load
