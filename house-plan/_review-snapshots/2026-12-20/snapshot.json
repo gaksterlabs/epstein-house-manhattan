@@ -1,0 +1,24 @@
+{
+  "captured_at": "2026-12-20T09:55:24+10:00",
+  "integrity_check": "ok",
+  "counts": {
+    "cameras": 870,
+    "furnishings": 1500,
+    "markups": 3,
+    "history": 3711,
+    "photo_relevance": 79,
+    "reference_images": 656,
+    "current_furnishings": 1416,
+    "building_issues": 9
+  },
+  "files": {
+    "annotations.json": {
+      "sha256": "59627e5e89829a18526da99e7467fce2a4fc6e08824e3d684aa67e6d4a4a31df",
+      "size_bytes": 145804268
+    },
+    "annotations.sqlite3": {
+      "sha256": "07ee9522530df0fa983ae6fe94d3442d60a676a1ef6eae98d27c7c158a901164",
+      "size_bytes": 173301760
+    }
+  }
+}

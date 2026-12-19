@@ -1,6 +1,14 @@
 # Saved review work
 
-## Latest snapshot — release 2.19.0
+## Latest backup — 2026-12-20
+
+[`2026-12-20/`](2026-12-20/) contains a standalone backup of the saved editor
+database. The folder includes the verified SQLite copy and a portable JSON
+export from that copy, both stored with Git LFS. See
+[`snapshot.json`](2026-12-20/snapshot.json) for the capture time, record counts
+and checksums. Use this SQLite copy to recover the latest saved editor state.
+
+## Latest release snapshot — 2.19.0
 
 `2.19.0/` preserves saved editor state captured on 2026-12-14 using SQLite's
 backup API. `PRAGMA integrity_check` passed. Both database and portable JSON use
@@ -34,19 +42,21 @@ This directory preserves the owner's committed editor state for the 2026-12-04 r
 
 The snapshot contains 155 camera records, 353 object records (341 current, 12 removed) and 616 history revisions. Removed records remain recoverable through saved history. It includes all levels represented in the live review database, including object names, geometry, notes, confidence, source frames and photograph links. Original source photographs are still supplied through the documented asset installation process.
 
-The live database remains `house-plan/_review-data/annotations.sqlite3`, with its working files, exports and daily backups ignored by Git. These release snapshots are deliberate archival inputs, separate from those transient files. Floor-covering JSON, room/area assignments and all 20 imported original image assets are tracked separately under `house-plan/_floor-coverings/`; no restore step is needed for them.
+The live database remains `house-plan/_review-data/annotations.sqlite3`, with its working files, exports and daily backups ignored by Git. These snapshots are deliberate archives of saved database state. Floor-covering JSON, room/area assignments and imported original image assets are tracked separately under `house-plan/_floor-coverings/`.
 
 ## Restore into a new checkout
 
-Stop the review server before restoring. From the checkout root, the following CMD commands copy the saved database only when no local database already exists:
+Stop the review server before restoring. Run `git lfs pull` in a Git checkout.
+From the checkout root, the following CMD commands copy the latest backup only
+when no local database already exists:
 
 ```cmd
 if not exist house-plan\_review-data mkdir house-plan\_review-data
-if not exist house-plan\_review-data\annotations.sqlite3 copy /b house-plan\_review-snapshots\2.19.0\annotations.sqlite3 house-plan\_review-data\annotations.sqlite3
+if not exist house-plan\_review-data\annotations.sqlite3 copy /b house-plan\_review-snapshots\2026-12-20\annotations.sqlite3 house-plan\_review-data\annotations.sqlite3
 .venv\Scripts\python tools\rooms.py review
 ```
 
-The conditional copy preserves an existing local database. When comparing with newer local work, use the JSON snapshot or copy the SQLite snapshot into a separate working directory and pass that copy with `review --annotations-db`; do not edit the archival snapshot directly. Starting the server does not automatically replace a local database.
+For the packaged 2.19.0 release, use `2.19.0` in the copy command. The conditional copy preserves an existing local database. When comparing with newer local work, use the JSON snapshot or copy the SQLite snapshot into a separate working directory and pass that copy with `review --annotations-db`; do not edit the archival snapshot directly. Starting the server does not automatically replace a local database.
 
 ## Future publication
 
