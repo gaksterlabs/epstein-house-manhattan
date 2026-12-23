@@ -16,7 +16,7 @@ const {pathToFileURL} = require('node:url');
     let html=await fs.readFile(source,'utf8');
     html=html.replace('<head>',`<head><base href="${new URL('./',pathToFileURL(source)).href}">`);
     assert.ok(html.includes('// BUILDING_PREVIEW_READY'));
-    html=html.replace('// BUILDING_PREVIEW_READY','window.__buildingTest={data,scene,camera,controls,renderer,groups,walk,setWalk,setFloor,walkLevels,hiddenLevels};');
+    html=html.replace('// BUILDING_PREVIEW_READY','window.__buildingTest={data,scene,camera,controls,renderer,groups,surroundings,walk,setWalk,setFloor,walkLevels,hiddenLevels};');
     const page=path.join(pageDir,'index.html');await fs.writeFile(page,html);
     let executable;
     for(const p of [process.env.CHROME_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean)){try{await fs.access(p);executable=p;break;}catch{}}
@@ -59,6 +59,13 @@ const {pathToFileURL} = require('node:url');
     assert.match(await evaluate('document.querySelector("#view-title").textContent'),/^Walk · F1/,'Caption names the level');
     assert.ok(await evaluate('(()=>{const {walk,camera}=__buildingTest;return Math.abs(camera.position.y-walk.state.feet-1.65)<1e-6&&Math.abs(walk.state.feet-T.base("floor1"))<.05&&camera.fov===68;})()'),'Eye is 1.65 m above the Floor 1 finish');
     assert.equal(await evaluate('T.inWall()'),false,'Walk starts clear of walls');
+    if(await evaluate('!!__buildingTest.surroundings')){
+      const walkView=await evaluate('T.view()');
+      await evaluate('document.querySelector("#surroundings").click()');
+      assert.equal(await evaluate('__buildingTest.walk.active&&__buildingTest.surroundings.visible'),true,'Surroundings can be enabled during Walk');
+      assert.deepEqual(await evaluate('T.view()'),walkView,'Surroundings keep the walking viewpoint');
+      await evaluate('document.querySelector("#surroundings").click()');
+    }
     // The minimap shows the source plan of the level underfoot, with the walker inside it and a view cone.
     await evaluate(`window.T.map=()=>{const box=document.querySelector('#walk-map'),svg=box.querySelector('svg');if(box.hidden||!svg)return {shown:false};
       const dot=svg.querySelector('circle').getBoundingClientRect(),cone=svg.querySelector('path').getBoundingClientRect(),r=box.getBoundingClientRect();
@@ -104,17 +111,29 @@ const {pathToFileURL} = require('node:url');
     const doors=await evaluate(`(()=>{const W=__buildingTest.walk,out={};
       for(const l of __buildingTest.walkLevels()){
         let tried=0,passed=0;
-        l.floor.openings.filter(o=>o.type==='door'&&o.removed_wall_area_m2>.1&&o.top_m>=1.9&&!(o.bottom_m<0)).forEach(o=>{
-          const [a,b]=o.points,m=[(a[0]+b[0])/2,(a[1]+b[1])/2],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/d*.75,(b[0]-a[0])/d*.75];
-          if(!W.moveTo(l.key,m[0]-n[0],m[1]-n[1]))return;
-          const far=[W.state.x,W.state.y];
-          if(!W.moveTo(l.key,m[0]+n[0],m[1]+n[1]))return;
-          tried++;if(W.walkTo(far[0],far[1]).reached)passed++;
+        const reviewed=!!l.floor.geometry_review;
+        l.floor.openings.filter(o=>o.type==='door'&&o.top_m>=1.9&&!(o.bottom_m<0)&&
+            (reviewed?o.status==='A-106 cut':o.removed_wall_area_m2>.1)).forEach(o=>{
+          const [a,b]=o.points,m=[(a[0]+b[0])/2,(a[1]+b[1])/2],d=Math.hypot(b[0]-a[0],b[1]-a[1]);
+          let attempted=false;
+          for(const offset of reviewed?[.5,.65,.75,.9,1.1]:[.75]){
+            const n=[-(b[1]-a[1])/d*offset,(b[0]-a[0])/d*offset];
+            if(!W.moveTo(l.key,m[0]-n[0],m[1]-n[1]))continue;
+            const far=[W.state.x,W.state.y];
+            if(!W.moveTo(l.key,m[0]+n[0],m[1]+n[1]))continue;
+            attempted=true;
+            if(W.walkTo(far[0],far[1]).reached){passed++;break;}
+          }
+          if(attempted)tried++;
         });
         if(tried)out[l.key]=[passed,tried];
       }return out;})()`);
     const doorTotals=Object.values(doors).reduce((t,[p,n])=>[t[0]+p,t[1]+n],[0,0]);
     assert.ok(doorTotals[1]>=40&&doorTotals[0]/doorTotals[1]>.85,`Door openings are passable: ${JSON.stringify(doors)}`);
+    const reviewedDoors=await evaluate(`T.floor('floor5').geometry_review?
+      T.floor('floor5').openings.filter(o=>o.status==='A-106 cut'&&o.type==='door').length:0`);
+    if(reviewedDoors)assert.deepEqual(doors.floor5,[reviewedDoors,reviewedDoors],
+      'Walk crosses every reviewed Floor 5 doorway');
 
     // The grand staircase: three flights from Floor 1 to the Floor 2 gallery.
     const grand=await evaluate(`(()=>{const W=__buildingTest.walk,s=T.floor('floor1').detail.staircase,ft=.3048;
@@ -161,9 +180,21 @@ const {pathToFileURL} = require('node:url');
         const s=l.floor.service_staircase;if(!s||!s.samples?.length)continue;
         const points=s.samples.map(p=>p.point),a=points[0],b=points[1],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
         const placed=W.moveTo(l.key,a[0]+(a[0]-b[0])/d*.45,a[1]+(a[1]-b[1])/d*.45)||W.moveTo(l.key,a[0],a[1]);
-        const r=T.follow(points);out.push({key:l.key,placed,reached:r.reached,count:r.count,climbed:r.feet-l.base,rise:s.rise_m});
+        const r=T.follow(points);out.push({key:l.key,placed,reached:r.reached,count:r.count,climbed:r.feet-l.base,rise:s.rise_m,status:r.status});
       }return out;})()`);
     assert.ok(service.length>=8&&service.every(s=>s.placed&&s.reached===s.count&&Math.abs(s.climbed-s.rise)<.06),`Service stairs are walkable: ${JSON.stringify(service)}`);
+    if(reviewedDoors){
+      const descents=await evaluate(`(()=>{const W=__buildingTest.walk,out=[];
+        for(const key of ['floor5','floor4']){
+          const stair=T.floor(key).service_staircase,points=stair.samples.map(s=>s.point).reverse(),[a,b]=points;
+          const d=Math.hypot(a[0]-b[0],a[1]-b[1]),lead=[a[0]+(a[0]-b[0])/d*.45,a[1]+(a[1]-b[1])/d*.45];
+          const placed=W.moveTo(stair.target_floor,...lead)||W.moveTo(stair.target_floor,...a);
+          const r=T.follow(points);
+          out.push({key,placed,reached:r.reached,count:r.count,lowerOffset:r.feet-T.base(key)});
+        }return out;})()`);
+      assert.ok(descents.every(d=>d.placed&&d.reached===d.count&&d.lowerOffset>=0&&d.lowerOffset<.22),
+        `Both Floor 5 service connections support descent: ${JSON.stringify(descents)}`);
+    }
 
     // The bedroom spiral stair: Floor 2 to Floor 4.
     const spiral=await evaluate(`(()=>{const W=__buildingTest.walk,out=[];

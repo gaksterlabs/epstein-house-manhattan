@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor 6 alignment | 9 East 71st Street</title>
+<style>
+  :root{font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:#203233;background:#f7f8f5;
+    --line:#d8dfd9;--muted:#566765;--upper:#14736b;--lower:#b65e25;--trace:#596e87;--context:#956841}
+  *{box-sizing:border-box}
+  body{margin:0}
+  header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:14px clamp(16px,3vw,48px);border-bottom:1px solid var(--line);background:white}
+  header span{color:var(--muted);font-size:13px}
+  h1{font-size:clamp(20px,2.3vw,30px);letter-spacing:-.04em;margin:0}
+  main{max-width:1700px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,345px);gap:20px;padding:20px clamp(14px,2.7vw,44px)}
+  .plan,.panel{border:1px solid var(--line);border-radius:12px;background:white;min-width:0}
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px}
+  .controls label{display:flex;gap:6px;align-items:center}
+  input{accent-color:var(--upper)}
+  input[type=range]{width:74px}
+  button,select{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:7px;padding:7px 10px;cursor:pointer}
+  button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--upper);outline-offset:2px}
+  #plan{width:100%;height:calc(100dvh - 200px);min-height:430px;display:block;background:#e9eee9}
+  .foot{padding:8px 16px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+  aside{align-self:start}
+  .panel{padding:16px}
+  .panel h2{margin:0 0 10px;font-size:18px;letter-spacing:-.025em}
+  #choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:16px}
+  #choices button{text-align:left;min-height:42px}
+  #choices button:first-child{grid-column:1/-1}
+  [aria-pressed=true]{border-color:var(--upper);background:#e3f2ec;color:#0a5a51;font-weight:650}
+  .metric{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #e6ebe6;font-variant-numeric:tabular-nums}
+  .metric span{color:var(--muted)}
+  .metric strong{text-align:right;white-space:nowrap}
+  #note{margin:12px 0;color:#3b5350}
+  .legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:0;padding:0;list-style:none;font-size:12px;color:var(--muted)}
+  .legend i{display:inline-block;width:16px;border-top:2px solid var(--role);margin-right:5px;vertical-align:middle}
+  .legend i.trace,.legend i.context{border-top-style:dashed}
+  .source{color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+  a{color:var(--upper);font-weight:600}
+  .edge{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+  .edge.upper{stroke:var(--upper);fill:#53b392;fill-opacity:.19;cursor:pointer}
+  .edge.lower{stroke:var(--lower);fill:#df8d3a;fill-opacity:.10;pointer-events:none}
+  .edge.context{stroke:var(--context);stroke-dasharray:5 4;stroke-width:1.3;pointer-events:none}
+  .edge.trace{stroke:var(--trace);stroke-dasharray:6 4;pointer-events:none}
+  text.plan-label{font:650 46px "Segoe UI",sans-serif;fill:#163f39;stroke:white;stroke-width:9px;stroke-linejoin:round;paint-order:stroke;pointer-events:none}
+  @media(max-width:820px){main{gap:12px;padding:12px;grid-template-columns:minmax(0,1fr)}aside{grid-row:1}.panel{padding:12px}#choices{grid-template-columns:repeat(3,minmax(0,1fr))}#choices button:first-child{grid-column:auto}#plan{height:70dvh;min-height:330px}header{padding:12px}header span{max-width:110px;text-align:right}}
+</style>
+</head>
+<body>
+<header><h1>Floor 6 alignment</h1><span>9 East 71st Street</span></header>
+<main>
+  <section class="plan" aria-label="Plan overlay">
+    <div class="controls">
+      <label>Plan <select id="background">
+        <option value="upper">Floor 6 · A-107</option><option value="trace">Floor 6 · saved trace</option>
+        <option value="lower">Floor 5 · A-106</option>
+      </select></label>
+      <label><input type="checkbox" id="below" checked> Floor 5 outlines</label>
+      <label><input type="checkbox" id="trace"> Saved Floor 6 outlines</label>
+      <label>Opacity <input type="range" id="opacity" min="0" max="100" value="83"></label>
+    </div>
+    <svg id="plan" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Registered floor plans with comparison outlines">
+      <image id="plan-image"></image><g id="overlays"></g>
+    </svg>
+    <div class="foot">Plan registration uses the existing shared grid. Offsets are approximate.</div>
+  </section>
+  <aside aria-label="Alignment findings">
+    <section class="panel">
+      <h2>Compare with Floor 5</h2>
+      <nav id="choices" aria-label="Choose a feature"></nav>
+      <div id="metrics" aria-live="polite"></div>
+      <p id="note"></p>
+      <ul class="legend" id="legend" aria-label="Outline colors"></ul>
+      <div class="source">A-107 is the registered EFTA00025136 plan. Floor elevations come from A-203, EFTA00258229.<br><a href="alignment.json">Alignment data</a></div>
+    </section>
+  </aside>
+</main>
+<script>
+const review = /* REVIEW */;
+const svgNS='http://www.w3.org/2000/svg';
+const byId=id=>document.getElementById(id);
+const format=(n,digits=2)=>n.toFixed(digits);
+const plan=byId('plan'), image=byId('plan-image'), layers=byId('overlays');
+const [width,height]=review.size;
+const overview=[44,58,width-83,height-230];
+let selected='';
+image.setAttribute('width',width);
+image.setAttribute('height',height);
+const options=[['','Whole floor'],...review.features.map(f=>[f.id,f.label])];
+for (const [id,label] of options) {
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=label;
+  button.dataset.feature=id;
+  button.onclick=()=>{selected=id;render();};
+  byId('choices').append(button);
+}
+function svg(tag,attrs,parent) {
+  const element=document.createElementNS(svgNS,tag);
+  for (const [name,value] of Object.entries(attrs)) element.setAttribute(name,value);
+  parent.append(element);
+  return element;
+}
+function edge(item,parent,feature) {
+  const element=svg('path',{class:'edge '+item.role,d:'M'+item.points.map(p=>p.join(',')).join('L')+(item.closed?'Z':'')},parent);
+  if (item.role==='upper') element.addEventListener('click',()=>{selected=feature;render();});
+  return element;
+}
+function fit(points) {
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+  const margin=Math.max(38,Math.min(w,h)*.23);
+  return [x-margin,y-margin,w+2*margin,h+2*margin];
+}
+function describe(feature) {
+  const metrics=byId('metrics');
+  metrics.replaceChildren();
+  const rows=[];
+  if (feature) {
+    rows.push(['A-107 outline',format(feature.area_m2)+' m²']);
+    if (feature.setback_m!=null) {
+      rows.push(['Room wall behind F5 slab edge',format(feature.setback_m)+' m'],
+        ['Terrace front behind F5 slab edge',format(feature.terrace_front_offset_m)+' m']);
+    } else {
+      rows.push(['Centre offset',format(feature.offset_m)+' m'],
+        ['F6 area over F5 outline',format(100*feature.overlap_fraction,0)+'%']);
+      const [x,y]=feature.offset_xy_m;
+      rows.push(['F6 centre relative to F5',format(Math.abs(x))+' m '+(x<0?'W':'E')+' · '+format(Math.abs(y))+' m '+(y<0?'front':'rear')]);
+    }
+  }
+  rows.push(['F6 above F5 finish',format(review.rise_m,3)+' m']);
+  for (const [label,value] of rows) {
+    const row=document.createElement('div'), term=document.createElement('span'), measure=document.createElement('strong');
+    row.className='metric'; term.textContent=label; measure.textContent=value;
+    row.append(term,measure); metrics.append(row);
+  }
+  byId('note').textContent=feature?.note || 'Choose an outline to compare its position with Floor 5. The court is open to below and the terrace is exterior.';
+}
+function render() {
+  const feature=review.features.find(f=>f.id===selected);
+  const below=byId('below').checked, trace=byId('trace').checked;
+  const visible=(feature?[feature]:review.features).flatMap(f=>f.polygons
+    .filter(p=>p.role==='upper' || (below && ['lower','context'].includes(p.role)) || (trace && p.role==='trace'))
+    .map(p=>({...p,owner:f.id})));
+  const view=feature?fit(visible.flatMap(p=>p.points)):overview;
+  plan.setAttribute('viewBox',view.join(' '));
+  image.setAttribute('href',review.backgrounds[byId('background').value]);
+  image.setAttribute('opacity',byId('opacity').value/100);
+  layers.replaceChildren();
+  if (below && !feature) edge(review.floor5_exterior,layers);
+  for (const role of ['context','lower','trace','upper']) {
+    for (const item of visible.filter(p=>p.role===role)) edge(item,layers,item.owner);
+  }
+  if (!feature) for (const f of review.features) {
+    const [x,y]=f.trace_px[0];
+    svg('text',{class:'plan-label',x:x+12,y:y-24},layers).textContent=f.label;
+  }
+  for (const b of byId('choices').children) b.setAttribute('aria-pressed',String(b.dataset.feature===selected));
+  const legend=byId('legend');
+  legend.replaceChildren();
+  const items=[['upper','A-107 sample']];
+  if (below) items.push(['lower',feature?.polygons.find(p=>p.role==='lower')?.label || 'Floor 5 reference']);
+  if (below && feature?.polygons.some(p=>p.role==='context')) {
+    const name=feature.id==='stair'?'Floor 5 landing':'Floor 5 threshold';
+    items.push(['context',name]);
+  }
+  if (trace) items.push(['trace','Saved Floor 6 trace']);
+  for (const [role,label] of items) {
+    const entry=document.createElement('li'), sample=document.createElement('i');
+    sample.className=role; sample.style.setProperty('--role','var(--'+role+')');
+    entry.append(sample,label); legend.append(entry);
+  }
+  describe(feature);
+}
+for (const id of ['background','below','trace']) byId(id).onchange=render;
+byId('opacity').oninput=()=>image.setAttribute('opacity',byId('opacity').value/100);
+render();
+</script>
+</body>
+</html>

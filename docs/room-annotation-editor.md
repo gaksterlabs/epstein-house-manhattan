@@ -355,6 +355,11 @@ The distinct `open_space` object type, introduced in annotation/export schema 1.
 
 Choose **Draw wall rectangle** (the brick-wall icon), then drag opposite corners of the internal wall footprint. The new annotation is classified as **Wall**, named `Wall_01`, `Wall_02`, etc., and drawn with a dark grey outline and translucent medium grey fill. The editor shows its type separately from its editable name.
 
+Wall segments may overlap at a joint. The fifth-floor reconstruction joins
+their shared area into one solid while each segment keeps its own saved
+footprint. Leave a small overlap when drawing a continuous joint. A gap
+between footprints stays visible in the model.
+
 For an irregular wall, draw a polygon (**9**, click corners, then **Enter**) or select an existing furnishing polygon. Click **Convert to wall** in the object controls and save the annotation. Conversion preserves the ordered vertices, name, ID, notes and linked evidence. A furnishing's **On benchtop** flag is cleared during conversion. **Undo edit** restores the previous draft, and **Convert to furnishing polygon** changes the classification back.
 
 Hold **Ctrl** while dragging either wall type to move it or adjust a vertex. Wall rectangles keep their right angles. Wall polygon vertices move independently. Use left/right arrows to rotate with the plan focused. Both wall types follow **Arch objects**, use the same wall appearance settings and render beneath doors and windows.

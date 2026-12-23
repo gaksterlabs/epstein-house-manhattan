@@ -1,5 +1,10 @@
 {
-  "schema_version": "1.2.0",
+  "schema_version": "1.8.0",
+  "circulation": "house-plan/_reconstruction/floor5-circulation.json",
+  "fittings": "house-plan/_reconstruction/floor5-fittings.json",
+  "openings": "house-plan/_reconstruction/floor5-openings.json",
+  "interior_drawing": "house-plan/_reconstruction/floor5-interior-a106.json",
+  "interior_checks": "house-plan/_reconstruction/floor5-interior-checks.json",
   "exterior": "house-plan/_reconstruction/floor5-exterior.json",
   "floor_key": "floor5",
   "primary_frame": "drawing",

@@ -159,11 +159,20 @@ class ServiceBuildingTests(unittest.TestCase):
             self.assertIn('service_staircase', f)
             slab = geometry(f['floor'])
             self.assertLess(slab.intersection(geometry(f['voids'])).area, 1e-8)
-            self.assertTrue(slab.covers(p['near'].representative_point()))
-            if f['key'] != 'subcellar':
+            review = f.get('geometry_review')
+            if review:
+                envelope = box(*review['stair_envelope_m'])
+                landing = next(s for s in f['service_staircase']['solids'] if s['label'] == 'Floor landing')
+                self.assertGreater(slab.intersection(geometry(landing['polygons'])).area, 0)
+                self.assertTrue(slab.covers(geometry(review['stair_landing']).representative_point()))
+                self.assertLess(slab.intersection(geometry(review['stair_opening'])).area, 1e-8)
+            else:
+                envelope = p['envelope']
+                self.assertTrue(slab.covers(p['near'].representative_point()))
+            if f['key'] != 'subcellar' and not review:
                 self.assertLess(slab.intersection(p['opening']).area, 1e-8)
             for w in f['walls']:
-                self.assertLess(geometry(w['polygons']).intersection(p['envelope'].buffer(-.09)).area, 1e-8)
+                self.assertLess(geometry(w['polygons']).intersection(envelope.buffer(-.09)).area, 1e-8)
             for surface in [*f.get('floor_surfaces', []), *f['spaces']]:
                 poly = surface.get('surface_polygons', surface['polygons'])
                 self.assertLess(geometry(poly).difference(slab).area, 1e-8)

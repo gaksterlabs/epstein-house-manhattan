@@ -22,7 +22,7 @@
   if(data.floor_navigation){$('#room-navigation').hidden=false;data.floor_navigation.forEach(item=>{const a=document.createElement('a');a.className='button';a.href=item.url;a.textContent=item.label;if(item.id===data.room_id)a.setAttribute('aria-current','page');$('#room-navigation').append(a);});}
   if (data.report.warnings.length) { $('#build-notice').hidden = false; $('#build-notice').textContent = data.report.warnings.join(' · '); }
 
-  const {mesh,material,palette,objectMesh,doorMesh,buildStairs,buildHall,furnishings}=createRoomGeometry(THREE,data);
+  const {mesh,material,palette,objectMesh,doorMesh,reviewedFitting,buildStairs,buildHall,furnishings}=createRoomGeometry(THREE,data);
   if(data.staircase){
     $('#entry-view').hidden=false;$('#landing-view').hidden=false;$('#upper-floor-control').hidden=false;
     setText('.subtitle','Entry hall and grand staircase · F1 to floor 2');
@@ -44,8 +44,9 @@
       if(o.unresolved){
         const pts=o.points_ft.map(p=>new THREE.Vector3(p[0],data.origin_z_ft+.07,-p[1]));
         group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:'#d67b43'})));
-      }else if(o.type==='door'){if(view!=='photo'&&!o.plan_only)group.add(doorMesh(o,Math.min(o.top_m,cap)));}
-      else if(o.type==='window') {
+      }else if(o.fitting_parts){if(!o.plan_only)group.add(reviewedFitting(o,cap,view!=='photo'));}
+      else if(o.type==='door'){if(view!=='photo'&&!o.plan_only)group.add(doorMesh(o,Math.min(o.top_m,cap)));}
+      else if(o.type==='window'&&!o.plan_only) {
         const [a,b]=o.points_ft,dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy),t=.025*ft,nx=-dy/length*t,ny=dx/length*t;
         const p={e:[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]],h:[]};
         const top=Math.min(o.top_m,cap);if(top>o.bottom_m)group.add(mesh([p],o.bottom_m*ft,top*ft,palette.glass));
@@ -132,7 +133,7 @@
   function selectFeature(id){
     const o=features.get(id);if(!o)return;
     setText('#selection-name',named(o.label));setText('#selection-confidence',o.revision===null?'Evidence-based study · dimensions estimated':`${o.confidence} · saved r${o.revision}`);
-    let description=['wall','wall_polygon'].includes(o.type)?`Saved internal wall footprint · ${data.display_estimates.wall_height_m.toFixed(2)} m estimated display height.`:o.type==='door'||o.type==='window'?(o.unresolved||`Opening in ${String(o.host_id).replaceAll('-',' ')}. Span projected ${Math.round(o.offset_m*100)} cm to its wall.`):o.placement?`${o.placement} placement · ${o.height_m.toFixed(2)} m display height (estimated).`:'Saved footprint · no solid display role assigned.';
+    let description=o.review_status?`A-106 opening review · ${o.review_status}`:['wall','wall_polygon'].includes(o.type)?`Saved internal wall footprint · ${data.display_estimates.wall_height_m.toFixed(2)} m estimated display height.`:o.type==='door'||o.type==='window'?(o.unresolved||`Opening in ${String(o.host_id).replaceAll('-',' ')}. Span projected ${Math.round(o.offset_m*100)} cm to its wall.`):o.placement?`${o.placement} placement · ${o.height_m.toFixed(2)} m display height (estimated).`:'Saved footprint · no solid display role assigned.';
     if(o.trims_m?.some(v=>v))description+=` Clear span shortened by ${Math.round(o.trims_m.reduce((a,b)=>a+b,0)*100)} cm at the adjoining walls; saved marker retained.`;
     if(['court roof','hanging sculpture','entry stair'].includes(o.type))description=o.status+'.';
     if(o.id==='GRAND-STAIR')description=`Three connected flights · ${o.rise_m.toFixed(2)} m rise to floor 2 · ${o.summary.risers_estimated} estimated risers. `;
@@ -193,7 +194,8 @@
     scene=new THREE.Scene();scene.add(new THREE.HemisphereLight('#fffaf0','#7b8b7d',.7));const light=new THREE.DirectionalLight('#fff9e7',.45);light.position.set(-15,60,20);scene.add(light);
     root=new THREE.Group();root.position.set(...data.root_offset);scene.add(root);
     camera=new THREE.PerspectiveCamera(45,1,.02,1500);controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.12;controls.minDistance=.2;controls.maxDistance=150;controls.maxPolarAngle=Math.PI*.495;controls.addEventListener('change',()=>{dirty=true;});
-    root.add(mesh(data.floor,-.15,-.04,palette.context));root.add(mesh(data.room,-.04,0,palette.floor));
+    const slabTop=(data.structural_slab_top_m??-.04/ft)*ft;
+    root.add(mesh(data.floor,(data.slab_bottom_m??-.15/ft)*ft,slabTop,palette.context));root.add(mesh(data.room,slabTop,0,palette.floor));
     (data.floor_surfaces||[]).forEach(s=>root.add(mesh(s.polygons,.002,.009,new THREE.MeshLambertMaterial({
       color:new THREE.Color(s.color).convertSRGBToLinear(),side:THREE.DoubleSide,
       polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2

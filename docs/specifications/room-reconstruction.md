@@ -11,8 +11,10 @@ saved door markers. See the [Floor 6 guide](../floor6-reconstruction.md).
 The Floor 5 builder captures Rooms AA–GG and shared fittings as kind
 `floor5-room-studies`, schema 1.0.0. FF preserves all three source components
 and includes the adjoining authored bathroom. DD also includes an authored
-bathroom outline. The shared configured floor assembler supplies the standalone
-and building previews. See the [Floor 5 guide](../floor5-reconstruction.md).
+bathroom outline. The optional `reviewed_geometry` capture supplies the
+corrected A-106 shell to the furnished overview and building walkthrough. The
+overview retains the saved furnishing footprints and camera poses. See the
+[Floor 5 guide](../floor5-reconstruction.md).
 
 Optional `fitted_units` are preview estimates with explicit footprints and
 vertical placement inside the room. They carry original photographs as

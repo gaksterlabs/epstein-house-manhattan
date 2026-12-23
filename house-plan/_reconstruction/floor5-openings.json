@@ -1,0 +1,586 @@
+{
+  "schema_version": "1.1.0",
+  "floor_key": "floor5",
+  "page_id": "EFTA00258225",
+  "image_sha256": "30ee739863f1421862e0d185fa63ccebda7671d7e93f7c079b690c815980c312",
+  "defaults_m": {
+    "door": {
+      "sill": 0,
+      "head": 2.14
+    },
+    "window": {
+      "sill": 0.78,
+      "head": 2.54
+    }
+  },
+  "max_mark_deviation_m": 0.36,
+  "normal_search_m": 0.67,
+  "face_clearance_m": 0.025,
+  "bindings": {
+    "OBJ-5D0C527CB72A": {
+      "label": "Door_11",
+      "host": "F5-A106-SHAFT-ACCESS-LEFT",
+      "jamb_note": "A-106 shows the leaf open at the north jamb. The cut spans from that hinge line to the opposite jamb at the end of the swing arc.",
+      "axis": 1,
+      "sheet_px": [
+        [
+          1461,
+          755
+        ],
+        [
+          1522,
+          755
+        ]
+      ]
+    },
+    "OBJ-E35E46EC1928": {
+      "label": "Window_01",
+      "host": "F5-EXTERIOR-001",
+      "axis": 0,
+      "sheet_px": [
+        [
+          611,
+          723
+        ],
+        [
+          611,
+          641
+        ]
+      ]
+    },
+    "OBJ-B30701C22AD5": {
+      "label": "Window_02",
+      "host": "F5-EXTERIOR-001",
+      "axis": 0,
+      "sheet_px": [
+        [
+          610,
+          599
+        ],
+        [
+          610,
+          518
+        ]
+      ]
+    },
+    "OBJ-77F5742539C8": {
+      "label": "Window_03",
+      "host": "F5-EXTERIOR-001",
+      "axis": 0,
+      "sheet_px": [
+        [
+          610,
+          921
+        ],
+        [
+          610,
+          853
+        ]
+      ]
+    },
+    "OBJ-6B912DE670B0": {
+      "label": "Window_04",
+      "host": "F5-EXTERIOR-001",
+      "axis": 0,
+      "sheet_px": [
+        [
+          611,
+          1044
+        ],
+        [
+          611,
+          978
+        ]
+      ]
+    },
+    "OBJ-A7AD50CCB0A7": {
+      "label": "Window_05",
+      "host": "F5-EXTERIOR-001",
+      "axis": 0,
+      "sheet_px": [
+        [
+          615,
+          1243
+        ],
+        [
+          615,
+          1178
+        ]
+      ]
+    },
+    "OBJ-5CE31F1C2CAB": {
+      "label": "Window_06",
+      "host": "F5-EXTERIOR-001",
+      "axis": 0,
+      "sheet_px": [
+        [
+          616,
+          1372
+        ],
+        [
+          616,
+          1304
+        ]
+      ]
+    },
+    "OBJ-1BAB6C989AE0": {
+      "label": "Window_07",
+      "host": "F5-A106-COURT-REAR",
+      "axis": 0,
+      "sheet_px": [
+        [
+          1277,
+          978
+        ],
+        [
+          1277,
+          899
+        ]
+      ]
+    },
+    "OBJ-83C6D3BBB0F1": {
+      "label": "Window_08",
+      "host": "F5-A106-COURT-REAR",
+      "host_extensions": ["F5-A106-TOP-COURT-REAR-WEST-LINING", "F5-A106-DD-BATH-REAR"],
+      "axis": 0,
+      "sheet_px": [
+        [
+          1278,
+          1328
+        ],
+        [
+          1278,
+          1248
+        ]
+      ]
+    },
+    "OBJ-3CB57DF90331": {
+      "label": "Window_09",
+      "host": "F5-A106-COURT-EAST",
+      "axis": 1,
+      "sheet_px": [
+        [
+          1471,
+          854
+        ],
+        [
+          1524,
+          854
+        ]
+      ]
+    },
+    "OBJ-6112EC769CA4": {
+      "label": "Window_10",
+      "host": "F5-A106-COURT-EAST",
+      "axis": 1,
+      "sheet_px": [
+        [
+          1612,
+          854
+        ],
+        [
+          1661,
+          854
+        ]
+      ]
+    },
+    "OBJ-B033E90835BF": {
+      "label": "Window_11",
+      "host": "F5-A106-COURT-EAST",
+      "axis": 1,
+      "sheet_px": [
+        [
+          1329,
+          854
+        ],
+        [
+          1387,
+          854
+        ]
+      ]
+    },
+    "OBJ-987541EC2226": {
+      "label": "Window_12",
+      "host": "F5-EXTERIOR-001",
+      "axis": 0,
+      "sheet_px": [
+        [
+          2345,
+          673
+        ],
+        [
+          2345,
+          598
+        ]
+      ]
+    },
+    "OBJ-81EC15AC99A4": {
+      "label": "Window_13",
+      "host": "F5-EXTERIOR-001",
+      "axis": 0,
+      "sheet_px": [
+        [
+          2345,
+          972
+        ],
+        [
+          2345,
+          897
+        ]
+      ]
+    },
+    "OBJ-77C6FCEBC886": {
+      "label": "Window_14",
+      "host": "F5-EXTERIOR-001",
+      "axis": 0,
+      "sheet_px": [
+        [
+          2345,
+          1273
+        ],
+        [
+          2345,
+          1197
+        ]
+      ]
+    },
+    "OBJ-D138F06B5E24": {
+      "label": "Window_15",
+      "host": "F5-A106-COURT-FRONT",
+      "host_extensions": ["F5-A106-REVIEW-ANTEROOM-REAR-EAST"],
+      "axis": 0,
+      "sheet_px": [
+        [
+          1708,
+          969
+        ],
+        [
+          1708,
+          882
+        ]
+      ]
+    },
+    "OBJ-1660E767E911": {
+      "label": "Window_16",
+      "host": "F5-A106-COURT-FRONT",
+      "axis": 0,
+      "sheet_px": [
+        [
+          1708,
+          1320
+        ],
+        [
+          1708,
+          1244
+        ]
+      ]
+    }
+  },
+  "review": {
+    "OBJ-C3177D8A6833": {
+      "label": "Door_03",
+      "status": "passage",
+      "note": "Owner marked an open passage on A-106.",
+      "sheet_px": [
+        [
+          1702.508,
+          825.701
+        ],
+        [
+          1702.089,
+          765.893
+        ]
+      ]
+    },
+    "OBJ-F2ABD94FC3E0": {
+      "label": "Door_07",
+      "status": "shared",
+      "note": "Second saved mark for the double doorway modeled at Door 06."
+    },
+    "OBJ-DA05FB653B10": {
+      "label": "Door_14",
+      "status": "passage",
+      "note": "Owner marked an open passage on A-106.",
+      "sheet_px": [
+        [
+          1092.86,
+          1013.091
+        ],
+        [
+          1091.997,
+          894.99
+        ]
+      ]
+    },
+    "OBJ-84311E78F5DE": {
+      "label": "Window_17",
+      "status": "unresolved",
+      "note": "Short mark at the central court return. Verify both jambs and the nearby wall junction."
+    }
+  },
+  "reviewed_doors": {
+    "F5-A106-S13-SHOWER-DOOR": {
+      "label": "Door_18",
+      "standalone": true,
+      "source": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1906.54, 1421.49], [1906.09, 1356.72]],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "left",
+        "swing_side": "in"
+      },
+      "fit_note": "S-13 shower door. Closed leaf spans the lower removed partition; open leaf runs along the west lining toward the toilet."
+    },
+    "OBJ-A30F3954F7C0": {
+      "label": "Door_01",
+      "sheet_px": [
+        [
+          1080.583,
+          830.959
+        ],
+        [
+          1080.13,
+          769.032
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "right",
+        "swing_side": "in"
+      },
+      "companion": null
+    },
+    "OBJ-B196D15CB866": {
+      "label": "Door_02",
+      "sheet_px": [
+        [
+          1029.216,
+          638.72
+        ],
+        [
+          1029.862,
+          726.81
+        ]
+      ],
+      "handing": {
+        "door_leaves": 2,
+        "hinge_side": "left",
+        "swing_side": "out"
+      },
+      "companion": null
+    },
+    "OBJ-0A168D5341D9": {
+      "label": "Door_04",
+      "sheet_px": [
+        [
+          1826.752,
+          1143.746
+        ],
+        [
+          1880.153,
+          1143.356
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "left",
+        "swing_side": "out"
+      },
+      "companion": null
+    },
+    "OBJ-1FA2C3DAFB44": {
+      "label": "Door_05",
+      "sheet_px": [
+        [
+          1969.9614849029988,
+          1266.9555513624655
+        ],
+        [
+          1969.5645156376777,
+          1209.274527196042
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "left",
+        "swing_side": "in"
+      },
+      "companion": null,
+      "fit_note": "Jambs inset within the owner markup to keep the frame clear of both wall ends."
+    },
+    "OBJ-90BEB5BF9796": {
+      "label": "Door_06",
+      "sheet_px": [
+        [
+          1909.865,
+          797.242
+        ],
+        [
+          1909.186,
+          698.964
+        ]
+      ],
+      "handing": {
+        "door_leaves": 2,
+        "hinge_side": "right",
+        "swing_side": "out"
+      },
+      "companion": "OBJ-F2ABD94FC3E0"
+    },
+    "OBJ-06F51701CF99": {
+      "label": "Door_08",
+      "sheet_px": [
+        [
+          1109.629,
+          742.953
+        ],
+        [
+          1163.154,
+          742.595
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "left",
+        "swing_side": "in"
+      },
+      "companion": null
+    },
+    "OBJ-9A88DDDED653": {
+      "label": "Door_09",
+      "sheet_px": [
+        [
+          956.285,
+          609.009
+        ],
+        [
+          1009.837,
+          608.661
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "right",
+        "swing_side": "in"
+      },
+      "companion": null
+    },
+    "OBJ-DEA4FA25D746": {
+      "label": "Door_10",
+      "sheet_px": [
+        [
+          954.253,
+          746.883
+        ],
+        [
+          1007.574,
+          746.525
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "right",
+        "swing_side": "in"
+      },
+      "companion": null
+    },
+    "OBJ-1DC7EA1917A9": {
+      "label": "Door_12",
+      "sheet_px": [
+        [
+          1181.195,
+          1230.706
+        ],
+        [
+          1232.419,
+          1230.326
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "right",
+        "swing_side": "out"
+      },
+      "companion": null
+    },
+    "OBJ-D0B902572D7C": {
+      "label": "Door_13",
+      "sheet_px": [
+        [
+          955.279,
+          1105.112
+        ],
+        [
+          1014.741,
+          1104.682
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "right",
+        "swing_side": "out"
+      },
+      "companion": null
+    },
+    "OBJ-03C26C462B05": {
+      "label": "Door_15",
+      "sheet_px": [
+        [
+          1773.36,
+          867.174
+        ],
+        [
+          1831.777,
+          866.772
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "left",
+        "swing_side": "out"
+      },
+      "companion": null
+    },
+    "OBJ-33207A09ABFC": {
+      "label": "Door_16",
+      "sheet_px": [
+        [
+          1824.03,
+          1337.108
+        ],
+        [
+          1885.151,
+          1336.644
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "right",
+        "swing_side": "in"
+      },
+      "companion": null
+    },
+    "OBJ-869502D5E962": {
+      "label": "Door_17",
+      "sheet_px": [
+        [
+          1190.74,
+          741.518
+        ],
+        [
+          1250.854,
+          741.115
+        ]
+      ],
+      "handing": {
+        "door_leaves": 1,
+        "hinge_side": "left",
+        "swing_side": "in"
+      },
+      "companion": null
+    }
+  },
+  "review_depth_m": 0.36,
+  "review_frame_depth_m": 0.14,
+  "owner_review": "5thfloor.jpg"
+}

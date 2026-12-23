@@ -45,9 +45,162 @@ def smoke(page):
 
     assert loc("#failure").is_hidden()
     assert loc("#frame").input_value()=="drawing"
+    assert loc("#slab-state").input_value()=="openings"
+    page.select_option("#slab-state","rectangle")
     assert loc("#slab").is_checked() and not loc("#traces").is_checked()
     assert "24.7396" in loc("#slab-values").inner_text()
     assert loc("#exterior").is_checked()
+    assert loc("#interior").is_checked()
+    assert loc("#derived").is_checked()
+    assert loc("#wall-state").input_value()=="cut"
+    assert "31" in loc("#opening-summary").inner_text()
+    assert loc("#doors").is_checked() and loc("#windows").is_checked()
+    for label in ["Door_11","Window_13"]:
+        fitting_id=page.evaluate("label=>calibration.fittings.items.find(r=>r.label===label).id",label)
+        page.select_option("#opening-choice",fitting_id)
+        if label=="Door_11":
+            assert "0.888 m" in loc("#opening-values").inner_text()
+            assert "north jamb" in loc("#opening-note").inner_text()
+            loc("#derived-alpha").fill("24")
+            click("#doorVoids")
+            snap("stage5-door-jamb-overlay")
+            click("#doorVoids")
+            loc("#derived-alpha").fill("90")
+        click("#opening-focus")
+        assert "Provisional" in loc("#opening-values").inner_text()
+        if label=="Door_11":
+            assert "OUT" in loc("#opening-values").inner_text()
+            assert loc("#door-pose").input_value()=="closed"
+            closed=sample(700,520)
+            snap("stage5-door-closed")
+            page.select_option("#door-pose","open")
+            opened=sample(700,520)
+            assert max(ImageStat.Stat(ImageChops.difference(closed,opened)).mean)>2
+            snap("stage5-door-open")
+            page.select_option("#wall-state","uncut")
+            assert loc("#doors").is_disabled() and loc("#door-pose").is_disabled()
+            page.select_option("#wall-state","cut")
+            assert loc("#door-pose").input_value()=="open"
+            page.select_option("#door-pose","closed")
+        else:
+            assert loc("#door-pose").is_hidden()
+            pane=sample(700,520)
+            snap("stage5-window")
+            click("#windows")
+            assert max(ImageStat.Stat(ImageChops.difference(pane,sample(700,520))).mean)>2
+            click("#windows")
+    page.select_option("#opening-choice","")
+    click("#iso")
+    snap("stage5-overview")
+    door15=page.evaluate("calibration.fittings.items.find(x=>x.label==='Door_15').id")
+    page.select_option("#opening-choice",door15)
+    click("#opening-focus")
+    page.select_option("#door-pose","open")
+    assert "OUT" in loc("#opening-values").inner_text()
+    snap("stage5-door15-open")
+    click("#top")
+    page.select_option("#opening-choice","F5-A106-S13-SHOWER-DOOR")
+    assert "5thfloor-bathroom.jpg" in loc("#opening-note").inner_text()
+    assert "IN · 90°" in loc("#opening-values").inner_text()
+    assert "Saved mark width" not in loc("#opening-values").inner_text()
+    assert loc("#door-pose").input_value()=="closed"
+    snap("stage5-bathroom-door-closed")
+    page.select_option("#door-pose","open")
+    snap("stage5-bathroom-door-open")
+    page.select_option("#opening-choice","")
+    click("#doors")
+    click("#windows")
+    for label in ["Window_13","Door_11"]:
+        opening_id=page.evaluate("label=>calibration.openings.records.find(r=>r.label===label).id",label)
+        page.select_option("#opening-choice",opening_id)
+        assert "provisional" in loc("#opening-values").inner_text().lower()
+        click("#opening-focus")
+        click("#doorVoids" if label=="Door_11" else "#windowVoids")
+        before=sample(x=700,y=520)
+        snap("opening-"+label.lower()+"-cut")
+        page.select_option("#wall-state","uncut")
+        after=sample(x=700,y=520)
+        snap("opening-"+label.lower()+"-uncut")
+        assert max(ImageStat.Stat(ImageChops.difference(before,after)).mean)>2
+        page.select_option("#wall-state","cut")
+    unresolved_id=page.evaluate("calibration.openings.records.find(r=>r.label==='Window_17').id")
+    page.select_option("#opening-choice",unresolved_id)
+    assert "Unresolved" in loc("#opening-values").inner_text()
+    assert loc("#opening-focus").is_hidden()
+    click("#windowVoids")
+    page.select_option("#opening-choice","")
+    click("#iso")
+    snap("openings-isometric")
+    page.select_option("#wall-state","uncut")
+    click("#top")
+    snap("interior-top")
+    click('button[aria-label="Isolate A-106 interior walls"]')
+    click("#iso")
+    click("#wire")
+    settle()
+    assert loc("#lines path").count()==page.evaluate("calibration.interior.drawing.solids.reduce((n,s)=>n+s.edges.length,0)")
+    click("#solid")
+    snap("interior-a106-only")
+    click('button[aria-label="Isolate A-106 interior walls"]')
+    derived_id=page.evaluate("calibration.interior.drawing.records[0].id")
+    page.select_option("#object",derived_id)
+    assert derived_id in loc("#properties").inner_text()
+    assert "Drawing-derived" in loc("#properties").inner_text()
+    snap("interior-a106-source")
+    for side,count in (("WEST",2),("EAST",1)):
+        page.select_option("#object",f"F5-A106-TOP-{side}-CHIMNEY")
+        assert loc("#properties .pair").filter(has_text="Flue openings").locator("b").inner_text()==str(count)
+        assert "5thfloor-topv2.jpg" in loc("#properties").inner_text()
+        snap(f"stage5-chimney-{side.lower()}")
+    click("#dismiss")
+    click("#top")
+    # Pick the centre of a saved rectangle through the rendered solid.
+    target=page.evaluate("""() => {
+      const r=calibration.records.find(x=>x.kind==='wall' && calibration.interior.footprints_m[x.id]);
+      if(!r) return null;
+      const points=calibration.interior.footprints_m[r.id];
+      const m=calibration.frames.drawing.trace_to_xy;
+      const [w,h]=calibration.size; const corners=[[0,0],[w,0],[0,h],calibration.size].map(p=>project(m,p));
+      const box=document.querySelector('canvas').getBoundingClientRect();
+      const answer=[r.id];
+      const bounds=[0,1].map(i=>corners.map(p=>p[i]));
+      const scale=Math.max(...bounds.map((ns,i)=>(Math.max(...ns)-Math.min(...ns))/(i?box.height:box.width)))*1.08;
+      for(const [i,ns] of bounds.entries()){
+        const delta=points.reduce((s,p)=>s+p[i],0)/points.length-(Math.min(...ns)+Math.max(...ns))/2;
+        answer.push(i?box.y+box.height/2-delta/scale:box.x+box.width/2+delta/scale);
+      }
+      return answer;
+    }""")
+    if target:
+        mouse.click(*target[1:])
+        assert target[0] in loc("#properties").inner_text()
+        click("#dismiss")
+    click("#iso")
+    snap("interior-isometric")
+    click('button[aria-label="Isolate Authored interior walls"]')
+    click("#fit")
+    snap("interior-only")
+    click("#wire")
+    settle()
+    assert loc("#lines path").count()==page.evaluate("calibration.interior.solids.reduce((n,s)=>n+s.edges.length,0)")
+    click("#solid")
+    click('button[aria-label="Isolate Authored interior walls"]')
+    assert "Overlapping pairs merged" in loc("#wall-summary").inner_text()
+    assert not page.evaluate("calibration.interior.issues.some(f=>f.kind==='overlap')")
+    for kind in ["gap","coverage","uncertain"]:
+        index=page.evaluate("kind=>calibration.interior.issues.findIndex(f=>f.kind===kind)",kind)
+        if index<0:
+            continue
+        page.select_option("#issue",str(index))
+        snap("interior-"+kind)
+        assert loc("#issue-reset").is_visible()
+        if kind=="gap":
+            assert "OBJ-" in loc("#properties").inner_text()
+        click("#issue-reset")
+    click("#top")
+    click("#interior")
+    click("#derived")
+    settle()
     snap("exterior-top")
     assert loc("#lines path").count() == 40
     click('button[aria-label="Isolate Exterior walls"]')
@@ -208,6 +361,7 @@ def smoke(page):
     page.select_option("#frame","drawing")
     click("#slab")
     click("#exterior")
+    click("#interior")
     assert "24.742" in loc("#distances").inner_text()
     click("#axes")
     click("#grid")
@@ -235,12 +389,47 @@ def smoke(page):
     click("#check-list button:first-child")
     snap("check")
     assert "Check 1" in loc("#measurement").inner_text()
-    page.set_viewport_size({"width":1080,"height":720})
     click("#clear")
+    click("#hide")
+    page.select_option("#source","sheet")
+    click("#slab")
+    loc("#model-alpha").fill("25")
+    click("#solid")
+    assert "Stage 6" in loc("#stage-title").inner_text()
+    page.select_option("#circulation-choice","F5-SERVICE-ROUTE")
+    assert "Opening fitted to wall faces" in loc("#circulation-values").inner_text()
+    assert "Fitted opening" in loc("#circulation-legend").inner_text()
+    before=sample(700,520)
+    assert loc('#lines [data-slab] path').count()==4
+    page.select_option("#slab-state","openings")
+    assert max(ImageStat.Stat(ImageChops.difference(before,sample(700,520))).mean)>2
+    settle()
+    assert loc('#lines [data-slab] path').count()>4
+    assert loc('#lines [data-circulation] path').count()>0
+    snap("stage6-service-opening")
+    click("#circulation-compare")
+    assert "Existing stair estimate" in loc("#circulation-legend").inner_text()
+    snap("stage6-service-compare")
+    page.select_option("#circulation-choice","F5-LIFT-THRESHOLD")
+    assert "2.346 m" in loc("#circulation-values").inner_text()
+    assert "Door_03" in loc("#circulation-legend").inner_text()
+    snap("stage6-lift-threshold")
+    page.select_option("#circulation-choice","F5-LIFT-SHAFT")
+    assert "6.121 m²" in loc("#circulation-values").inner_text()
+    snap("stage6-lift-shaft")
+    page.select_option("#circulation-choice","F5-COURT-ROOF")
+    assert "Roof identified" in loc("#circulation-values").inner_text()
+    snap("stage6-court-roof")
+    page.select_option("#circulation-choice","F5-A106-TOP-WEST-CHIMNEY")
+    assert "Slab alignment unresolved" in loc("#circulation-values").inner_text()
+    page.select_option("#circulation-choice","")
+    settle()
+    assert loc('#lines [data-circulation]').count()==0
+    page.set_viewport_size({"width":1080,"height":720})
     click("#reset")
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert not errors, errors
-    print("Chrome passed: exterior, slab, wireframe, opacity, pan, zoom, ruler, layers, picking, sources, projections and checks.")
+    print("Chrome passed: circulation overlays, opening review, door poses, and earlier stage checks.")
 
 
 if __name__ == "__main__":

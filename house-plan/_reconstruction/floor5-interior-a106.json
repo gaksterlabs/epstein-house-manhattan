@@ -1,0 +1,1344 @@
+{
+  "schema_version": "1.1.0",
+  "floor_key": "floor5",
+  "page_id": "EFTA00258225",
+  "image_sha256": "30ee739863f1421862e0d185fa63ccebda7671d7e93f7c079b690c815980c312",
+  "review": [
+    {
+      "label": "Mechanical access room \u00c2\u00b7 masonry marked for removal on A-106. Verify against the target condition.",
+      "sheet_px": [
+        [
+          1360,
+          443
+        ],
+        [
+          1570,
+          443
+        ]
+      ]
+    },
+    {
+      "label": "Lift threshold \u00c2\u00b7 door and shaft details deferred",
+      "sheet_px": [
+        [
+          1700,
+          649
+        ],
+        [
+          1795,
+          649
+        ]
+      ]
+    },
+    {
+      "label": "Master Bath Court roof · structural opening and roof profile remain unverified",
+      "sheet_px": [
+        [
+          1480,
+          1108
+        ]
+      ]
+    },
+    {
+      "label": "Front room and bath joinery \u00c2\u00b7 verify wall faces where fittings mask the linework",
+      "sheet_px": [
+        [
+          1985,
+          1276
+        ]
+      ]
+    },
+    {
+      "label": "S-16 west lining \u00c2\u00b7 separation from exterior varies with the wall build-up",
+      "sheet_px": [
+        [
+          673,
+          1404
+        ],
+        [
+          673,
+          1443
+        ]
+      ]
+    },
+    {
+      "label": "S-06 west wall meets the front enclosure near a projection. Confirm the wall junction.",
+      "sheet_px": [
+        [
+          2282,
+          1337
+        ],
+        [
+          2301,
+          1337
+        ]
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "id": "F5-A106-REAR-DD",
+      "label": "S-16 / S-23 divider",
+      "sheet_px": [
+        [
+          620,
+          1142
+        ],
+        [
+          620,
+          1097
+        ],
+        [
+          947,
+          1092
+        ],
+        [
+          947,
+          1136
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-REAR-BB",
+      "label": "S-21 / S-23 divider",
+      "sheet_px": [
+        [
+          620,
+          794
+        ],
+        [
+          620,
+          743
+        ],
+        [
+          945,
+          745
+        ],
+        [
+          944,
+          793
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-REAR-BB-RETURN",
+      "label": "S-21 vestibule return",
+      "sheet_px": [
+        [
+          887,
+          755
+        ],
+        [
+          887,
+          713
+        ],
+        [
+          954,
+          713
+        ],
+        [
+          954,
+          755
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-REAR-BB-BATH",
+      "label": "S-21 bathroom continuation",
+      "sheet_px": [
+        [
+          885,
+          527
+        ],
+        [
+          885,
+          495
+        ],
+        [
+          906,
+          495
+        ],
+        [
+          906,
+          527
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-DD-SIDE",
+      "label": "S-16 west lining",
+      "sheet_px": [
+        [
+          651,
+          1408
+        ],
+        [
+          651,
+          1393
+        ],
+        [
+          1106,
+          1393
+        ],
+        [
+          1106,
+          1408
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-DD-BATH-SIDE",
+      "label": "S-10 bath outside partition",
+      "sheet_px": [
+        [
+          1105,
+          1434
+        ],
+        [
+          1105,
+          1417
+        ],
+        [
+          1244,
+          1417
+        ],
+        [
+          1244,
+          1434
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-DD-BATH-REAR",
+      "label": "S-10 bath closure",
+      "sheet_px": [
+        [
+          1235,
+          1432
+        ],
+        [
+          1235,
+          1239
+        ],
+        [
+          1252,
+          1239
+        ],
+        [
+          1252,
+          1432
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-CC-DIVIDER",
+      "label": "S-18 kitchen west partition",
+      "sheet_px": [
+        [
+          1091,
+          1092
+        ],
+        [
+          1091,
+          1069
+        ],
+        [
+          1249,
+          1069
+        ],
+        [
+          1249,
+          1092
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-CC-RETURN",
+      "label": "S-18 kitchen corridor partition",
+      "sheet_px": [
+        [
+          1087,
+          856
+        ],
+        [
+          1087,
+          839
+        ],
+        [
+          1259,
+          839
+        ],
+        [
+          1259,
+          856
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-CC-FRONT",
+      "label": "S-18 kitchen front partition",
+      "sheet_px": [
+        [
+          1239,
+          1076
+        ],
+        [
+          1239,
+          841
+        ],
+        [
+          1254,
+          841
+        ],
+        [
+          1254,
+          1076
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-BB-FRONT",
+      "label": "S-21 / service stair transverse wall",
+      "sheet_px": [
+        [
+          1079,
+          761
+        ],
+        [
+          1079,
+          432
+        ],
+        [
+          1101,
+          432
+        ],
+        [
+          1101,
+          761
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-STAIR-LEFT",
+      "label": "Service stair west enclosure",
+      "sheet_px": [
+        [
+          1172,
+          614
+        ],
+        [
+          1172,
+          588
+        ],
+        [
+          1257,
+          588
+        ],
+        [
+          1310,
+          544
+        ],
+        [
+          1311,
+          432
+        ],
+        [
+          1337,
+          432
+        ],
+        [
+          1337,
+          557
+        ],
+        [
+          1268,
+          614
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-STAIR-REAR",
+      "label": "Service stair rear wall",
+      "sheet_px": [
+        [
+          1082,
+          604
+        ],
+        [
+          1082,
+          432
+        ],
+        [
+          1102,
+          432
+        ],
+        [
+          1102,
+          604
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-COURT-REAR",
+      "label": "Central figure rear wall",
+      "sheet_px": [
+        [
+          1260,
+          1464
+        ],
+        [
+          1260,
+          839
+        ],
+        [
+          1293,
+          839
+        ],
+        [
+          1293,
+          1464
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-COURT-WEST",
+      "label": "Central figure west return",
+      "sheet_px": [
+        [
+          1286,
+          1467
+        ],
+        [
+          1286,
+          1440
+        ],
+        [
+          1698,
+          1440
+        ],
+        [
+          1698,
+          1467
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-COURT-EAST",
+      "label": "Central figure corridor wall",
+      "sheet_px": [
+        [
+          1288,
+          869
+        ],
+        [
+          1288,
+          839
+        ],
+        [
+          1707,
+          839
+        ],
+        [
+          1707,
+          869
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-COURT-FRONT",
+      "label": "Central figure front wall",
+      "sheet_px": [
+        [
+          1697,
+          1466
+        ],
+        [
+          1697,
+          840
+        ],
+        [
+          1731,
+          840
+        ],
+        [
+          1731,
+          1466
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-SHAFT-ACCESS-LEFT",
+      "label": "Mechanical access room corridor wall",
+      "sheet_px": [
+        [
+          1336,
+          764
+        ],
+        [
+          1336,
+          743
+        ],
+        [
+          1699,
+          743
+        ],
+        [
+          1699,
+          764
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-SHAFT-ACCESS-FRONT",
+      "label": "Mechanical access room front return",
+      "sheet_px": [
+        [
+          1691,
+          756
+        ],
+        [
+          1691,
+          654
+        ],
+        [
+          1709,
+          654
+        ],
+        [
+          1709,
+          756
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-LIFT-REAR",
+      "label": "Lift rear wall",
+      "sheet_px": [
+        [
+          1675,
+          656
+        ],
+        [
+          1675,
+          431
+        ],
+        [
+          1696,
+          431
+        ],
+        [
+          1696,
+          656
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-LIFT-FRONT",
+      "label": "Lift front wall",
+      "sheet_px": [
+        [
+          1854,
+          636
+        ],
+        [
+          1854,
+          431
+        ],
+        [
+          1874,
+          431
+        ],
+        [
+          1874,
+          636
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-LIFT-VEST",
+      "label": "Lift vestibule return",
+      "sheet_px": [
+        [
+          1813,
+          654
+        ],
+        [
+          1813,
+          632
+        ],
+        [
+          1909,
+          632
+        ],
+        [
+          1909,
+          654
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-FRONT-MECHANICAL-REAR",
+      "label": "S-05 mechanical room rear wall",
+      "sheet_px": [
+        [
+          1898,
+          692
+        ],
+        [
+          1898,
+          656
+        ],
+        [
+          1907,
+          656
+        ],
+        [
+          1907,
+          474
+        ],
+        [
+          1921,
+          474
+        ],
+        [
+          1921,
+          692
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-FRONT-MECHANICAL-EAST",
+      "label": "S-05 mechanical room east partition",
+      "sheet_px": [
+        [
+          1914,
+          488
+        ],
+        [
+          1914,
+          474
+        ],
+        [
+          2293,
+          474
+        ],
+        [
+          2293,
+          488
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-FRONT-DIVISION",
+      "label": "S-06 / S-05 longitudinal division",
+      "sheet_px": [
+        [
+          1893,
+          855
+        ],
+        [
+          1893,
+          827
+        ],
+        [
+          2292,
+          827
+        ],
+        [
+          2292,
+          855
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-ANTEROOM-SIDE",
+      "label": "S-07 anteroom corridor return",
+      "sheet_px": [
+        [
+          1960,
+          901
+        ],
+        [
+          1960,
+          870
+        ],
+        [
+          1834,
+          870
+        ],
+        [
+          1834,
+          839
+        ],
+        [
+          1848,
+          839
+        ],
+        [
+          1848,
+          854
+        ],
+        [
+          1975,
+          854
+        ],
+        [
+          1975,
+          901
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-CLOSET-REAR",
+      "label": "S-08 closet rear wall",
+      "sheet_px": [
+        [
+          1727,
+          1138
+        ],
+        [
+          1727,
+          999
+        ],
+        [
+          1741,
+          999
+        ],
+        [
+          1741,
+          1138
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-CLOSET-EAST",
+      "label": "S-08 closet east wall",
+      "sheet_px": [
+        [
+          1732,
+          1013
+        ],
+        [
+          1732,
+          993
+        ],
+        [
+          1968,
+          993
+        ],
+        [
+          1968,
+          1013
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-CLOSET-WEST-REAR",
+      "label": "S-08 west wall rear section",
+      "sheet_px": [
+        [
+          1735,
+          1147
+        ],
+        [
+          1735,
+          1131
+        ],
+        [
+          1824,
+          1131
+        ],
+        [
+          1824,
+          1147
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-CLOSET-WEST-FRONT",
+      "label": "S-08 west wall front section",
+      "sheet_px": [
+        [
+          1882,
+          1147
+        ],
+        [
+          1882,
+          1130
+        ],
+        [
+          1973,
+          1130
+        ],
+        [
+          1973,
+          1147
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-CLOSET-FRONT",
+      "label": "S-08 closet front wall",
+      "sheet_px": [
+        [
+          1960,
+          1208
+        ],
+        [
+          1960,
+          1001
+        ],
+        [
+          1975,
+          1001
+        ],
+        [
+          1975,
+          1208
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-BEDROOM-REAR",
+      "label": "S-06 bedroom rear wall",
+      "sheet_px": [
+        [
+          1964,
+          1211
+        ],
+        [
+          1964,
+          1198
+        ],
+        [
+          2002,
+          1198
+        ],
+        [
+          2002,
+          980
+        ],
+        [
+          1966,
+          980
+        ],
+        [
+          1966,
+          967
+        ],
+        [
+          2014,
+          967
+        ],
+        [
+          2014,
+          1211
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-BEDROOM-RETURN",
+      "label": "S-06 bedroom east return",
+      "sheet_px": [
+        [
+          2002,
+          908
+        ],
+        [
+          2002,
+          844
+        ],
+        [
+          2015,
+          844
+        ],
+        [
+          2015,
+          908
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-BEDROOM-SIDE",
+      "label": "S-06 bedroom west wall",
+      "sheet_px": [
+        [
+          2007,
+          1343
+        ],
+        [
+          2007,
+          1331
+        ],
+        [
+          2292,
+          1331
+        ],
+        [
+          2292,
+          1343
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-BATH-S13-FRONT",
+      "label": "S-13 shower doorway latch-side return",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [
+        [
+          1906,
+          1356
+        ],
+        [
+          1906,
+          1346
+        ],
+        [
+          1921,
+          1346
+        ],
+        [
+          1921,
+          1356
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-BATH-S13-SIDE",
+      "label": "S-13 bathroom side section",
+      "sheet_px": [
+        [
+          1910,
+          1356
+        ],
+        [
+          1910,
+          1340
+        ],
+        [
+          2008,
+          1340
+        ],
+        [
+          2008,
+          1356
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-BATH-S13-CLOSURE",
+      "label": "S-13 bathroom front section",
+      "sheet_px": [
+        [
+          2003,
+          1434
+        ],
+        [
+          2003,
+          1340
+        ],
+        [
+          2016,
+          1340
+        ],
+        [
+          2016,
+          1434
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-DRESSING-SIDE",
+      "label": "Dressing area partition",
+      "sheet_px": [
+        [
+          1913,
+          1338
+        ],
+        [
+          1913,
+          1326
+        ],
+        [
+          2014,
+          1326
+        ],
+        [
+          2014,
+          1338
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-DRESSING-RETURN",
+      "label": "Dressing area return",
+      "sheet_px": [
+        [
+          1966,
+          1333
+        ],
+        [
+          1966,
+          1268
+        ],
+        [
+          1981,
+          1268
+        ],
+        [
+          1981,
+          1333
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-DRESSING-FRONT",
+      "label": "Dressing area front wall",
+      "sheet_px": [
+        [
+          2002,
+          1333
+        ],
+        [
+          2002,
+          1269
+        ],
+        [
+          2014,
+          1269
+        ],
+        [
+          2014,
+          1333
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-DRESSING-JAMB",
+      "label": "Dressing area return jamb",
+      "sheet_px": [
+        [
+          1972,
+          1280
+        ],
+        [
+          1972,
+          1267
+        ],
+        [
+          2012,
+          1267
+        ],
+        [
+          2012,
+          1280
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-BATH-FRONT-NOOK",
+      "label": "Front bathroom side wall",
+      "sheet_px": [
+        [
+          1729,
+          1341
+        ],
+        [
+          1729,
+          1329
+        ],
+        [
+          1816,
+          1329
+        ],
+        [
+          1816,
+          1341
+        ]
+      ]
+    },
+    {
+      "id": "F5-A106-REVIEW-WEST-LINING",
+      "label": "S-13 bathroom west lining",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1729.61, 1446.89], [1729.49, 1429.98], [2015.84, 1427.9], [2015.96, 1444.81]]
+    },
+    {
+      "id": "F5-A106-REVIEW-TOILET-WEST-CAP",
+      "label": "S-13 toilet west return",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1729.96, 1446.88], [1729.75, 1417.02], [1757.25, 1416.82], [1757.46, 1446.69]]
+    },
+    {
+      "id": "F5-A106-REVIEW-TOILET-EAST-CAP",
+      "label": "S-13 toilet east return",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1729.37, 1361.61], [1729.2, 1337.86], [1755.98, 1337.66], [1756.15, 1361.41]]
+    },
+    {
+      "id": "F5-A106-REVIEW-TOILET-EAST-SIDE",
+      "label": "S-13 toilet east lining",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1729.26, 1346.49], [1729.2, 1337.86], [1814.54, 1337.24], [1814.6, 1345.87]]
+    },
+    {
+      "id": "F5-A106-REVIEW-DRESSING-JAMB",
+      "label": "S-13 dressing doorway rear jamb",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1801.35, 1340.21], [1801.27, 1328.7], [1823.41, 1328.54], [1823.49, 1340.05]]
+    },
+    {
+      "id": "F5-A106-REVIEW-DRESSING-REAR",
+      "label": "S-12 dressing area rear lining",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1728.9, 1242.5], [1728.1, 1128.8], [1739.89, 1128.71], [1740.68, 1242.42]]
+    },
+    {
+      "id": "F5-A106-REVIEW-ANTEROOM-REAR-WEST",
+      "label": "S-07 anteroom west rear return",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1728.27, 998.9], [1728.07, 969.39], [1738.78, 969.31], [1738.98, 998.82]]
+    },
+    {
+      "id": "F5-A106-REVIEW-ANTEROOM-REAR-EAST",
+      "label": "S-07 anteroom east rear return",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1727.18, 893.83], [1726.98, 865.04], [1738.05, 864.96], [1738.25, 893.75]]
+    },
+    {
+      "id": "F5-A106-REVIEW-ANTEROOM-UPPER-NICHE",
+      "label": "S-07 anteroom upper niche infill",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1689.83, 862.44], [1689.63, 833.29], [1777.1, 832.65], [1777.31, 861.8]]
+    },
+    {
+      "id": "F5-A106-REVIEW-ANTEROOM-UPPER-JAMB",
+      "label": "S-07 anteroom rear door jamb",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1730.94, 869.69], [1730.74, 840.19], [1772.87, 839.88], [1773.07, 869.39]]
+    },
+    {
+      "id": "F5-A106-REVIEW-ANTEROOM-LOWER-NICHE",
+      "label": "S-07 anteroom lower niche infill",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1834.76, 856.34], [1834.59, 832.24], [1897.07, 831.78], [1897.24, 855.89]]
+    },
+    {
+      "id": "F5-A106-REVIEW-ANTEROOM-FRONT-NICHE",
+      "label": "S-07 anteroom front niche infill",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1960.08, 906.89], [1959.7, 851.48], [2003.26, 851.16], [2003.65, 906.57]]
+    },
+    {
+      "id": "F5-A106-REVIEW-CLOSET-FRONT",
+      "label": "S-08 closet and dressing area front infill",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1966.09, 1204.8], [1964.43, 966.23], [2007.63, 965.92], [2009.29, 1204.48]]
+    },
+    {
+      "id": "F5-A106-REVIEW-BATH-SIDE",
+      "label": "S-13 bathroom east lining",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1886.37, 1345.35], [1886.27, 1330.96], [2010.16, 1330.06], [2010.26, 1344.45]]
+    },
+    {
+      "id": "F5-A106-REVIEW-BATH-FRONT-NOOK",
+      "label": "S-13 bathroom and dressing area front infill",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1974.11, 1331.04], [1973.71, 1274.19], [2009.77, 1273.93], [2010.17, 1330.78]]
+    },
+    {
+      "id": "F5-A106-REVIEW-SHOWER-JAMB",
+      "label": "S-13 shower doorway hinge jamb",
+      "owner_review": "5thfloor-bathroom.jpg",
+      "sheet_px": [[1905.17, 1429.78], [1905.11, 1421.86], [1920.82, 1421.75], [1920.88, 1429.66]]
+    },
+    {
+      "id": "F5-A106-TOP-REAR-WEST-CORNER",
+      "label": "Rear wall west corner return",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[630.01, 1455.4], [629.41, 1373.04], [660.88, 1372.82], [661.48, 1455.18]]
+    },
+    {
+      "id": "F5-A106-TOP-REAR-S16-PIER",
+      "label": "S-16 rear wall pier",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[628.85, 1296.39], [628.47, 1243.81], [659.93, 1243.59], [660.32, 1296.17]]
+    },
+    {
+      "id": "F5-A106-TOP-REAR-S16-S23-PIER",
+      "label": "S-16 / S-23 rear divider return",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[627.97, 1175.39], [627.04, 1048.69], [658.51, 1048.48], [659.44, 1175.17]]
+    },
+    {
+      "id": "F5-A106-TOP-REAR-S23-PIER",
+      "label": "S-23 rear wall pier",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[626.5, 973.94], [626.12, 922], [657.59, 921.78], [657.97, 973.72]]
+    },
+    {
+      "id": "F5-A106-TOP-REAR-S23-S21-PIER",
+      "label": "S-23 / S-21 rear divider return",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[625.56, 845.34], [624.68, 724.35], [656.15, 724.13], [657.03, 845.12]]
+    },
+    {
+      "id": "F5-A106-TOP-REAR-S21-PIER",
+      "label": "S-21 rear wall pier",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[624.06, 639.46], [623.78, 600.81], [655.25, 600.6], [655.53, 639.24]]
+    },
+    {
+      "id": "F5-A106-TOP-REAR-EAST-CORNER",
+      "label": "Rear wall east corner return",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[623.17, 516.56], [622.6, 438.01], [655.32, 437.78], [655.9, 516.33]]
+    },
+    {
+      "id": "F5-A106-TOP-WEST-LINING-REAR",
+      "label": "S-16 rear west lining",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[659.59, 1455.19], [659.24, 1407.68], [783.86, 1406.82], [784.2, 1454.33]]
+    },
+    {
+      "id": "F5-A106-TOP-WEST-CHIMNEY",
+      "label": "S-16 west chimney",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[782.32, 1454.34], [781.97, 1406.19], [890.22, 1405.44], [890.57, 1453.59]],
+      "holes_sheet_px": [
+        [[799.26, 1447.89], [799.07, 1421.91], [832.43, 1421.68], [832.62, 1447.66]],
+        [[842.69, 1447.59], [842.5, 1421.61], [875.86, 1421.38], [876.05, 1447.35]]
+      ]
+    },
+    {
+      "id": "F5-A106-TOP-WEST-LINING-FRONT",
+      "label": "S-16 front west lining",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[889.31, 1453.6], [888.96, 1406.09], [1122.46, 1404.47], [1122.81, 1451.98]]
+    },
+    {
+      "id": "F5-A106-TOP-WEST-BATHROOM-HEAD",
+      "label": "S-16 / S-09 partition return",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1104.23, 1407.13], [1103.95, 1368.48], [1122.2, 1368.36], [1122.48, 1407]]
+    },
+    {
+      "id": "F5-A106-TOP-WEST-BATHROOM-LINING",
+      "label": "S-09 bathroom west lining",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1120.94, 1455.16], [1120.74, 1427.28], [1261.09, 1426.31], [1261.3, 1454.18]]
+    },
+    {
+      "id": "F5-A106-TOP-EAST-LINING-REAR",
+      "label": "S-21 rear east lining",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[654.55, 504.3], [654.07, 437.79], [811.41, 436.7], [811.89, 503.21]]
+    },
+    {
+      "id": "F5-A106-TOP-EAST-CHIMNEY",
+      "label": "S-21 east chimney",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[809.38, 503.23], [808.89, 436.71], [876.24, 436.25], [876.72, 502.76]],
+      "holes_sheet_px": [
+        [[826.88, 486], [826.73, 465.73], [859.46, 465.5], [859.6, 485.78]]
+      ]
+    },
+    {
+      "id": "F5-A106-TOP-EAST-LINING-FRONT",
+      "label": "S-21 bathroom east lining",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[875.46, 502.77], [874.98, 436.25], [1079.53, 434.84], [1080.01, 501.35]]
+    },
+    {
+      "id": "F5-A106-TOP-S16-JAMB",
+      "label": "S-16 door front jamb return",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1015.84, 1110.62], [1015.71, 1092.88], [1090.61, 1092.36], [1090.74, 1110.1]]
+    },
+    {
+      "id": "F5-A106-TOP-S14-RETURN",
+      "label": "S-14 closet partition return",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1078.77, 1108.91], [1078.46, 1066.47], [1091.05, 1066.38], [1091.36, 1108.82]]
+    },
+    {
+      "id": "F5-A106-TOP-S18-WEST-PIER",
+      "label": "S-18 kitchen west pier",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1078.47, 1068.37], [1078.1, 1017.06], [1105.79, 1016.86], [1106.17, 1068.18]]
+    },
+    {
+      "id": "F5-A106-TOP-S18-EAST-HEAD",
+      "label": "S-18 kitchen east pier head",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1077.19, 892.26], [1076.7, 825.11], [1100.62, 824.94], [1101.11, 892.09]]
+    },
+    {
+      "id": "F5-A106-TOP-S18-EAST-PIER",
+      "label": "S-18 kitchen east pier",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1099.22, 892.1], [1098.94, 854.09], [1136.08, 853.84], [1136.35, 891.85]]
+    },
+    {
+      "id": "F5-A106-TOP-S17-JAMB",
+      "label": "S-17 vestibule jamb beside the stair",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1076.29, 768.09], [1076.2, 756.69], [1100.75, 756.52], [1100.83, 767.92]]
+    },
+    {
+      "id": "F5-A106-TOP-S22-WEST-JAMB",
+      "label": "S-22 closet west jamb infill",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1023.24, 743.12], [1023.12, 726.65], [1036.96, 726.55], [1037.08, 743.02]]
+    },
+    {
+      "id": "F5-A106-TOP-S22-EAST-JAMB",
+      "label": "S-22 closet east jamb infill",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1022.45, 635.43], [1022.31, 616.42], [1036.16, 616.32], [1036.3, 635.33]]
+    },
+    {
+      "id": "F5-A106-TOP-S22-EAST-LINING",
+      "label": "S-22 closet east lining",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1010.12, 618.41], [1010.02, 605.1], [1079.5, 604.62], [1079.6, 617.92]]
+    },
+    {
+      "id": "F5-A106-TOP-COURT-REAR-WEST-LINING",
+      "label": "Central figure rear wall west lining",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1247.26, 1428.31], [1243.99, 979.79], [1259.73, 979.68], [1262.99, 1428.2]]
+    },
+    {
+      "id": "F5-A106-TOP-COURT-REAR-EAST-PIER",
+      "label": "Central figure rear wall east pier",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1252.83, 896.11], [1252.52, 854.3], [1261.33, 854.23], [1261.64, 896.04]]
+    },
+    {
+      "id": "F5-A106-TOP-STAIR-WEST-LINING",
+      "label": "Service stair west lining",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1168.96, 615.4], [1168.72, 582.46], [1339.91, 581.27], [1340.15, 614.21]]
+    },
+    {
+      "id": "F5-A106-TOP-STAIR-WEST-RETURN",
+      "label": "Service stair west diagonal infill",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1262.73, 614.12], [1339.45, 518.56], [1340.14, 613.58]]
+    },
+    {
+      "id": "F5-A106-TOP-STAIR-EAST-LINING",
+      "label": "Service stair east lining",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1103.52, 444.8], [1103.44, 434.67], [1311.77, 433.22], [1311.84, 443.36]]
+    },
+    {
+      "id": "F5-A106-TOP-STAIR-EAST-RETURN",
+      "label": "Service stair east diagonal infill",
+      "owner_review": "5thfloor-topv2.jpg",
+      "sheet_px": [[1280.99, 442.31], [1338.26, 441.91], [1338.6, 487.52]]
+    }
+  ]
+}

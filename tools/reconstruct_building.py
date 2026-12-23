@@ -712,11 +712,16 @@ def build(bundle, root=ROOT):
         detail, report, _, _ = assemble_floor5(
             root, {**bundle['floor5_study'], 'annotations': bundle['annotations']}, structural=fifth)
         detailed_floor(fifth, detail, report)
+        if 'geometry_review' in report:
+            from floor5_geometry import apply_building_geometry
+            apply_building_geometry(fifth, detail, report)
     if bundle.get('floor6_study'):
         from reconstruct_floor6 import assemble_floor as assemble_floor6
         sixth = next(f for f in floors if f['key'] == 'floor6')
         detail, report, _, _ = assemble_floor6(
             root, {**bundle['floor6_study'], 'annotations': bundle['annotations']}, structural=sixth)
+        if 'interior_wall_review' in detail:
+            sixth['interior_wall_review'] = detail.pop('interior_wall_review')
         detailed_floor(sixth, detail, report)
     from spiral_stairs import attach_stairs
     attach_stairs(floors, cfg.get('spiral_reconstruction'))
@@ -810,8 +815,13 @@ def write(root, output, bundle, scene, preview_catalog=None):
         build_sources += ['tools/reconstruct_floor4.py', 'tools/reconstruct_floor_studies.py']
     if bundle.get('floor5_study'):
         build_sources += ['tools/reconstruct_floor5.py']
+        if bundle['floor5_study'].get('reviewed_geometry'):
+            from floor5_geometry import SOURCES
+            build_sources += SOURCES
     if bundle.get('floor6_study'):
         build_sources += ['tools/reconstruct_floor6.py']
+        if bundle['floor6_study'].get('interior_wall_review'):
+            build_sources += ['tools/floor6_walls.py']
     report = {'snapshot_sha256': token, 'snapshot_path': f'snapshots/{token}.json',
               'scene_sha256': digest(json_bytes(scene)),
               'floors': [{k: f[k] for k in ('key', 'metric', 'elevation_m', 'registration', 'warnings', 'counts') if k in f} for f in scene['floors']],

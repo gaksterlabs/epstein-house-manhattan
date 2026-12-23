@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "floor_key": "floor6",
+  "sheet": "A-107",
+  "editor_reference": "house-plan/_spatial-reference/floor6-editor-reference.json",
+  "editor_image_sha256": "e204ee0cb7fb205989b7f5d653efcf6e038bc199da9e4a1cd5f853b4161e120c",
+  "floor5_pilot": "house-plan/_reconstruction/floor5-calibration.json",
+  "features": [
+    {
+      "id": "stair",
+      "label": "Service stair",
+      "space_id": "F6-UNLABELLED-003",
+      "approach_id": "F6-ADDED-04",
+      "trace_px": [[1089, 736], [1238, 731], [1243, 890], [1199, 938], [1127, 937], [1086, 889]],
+      "floor5_feature": "F5-SERVICE-ROUTE",
+      "floor5_context": "F5-SERVICE-LANDING",
+      "note": "A-107 shows the service flights and chamfered turn just behind the shed roof. The Floor 6 outline follows the visible flight zone. Enable the saved outlines to inspect the approach. Exact slab edges, flight geometry and headroom need section evidence."
+    },
+    {
+      "id": "lift",
+      "label": "Lift shaft",
+      "space_id": "F6-UNLABELLED-001",
+      "trace_px": [[1037, 1410], [1255, 1410], [1254, 1618], [1038, 1623]],
+      "floor5_feature": "F5-LIFT-SHAFT",
+      "floor5_context": "F5-LIFT-THRESHOLD",
+      "note": "The Floor 6 sample follows the inner shaft faces and the approximate sill line on the corridor side. The saved outline follows the smaller car symbol. Handwriting obscures part of the sill and a return, so the perimeter is approximate."
+    },
+    {
+      "id": "terrace",
+      "label": "Front terrace",
+      "space_id": "F6-UNLABELLED-005",
+      "trace_px": [[164, 1988], [1205, 1971], [1215, 2140], [159, 2154]],
+      "note": "The sample follows the terrace paving between the set-back room wall and the front parapet. The comparison line is the front edge of Floor 5's main slab. Terrace finish level, structural edges and parapet height are still unresolved."
+    },
+    {
+      "id": "court",
+      "label": "Light court",
+      "space_id": "F6-UNLABELLED-004",
+      "trace_px": [[124, 925], [750, 915], [747, 1396], [124, 1407]],
+      "floor5_feature": "F5-COURT-ROOF",
+      "note": "A-107 labels this opening ‘Light Court Open to Below’. Compare its inner rim with the Master Bath Court roof outline on A-106. The overlay checks their plan relationship. The roof profile and vertical gap inside the court still need section evidence."
+    }
+  ]
+}

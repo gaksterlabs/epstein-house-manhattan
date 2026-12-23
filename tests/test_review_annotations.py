@@ -337,6 +337,15 @@ class AnnotationStoreTests(unittest.TestCase):
         self.assertFalse(restored['deleted']);self.assertEqual(restored['revision'],4)
         with self.store.connect() as db:self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],5)
 
+    def test_overlapping_wall_rectangles_save_as_separate_objects(self):
+        a=self.object(shape_type='wall',label='Wall A',points_px=[[10,10],[70,10],[70,20],[10,20]])
+        b=self.object(shape_type='wall',label='Wall B',points_px=[[65,12],[110,12],[110,22],[65,22]])
+        b['annotation_id']='OBJ-333333333333'
+        for wall in (a,b):
+            self.store.write(wall)
+        saved={r['annotation_id']:r['data']['points_px'] for r in self.store.snapshot()['furnishings']}
+        self.assertEqual(saved,{r['annotation_id']:r['data']['points_px'] for r in (a,b)})
+
     def test_wall_requires_a_valid_rectangle(self):
         for points in [[[0,0],[20,0],[20,20]],[[0,0],[40,0],[30,20],[0,20]],
                        [[0,0],[20,20],[0,20],[20,0]],[[0,0],[0,0],[0,0],[0,0]]]:

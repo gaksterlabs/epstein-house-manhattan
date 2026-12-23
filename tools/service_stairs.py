@@ -2,7 +2,7 @@
 import copy
 import math
 
-from shapely.affinity import rotate, translate
+from shapely.affinity import affine_transform, rotate, translate
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points, unary_union
 
@@ -47,6 +47,14 @@ def enclosure(spec):
     width, length = spec['width_m'], spec['length_m']
     gap = p['near'].buffer(.02).intersection(placed(spec, box(-width, -length, width, -length/2+.02)))
     return p['envelope'].boundary.difference(gap).buffer(spec['wall_thickness_m']/2, cap_style='flat')
+
+
+def fitted_access(spec, fit_m):
+    """Clear the estimated enclosure at an adjacent fitted landing."""
+    x0, _, x1, y1 = fit_m
+    _, _, _, rear = plan(spec)['envelope'].bounds
+    half_wall = spec['wall_thickness_m'] / 2
+    return box(x0, rear - half_wall - .01, x1, max(y1, rear + half_wall) + .01)
 
 
 def access_connector(spec, floor):
@@ -100,7 +108,7 @@ def flight_treads(spec, count, corners, reverse=False):
             for g, (u, v), (r, s) in pieces]
 
 
-def build_stair(spec, key, elevations):
+def build_stair(spec, key, elevations, *, fit_m=None):
     level = spec['levels'][key]
     target = level.get('target')
     if not target:
@@ -117,21 +125,36 @@ def build_stair(spec, key, elevations):
         raise ValueError('Service riser estimate outside study range')
     solids, rails, flights, samples = [], [], [], []
     p = plan(spec)
+    x0, y0, x1, y1 = p['envelope'].bounds
+
+    def fit(g):
+        if fit_m is None:
+            return g
+        # Transform the complete stair plan together so the turning treads,
+        # rails and landings share their edges.
+        a, b, c, d = fit_m
+        sx, sy = (c - a) / (x1 - x0), (d - b) / (y1 - y0)
+        return affine_transform(g, [sx, 0, 0, sy, a - sx*x0, b - sy*y0])
+
+    def fitted_point(point):
+        return list(fit(Point(point)).coords[0]) if fit_m is not None else point
+
     def solid(label, g, bottom, top, style):
-        solids.append(dict(label=label, polygons=serialize_polygons(g), bottom_m=bottom, top_m=top, style=style))
+        solids.append(dict(label=label, polygons=serialize_polygons(fit(g)), bottom_m=bottom, top_m=top, style=style))
     bottom = 0
     for j, count in enumerate(counts):
         landing = p['near'] if j % 2 == 0 else p['far']
         solid('Floor landing' if j == 0 else 'Intermediate landing', landing, bottom-.18, bottom, 'carpet')
-        rails.append(landing_guard(spec, bool(j % 2), bottom))
+        rails.append([[*fitted_point(point[:2]), bottom]
+                      for point in landing_guard(spec, bool(j % 2), bottom)])
         top = bottom+count*riser
         points = []
         for i, (g, walk, rail) in enumerate(flight_treads(spec, count, level['corner_risers'], bool(j % 2))):
             z = bottom+(i+1)*riser
             solid('Closed riser / soffit', g, z-riser-spec['soffit_m'], z-.025, 'riser')
             solid('Carpet tread', g, z-.025, z, 'carpet')
-            points.append([*rail, z])
-            samples.append(dict(point=walk, z_m=z, flight=j+1))
+            points.append([*fitted_point(rail), z])
+            samples.append(dict(point=fitted_point(walk), z_m=z, flight=j+1))
         rails.append(points)
         flights.append(dict(risers=count, bottom_m=bottom, top_m=top, riser_height_m=riser,
                             corner_risers=level['corner_risers'], straight_risers=count-2*level['corner_risers']))
@@ -149,6 +172,9 @@ def attach_stairs(floors, spec):
     p = plan(spec)
     envelope, opening = p['envelope'], p['opening']
     elevations = {f['key']: f['elevation_m'] for f in floors}
+    coordinated = {f['key']: f['geometry_review']['stair_envelope_m']
+                   for f in floors if 'geometry_review' in f}
+    arriving = {spec['levels'][key]['target']: fit for key, fit in coordinated.items() if key in spec['levels']}
     for f in floors:
         if f['key'] not in spec['levels'] or not f['metric']:
             continue
@@ -158,6 +184,27 @@ def attach_stairs(floors, spec):
             continue
         core = next(s for s in f['stairs'] if s['system'] == 'service')
         source = next(s for s in f['spaces'] if s['id'] == core['space_id'])
+        stair = build_stair(spec, f['key'], elevations, fit_m=coordinated.get(f['key'], coordinated.get(target)))
+        f['service_staircase'] = stair
+        f['counts'].update(service_flights=len(stair['flights']), service_risers=sum(r['risers'] for r in stair['flights']))
+        height = stair.get('top_m', spec['arrival_wall_height_m'])
+        f['vertical_bounds_m'][1] = max(f['vertical_bounds_m'][1], height+spec['rail_height_m'])
+        if f['key'] in coordinated:
+            review = f['geometry_review']
+            landing = geometry(review['stair_landing'])
+            hole = geometry(review['stair_opening'])
+            fit = box(*coordinated[f['key']])
+            if not fit.is_valid or not hole.intersects(fit) or not landing.intersects(fit):
+                raise ValueError('Floor 5 stair fit must meet the reviewed opening and landing')
+            core.update(polygons=review['stair_opening'], point=list(hole.centroid.coords[0]), opening=True,
+                        status='A-106 slab opening with estimated service flights')
+            original = geometry(source['polygons'])
+            f['service_fit'] = dict(envelope_m=list(fit.bounds), source_bounds_m=list(original.bounds),
+                                    outside_saved_region_m2=fit.difference(original).area,
+                                    removed_preview_wall_area_m2=0, source_outline=source['polygons'],
+                                    rotation_deg=spec.get('rotation_deg', 0), access_connector=[],
+                                    note='Fitted flight estimate at the A-106 slab opening and landing.')
+            continue
         old = geometry(core['polygons'])
         connector, access = access_connector(spec, f)
         other_voids = geometry(f['voids']).difference(old)
@@ -187,10 +234,10 @@ def attach_stairs(floors, spec):
             else:
                 walls.append({**w, 'polygons': serialize_polygons(remaining)})
         f['walls'] = walls
-        stair = build_stair(spec, f['key'], elevations)
-        f['service_staircase'] = stair
-        height = stair.get('top_m', spec['arrival_wall_height_m'])
-        f['walls'].append(dict(bottom_m=0, top_m=height, polygons=serialize_polygons(enclosure(spec))))
+        fitted = coordinated.get(target) or arriving.get(f['key'])
+        access_cut = fitted_access(spec, fitted) if fitted else Polygon()
+        f['walls'].append(dict(bottom_m=0, top_m=height,
+                               polygons=serialize_polygons(enclosure(spec).difference(access_cut))))
         core.update(polygons=serialize_polygons(cut), point=spec['center_m'], opening=not cut.is_empty,
                     status='Estimated service route; floor landing retained')
         original = geometry(source['polygons'])
@@ -201,13 +248,13 @@ def attach_stairs(floors, spec):
                                 rotation_deg=spec.get('rotation_deg',0),
                                 access=access, access_connector=serialize_polygons(connector),
                                 note='Estimated common envelope; saved source regions and authored coordinates unchanged.')
+        if fitted:
+            f['service_fit']['adjacent_landing_access'] = serialize_polygons(access_cut)
         f['warnings'].append(f"Service stair estimate extends {f['service_fit']['outside_saved_region_m2']:.2f} m² beyond the saved region; compare the source outline.")
         if not spec['levels'][f['key']].get('target'):
             f['warnings'].append(spec['upper_termination_note'])
         if access:
             f['warnings'].append('Service corridor access: '+access['status'])
-        f['counts'].update(service_flights=len(stair['flights']), service_risers=sum(r['risers'] for r in stair['flights']))
-        f['vertical_bounds_m'][1] = max(f['vertical_bounds_m'][1], height+spec['rail_height_m'])
         f['bounds'] = list(geometry(f['floor']).bounds)
     check_headroom(floors, spec)
 
@@ -248,13 +295,23 @@ def focused_scene(scene, spec):
         f.pop('detail', None)
         f.pop('spiral_staircase', None)
         f.pop('slabs', None)
-        connector = geometry(f['service_fit'].get('access_connector', []))
-        f['bounds'] = list(p['envelope'].union(connector).buffer(.25).bounds)
-        cut = Polygon() if f['key'] == 'subcellar' else p['opening']
-        f['floor'] = serialize_polygons(p['envelope'].union(connector).difference(cut))
-        f['voids'] = serialize_polygons(cut)
-        f['walls'] = [dict(bottom_m=0, top_m=f['service_staircase'].get('top_m', spec['arrival_wall_height_m']),
-                           polygons=serialize_polygons(enclosure(spec)))]
+        if review := f.get('geometry_review'):
+            cut = geometry(review['stair_opening'])
+            scope = box(*cut.union(geometry(review['stair_landing'])).buffer(.2).bounds)
+            f['bounds'] = list(scope.bounds)
+            f['floor'] = serialize_polygons(geometry(f['floor']).intersection(scope))
+            f['voids'] = review['stair_opening']
+            f['walls'] = [dict(w, polygons=serialize_polygons(geometry(w['polygons']).intersection(scope)))
+                          for w in f['walls']]
+        else:
+            connector = geometry(f['service_fit'].get('access_connector', []))
+            f['bounds'] = list(p['envelope'].union(connector).buffer(.25).bounds)
+            cut = Polygon() if f['key'] == 'subcellar' else p['opening']
+            f['floor'] = serialize_polygons(p['envelope'].union(connector).difference(cut))
+            f['voids'] = serialize_polygons(cut)
+            access = geometry(f['service_fit'].get('adjacent_landing_access', []))
+            f['walls'] = [dict(bottom_m=0, top_m=f['service_staircase'].get('top_m', spec['arrival_wall_height_m']),
+                               polygons=serialize_polygons(enclosure(spec).difference(access)))]
         f['spaces'] = []; f['floor_surfaces'] = []; f['objects'] = []; f['openings'] = []; f['closets'] = []; f['cameras'] = []
         f['stairs'] = [s for s in f['stairs'] if s['system'] == 'service']
     return result

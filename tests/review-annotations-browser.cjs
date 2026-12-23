@@ -1130,7 +1130,9 @@ const {spawn} = require('node:child_process');
     assert.deepEqual(await evaluate('activeAnnotation().data'),savedSpace.data);
     await evaluate('document.querySelector("#plan-panel").scrollIntoView({block:"start"});document.querySelector("#annotation-editor").scrollTop=0');
     await fs.writeFile(path.join(previews,'annotation-open-space-desktop.png'),Buffer.from((await cdp('Page.captureScreenshot',{format:'png'})).data,'base64'));
-    const beforeObjectNotes=await snapshot(),objectNote='Drawer unit with three compartments.\nMaterial and dimensions remain estimates.',doorNote='Check the door swing against the corridor photograph.';
+    const noteUrls = ['https://example.org/lot?a=1&b=2', 'HTTPS://example.org/detail_(wood)'];
+    const objectNote = `Drawer unit with three compartments (${noteUrls[0]}).\nSee ${noteUrls[1]}, http://example.org, and literal <b>text</b>.`;
+    const beforeObjectNotes=await snapshot(),doorNote='Check the door swing against the corridor photograph.';
     await selectValue('#object-list',objectId);
     assert.equal(await evaluate('document.querySelector("#object-notes").getBoundingClientRect().height'),62.5,'object notes start at half height');
     assert.equal(await evaluate('document.querySelector("#object-name").value'),'Desk_01','the name field identifies the selected object');
@@ -1165,6 +1167,13 @@ const {spawn} = require('node:child_process');
     assert.equal(await evaluate("$('object-auction-ref').value"), '', 'undo restores the blank auction ref');
     await click('#object-auction-ref'); await cdp('Input.insertText', {text: auctionRef});
     await click('#reference-objects');
+    const indexNotes = await evaluate(`(() => {
+      const cell = document.querySelector('#object-index-body tr[data-object-id="${objectId}"]').cells[$('object-index-sort-notes').closest('th').cellIndex];
+      return {text: cell.textContent, tags: [...cell.children].map(child => child.tagName),
+        links: [...cell.querySelectorAll('a')].map(link => [link.textContent, link.getAttribute('href'), link.target, link.rel])};
+    })()`);
+    assert.deepEqual(indexNotes, {text: objectNote, tags: ['A', 'A'],
+      links: noteUrls.map(url => [url, url, '_blank', 'noopener noreferrer'])}, 'the index links HTTPS URLs in draft notes and preserves surrounding text');
     const indexAuctionRef = id => evaluate(`document.querySelector('#object-index-body tr[data-object-id="${id}"]').cells[$('object-index-sort-auctionRef').closest('th').cellIndex].textContent`);
     assert.equal(await indexAuctionRef(objectId), auctionRef, 'the index shows the unsaved auction ref');
     assert.equal(await evaluate(`document.querySelector('#object-index-body tr[data-object-id="${doorId}"]') === null`), true, 'visible doors are excluded from the index');

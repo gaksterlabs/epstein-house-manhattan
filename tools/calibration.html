@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exterior wall inspection</title>
+<title>Fifth-floor reconstruction review</title>
 <style>/* STYLE */</style>
 </head>
 <body>
 <header>
   <svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 6H26V30M6 2V26H30M6 16H16V6M16 20V26M21 16H26"/></svg>
   <h1>9 East 71st Street</h1><span id="level"></span>
-  <span class="title">Stage 2 &nbsp; / &nbsp; Exterior walls</span>
+  <span class="title" id="stage-title">Stage 5 &nbsp; / &nbsp; Doors and windows</span>
   <span class="badge">Awaiting visual review</span>
 </header>
 <main>
@@ -26,8 +26,19 @@
   <div class="section">
     <div id="model"></div>
     <label class="range">Slab opacity <input type="range" id="model-alpha" min="0" max="100" value="44"><output></output></label>
+    <label id="slab-state-label" hidden>Slab geometry
+      <select id="slab-state"><option value="openings">Stair and shaft openings</option><option value="rectangle">Original rectangle</option></select>
+    </label>
     <div id="envelope"></div>
     <label class="range">Wall opacity <input type="range" id="wall-alpha" min="0" max="100" value="85"><output></output></label>
+    <div id="partitions"></div>
+    <label class="range">Authored opacity <input type="range" id="interior-alpha" min="0" max="100" value="92"><output></output></label>
+    <div id="drawing-walls"></div>
+    <label class="range">A-106 opacity <input type="range" id="derived-alpha" min="0" max="100" value="90"><output></output></label>
+    <label id="wall-state-label">Wall geometry
+      <select id="wall-state"><option value="cut">Cut walls</option><option value="uncut">Uncut walls</option></select>
+    </label>
+    <div id="fitting-layers"></div>
     <div class="row" id="style">
       <button id="solid" aria-pressed="true">Solid</button>
       <button id="wire" aria-pressed="false">Wireframe</button>
@@ -67,6 +78,37 @@
   <footer><span id="position">Move over the plan for coordinates</span><span id="height"></span></footer>
 </section>
 <aside class="right">
+  <div class="section" id="circulation-review" hidden>
+    <h2>Circulation and slab review</h2>
+    <select id="circulation-choice" aria-label="Inspect circulation or a slab opening"></select>
+    <div id="circulation-detail" hidden>
+      <div id="circulation-values"></div>
+      <p id="circulation-note"></p>
+      <label id="circulation-compare-label"><input id="circulation-compare" type="checkbox"> Show comparison outlines</label>
+      <ul id="circulation-legend"></ul>
+    </div>
+    <details><summary>Service stair rises</summary><div id="circulation-rises"></div></details>
+  </div>
+  <div class="section" id="opening-review">
+    <h2>Opening review</h2>
+    <div id="opening-summary"></div>
+    <select id="opening-choice" aria-label="Choose a saved opening mark"></select>
+    <div id="opening-detail" hidden>
+      <div id="opening-values"></div>
+      <p id="opening-note"></p>
+      <button id="opening-focus" hidden>Inspect wall face</button>
+      <label id="door-pose-label" hidden>Door leaf
+        <select id="door-pose"><option value="closed">Closed</option><option value="open">Open</option></select>
+      </label>
+    </div>
+  </div>
+  <div class="section" id="interior-review">
+    <h2>Interior wall review</h2>
+    <div id="wall-summary"></div>
+    <select id="issue" aria-label="Review interior wall findings"></select>
+    <p id="issue-note"></p>
+    <button id="issue-reset" hidden>Deselect and fit view</button>
+  </div>
   <div class="section" id="selection" hidden>
     <button class="close" aria-label="Close selection" id="dismiss">×</button>
     <h3>Source object</h3><div id="properties"></div>

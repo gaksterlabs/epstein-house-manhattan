@@ -69,6 +69,7 @@ to be permanent Object IDs, and downloads do not change any editor records.
 | --- | --- | --- |
 | `invaluable` | `/auction-lot/...-c-<reference>` | Matching `lotRef` in embedded state; every `photos` entry, `large` first, `medium` fallback. |
 | `liveauctioneers` | `/item/<number>_...` and `/price-result/<slug>/` | Matching item in embedded `itemSummary.byId`; primary-image metadata validates canonical redirects and identifies price-result lots. All declared photo numbers use original `_x.jpg` sources with version and no thumbnail resize parameters. |
+| `milleabros` | `auctions.milleabros.com/auction-lot/<slug>_<10-hex-id>` | Photos in the lot carousel, grouped by `data-photoref` in `data-linknum` order; the canonical URL must match the requested lot. `_original.jpg` first, standard image as fallback. Plain HTTP requests may get "Access Denied"; use `--browser`. |
 
 The initial adapters were checked against the supplied leather-bed and swivel-chair
 pages, which declared seven and eight photos. Their first preferred images were
@@ -149,6 +150,28 @@ directories should be outside source control or explicitly ignored. Saved HTML a
 source URLs can contain website metadata; review before sharing. Failed temporary
 image writes never become published images. Do not run inside an unrelated output
 directory containing its own `manifest.json` or `report.csv`.
+
+## Rename Millea Bros lot images
+
+```cmd
+auction-images organize --output "L:\EPSTEIN\epstein-auctions\auction-images\auction-downloads\processed_lots" --rename-lot-images
+```
+
+The switch scans the base folder and its subdirectories for `lot.json` and works
+offline. A folder such as `milleabros-select-lot-1107-...` gets filenames such as
+`milleabros-select-lot-1107_001.jpg`. It preserves each extension and uses the
+recorded gallery order, followed by any extra images in filename order. It
+keeps existing numbered names and updates references in `lot.json` and matching
+entries in the download manifest.
+
+Older Millea Bros folders can take the auction type from a `select-lots` or
+`estate-lots` parent and the lot number from a `Lot <number>:` note. If either
+value is unavailable, the CLI reports the folder and skips its image renames.
+
+The command writes UTF-8 `lot-notes.txt` in the base folder, with each lot's
+`source.notes` lines followed by `source.url` and a blank line between lots.
+It includes readable source metadata from skipped folders and exits with code 1
+if any folder is skipped. Repeat the command to refresh the report.
 
 ## Optional browser mode
 

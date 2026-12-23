@@ -12,6 +12,21 @@
   let userView = false, outsideState = null;
   // Walk-through state: the controller, the study view to restore, and the shown levels.
   let walk = null, walkSaved = null, walkLevelCache = null;
+  const interiorReview=data.focused_stair?null:data.floors.find(f=>f.key==='floor6')?.interior_wall_review;
+  const wallReviewLegend=[];
+  const wallReviewToggle=document.createElement('input');
+  wallReviewToggle.type='checkbox';wallReviewToggle.id='f6-interior-walls';
+  if(interiorReview){
+    const choice=document.createElement('label');
+    choice.title='Show Floor 6 saved walls and A-107 wall solids in place of inferred partitions.';
+    wallReviewToggle.checked=new URLSearchParams(location.hash.slice(1)).get('walls')==='f6';
+    choice.append(wallReviewToggle,' F6 interior wall review');$('.toolbar').append(choice);
+    for(const [color,label] of [['#63ad99','Saved F6 walls'],['#829bcf','A-107 wall runs']]){
+      const entry=document.createElement('span'), swatch=document.createElement('i');
+      swatch.style.background=color;entry.hidden=true;entry.append(swatch,label);
+      $('.legend').append(entry);wallReviewLegend.push(entry);
+    }
+  }
   // Illustrative street section in metres, shared by Surroundings and the Street view.
   const street = {walk:4.6, kerb:.15, road:9.4}, studyFov = 42;
   const levelShown = key => chosen==='all' ? !hiddenLevels.has(key) : chosen===key;
@@ -82,7 +97,7 @@
         const [a,b]=o.points, span=Math.hypot(b[0]-a[0],b[1]-a[1]);
         const marker=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.08,span),.07,.14),mat(color));
         marker.position.set((a[0]+b[0])/2,low+.055,-(a[1]+b[1])/2);marker.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);
-        identify(marker,f,{...feature,status:o.status,host_ids:o.host_ids});group.add(marker);
+        identify(marker,f,{...(feature||o),status:o.status,host_ids:o.host_ids});group.add(marker);
       }
     });
     f.stairs.forEach(s=>{
@@ -155,6 +170,14 @@
       groups.get(f.key).detail={geometry,furniture,stairs,upper,hall,openings};
     }
     rebuildWalls(f);
+    if(interiorReview && f.key==='floor6'){
+      const review=new THREE.Group();review.visible=false;group.add(review);groups.get(f.key).wallReview=review;
+      for(const [key,name,color] of [['authored','Saved interior walls','#63ad99'],['drawing','A-107 interior walls','#829bcf']]){
+        const solid=mesh(interiorReview[key],0,interiorReview.height_m,mat(color));
+        identify(solid,f,{id:key,label:name,type:'interior wall review',status:interiorReview.source,
+          notes:interiorReview.notes.join(' ')});review.add(solid);
+      }
+    }
     const infillMaterial=groups.get(f.key).detail?.geometry.palette.wall||wallMat;
     (f.stacked_wall_infill||[]).forEach(w=>infill.add(mesh(w.polygons,w.bottom_m,w.top_m,infillMaterial)));
   }
@@ -215,7 +238,11 @@
     group.children.slice().forEach(m=>{m.geometry.dispose();group.remove(m);});
     const cap=$('#cutaway').checked?1.1:f.wall_height_m;
     const wallMaterial=groups.get(f.key).detail?.geometry.palette.wall||wallMat;
-    f.walls.forEach(w=>{const top=w.kind==='estimated parapet'||!$('#cutaway').checked?w.top_m:Math.min(cap,w.top_m);if(top>w.bottom_m+.001)group.add(mesh(w.polygons,w.bottom_m,top,w.color?mat(w.color):wallMaterial));});
+    f.walls.forEach(w=>{
+      const parapet=w.kind==='estimated parapet';
+      const top=parapet||!$('#cutaway').checked?w.top_m:Math.min(cap,w.top_m);
+      if(top>w.bottom_m+.001){const m=mesh(w.polygons,w.bottom_m,top,w.color?mat(w.color):wallMaterial);m.userData.parapet=parapet;group.add(m);}
+    });
     const closets=groups.get(f.key).closets;
     closets.children.slice().forEach(m=>{
       const index=pickable.indexOf(m);if(index>=0)pickable.splice(index,1);
@@ -242,13 +269,14 @@
       geometry.furnishings?.details(hall);
       f.detail.openings.filter(o=>!o.unresolved&&!o.plan_only).forEach(o=>{
         const top=Math.min(o.top_m,cap);let shape;
-        if(o.type==='door'&&top>0)shape=geometry.doorMesh(o,top);
+        if(o.fitting_parts)shape=geometry.reviewedFitting(o,cap);
+        else if(o.type==='door'&&top>0)shape=geometry.doorMesh(o,top);
         else if(o.type==='window'&&top>o.bottom_m){
           const [a,b]=o.points_ft,dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy),t=.025/.3048,nx=-dy/length*t,ny=dx/length*t;
           const polygon={e:[[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]],h:[]};
           shape=geometry.mesh([polygon],o.bottom_m/.3048,top/.3048,geometry.palette.glass);
         }
-        if(shape){identify(shape,f,f.objects.find(a=>a.id===o.id)||o);openings.add(shape);}
+        if(shape){identify(shape,f,o.review_status?{...o,status:'A-106 '+o.review_status}:f.objects.find(a=>a.id===o.id)||o);openings.add(shape);}
       });
     }
     dirty=true;
@@ -268,10 +296,10 @@
     found.forEach(l=>{
       const color=l.kind==='elevator'?'#4f9cc4':'#c4913f';
       if(!liftMaterials[l.kind]){liftMaterials[l.kind]=mat(color,.3);liftMaterials[l.kind].depthWrite=false;}
-      const tube=mesh(l.space.polygons,.02,Math.max(.3,height-.02),liftMaterials[l.kind].clone());tube.renderOrder=4;
+      const tube=mesh(f.lift_opening&&l.kind==='elevator'?f.lift_opening:l.space.polygons,.02,Math.max(.3,height-.02),liftMaterials[l.kind].clone());tube.renderOrder=4;
       tube.add(new THREE.LineSegments(new THREE.EdgesGeometry(tube.geometry),new THREE.LineBasicMaterial({color,transparent:true,opacity:.9})));
       identify(tube,f,{...l.space,type:l.kind==='elevator'?'elevator shaft':'service lift shaft',status:l.estimated?'estimated continuation':'saved plan region',
-        notes:(l.kind==='elevator'?'Passenger elevator shaft. ':'Service lift shaft. ')+'The tube follows the saved plan region on this level and runs to the next level. Car, doors, pit and overrun are not modelled.'});
+        notes:(l.kind==='elevator'?'Passenger elevator shaft. ':'Service lift shaft. ')+(f.lift_opening&&l.kind==='elevator'?'The tube follows the fitted A-106 shaft opening. ':'The tube follows the saved plan region on this level. ')+'Car, doors, pit and overrun are not modelled.'});
       lifts.add(tube);
     });
     if(f.key==='floor1'){
@@ -283,10 +311,11 @@
       identify(car,f,{id:'elevator-car',label:'Elevator car (schematic)',type:'elevator car',status:'illustrative',notes:'Car size and position are illustrative.'});lifts.add(car);
     }
   }
-  // Sidewalk level in display coordinates. Scenes without a recorded level put it just beneath the F1 slab.
+  // Keep the sidewalk at its drawing elevation, rebased with the selected floor in a single-floor view.
   function streetY() {
     const f=data.floors.find(f=>f.key==='floor1');
-    return groups.get(f.key).group.position.y+(data.street_elevation_m??-(f.slab_thickness_m+.02));
+    const origin=data.floors.find(level=>level.key===chosen)?.elevation_m??0;
+    return f.elevation_m-origin+(data.street_elevation_m??-(f.slab_thickness_m+.02));
   }
   // Level heights beside the street front: a pole with a mark for each level and the storey heights between floors.
   let heights=null;
@@ -406,14 +435,6 @@
     });
     // Stair guide lines are study aids; a walk shows the stairs themselves.
     building.visible=true;routes.visible=!walk?.active;
-    // Street, trees and neighbour massing belong to the joined outside view.
-    const context=$('#surroundings');context.parentElement.hidden=!surroundings;
-    context.disabled=!active||chosen!=='all'||$('#exploded').checked;
-    if(surroundings){
-      const f=data.floors.find(f=>f.key==='floor1');
-      surroundings.visible=!context.disabled&&context.checked;
-      surroundings.position.y=streetY();
-    }
     $('#exterior-evidence').hidden=!active;
     $('#interior-evidence').hidden=false;
     $('.legend').hidden=Boolean(data.focused_stair);
@@ -435,12 +456,18 @@
     plane.position.set((x+xx)/2,0,-(y+yy)/2);plane.visible=false;
     scene.add(plane);return plane;
   }
-  function updateStreetLevel() {
+  function updateStreet() {
+    const context=$('#surroundings');
+    context.parentElement.hidden=!surroundings;
+    context.disabled=!surroundings||mode!=='3d';
+    if(surroundings){
+      surroundings.visible=!context.disabled&&context.checked;
+      surroundings.position.y=streetY();
+    }
     const toggle=$('#street-level');
     toggle.parentElement.hidden=!streetLevel;
     toggle.disabled=!streetLevel||chosen!=='all'||mode!=='3d';
     if(streetLevel){
-      const f=data.floors.find(f=>f.key==='floor1');
       streetLevel.position.y=streetY();
       streetLevel.visible=!toggle.disabled&&toggle.checked&&!surroundings?.visible;
     }
@@ -479,7 +506,21 @@
     nearWalk.push([x0,face],[x0,front],[west,front]);
     slab({e:nearWalk,h:[]},0,'sidewalk-concrete','#b3b0a8');
     slab(rect(west,front-walk-kerb,east,front-walk),0,'curb-granite','#9a9a98');
-    slab(rect(west,far,east,front-walk-kerb),-.15,'asphalt','#4b4d50');
+    const asphaltTop=-.15;
+    const asphalt=slab(rect(west,far,east,front-walk-kerb),asphaltTop,'asphalt','#4b4d50');
+    // Keep the marking coplanar with the asphalt. A depth bias draws the paint over it.
+    const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=256;
+    const ctx=canvas.getContext('2d'),streetName='71st Street';
+    ctx.font='bold 182px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle='#eeeae0';ctx.fillText(streetName,512,128,960);
+    const paintMap=new THREE.CanvasTexture(canvas);paintMap.encoding=THREE.sRGBEncoding;paintMap.anisotropy=8;
+    const paint=new THREE.Mesh(new THREE.PlaneGeometry(14,3.5),new THREE.MeshLambertMaterial({
+      map:paintMap,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2
+    }));
+    paint.name=streetName;
+    // Place the text between the foreground tree canopies in the outside view.
+    paint.position.set(x0-14,far+road/2+1.2,asphaltTop-depth);
+    asphalt.add(paint);
     slab(rect(west,far-kerb,east,far),0,'curb-granite','#9a9a98');
     slab(rect(west,far-kerb-walk,east,far-kerb),0,'sidewalk-concrete','#b3b0a8');
     slab(rect(west,far-kerb-walk-14,east,far-kerb-walk),0,'yard-paving','#8c8d86');
@@ -519,11 +560,22 @@
     }
   }
   function updateVisibility() {
-    data.floors.filter(f=>f.metric).forEach((f,i)=>{
+    const showInteriorReview=wallReviewToggle.checked && levelShown('floor6') && !walk?.active;
+    for(const entry of wallReviewLegend)entry.hidden=!showInteriorReview;
+    const metricFloors=data.floors.filter(f=>f.metric);
+    // Open the stack around Floor 1 so the entrance stays aligned with the sidewalk.
+    const separationOrigin=Math.max(0,metricFloors.findIndex(f=>f.key==='floor1'));
+    metricFloors.forEach((f,i)=>{
       const g=groups.get(f.key);g.group.visible=levelShown(f.key);
+      const review=g.wallReview && showInteriorReview;
+      if(g.wallReview){
+        g.wallReview.visible=!!review;
+        g.wallReview.scale.y=$('#cutaway').checked?Math.min(1.1,interiorReview.height_m)/interiorReview.height_m:1;
+        g.walls.children.forEach(w=>{w.visible=!review||w.userData.parapet;});
+      }
       if(g.lifts)g.lifts.visible=$('#elevator').checked;
-      g.group.position.y=chosen==='all'?f.elevation_m+($('#exploded').checked?i*4.5:0):0;
-      g.infill.visible=!data.focused_stair&&chosen==='all'&&!$('#exploded').checked&&!$('#cutaway').checked;
+      g.group.position.y=chosen==='all'?f.elevation_m+($('#exploded').checked?(i-separationOrigin)*4.5:0):0;
+      g.infill.visible=!review&&!data.focused_stair&&chosen==='all'&&!$('#exploded').checked&&!$('#cutaway').checked;
       // The joined view already carries the walls up to the next slab.
       if(g.courtRoofs){g.courtRoofs.visible=!$('#cutaway').checked;g.courtBands.forEach(b=>{b.visible=!g.infill.visible;});}
       g.objects.visible=$('#objects').checked;g.cameras.visible=$('#cameras').checked;g.names.visible=$('#labels').checked;
@@ -533,7 +585,7 @@
     // Heights belong to the joined building: separated floors have no true spacing.
     const mark=$('#heights');mark.parentElement.hidden=!heights;mark.disabled=!heights||chosen!=='all'||mode!=='3d';
     if(heights)heights.visible=!mark.disabled&&mark.checked&&!$('#exploded').checked;
-    updateExterior();rebuildRoutes();updateStreetLevel();walkLevelCache=null;dirty=true;
+    updateExterior();rebuildRoutes();updateStreet();walkLevelCache=null;dirty=true;
   }
   function fit(top=false,view=null) {
     lastTop=top;userView=false;camera.fov=studyFov;
@@ -666,7 +718,7 @@
         endWalk();$('#view-subtitle').textContent='No free floor to stand on at this level.';return false;
       }
       for(const id of ['exploded','cutaway'])$('#'+id).disabled=true;
-      controls.enabled=false;userView=true;routes.visible=false;show();button.blur();
+      controls.enabled=false;userView=true;updateVisibility();routes.visible=false;show();button.blur();
     }else{endWalk();show();}
     dirty=true;return true;
   }
@@ -718,7 +770,19 @@
       const lineShape=['door','window'].includes(a.type), points=a.points_px||a.points;
       const el=svgElement(lineShape?'polyline':'polygon',{points:points.map(p=>p.join(',')).join(' '),fill:lineShape?'none':isWall(a.type)?'#335e5e':'#c19a55','fill-opacity':'.25',stroke:a.type==='door'?'#2d8c79':'#8a633a','stroke-width':lineShape?6:2,tabindex:0});
       el.onclick=e=>{e.stopPropagation();selectFeature(f,a);};el.onkeydown=e=>{if(e.key==='Enter')el.onclick(e);};content.append(el);
-    });container.append(svg);
+    });
+    if(f.key==='floor6' && interiorReview && wallReviewToggle.checked){
+      for(const run of interiorReview.footprints){
+        const d=run.polygons_px.map(p=>[p.e,...p.h].map(r=>'M'+r.map(v=>v.join(',')).join('L')+'Z').join('')).join('');
+        if(!d)continue;
+        const el=svgElement('path',{d,fill:'#7894c9','fill-opacity':'.65',stroke:'#264474','stroke-width':2,'fill-rule':'evenodd',tabindex:0});
+        const title=svgElement('title',{});title.textContent=run.label;el.append(title);
+        el.onclick=()=>selectFeature(f,{...run,type:'A-107 wall footprint',status:interiorReview.source,
+          notes:'Wall faces picked from the registered A-107 scan. The preview height is provisional.'});
+        el.onkeydown=e=>{if(e.key==='Enter')el.onclick();};content.append(el);
+      }
+    }
+    container.append(svg);
   }
   function updatePreviewLinks(key){
     const target=document.querySelector(`#preview-navigation a[data-preview-floor="${key}"]`);
@@ -896,7 +960,7 @@
     });
   }
   function writeRoute(){
-    const route=new URL(location.href);route.hash='floor='+chosen+(hiddenLevels.size?'&hide='+[...hiddenLevels].join(','):'');
+    const route=new URL(location.href);route.hash='floor='+chosen+(hiddenLevels.size?'&hide='+[...hiddenLevels].join(','):'')+(wallReviewToggle.checked?'&walls=f6':'');
     history.replaceState(null,'',route.href);
   }
   levelRow('all',data.focused_stair?'Complete stair':'Whole building',true);
@@ -959,8 +1023,7 @@
   $('#view-3d').onclick=()=>setMode('3d');$('#view-plan').onclick=()=>setMode('plan');$('#overview').onclick=()=>{setWalk(false);fit();};$('#top').onclick=()=>{setWalk(false);fit(true);};
   $('#canvas-only').onclick=()=>setCanvasOnly(!canvasOnly);
   $('#cutaway').onchange=()=>{data.floors.filter(f=>f.metric).forEach(rebuildWalls);updateVisibility();};
-  // Exterior, Cutaway and Separate floors keep the current view. When levels move apart or
-  // together, the camera rides with the storey it is looking at.
+  // Heights joins the floors and moves the camera with the viewed storey.
   const keepStorey=change=>{
     if(!controls||chosen!=='all'){change();return;}
     let anchor=null,best=Infinity;
@@ -968,22 +1031,22 @@
     const before=anchor?anchor.position.y:0;change();
     if(anchor){const shift=anchor.position.y-before;camera.position.y+=shift;controls.target.y+=shift;controls.update();}
   };
-  $('#exploded').onchange=()=>keepStorey(updateVisibility);
-  $('#street-level').onchange=updateStreetLevel;
-  // Heights join the floors first; the camera stays with its storey.
+  $('#exploded').onchange=updateVisibility;
+  $('#street-level').onchange=updateStreet;
   $('#heights').onchange=()=>{if($('#heights').checked&&$('#exploded').checked){$('#exploded').checked=false;keepStorey(updateVisibility);}else updateVisibility();};
   $('#exterior').onchange=updateVisibility;
-  $('#surroundings').onchange=updateVisibility;
+  $('#surroundings').onchange=updateStreet;
   $('#elevator').parentElement.hidden=!mainShaft;
   $('#elevator').onchange=updateVisibility;
   // Outside view: the joined, full-height exterior from the street, with its surroundings.
   const outside=$('#outside-view');outside.hidden=!exterior;
   const showOutside=on=>{
-    const ids=['exterior','exploded','cutaway'],set=(id,value)=>{const box=$('#'+id);if(box.checked!==value){box.checked=value;if(id==='cutaway')data.floors.filter(f=>f.metric).forEach(rebuildWalls);}};
+    const ids=['exterior','surroundings','exploded','cutaway'],set=(id,value)=>{const box=$('#'+id);if(box.checked!==value){box.checked=value;if(id==='cutaway')data.floors.filter(f=>f.metric).forEach(rebuildWalls);}};
     if(!on&&outsideState){ids.forEach(id=>set(id,outsideState[id]));outsideState=null;}
-    else if(on){outsideState=outsideState||Object.fromEntries(ids.map(id=>[id,$('#'+id).checked]));set('exterior',true);set('exploded',false);set('cutaway',false);}
+    else if(on){outsideState=outsideState||Object.fromEntries(ids.map(id=>[id,$('#'+id).checked]));set('exterior',true);set('surroundings',true);set('exploded',false);set('cutaway',false);}
     outside.setAttribute('aria-pressed',String(Boolean(outsideState)));outside.classList.toggle('active',Boolean(outsideState));
     if(chosen!=='all')setFloor('all');else updateVisibility();
+    if(on&&mode!=='3d')setMode('3d');
   };
   outside.onclick=()=>{
     setWalk(false);
@@ -996,7 +1059,7 @@
     if(!renderer)return;
     setWalk(false);
     showOutside(true);
-    const b=data.exterior_facade.bounds_m,f=data.floors.find(f=>f.key==='floor1');
+    const b=data.exterior_facade.bounds_m;
     const x=(b[0]+b[3])/2,front=-b[5],ground=streetY();
     lastTop=false;userView=true;
     camera.fov=64;camera.updateProjectionMatrix();
@@ -1006,6 +1069,11 @@
   $('#service-outlines').parentElement.hidden=!data.floors.some(f=>f.service_fit);
   $('#service-outlines').checked=data.focused_stair==='service';
   $('#service-outlines').onchange=updateVisibility;
+  wallReviewToggle.onchange=()=>{
+    if(wallReviewToggle.checked){setWalk(false);if(!levelShown('floor6')){setFloor('floor6');return;}}
+    writeRoute();updateVisibility();
+    if(mode==='plan')drawPlan(data.floors.find(f=>f.key===(chosen==='all'?data.floors[0].key:chosen)));
+  };
   $('#mechanical').parentElement.hidden=Boolean(data.focused_stair)||!data.floors.some(f=>f.mechanical);
   $('#mechanical').onchange=updateVisibility;
   ['labels','objects','cameras'].forEach(id=>{$('#'+id).onchange=()=>{updateVisibility();if(mode==='plan')drawPlan(data.floors.find(f=>f.key===(chosen==='all'?data.floors[0].key:chosen)));};});

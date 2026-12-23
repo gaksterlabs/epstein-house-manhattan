@@ -4,8 +4,54 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+### Changed
+
+- Keep the camera, street and trees in place when using **Cutaway** or
+  **Separate floors** in Outside view. **Surroundings** can be enabled in
+  any 3D view, including individual floors and views with the facade hidden.
+
+### Fixed
+
+- Make HTTPS URLs in the evidence editor's Object Index notes clickable.
+- Use the corrected A-106 walls, openings and slab in the furnished Floor 5
+  overview and building walkthrough. Fit the estimated service flights and
+  retain the reviewed landing and lift shaft opening.
+- Fit the fifth-floor stair and lift shaft slab openings to the wall faces
+  and clear the lift threshold to its A-106 jamb.
+- Apply the fifth-floor bathroom inset to the A-106 wall geometry, open both
+  marked partitions, and add the west-hinged S-13 shower door.
+- Apply the owner's fifth-floor door markup, including two double doors,
+  two open passages, and removal of the false anteroom return at Door 15.
+- Treat overlapping authored interior walls as joined geometry in the
+  reconstruction. Show merged pairs separately from review findings.
+- Widen the fifth-floor Door 11 opening to the A-106 hinge line identified
+  during visual review and refit its frame and leaf.
+
 ### Added
 
+- Paint **71st Street** on the road surface in the building preview.
+- Download an offline **Auction catalog** from Object Index with saved objects
+  that have an Auction Ref, sorted by floor, room and auction reference. HTTPS
+  URLs in the catalog are clickable.
+- Add a Floor 6 interior wall review with six saved walls and 22 A-107 wall
+  runs around the court, stair, service corridor and lift.
+- Add an A-107 alignment review for the sixth-floor service stair, lift, front
+  terrace and light court, with coordinated Floor 5 outlines and plan offsets.
+- Add a fifth-floor alignment review for the service stair, landing, lift
+  shaft, threshold, court roof and chimney flues against the approved slab.
+- Model the rear fifth-floor wall additions and both chimneys from the corrected
+  inset, with two flue openings on the west side and one on the east side.
+- Fit simplified frames, hinged door leaves and fixed glazing to the
+  approved fifth-floor openings. Add independent fitting layers and a door
+  open/closed preview using the saved annotation's handing.
+- Add Stage 4 door and window voids with A-106 jamb and host references,
+  provisional vertical dimensions, unresolved-mark review, and a cut/uncut
+  comparison in the fifth-floor viewer.
+- Supplement the fifth-floor Stage 3 interior with A-106 wall footprints.
+  Inspect drawing-derived and authored walls as independently selectable layers.
+- Build Stage 3 interior solids from saved wall footprints in A-106 coordinates.
+  Inspect individual objects, overlaps, possible gaps and untraced drawing runs
+  without changing saved research or cutting openings.
 - Add a [Windows source editing guide](docs/editing-source.md) with preview
   build commands, a keyboard shortcut example and steps for testing edits.
 - Add Stage 2 uncut exterior walls from the A-106 plan with independently

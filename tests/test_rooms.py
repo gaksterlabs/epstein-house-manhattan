@@ -807,7 +807,9 @@ class PipelineTests(unittest.TestCase):
         self.addCleanup(server.server_close);self.addCleanup(server.shutdown)
         origin=f'http://127.0.0.1:{server.server_port}'
         with urlopen(origin+'/') as response:
-            self.assertIn(b'<title>9E71 room evidence review</title>',response.read())
+            page=response.read()
+            self.assertIn(b'<title>9E71 room evidence review</title>',page)
+            self.assertIn(b'href="/api/editor/auction-catalog" download="9E71-auction-catalog.html">Export Auction catalog',page)
         with urlopen(origin+'/'+preview_path) as response:
             self.assertEqual(response.read(),preview.read_bytes())
             self.assertEqual(response.headers['Cache-Control'],'no-store')
@@ -889,6 +891,19 @@ class PipelineTests(unittest.TestCase):
             self.assertIn('Master Bedroom',catalog)
             self.assertIn('EFTA00000014-000',catalog)
             self.assertIn('data:image/png;base64,',catalog)
+        lot={'kind':'furnishing','annotation_id':'OBJ-0123456789AB','expected_revision':0,
+             'data':{'floor_key':'floor1','frame_sha256':camera['data']['frame_sha256'],'label':'Auction chair',
+                     'shape_type':'rectangle','points_px':[[10,10],[30,10],[30,30],[10,30]],
+                     'auction_ref':'#lot-15','photo_ids':['EFTA00000014-000']}}
+        with urlopen(Request(origin+'/api/editor/save',data=json.dumps(lot).encode(),headers=headers)) as response:
+            identity=json.load(response)['saved']['data']['object_id']
+        with urlopen(origin+'/api/editor/auction-catalog') as response:
+            self.assertEqual(response.headers['Content-Type'],'text/html; charset=utf-8')
+            self.assertEqual(response.headers['Content-Disposition'],'attachment; filename="9E71-auction-catalog.html"')
+            self.assertEqual(response.headers['Cache-Control'],'no-store')
+            auction=response.read().decode('utf-8')
+            self.assertIn('<td>#lot-15</td><td>Auction chair</td>',auction)
+            self.assertIn(f'<td>{identity}</td><td>14</td>',auction)
         with urlopen(origin+'/api/editor/history?kind=camera&id=EFTA00000014-000') as response:
             self.assertEqual(len(json.load(response)['history']),1)
         with urlopen(Request(origin+'/api/editor/backup',data=b'{}',headers=headers)) as response:

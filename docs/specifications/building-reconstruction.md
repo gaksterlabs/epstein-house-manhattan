@@ -54,8 +54,9 @@ It starts enabled on detailed builds. Other levels retain footprint markers.
 saved plan locations, not calibrated three-dimensional viewpoints.
 
 **Street level** optionally shows a broad, neutral translucent plane in the
-whole-building 3D view, off by default. It sits 0.02 m below F1's slab underside
-and follows that floor's display elevation when **Separate floors** is enabled.
+whole-building 3D view, off by default. It stays at the recorded sidewalk
+elevation when floors separate. Without a recorded elevation, it sits 0.02 m
+below F1's slab underside.
 Its rectangle extends beyond the F1 bounds by at least 8 m on each side. Opacity
 is 28%, with depth writing disabled so basement geometry remains visible through
 it. The plane is an illustrative datum, not a surveyed street height or outline.
@@ -65,9 +66,9 @@ older scenes without metric F1 omit the control.
 
 ## View, lifts, level switches and outside view
 
-**Exterior facade**, **Cutaway** and **Separate floors** keep the current view.
-When floors separate or join, the camera moves vertically with the storey it is
-looking at. **Perspective**, **Top** and a floor selection refit the view.
+**Exterior facade**, **Cutaway** and **Separate floors** preserve the camera
+position and orbit target. Floor separation spreads levels up and down from
+the F1 datum. **Perspective**, **Top** and a floor selection refit the view.
 
 **Elevator** shows lift regions as translucent tubes, one segment per level:
 blue for the passenger elevator, amber for the service lift. Envelopes follow
@@ -78,11 +79,14 @@ Each level in **Explore the house** has a checkbox. It shows or hides that
 level in the whole-building view and keeps the camera. The level button still
 shows that level alone.
 
-**Outside view** joins the floors, shows full walls and the exterior, and
-frames the house from the street. Press it again to restore the earlier
-settings. **Surroundings** adds opaque ground, sidewalks, the roadway, trees
-and ghost massing of the adjoining buildings while the exterior is on and the
-floors are joined. Exterior parts carry textures from
+**Outside view** starts with joined floors, full walls, the exterior and
+surroundings. Use **Cutaway** and **Separate floors** in that view to expose the
+interior while the street and camera stay in place. Press **Outside view** again
+to restore the earlier settings. **Surroundings** adds opaque ground, sidewalks,
+the roadway, trees and ghost massing of the adjoining buildings in any 3D view,
+independently of the facade and floor layout. It retains its setting when
+switching to the source plan. The **71st Street** marking sits flush with the
+asphalt near the house. Exterior parts carry textures from
 `house-plan/_reconstruction/exterior-materials.json`. Floors carry the
 plan-view materials described in [Floor covering references](../floor-coverings.md#3d-previews).
 Street layout, trees, neighbour sizes and material sizes are illustrative. See
@@ -511,11 +515,12 @@ assembly uses the current building slab cuts and preserves the spiral and
 service stair studies. Replays of 1.7.0 snapshots use their captured Floor 4
 structural study. See the [Floor 4 guide](../floor4-reconstruction.md).
 
-Schema 1.9.0 adds `floor5_study` to the shared annotation snapshot. Floor 5
-uses the existing service stair and lift openings. The central radiating
-figure remains a plan reference with unknown surface coverage. Its display
-policy applies to the new capture, and earlier building snapshots retain
-their captured floor geometry. See the [Floor 5 guide](../floor5-reconstruction.md).
+Schema 1.9.0 adds `floor5_study` to the shared annotation snapshot. New captures
+include its reviewed A-106 walls, openings, fittings and fitted stair and lift
+slab openings. Walk uses the reviewed wall and floor polygons for collisions
+and support. The central court remains a plan reference with unknown surface
+coverage. Earlier snapshots replay their captured Floor 5 geometry.
+See the [Floor 5 guide](../floor5-reconstruction.md).
 
 Schema 1.10.0 adds `floor6_study` to the shared annotation snapshot. The
 assembly preserves the light court, lift shaft, service-stair opening and flat

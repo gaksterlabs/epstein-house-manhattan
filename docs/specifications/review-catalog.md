@@ -1,6 +1,6 @@
 # Saved review HTML catalog
 
-Contract version 1.0.0. The additive `GET /api/editor/catalog` endpoint uses the
+Contract version 1.1.0. The `GET /api/editor/catalog` endpoint uses the
 review server's existing loopback Host validation and returns an attachment
 named `9E71-saved-catalog.html`, with UTF-8 HTML and no caching.
 
@@ -39,6 +39,21 @@ Generation runs under the review server mutation lock, uses the selected stores
 (including isolated test paths), escapes authored text, contains only bundled
 script/style, and does not save or alter authored records. Reads of images use
 the existing safe path checks. Files edited outside the server are not locked.
+
+## Auction catalog
+
+**Export Auction catalog** in Object Index calls `GET /api/editor/auction-catalog`
+and downloads `9E71-auction-catalog.html` with the same loopback and cache
+controls. It includes active saved objects across all floors with a nonblank
+Auction Ref. Columns are Floor, Room, Auction Ref, Object Name, Object Notes,
+Object ID, EFTA and Object Image. Rows follow the building's floor order, then
+sort by room and auction reference with numeric segments compared numerically.
+Object ID breaks ties. HTTPS URLs in table cells appear as clickable links.
+
+EFTA lists the unique document numbers of linked photographs, without the EFTA
+prefix, padding or image suffixes. The export embeds only the included objects'
+attached reference images and uses the same room estimation and offline image
+viewer as the saved review catalog.
 
 Validation: `python -m unittest discover -s tests -p test_review_catalog.py`, plus
 the HTTP catalog assertions in `test_rooms.py` and the catalog interaction checks

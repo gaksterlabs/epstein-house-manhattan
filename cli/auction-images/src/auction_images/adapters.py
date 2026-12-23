@@ -161,7 +161,9 @@ class LiveAuctioneers:
         raise ReviewRequired("Requested LiveAuctioneers lot/gallery not found; try --browser or inspect saved HTML")
 
 
-ADAPTERS = [Invaluable(), LiveAuctioneers()]
+from .millea_bros import MilleaBros
+
+ADAPTERS = [Invaluable(), LiveAuctioneers(), MilleaBros()]
 
 
 def adapter_for(url: str):

@@ -16,9 +16,31 @@ aside{overflow:auto;scrollbar-width:thin}
 .section{padding:16px;border-bottom:1px solid var(--border)}
 h2,.master,.layer:has(#blueprint),.layer:has(#slab),.layer:has(#exterior){font-size:16px;font-weight:650;letter-spacing:-.2px}
 #wall-info{border-left:3px solid #996020;padding-left:10px}
+#partitions .layer,#drawing-walls .layer{font-size:15px;font-weight:650}
+#partitions .layer label{color:#00675f}
+#drawing-walls .layer label{color:#314f94}
+#issue{margin-top:8px}
+#issue-reset{margin-top:8px}
+#interior-review{background:#edf7f5}
+#circulation-review{background:#eef5f8}
+#circulation-detail{margin-top:8px}
+#circulation-compare-label{display:flex;align-items:center;gap:7px;font-size:12px;margin-top:9px}
+#circulation-legend{display:flex;flex-wrap:wrap;gap:4px 10px;list-style:none;padding:0;margin:6px 0 0;font-size:12px}
+#circulation-legend li{display:flex;align-items:center;gap:5px}
+#opening-review{background:#f1f3fa}
+#opening-choice,#opening-detail,#opening-focus{margin-top:8px}
+#wall-state-label{display:block;margin-top:8px}
+#wall-state{margin-top:4px}
+#fitting-layers{margin-top:6px}
+#door-pose-label{display:block;margin-top:8px}
+#door-pose{margin-top:4px}
+#issue-note{overflow-wrap:anywhere}
+#partitions .layer{margin-top:0}
 #wall-id{margin:16px 0 5px;color:#875424}
 #slab-id{margin:16px 0 5px;color:var(--accent)}
 #slab-info{border-left:3px solid var(--accent);padding-left:10px}
+#slab-state-label{display:block;margin-bottom:8px}
+#slab-state{margin-top:4px}
 #style{margin-top:8px}
 #model .layer{margin-top:0}
 #corners{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "floor_key": "floor6",
+  "source": "A-107 · EFTA00025136",
+  "editor_image": "house-plan/_base-floorplans/floor6_editor_base.png",
+  "editor_image_sha256": "e204ee0cb7fb205989b7f5d653efcf6e038bc199da9e4a1cd5f853b4161e120c",
+  "alignment": "house-plan/_reconstruction/floor6-alignment.json",
+  "runs": [
+    {"id":"F6-A107-HH-COURT-1","label":"HH court wall west pier","trace_px":[[116,888],[240,885],[239,920],[117,925]]},
+    {"id":"F6-A107-HH-COURT-2","label":"HH court wall between first two windows","trace_px":[[343,882],[446,879],[445,916],[344,919]]},
+    {"id":"F6-A107-HH-COURT-3","label":"HH court wall between second and third windows","trace_px":[[545,878],[636,876],[636,914],[544,916]]},
+    {"id":"F6-A107-HH-COURT-4","label":"HH court wall east return","trace_px":[[737,875],[775,873],[775,941],[752,942],[751,910],[737,912]]},
+    {"id":"F6-A107-COURT-EAST-1","label":"Court corridor pier north of middle window","trace_px":[[752,1024],[781,1023],[780,1113],[750,1116]]},
+    {"id":"F6-A107-COURT-EAST-2","label":"Court corridor pier south of middle window","trace_px":[[750,1193],[780,1192],[779,1288],[749,1292]]},
+    {"id":"F6-A107-COURT-EAST-3","label":"Court corridor south return","trace_px":[[748,1371],[780,1370],[788,1439],[742,1443],[741,1411],[747,1394]]},
+    {"id":"F6-A107-COURT-SOUTH-1","label":"Room II court wall west pier","trace_px":[[117,1407],[247,1404],[248,1450],[125,1457]]},
+    {"id":"F6-A107-COURT-SOUTH-2","label":"Room II court wall between first two windows","trace_px":[[338,1405],[456,1402],[456,1445],[338,1449]]},
+    {"id":"F6-A107-COURT-SOUTH-3","label":"Room II court wall between second and third windows","trace_px":[[532,1400],[646,1398],[646,1442],[532,1445]]},
+    {"id":"F6-A107-COURT-SOUTH-4","label":"Room II court wall east pier","trace_px":[[728,1398],[754,1397],[755,1441],[728,1443]]},
+    {"id":"F6-A107-STAIR-CLOSET-NORTH","label":"Closet wall at stair approach","trace_px":[[926,748],[1087,744],[1087,771],[926,775]]},
+    {"id":"F6-A107-STAIR-CLOSET-EAST","label":"Closet wall and stair chamfer","trace_px":[[1066,745],[1087,744],[1087,889],[1127,938],[1127,964],[1067,963]]},
+    {"id":"F6-A107-STAIR-SOUTH","label":"Wall between service stair and shed roof","trace_px":[[1122,938],[1203,937],[1205,963],[1121,966]]},
+    {"id":"F6-A107-STAIR-EAST-RETURN","label":"Service stair east chamfer return","trace_px":[[1199,938],[1243,888],[1261,885],[1264,962],[1198,964]]},
+    {"id":"F6-A107-SHED-CORRIDOR","label":"Corridor wall beside the shed roof","trace_px":[[909,960],[934,961],[939,1368],[909,1370]]},
+    {"id":"F6-A107-SHED-SOUTH","label":"Shed roof wall above lift corridor","trace_px":[[914,1348],[1228,1344],[1229,1368],[913,1370]]},
+    {"id":"F6-A107-LIFT-CLOSET","label":"Lift corridor and mechanical closet division","trace_px":[[1002,1366],[1023,1365],[1024,1444],[1003,1448]]},
+    {"id":"F6-A107-LIFT-NORTH","label":"Lift shaft rear wall","trace_px":[[1020,1391],[1254,1389],[1255,1410],[1020,1411]]},
+    {"id":"F6-A107-LIFT-SOUTH","label":"Lift shaft front wall","trace_px":[[1021,1619],[1254,1618],[1255,1633],[1020,1640]]},
+    {"id":"F6-A107-LIFT-NORTH-JAMB","label":"Lift shaft return behind the sill","trace_px":[[1017,1409],[1038,1408],[1038,1467],[1017,1467]]},
+    {"id":"F6-A107-LIFT-SOUTH-JAMB","label":"Lift shaft return ahead of the sill","trace_px":[[1016,1570],[1038,1570],[1039,1623],[1017,1626]]}
+  ],
+  "review_notes": [
+    "A-107 wall faces are clearest at the court, service stair, corridor and lift. The new runs stop at visible or saved door and window spans.",
+    "The Floor 6 room and shaft positions remain in the existing shared grid. The wall height uses the furnished study's provisional 2.78 m estimate.",
+    "The heavy markup in Room II obscures several partition faces. Those sections require a clearer source or a marked correction."
+  ]
+}

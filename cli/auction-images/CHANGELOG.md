@@ -4,6 +4,12 @@ All notable changes follow Keep a Changelog and Semantic Versioning 2.0.0.
 
 ## [Unreleased]
 
+### Added
+
+- `organize --rename-lot-images` recursively names Millea Bros gallery images by
+  auction and lot number and exports source notes and URLs to `lot-notes.txt`.
+- Millea Bros (`milleabros`) lot adapter using carousel `_original` images, with offline fixture tests.
+
 ## [0.2.0] - 2026-12-09
 
 ### Changed

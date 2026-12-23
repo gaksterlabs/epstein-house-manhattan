@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "floor_key": "floor5",
+  "fitting_clearance_m": 0.002,
+  "door": {
+    "jamb_face_m": 0.045,
+    "frame_depth_m": 0.090,
+    "leaf_thickness_m": 0.035,
+    "leaf_perimeter_gap_m": 0.004,
+    "undercut_m": 0.010,
+    "meeting_gap_m": 0.004,
+    "open_angle_deg": 75
+  },
+  "window": {
+    "frame_face_m": 0.055,
+    "frame_depth_m": 0.085,
+    "glass_thickness_m": 0.008
+  },
+  "overrides": {
+    "OBJ-5D0C527CB72A": {"open_angle_deg": 90}
+  }
+}

@@ -34,20 +34,28 @@ shown with the office furnishings visible in the photographs.
 Drawing EFTA00258229 places this floor 19.9898 m above the main first-floor
 finish. Wall and fixture heights, finishes and camera poses are estimates.
 The DD and FF outlines differ from the legacy model and can be compared in
-Plan alignment. The registered source leaves the central radiating figure
-unresolved between a stair and a skylight. The scene leaves its surface
-coverage unspecified. See the [registered source report](room-floor5-report.md).
+Plan alignment. A-106 identifies the central radiating figure as the Master
+Bath Court roof. The scene leaves its surface coverage unspecified while the
+roof and slab section are reviewed. See the [Stage 6 review](incremental-reconstruction.md#stage-6-circulation-and-penetration-review)
+and the [registered source report](room-floor5-report.md).
 
 Rebuild the [whole-building preview](../.asset-work/building-reconstruction/index.html#floor=floor5)
-to see the same furnished layout with the connected service stairs. The
-standalone preview keeps the stair core and elevator shaft open.
+to walk through the same corrected shell with the connected service stairs.
+Both overviews use the reviewed A-106 wall footprints, doors, passages, glazing
+and fitted slab holes. The standalone overview shows the service-stair opening
+and lift shaft. The individual room links open the photo-based studies.
+The building places the service flights through the corrected opening and
+retains the west approach. The flight layout, headroom and fit at adjacent
+levels are estimates.
 
 ```cmd
 .venv\Scripts\python tools\reconstruct_building.py
 ```
 
-The builder reads the annotations in a single transaction. The generated
-`report.json` lists the sources, opening checks and frozen snapshot path.
+The builders read the annotations in a single transaction and capture the
+reviewed shell in the snapshot. The generated `report.json` lists the sources,
+opening checks and frozen snapshot path. See the
+[geometry integration decision](decisions/0067-floor5-reviewed-furnished-shell.md).
 Replay that snapshot into a new directory with the same project assets.
 
 ```cmd

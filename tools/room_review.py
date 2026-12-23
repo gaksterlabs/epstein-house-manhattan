@@ -13,7 +13,7 @@ from room_boundaries import boundary_snapshot, save_boundary
 from room_names import RoomNameStore
 from photo_assignments import PhotoAssignmentStore
 from room_collections import related_photographs
-from review_catalog import build_catalog
+from review_catalog import build_auction_catalog, build_catalog
 from building_issues import list_issues, save_issue
 
 from rooms import (APP_VERSION, OUTPUT, read_json, save_json, config, source_basis, load_spaces,
@@ -125,12 +125,17 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                     if path=='/api/editor':return self.reply(200,annotation_store.snapshot())
                     if path=='/api/editor/export':
                         return self.reply(200,annotation_store.snapshot(history=True),'9E71-annotations.json')
-                    if path=='/api/editor/catalog':
+                    if path in {'/api/editor/catalog','/api/editor/auction-catalog'}:
                         with mutation_lock:
-                            data=build_catalog(root,annotation_store,covering_store,name_store,photo_store)
+                            if path=='/api/editor/auction-catalog':
+                                data=build_auction_catalog(root,annotation_store,name_store)
+                                filename='9E71-auction-catalog.html'
+                            else:
+                                data=build_catalog(root,annotation_store,covering_store,name_store,photo_store)
+                                filename='9E71-saved-catalog.html'
                         self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8')
                         self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store')
-                        self.send_header('Content-Disposition','attachment; filename="9E71-saved-catalog.html"')
+                        self.send_header('Content-Disposition',f'attachment; filename="{filename}"')
                         self.send_header('X-Content-Type-Options','nosniff')
                         self.end_headers();self.wfile.write(data)
                         return

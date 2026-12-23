@@ -62,6 +62,7 @@ const TOOLBAR_SHORTCUTS = [
   {key: 'o', label: 'O', id: 'show-furnishings', name: 'Toggle plan objects'},
   {key: 't', label: 'T', id: 'show-floor-coverings', name: 'Toggle floor coverings'},
   {key: '[', label: '[', id: 'annotation-previous'}, {key: ']', label: ']', id: 'annotation-next'},
+  {key: 'e', label: 'E', id: 'object-open-photo', name: 'Open selected object photo'},
   {key: 'mod+s', label: 'Ctrl / Cmd + S', aria: 'Control+s Meta+s', id: 'annotation-save'},
   {key: 'mod+shift+s', label: 'Ctrl / Cmd + Shift + S', aria: 'Control+Shift+s Meta+Shift+s', id: 'annotation-save-all'},
   {key: 'mod+enter', label: 'Ctrl / Cmd + Enter', aria: 'Control+Enter Meta+Enter', id: 'annotation-save-next'},
@@ -159,6 +160,29 @@ function filteredObjectIndexRows() {
       return (e.objectIndexDescending ? -result : result) || a.floorOrder - b.floorOrder || compare(a.name, b.name) || compare(a.id, b.id);
     });
 }
+function appendObjectIndexNotes(cell, notes) {
+  const opening = {')': '(', ']': '[', '}': '{'};
+  let end = 0;
+  for (const match of notes.matchAll(/(?<![\w/])https:\/\/[^\s<>"'\\]+/gi)) {
+    let url = match[0].replace(/[.,;:!?]+$/, '');
+    while (opening[url.at(-1)] && url.split(url.at(-1)).length > url.split(opening[url.at(-1)]).length) {
+      url = url.slice(0, -1).replace(/[.,;:!?]+$/, '');
+    }
+    try {
+      new URL(url);
+    } catch {
+      continue;
+    }
+    const link = document.createElement('a');
+    link.href = url;
+    link.textContent = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    cell.append(notes.slice(end, match.index), link);
+    end = match.index + url.length;
+  }
+  cell.append(notes.slice(end));
+}
 function renderObjectIndex() {
   const rows = filteredObjectIndexRows(), body = $('object-index-body');
   const scroll = $('object-index-scroll'), top = scroll.scrollTop, left = scroll.scrollLeft;
@@ -167,9 +191,10 @@ function renderObjectIndex() {
     const tr = document.createElement('tr'); tr.dataset.objectId = row.id;
     const selected = annotationEditor.activeKind === 'furnishing' && annotationEditor.objectId === row.id;
     tr.classList.toggle('selected-object', selected); tr.setAttribute('aria-selected', String(selected));
-    for (const value of [row.floor, row.name, row.room, row.notes]) {
+    for (const value of [row.floor, row.name, row.room]) {
       const td = document.createElement('td'); td.textContent = value; tr.append(td);
     }
+    const notes = document.createElement('td'); appendObjectIndexNotes(notes, row.notes); tr.append(notes);
     const identity = document.createElement('td'); identity.textContent = row.objectId || 'On first save'; tr.append(identity);
     const reference = document.createElement('td');
     if (row.data.reference_image_id) {

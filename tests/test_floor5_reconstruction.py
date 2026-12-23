@@ -9,7 +9,8 @@ from shapely.geometry import LineString
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 
-from reconstruct_building import build, detailed_floor, floor_scene
+from floor5_geometry import apply_building_geometry
+from reconstruct_building import build, detailed_floor, floor_scene, metric
 from reconstruct_floor1 import geometry, in_feet
 from reconstruct_floor5 import assemble_floor, capture_floor
 from reconstruct_room import digest, json_bytes
@@ -73,13 +74,22 @@ class Floor5ReconstructionTests(unittest.TestCase):
         self.assertFalse(court['surface_polygons'])
         self.assertGreater(geometry(court['polygons']).area, 30)
         self.assertLess(geometry(self.scene['floor']).intersection(geometry(in_feet(court['polygons']))).area, 1e-8)
-        self.assertLess(geometry(self.scene['floor']).intersection(geometry(in_feet(structural['voids']))).area, 1e-8)
+        review = self.report['geometry_review']
+        for key in ('stair_opening', 'lift_opening'):
+            hole = geometry(in_feet(review[key]))
+            self.assertGreater(hole.area, 10)
+            self.assertLess(geometry(self.scene['floor']).intersection(hole).area, 1e-8)
+        self.assertTrue(geometry(self.scene['floor']).covers(geometry(in_feet(review['stair_landing'])).representative_point()))
         scene, report, _, _ = assemble_floor(ROOT, self.bundle, structural=structural)
         self.assertEqual(json_bytes(scene), json_bytes(self.scene))
         detailed_floor(structural, scene, report)
+        apply_building_geometry(structural, scene, report)
         self.assertEqual(structural['counts']['detailed_rooms'], 7)
         self.assertEqual(structural['detail']['origin_z_ft'], 0)
         self.assertFalse(court['surface_polygons'])
+        self.assertEqual(structural['slabs'][0]['polygons'], metric(scene['floor']))
+        self.assertAlmostEqual(structural['slabs'][0]['bottom_m'], -.4016)
+        self.assertEqual(structural['lift_opening'], review['lift_opening'])
 
     def test_plan_alignment_uses_the_registered_background_in_the_trace_frame(self):
         floor = self.bundle['floor_entry']['config']
@@ -95,23 +105,40 @@ class Floor5ReconstructionTests(unittest.TestCase):
 
     def test_supported_openings_remain_clear(self):
         openings = {opening['label']: opening for opening in self.scene['openings']}
-        for label in ('Door_02', 'Door_12', 'Door_14', 'Door_16', 'Window_01', 'Window_15', 'OpenSpace_03'):
+        for label in ('Door_02', 'Door_11', 'Door_12', 'Door_14', 'Door_15', 'Door_16', 'Door_18', 'Window_01', 'Window_15'):
             self.assertIsNone(openings[label]['unresolved'], label)
             self.assertFalse(openings[label].get('plan_only'), label)
+        for label in ('Door_03', 'Door_14'):
+            self.assertEqual(openings[label]['review_status'], 'passage')
+            self.assertFalse(openings[label]['fitting_parts'])
+        self.assertAlmostEqual(openings['Door_11']['width_m'], .888, places=3)
+        for label in ('Door_02', 'Door_06'):
+            self.assertEqual(sum(p['role'] == 'leaf' and p['state'] == 'open'
+                                 for p in openings[label]['fitting_parts']), 2)
+        self.assertEqual(openings['Door_18']['id'], 'F5-A106-S13-SHOWER-DOOR')
+        self.assertTrue(openings['Door_18']['fitting_parts'])
+        self.assertEqual(openings['Window_17']['review_status'], 'unresolved')
         self.assertTrue(openings['OpenSpace_14']['plan_only'])
         walls = [(w['bottom_m'], w['top_m'], geometry(w['polygons'])) for w in self.scene['walls']]
         for opening in openings.values():
             if opening['unresolved'] or opening.get('plan_only'):
                 continue
+            if opening['review_status'] != 'cut':
+                continue
             span = LineString(opening['points_ft'])
             for low, high, wall in walls:
-                if low < opening['top_m'] and high > opening['bottom_m']:
+                if low < opening['top_m'] - 1e-8 and high > opening['bottom_m'] + 1e-8:
                     self.assertLess(wall.intersection(span).length, .01, opening['label'])
 
     def test_frozen_replay_and_source_preservation(self):
         frozen = json.loads(json_bytes(self.bundle))
         replay, _, _, _ = assemble_floor(ROOT, frozen)
         self.assertEqual(json_bytes(replay), json_bytes(self.scene))
+        frozen.pop('reviewed_geometry')
+        legacy, _, _, _ = assemble_floor(ROOT, frozen)
+        self.assertNotIn('slab_bottom_m', legacy)
+        self.assertEqual(legacy['objects'], self.scene['objects'])
+        self.assertEqual(legacy['cameras'], self.scene['cameras'])
         frozen['reference_files']['house-plan/_room-evidence/level-elevations.json'] = 'stale'
         with self.assertRaisesRegex(ValueError, 'Stale Floor 5 source checksum'):
             assemble_floor(ROOT, frozen)

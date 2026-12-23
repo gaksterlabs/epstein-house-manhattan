@@ -27,14 +27,25 @@ use tracked project images; original photo links use the installed reference
 collection. Run `git lfs pull` for the compressed replay inputs and archived
 editor state. See [release bundle, replay and verification](docs/3d-review-release.md).
 
-## Fifth-floor calibration and exterior inspection
+## Fifth-floor calibration and wall inspection
 
 Double-click [`3d-models\inspect-floor5.cmd`](3d-models/inspect-floor5.cmd)
 to rebuild and open the [local inspection view](.asset-work/floor5-calibration/index.html)
 in a WebGL-capable browser. Save Room Evidence Review edits first. This
-read-only pilot opens with the approved slab and uncut exterior walls over A-106.
-Use **Exterior walls → Solo**, **Iso** and **Wireframe** to inspect the envelope.
-Toggle the walls off to inspect the slab alone. Turn both off for Stage 0.
+read-only pilot opens with door and window placeholders in the approved voids.
+Use **Circulation and slab review** to inspect the A-106 stair, landing,
+lift and flue outlines against the slab and walls. Enable **Show comparison
+outlines** to see the registered traces and earlier stair estimate.
+
+Select a saved mark under **Opening review**, then choose **Inspect wall face**
+for a close-up. Door 11 has a **Door leaf** open/closed control. Toggle
+**Door models** and **Window models** to see the empty voids. Switch **Wall
+geometry** between **Cut walls** and **Uncut walls** to compare the underlying
+walls from the same viewpoint. Choose **Review findings** to locate an interior wall gap
+or uncertain feature. Overlapping authored walls are joined in 3D. Use
+**Solo**, **Iso** and **Wireframe** on either
+interior layer. Hide both interior layers for Stage 2, all walls for Stage 1
+and every solid layer for Stage 0.
 The [exterior samples](house-plan/_reconstruction/floor5-exterior.json) are
 in original sheet pixels. The previous grid remains available
 for comparison. The furnished studies and research data stay in place.
@@ -113,9 +124,10 @@ layout and the connected stairs. See the [Floor 4 build and evidence guide](docs
 For **Floor 5 rooms AA–GG**, double-click `3d-models\preview-floor5.cmd`, or run
 `.venv\Scripts\python tools\reconstruct_floor5.py`. Open the
 [furnished Floor 5 overview](.asset-work/floor5-reconstruction/index.html) for
-seven room views with saved furnishings, photographs and plan alignment.
-The building preview includes the same layout with the connected service
-stairs. See the [Floor 5 build and evidence guide](docs/floor5-reconstruction.md).
+the corrected A-106 walls, openings and slab with saved furnishings. It links
+to seven room studies with photographs and plan alignment. The building
+walkthrough uses the same corrected shell and shows the connected estimated
+service stairs. See the [Floor 5 build and evidence guide](docs/floor5-reconstruction.md).
 
 For **Floor 6 rooms HH and II**, double-click `3d-models\preview-floor6.cmd`,
 or run `.venv\Scripts\python tools\reconstruct_floor6.py`. The
@@ -123,6 +135,10 @@ or run `.venv\Scripts\python tools\reconstruct_floor6.py`. The
 includes the mechanical room, sitting room, washroom, kitchenette and outdoor
 terrace. The building preview includes the same layout and connected service
 stairs. See the [Floor 6 build and evidence guide](docs/floor6-reconstruction.md).
+
+The [Floor 6 alignment review](.asset-work/floor6-alignment/index.html) compares
+the stair, lift, terrace and court with Floor 5. Rebuild it with
+`.venv\Scripts\python tools\inspect_floor6.py`.
 
 For **all floor 1 rooms**, double-click `3d-models\preview-floor1.cmd`, or run
 `.venv\Scripts\python tools\reconstruct_floor1.py`. Open
@@ -199,15 +215,18 @@ bands reach the next slab at the drawing elevations. These bands are hidden in
 separated, cutaway and individual-floor views, retaining the room-study heights.
 Enable **Street level** in the whole-building 3D view for a large translucent
 reference plane at the drawing's sidewalk elevation, 1.524 m below the F1
-finish. It follows F1 in separated views and lets the basement levels remain
+finish. It stays at that elevation when floors separate and lets the basement levels remain
 visible. The plane is off by default and its extent is illustrative.
 
-**Exterior facade**, **Cutaway** and **Separate floors** keep the current view.
+**Exterior facade**, **Cutaway** and **Separate floors** keep the current camera position.
 Each level in **Explore the house** has a checkbox that shows or hides it in the
 whole-building view. **Elevator** shows the lift shafts as translucent tubes.
-**Outside view** joins the floors and shows the textured exterior from the
-street with **Surroundings**: opaque ground, the street, trees and ghost massing
-of the adjoining buildings. Floors show plan-view materials made from the
+**Outside view** starts with joined floors, full walls and the textured exterior.
+Use **Cutaway** or **Separate floors** there to expose the interior in place.
+**Surroundings** shows the street, sidewalks, trees and neighbouring buildings
+in any 3D view, including individual floors and views with the facade hidden.
+The roadway has a painted **71st Street** marking near the house.
+The entrance and street stay aligned as floors separate. Floors show plan-view materials made from the
 floor-covering snips; see [Floor covering references](docs/floor-coverings.md#3d-previews).
 Street layout, neighbour sizes and material sizes are illustrative.
 
@@ -381,6 +400,12 @@ and can be enlarged. The catalog also includes cameras, annotations, covering
 samples, room names, boundaries/corrections, photo associations and revision
 history. Missing images are listed as warnings. Large photo collections can
 produce large HTML files. See the [catalog contract](docs/specifications/review-catalog.md).
+
+Select **Export Auction catalog** to download `9E71-auction-catalog.html` with
+saved objects that have an Auction Ref, sorted by floor, room and auction
+reference. The HTML includes linked EFTA document numbers and embedded object
+reference images.
+
 Verify with `.venv\Scripts\python -m unittest discover -s tests -p test_review_catalog.py`.
 
 In the room-review editor, use the **Thumbnail size** slider above **Thumbnails**
@@ -583,7 +608,7 @@ Click an existing object's shape on the plan or choose it in the object picker t
 
 **Required review fields:** geometry corrections require their own Reviewer and Review note; boundary additions/assignments require Reviewer, Evidence reference and Note. Missing or whitespace-only values turn red when saving, and focus moves to the first missing field before any request is sent. Highlights clear as values are completed. Correction save errors also appear beside its save controls.
 
-**Object Index**, the third reference-view button after **Thumbnails** (table icon), lists objects across all floors with **Floor**, **Object Name**, **Room It Is In**, word-wrapped **Object Notes**, **Object ID**, a reference **Image**, **EFTA** and **Go to**. EFTA lists linked photograph document numbers without the prefix, leading zeros or image suffix (`EFTA00000014-000` displays as `14`); multiple document numbers are separated by semicolons and objects without EFTA links show a dash. Notes retain their line breaks and include unsaved edits. Click a data-column heading to sort ascending/descending, or search for a name such as `Blue_checkered_chair`, an EFTA number/full ID, a floor, a room or notes. Duplicate names remain separate rows. **Go to** selects the object's floor and mapped space, brings its footprint into view and opens **Photo and annotations** with the object selected and its first available linked photo. The index includes unsaved edits and retains drafts when switching views. Room names are estimated from footprint centres and current mapped boundaries; holes, unmapped locations and changed reference images remain unresolved. This is a viewing aid and does not save room assignments.
+**Object Index**, the third reference-view button after **Thumbnails** (table icon), lists objects across all floors with **Floor**, **Object Name**, **Room It Is In**, word-wrapped **Object Notes**, **Object ID**, a reference **Image**, **EFTA** and **Go to**. EFTA lists linked photograph document numbers without the prefix, leading zeros or image suffix (`EFTA00000014-000` displays as `14`); multiple document numbers are separated by semicolons and objects without EFTA links show a dash. Notes retain their line breaks and include unsaved edits. HTTPS links in notes open in a new tab. Click a data-column heading to sort ascending/descending, or search for a name such as `Blue_checkered_chair`, an EFTA number/full ID, a floor, a room or notes. Duplicate names remain separate rows. **Go to** selects the object's floor and mapped space, brings its footprint into view and opens **Photo and annotations** with the object selected and its first available linked photo. The index includes unsaved edits and retains drafts when switching views. Room names are estimated from footprint centres and current mapped boundaries; holes, unmapped locations and changed reference images remain unresolved. This is a viewing aid and does not save room assignments.
 
 The **Object Index** table excludes walls, doors, windows and open-space markers. Use **Arch objects** to show or hide them on the plan.
 

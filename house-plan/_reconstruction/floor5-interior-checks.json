@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "floor_key": "floor5",
+  "page_id": "EFTA00258225",
+  "gap_limit_m": 0.05,
+  "coverage_tolerance_m": 0.2,
+  "notes": "Visual spot checks only. Endpoints in original A-106 page pixels, never used to construct geometry.",
+  "checks": [
+    {
+      "label": "S-21 / S-23 divider",
+      "sheet_px": [
+        [666, 767],
+        [919, 767]
+      ]
+    },
+    {
+      "label": "S-23 / S-16 divider",
+      "sheet_px": [
+        [666, 1117],
+        [909, 1117]
+      ]
+    },
+    {
+      "label": "S-16 bathroom side",
+      "sheet_px": [
+        [1087, 1231],
+        [1087, 1386]
+      ]
+    },
+    {
+      "label": "S-21 bath side",
+      "sheet_px": [
+        [894, 515],
+        [894, 611]
+      ]
+    },
+    {
+      "label": "Central figure · rear",
+      "sheet_px": [
+        [1278, 990],
+        [1279, 1230]
+      ]
+    },
+    {
+      "label": "Central figure · front",
+      "sheet_px": [
+        [1706, 993],
+        [1706, 1225]
+      ]
+    },
+    {
+      "label": "Central figure · corridor",
+      "sheet_px": [
+        [1345, 853],
+        [1655, 853]
+      ]
+    },
+    {
+      "label": "Service stair return",
+      "sheet_px": [
+        [1183, 595],
+        [1310, 595]
+      ]
+    },
+    {
+      "label": "Lift · rear",
+      "sheet_px": [
+        [1689, 448],
+        [1689, 616]
+      ]
+    },
+    {
+      "label": "Lift · front",
+      "sheet_px": [
+        [1867, 448],
+        [1867, 616]
+      ]
+    },
+    {
+      "label": "Mechanical room side",
+      "sheet_px": [
+        [2061, 842],
+        [2258, 842]
+      ]
+    },
+    {
+      "label": "S-06 bedroom west wall",
+      "sheet_px": [
+        [2040, 1337],
+        [2258, 1337]
+      ]
+    },
+    {
+      "label": "S-08 closet side",
+      "sheet_px": [
+        [1739, 1012],
+        [1739, 1127]
+      ]
+    },
+    {
+      "label": "S-08 closet rear",
+      "sheet_px": [
+        [1768, 1002],
+        [1948, 1002]
+      ]
+    },
+    {
+      "label": "S-06 bathroom side",
+      "sheet_px": [
+        [2018, 1369],
+        [2018, 1432]
+      ]
+    }
+  ]
+}

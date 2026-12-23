@@ -805,6 +805,13 @@
       "width_px": 148,
       "height_px": 321,
       "media_type": "image/png"
+    },
+    "8ce46c6c7751c9b6fee1f550f8cbece5e5c2c005af6988744480e9d44e4207cf": {
+      "sha256": "8ce46c6c7751c9b6fee1f550f8cbece5e5c2c005af6988744480e9d44e4207cf",
+      "path": "house-plan/_floor-coverings/images/8ce46c6c7751c9b6fee1f550f8cbece5e5c2c005af6988744480e9d44e4207cf.png",
+      "width_px": 160,
+      "height_px": 204,
+      "media_type": "image/png"
     }
   },
   "assignments": {
@@ -2306,7 +2313,7 @@
         ],
         "coordinate_frame": "native_trace_pixels"
       },
-      "asset_id": "33befe91e3fd46b24657a078c4702c81ed787a9bfe8cf30755124d0633febd51",
+      "asset_id": "8ce46c6c7751c9b6fee1f550f8cbece5e5c2c005af6988744480e9d44e4207cf",
       "settings": {
         "image_fit": "stretch",
         "tile_scale": 1,
@@ -2322,7 +2329,7 @@
         "confidence": "speculative"
       },
       "method": "approximate_source_image_reference",
-      "revision": 1
+      "revision": 2
     },
     "floor4/F4-Z-01": {
       "floor_key": "floor4",

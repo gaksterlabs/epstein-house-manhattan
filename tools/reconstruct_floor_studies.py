@@ -212,8 +212,8 @@ def assemble_floor(root, bundle, number, *, structural=None):
     return scene, report, scenes, reports
 
 
-def build_floor(root, output, bundle, number):
-    scene, report, scenes, reports = assemble_floor(root, bundle, number)
+def build_floor(root, output, bundle, number, *, assemble=None, build_sources=()):
+    scene, report, scenes, reports = assemble(root, bundle) if assemble else assemble_floor(root, bundle, number)
     for code, item in bundle['studies'].items():
         write_preview(root, output / f'room-{code}-reconstruction', scenes[code], reports[code],
                       {**item, 'annotations': bundle['annotations']})
@@ -221,7 +221,7 @@ def build_floor(root, output, bundle, number):
     write_preview(root, directory, scene, report, bundle)
     report['build_sources'].update({p: digest((root / p).read_bytes()) for p in [
         f'tools/reconstruct_floor{number}.py', 'tools/reconstruct_floor_studies.py', 'tools/reconstruct_floor1.py', 'tools/reconstruct_building.py',
-        'tools/spiral_stairs.py']})
+        'tools/spiral_stairs.py', *build_sources]})
     (directory / 'report.json').write_bytes(json_bytes(report))
     return scene, report
 

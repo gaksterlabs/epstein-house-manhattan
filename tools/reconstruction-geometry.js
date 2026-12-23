@@ -201,7 +201,17 @@ function createRoomGeometry(THREE,data){
     }
     return group;
   }
-  return {mesh,material,palette,objectMesh,doorMesh,buildStairs,buildHall,furnishings};
+  function reviewedFitting(opening, cap, showLeaf=true) {
+    const group = new THREE.Group();
+    for (const part of opening.fitting_parts) {
+      const top = Math.min(part.top_m, cap);
+      if (top <= part.bottom_m || part.state === 'closed' || (part.role === 'leaf' && !showLeaf)) continue;
+      const finish = part.role === 'glass' ? palette.glass : part.role === 'leaf' ? palette.wood : palette.cabinet;
+      group.add(mesh(part.polygons, part.bottom_m*ft, top*ft, finish));
+    }
+    return group;
+  }
+  return {mesh,material,palette,objectMesh,doorMesh,reviewedFitting,buildStairs,buildHall,furnishings};
 }
 /* Coved court roof with an oval glazed lantern. Metres above the room floor; plan Y maps to -Z. */
 function createCourtRoof(THREE,r,mat){

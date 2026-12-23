@@ -9,6 +9,7 @@ import sys
 from . import __version__
 from .adapters import ADAPTERS, adapter_for
 from .download import organize, run
+from .lot_files import rename_lot_images
 from .network import Network
 from .sources import read_sources
 
@@ -28,6 +29,8 @@ def main(argv=None):
     commands.add_parser("install-browser", help="Install optional Chromium in this tool's Playwright environment")
     organize_command = commands.add_parser("organize", help="Group existing downloads by lot without network access")
     organize_command.add_argument("--output", type=Path, default=Path("auction-downloads"))
+    organize_command.add_argument("--rename-lot-images", action="store_true",
+                                  help="Rename Millea Bros images recursively and export lot notes and URLs")
     inspect = commands.add_parser("inspect", help="Extract a saved page to JSON without network access")
     inspect.add_argument("url")
     inspect.add_argument("--html", type=Path, required=True)
@@ -51,6 +54,12 @@ def main(argv=None):
                 raise ValueError("Install auction-images with the [browser] extra first")
             return subprocess.call([sys.executable, "-m", "playwright", "install", "chromium"])
         elif args.command == "organize":
+            if args.rename_lot_images:
+                lots, renamed, skipped, report_path = rename_lot_images(
+                    args.output, emit=lambda message: print(message, file=sys.stderr))
+                print(f"Exported {lots} lots to {report_path}")
+                print(f"Renamed {renamed} images across the folder tree. Skipped {skipped} lot folders.")
+                return int(bool(skipped))
             manifest = organize(args.output)
             print(f"Organized {sum(bool(item.get('folder')) for item in manifest['items'].values())} lot folders in {args.output.resolve()}")
         elif args.command == "inspect":

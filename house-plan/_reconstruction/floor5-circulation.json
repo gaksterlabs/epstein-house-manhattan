@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1.0",
+  "floor_key": "floor5",
+  "page_id": "EFTA00258225",
+  "image_sha256": "30ee739863f1421862e0d185fa63ccebda7671d7e93f7c079b690c815980c312",
+  "stair_preview_envelope_building_m": [12.96, 17.92, 14.70, 19.65],
+  "lift_spaces": {
+    "floor4": "F4-UNLABELLED-005",
+    "floor5": "F5-UNLABELLED-001",
+    "floor6": "F6-UNLABELLED-001"
+  },
+  "chimney_ids": ["F5-A106-TOP-WEST-CHIMNEY", "F5-A106-TOP-EAST-CHIMNEY"],
+  "features": [
+    {
+      "id": "F5-SERVICE-ROUTE",
+      "label": "Service stair and slab opening",
+      "status": "Opening fitted to wall faces",
+      "sheet_px": [[1161, 445], [1283, 445], [1320, 480], [1320, 543], [1284, 584], [1161, 585]],
+      "compare_space": "F5-UNLABELLED-005",
+      "study_profile": "opening",
+      "stack": "stair",
+      "penetration": true,
+      "fit_wall_ids": ["F5-A106-STAIR-LEFT", "F5-A106-TOP-STAIR-WEST-LINING", "F5-A106-TOP-STAIR-WEST-RETURN"],
+      "note": "The slab opening starts at the drawn tread ends and follows the existing chamfer and stair lining. The west landing stays solid. The flight geometry and soffit heights remain provisional."
+    },
+    {
+      "id": "F5-SERVICE-LANDING",
+      "label": "Service stair landing and approach",
+      "status": "Retain floor at approach",
+      "sheet_px": [[1104, 445], [1161, 445], [1161, 585], [1104, 585]],
+      "compare_space": "F5-ADDED-06",
+      "study_profile": "near",
+      "note": "The plan shows access from the corridor on the west side of the flights. The unhatched zone is a landing and approach candidate. The earlier stair study places its landing at the rear end of its rectangular envelope. Compare both locations before adopting the flight geometry."
+    },
+    {
+      "id": "F5-LIFT-SHAFT",
+      "label": "Lift shaft and slab opening",
+      "status": "Opening fitted to wall faces",
+      "sheet_px": [[1694, 435], [1857, 435], [1856, 619], [1694, 619]],
+      "compare_space": "F5-UNLABELLED-001",
+      "stack": "lift",
+      "penetration": true,
+      "fit_wall_ids": ["F5-A106-LIFT-REAR", "F5-A106-LIFT-FRONT"],
+      "note": "The slab opening meets the two inner shaft walls and stops at the car sill line, leaving the threshold supported. The smaller saved outline follows the car symbol closely. Alignment with adjacent floors remains provisional."
+    },
+    {
+      "id": "F5-LIFT-THRESHOLD",
+      "label": "Lift door threshold",
+      "status": "Clear between A-106 jambs",
+      "sheet_px": [[1733, 650], [1813, 650]],
+      "compare_opening": "OBJ-C3177D8A6833",
+      "note": "The vestibule return ends at the drawn right-hand jamb. Door 03 is the separate open vestibule passage. Lift panels, sill detail and head height remain unverified."
+    },
+    {
+      "id": "F5-COURT-ROOF",
+      "label": "Master Bath Court roof",
+      "status": "Roof identified on A-106",
+      "sheet_px": [[1293, 889], [1691, 886], [1692, 1440], [1296, 1440]],
+      "compare_space": "F5-UNLABELLED-004",
+      "note": "The note inside the radiating figure names the Master Bath Court roof. The guide follows the inner enclosure. Confirm the roof section and underlying slab boundaries before making the court solid or open."
+    }
+  ]
+}

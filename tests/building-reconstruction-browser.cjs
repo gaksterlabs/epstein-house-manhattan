@@ -47,8 +47,8 @@ const {pathToFileURL} = require('node:url');
     assert.equal(await evaluate('__buildingTest.routes.children.length'),3,'Three continuous stair guides');
     const settle=()=>evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
     const key=async(key,code,vk,extra={})=>{await cdp('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:vk,...extra});await cdp('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:vk,...extra});await settle();};
-    const view=()=>evaluate('[...__buildingTest.camera.position.toArray(),...__buildingTest.controls.target.toArray()]');
-    const sameView=(a,b)=>assert.ok(a.every((v,i)=>Math.abs(v-b[i])<1e-6),`Canvas-only layout preserves camera position and orbit target: ${JSON.stringify({a,b})}`);
+    const view=()=>evaluate('[...__buildingTest.camera.position.toArray(),...__buildingTest.controls.target.toArray(),__buildingTest.camera.fov]');
+    const sameView=(a,b)=>assert.ok(a.every((v,i)=>Math.abs(v-b[i])<1e-6),`Camera position and orbit target stay fixed: ${JSON.stringify({a,b})}`);
     const screenshot=async name=>{await settle();const shot=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await fs.mkdir(output,{recursive:true});await fs.writeFile(path.join(output,name),Buffer.from(shot.data,'base64'));};
     await screenshot('building-overview.png');
     // Plan-view floor materials, lift tubes and level switches are display features of the working build.
@@ -79,12 +79,23 @@ const {pathToFileURL} = require('node:url');
       await evaluate('document.querySelector("#exterior").click()');sameView(held,await view());
     }
     await evaluate('document.querySelector("#exploded").click()');
-    const joined=await view();
-    assert.ok([0,2].every(i=>Math.abs(joined[i]-held[i])<1e-6&&Math.abs(joined[i+3]-held[i+3])<1e-6)&&Math.abs((joined[1]-joined[4])-(held[1]-held[4]))<1e-6,'Joining floors keeps the heading and moves only with the viewed storey');
+    sameView(held,await view());
     await evaluate('document.querySelector("#exploded").click();__buildingTest.fit()');
     if(await evaluate('!!__buildingTest.exterior')){
       assert.equal(await evaluate('__buildingTest.exterior.visible'),false,'Exterior starts off');
       const before=await evaluate('JSON.stringify(__buildingTest.data.floors)');
+      assert.equal(await evaluate('__buildingTest.surroundings.visible'),false,'Surroundings start off in the study');
+      const beforeSurroundings=await view();
+      await evaluate('document.querySelector("#surroundings").click()');
+      assert.equal(await evaluate('__buildingTest.surroundings.visible&&!__buildingTest.exterior.visible'),true,'Surroundings can be enabled with separated floors and no facade');
+      assert.equal(await evaluate(`(()=>{
+        const {surroundings,pickable}=__buildingTest,paint=surroundings.getObjectByName('71st Street');
+        const asphalt=paint.parent,top=asphalt.geometry.parameters.options.depth;
+        const normal=new THREE.Vector3(0,0,1).applyQuaternion(paint.getWorldQuaternion(new THREE.Quaternion()));
+        return paint.isMesh&&asphalt.parent===surroundings&&Math.abs(paint.position.z-top)<1e-8&&
+          normal.y>0.999999&&paint.material.map.isCanvasTexture&&!pickable.includes(paint);
+      })()`),true,'The 71st Street marking sits flush on the asphalt and leaves picking alone');
+      sameView(beforeSurroundings,await view());
       await evaluate('document.querySelector("#exterior").click()');
       assert.deepEqual(exceptions,[],'Exterior toggle runs without errors');
       assert.equal(await evaluate('__buildingTest.exterior.visible&&__buildingTest.building.visible&&__buildingTest.routes.visible'),true,'Exterior overlays the retained interior assembly');
@@ -93,7 +104,7 @@ const {pathToFileURL} = require('node:url');
       assert.equal(await evaluate('document.querySelector("#exterior-sources").children.length'),await evaluate('__buildingTest.data.exterior_facade.sources.length'),'All supplied references linked');
       assert.match(await evaluate('document.querySelector("#exterior-note").textContent'),/approximate/i);
       assert.ok(await evaluate('__buildingTest.exterior.children.reduce((n,g)=>n+g.children.length,0)>100'),'Architectural shell has facade and roof detail');
-      assert.equal(await evaluate('Array.from(__buildingTest.exterior.userData.floorGroups).every(([key,g])=>{const floors=__buildingTest.data.floors.filter(f=>f.metric),i=floors.findIndex(f=>f.key===key);return Math.abs(g.position.y-i*4.5)<1e-8})'),true,'Facade sections follow the same separated offsets as their floors');
+      assert.equal(await evaluate('Array.from(__buildingTest.exterior.userData.floorGroups).every(([key,g])=>{const f=__buildingTest.data.floors.find(f=>f.key===key);return Math.abs(g.position.y+f.elevation_m-__buildingTest.groups.get(key).group.position.y)<1e-8})'),true,'Facade sections follow the same separated offsets as their floors');
       assert.equal(await evaluate('Array.from(__buildingTest.exterior.userData.floorGroups).every(([key,g])=>g.children.every(o=>o.material.clippingPlanes.length===1)&&Math.abs(g.userData.clipPlane.constant-(__buildingTest.groups.get(key).group.position.y+1.1))<1e-8)'),true,'Cutaway clips facade meshes and seams at each displayed floor height');
       await screenshot('building-exterior-separated-cutaway.png');
       await evaluate('document.querySelector("#cutaway").click()');
@@ -124,12 +135,18 @@ const {pathToFileURL} = require('node:url');
       await screenshot('building-exterior-floor1-cutaway.png');
       await evaluate('__buildingTest.setFloor("floor3")');
       assert.equal(await evaluate('Math.abs(__buildingTest.exterior.userData.floorGroups.get("floor3").position.y+__buildingTest.data.floors.find(f=>f.key==="floor3").elevation_m)<1e-8'),true,'Upper-floor facade is rebased with its interior');
-      await evaluate('__buildingTest.setFloor("all");__buildingTest.setMode("plan")');
+      assert.equal(await evaluate('(()=>{const t=__buildingTest,f=t.data.floors.find(f=>f.key==="floor3");return t.surroundings.visible&&!document.querySelector("#surroundings").disabled&&Math.abs(t.surroundings.position.y-(t.data.street_elevation_m-f.elevation_m))<1e-8;})()'),true,'Single-floor views keep surroundings at the correct height below the floor');
+      await evaluate('__buildingTest.setMode("plan")');
       assert.equal(await evaluate('__buildingTest.exterior.visible'),false,'Source plans hide the exterior');
+      assert.equal(await evaluate('!__buildingTest.surroundings.visible&&document.querySelector("#surroundings").disabled&&document.querySelector("#surroundings").checked'),true,'Source plans retain the surroundings choice for 3D');
       await evaluate('__buildingTest.setMode("3d");__buildingTest.fit()');
       assert.equal(await evaluate('__buildingTest.exterior.visible'),true,'3D restores the exterior');
+      assert.equal(await evaluate('__buildingTest.surroundings.visible'),true,'3D restores surroundings');
+      await evaluate('__buildingTest.setFloor("all")');
       await evaluate('document.querySelector("#exterior").click()');
       assert.equal(await evaluate('__buildingTest.exterior.visible'),false);
+      assert.equal(await evaluate('__buildingTest.surroundings.visible'),true,'Turning off the facade keeps surroundings visible');
+      await evaluate('document.querySelector("#surroundings").click()');
       assert.equal(await evaluate('!document.querySelector("#exploded").checked&&document.querySelector("#cutaway").checked'),true,'Switching off preserves current structural choices');
       await evaluate('document.querySelector("#exploded").click()');
       assert.equal(await evaluate('JSON.stringify(__buildingTest.data.floors)'),before,'Exterior never changes source room/stair geometry');
@@ -140,7 +157,7 @@ const {pathToFileURL} = require('node:url');
     await evaluate('document.querySelector("#street-level").click()');
     assert.equal(await evaluate('__buildingTest.streetLevel.visible'),true,'Street reference can be enabled for the whole building');
     sameView(beforeStreet,await view());
-    assert.equal(await evaluate('(()=>{const p=__buildingTest.streetLevel,f=__buildingTest.data.floors.find(f=>f.key==="floor1");return Math.abs(p.position.y-(__buildingTest.groups.get(f.key).group.position.y+__buildingTest.data.street_elevation_m))<1e-8&&p.geometry.parameters.width>=f.bounds[2]-f.bounds[0]+16&&p.geometry.parameters.height>=f.bounds[3]-f.bounds[1]+16;})()'),true,'Plane extends beyond F1 and follows its separated slab');
+    assert.equal(await evaluate('(()=>{const p=__buildingTest.streetLevel,f=__buildingTest.data.floors.find(f=>f.key==="floor1");return Math.abs(p.position.y-(__buildingTest.groups.get(f.key).group.position.y+__buildingTest.data.street_elevation_m))<1e-8&&p.geometry.parameters.width>=f.bounds[2]-f.bounds[0]+16&&p.geometry.parameters.height>=f.bounds[3]-f.bounds[1]+16;})()'),true,'Plane extends beyond F1 and stays at its sidewalk datum with floors separated');
     assert.equal(await evaluate('__buildingTest.streetLevel.material.transparent&&__buildingTest.streetLevel.material.opacity===.28&&!__buildingTest.streetLevel.material.depthWrite'),true,'Street stays translucent without hiding basement geometry');
     assert.equal(await evaluate('__buildingTest.pickable.includes(__buildingTest.streetLevel)'),false,'Street does not intercept room selection');
     await screenshot('building-street-separated.png');
@@ -217,6 +234,12 @@ const {pathToFileURL} = require('node:url');
       assert.equal(await evaluate('__buildingTest.groups.get("floor5").detail.furniture.children.length'),await evaluate('__buildingTest.data.floors.find(f=>f.key==="floor5").detail.objects.length'));
       assert.ok(await evaluate('__buildingTest.data.floors.find(f=>f.key==="floor5").service_staircase.solids.length>0'));
       assert.equal(await evaluate('__buildingTest.data.floors.find(f=>f.key==="floor5").spaces.find(s=>s.id==="F5-UNLABELLED-004").surface_polygons.length'),0);
+      if(await evaluate('__buildingTest.data.floors.some(f=>f.key==="floor5"&&f.geometry_review)')){
+        assert.ok(await evaluate(`(()=>{const f=__buildingTest.data.floors.find(f=>f.key==="floor5");
+          return f.geometry_review.sheet==="A-106"&&f.slabs[0].bottom_m<-.4&&
+            f.openings.some(o=>o.id==="F5-A106-S13-SHOWER-DOOR"&&o.status==="A-106 cut")&&
+            f.detail.openings.filter(o=>o.review_status==="passage").length===2;})()`));
+      }
       await screenshot('building-floor5.png');
       await evaluate('__buildingTest.setMode("plan")');
       assert.equal(await evaluate('document.querySelector("#plan-view image").getAttribute("href")'),
@@ -356,6 +379,23 @@ const {pathToFileURL} = require('node:url');
       await evaluate('document.querySelector("#heights").click()');
     }
     if(await evaluate('Boolean(__buildingTest.exterior)')){
+      await evaluate('document.querySelector("#outside-view").click()');
+      const outsideView=await view();
+      const outsidePositions=()=>evaluate('(()=>{const t=__buildingTest;return [t.surroundings.position.y,t.groups.get("floor1").group.position.y,t.groups.get("roof").group.position.y];})()');
+      const [sidewalk,entrance,roof]=await outsidePositions();
+      assert.equal(await evaluate('__buildingTest.surroundings.visible&&document.querySelector("#outside-view").getAttribute("aria-pressed")==="true"'),true,'Outside view enables surroundings');
+      await evaluate('document.querySelector("#cutaway").click()');
+      sameView(outsideView,await view());
+      assert.equal(await evaluate('__buildingTest.surroundings.visible&&!document.querySelector("#surroundings").disabled'),true,'Outside cutaway keeps the street and trees');
+      await evaluate('document.querySelector("#exploded").click()');
+      sameView(outsideView,await view());
+      assert.equal(await evaluate('__buildingTest.surroundings.visible&&!document.querySelector("#surroundings").disabled'),true,'Separating floors outside keeps the street and trees');
+      const [separatedSidewalk,separatedEntrance,separatedRoof]=await outsidePositions();
+      assert.deepEqual([separatedSidewalk,separatedEntrance],[sidewalk,entrance],'Sidewalk and entrance stay in place as floors separate');
+      assert.ok(separatedRoof>roof,'Upper floors separate above the street');
+      await screenshot('building-outside-separated-cutaway.png');
+      await evaluate('document.querySelector("#outside-view").click()');
+      assert.equal(await evaluate('!__buildingTest.surroundings.visible'),true,'Leaving Outside view restores the prior surroundings setting');
       await evaluate('document.querySelector("#street-view").click()');
       assert.equal(await evaluate('(()=>{const t=__buildingTest,f=t.data.floors.find(f=>f.key==="floor1"),ground=t.groups.get(f.key).group.position.y+t.data.street_elevation_m,b=t.data.exterior_facade.bounds_m,q=id=>document.getElementById(id).checked;return q("exterior")&&!q("exploded")&&!q("cutaway")&&Math.abs(t.camera.position.y-ground-1.65)<1e-6&&-t.camera.position.z<-b[5]-12&&Math.abs(t.camera.position.x-(b[0]+b[3])/2)<1e-6&&t.controls.target.y>t.camera.position.y&&t.camera.fov>50&&t.surroundings.visible;})()'),true,'Street view stands at eye level across the roadway and faces the front');
       await screenshot('building-street-view.png');

@@ -142,25 +142,32 @@ def saved_objects(database, floor, size, checksum):
             ORDER BY a.annotation_id""", (floor["key"],))
         for row in rows:
             data = json.loads(row["payload"])
-            source = data["frame"]
-            if (source["trace_sha256"] != checksum or source["dimensions_px"] != size
-                    or source["floor_key"] != floor["key"] or source["floor_id"] != floor["floor_id"]
-                    or source["coordinate_frame"] != "native_trace_pixels"):
-                raise ValueError(f"Stale trace frame for {row['annotation_id']}")
-            info = dict(id=row["annotation_id"], revision=row["revision"], confidence=data["confidence"])
-            if row["kind"] == "camera":
-                if source["heading_convention"] != "clockwise_from_plan_top":
-                    raise ValueError("Unknown camera heading convention")
-                yield dict(info, kind="camera", layer="cameras", label=data["image_id"],
-                           paths=[[[data["x_px"], data["y_px"]]]], evidence=[data["image_id"]],
-                           heading=data["heading_deg"])
-            else:
-                kind = data["shape_type"]
-                layer = {"wall": "walls", "wall_polygon": "walls", "door": "openings",
-                         "window": "openings", "open_space": "openings"}.get(kind, "objects")
-                yield dict(info, kind=kind, label=data["label"], layer=layer, paths=[data["points_px"]],
-                           object_id=f"Object_{row['sequence']:04d}" if row["sequence"] else data.get("object_id"),
-                           evidence=data.get("photo_ids", []))
+            if row["sequence"]:
+                data["object_id"] = f"Object_{row['sequence']:04d}"
+            yield object_record(dict(row, data=data), floor, size, checksum)
+
+
+def object_record(row, floor, size, checksum):
+    data = row["data"]
+    source = data["frame"]
+    if (source["trace_sha256"] != checksum or source["dimensions_px"] != size
+            or source["floor_key"] != floor["key"] or source["floor_id"] != floor["floor_id"]
+            or source["coordinate_frame"] != "native_trace_pixels"):
+        raise ValueError(f"Stale trace frame for {row['annotation_id']}")
+    info = dict(id=row["annotation_id"], revision=row["revision"], confidence=data["confidence"])
+    if row["kind"] == "camera":
+        if source["heading_convention"] != "clockwise_from_plan_top":
+            raise ValueError("Unknown camera heading convention")
+        return dict(info, kind="camera", layer="cameras", label=data["image_id"],
+                    paths=[[[data["x_px"], data["y_px"]]]], evidence=[data["image_id"]],
+                    heading=data["heading_deg"])
+    kind = data["shape_type"]
+    layer = {"wall": "walls", "wall_polygon": "walls", "door": "openings",
+             "window": "openings", "open_space": "openings"}.get(kind, "objects")
+    door = ({key: data.get(key) for key in ("hinge_side", "swing_side", "door_leaves")}
+            if kind == "door" else {})
+    return dict(info, kind=kind, label=data["label"], layer=layer, paths=[data["points_px"]],
+                object_id=data.get("object_id"), evidence=data.get("photo_ids", []), **door)
 
 
 def space_record(space, names):
@@ -178,7 +185,7 @@ def space_record(space, names):
                 confidence=source.get("review_status", "traced"))
 
 
-def capture(root, pilot, database):
+def capture(root, pilot, database, *, annotations=None):
     building, floors = rooms.config(root)
     key = pilot["floor_key"]
     floor = next(f for f in floors if f["key"] == key)
@@ -217,7 +224,12 @@ def capture(root, pilot, database):
     frames = {k: frame(m, size, sheet_to_trace, spans, pilot["reference_m"]) for k, m in adapters.items()}
     names = read_json(root/"house-plan/_room-names.json")["names"]
     records = [space_record(s, names) for s in spaces]
-    records.extend(saved_objects(database, floor, size, trace_sha))
+    if annotations is None:
+        records.extend(saved_objects(database, floor, size, trace_sha))
+    else:
+        saved = sorted(annotations["furnishings"] + annotations["cameras"], key=lambda row: row["annotation_id"])
+        records.extend(object_record(row, floor, size, trace_sha) for row in saved
+                       if not row["deleted"] and row["data"]["floor_key"] == key)
     return dict(schema_version="1.0.0", floor=key, floor_id=floor["floor_id"], basis=basis,
                 sheet=pilot["sheet"], page_id=pilot["page_id"], images=images, size=size,
                 origin=building["origin"], bearing=building["rear_true_bearing_deg"],
