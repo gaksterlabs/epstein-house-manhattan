@@ -822,6 +822,10 @@ def write_preview(root, output, scene, report, bundle, preview_catalog=None):
         display['floor_coverings'] = coverings
         if coverings.get('warning'):
             report['warnings'].append(coverings['warning'])
+    walls = {'floors': [{'key': floor_key, 'spaces': display.get('spaces', [])}]}
+    floor_materials.wall_preview(root, walls)
+    if walls.get('wall_materials'):
+        display['wall_materials'] = walls['wall_materials']
     template = template.replace('/* PREVIEW_NAVIGATION_STYLE */', STYLE).replace('<!-- PREVIEW_NAVIGATION -->',
         navigation(output, floor_key, catalog=preview_catalog,
                    expected=[f'{floor_key}-reconstruction'] if scene.get('floor_navigation') else []))

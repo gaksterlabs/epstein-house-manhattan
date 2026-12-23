@@ -233,6 +233,8 @@
       groups.get(f.key).names.add(label(s.label,x,s.top_m+.2,-y,.42));
     });
   }
+  // Draft room wall finishes, shared with the floor previews.
+  const wallFinishes=createWallFinishes(THREE,data.wall_materials||{},()=>{dirty=true;});
   function rebuildWalls(f) {
     const group=groups.get(f.key).walls;
     group.children.slice().forEach(m=>{m.geometry.dispose();group.remove(m);});
@@ -241,7 +243,7 @@
     f.walls.forEach(w=>{
       const parapet=w.kind==='estimated parapet';
       const top=parapet||!$('#cutaway').checked?w.top_m:Math.min(cap,w.top_m);
-      if(top>w.bottom_m+.001){const m=mesh(w.polygons,w.bottom_m,top,w.color?mat(w.color):wallMaterial);m.userData.parapet=parapet;group.add(m);}
+      if(top>w.bottom_m+.001){const m=w.color?mesh(w.polygons,w.bottom_m,top,mat(w.color)):wallFinishes.apply(mesh(w.polygons,w.bottom_m,top,wallMaterial),f.spaces,wallMaterial,w.bottom_m);m.userData.parapet=parapet;group.add(m);}
     });
     const closets=groups.get(f.key).closets;
     closets.children.slice().forEach(m=>{

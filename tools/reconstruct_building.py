@@ -836,6 +836,7 @@ def write(root, output, bundle, scene, preview_catalog=None):
     import floor_materials
     floor_materials.building_preview(root, display)
     floor_materials.exterior_preview(root, display)
+    floor_materials.wall_preview(root, display)
     if not scene.get('focused_stair'):
         door_thresholds(display)
     if display.get('floor_covering_sources'):

@@ -685,6 +685,45 @@ def exterior_preview(root, display):
     display['exterior_material_sources'] = {EXTERIOR: digest(path.read_bytes())}
 
 
+WALL_FINISHES = 'house-plan/_wall-finishes'
+
+
+def wall_preview(root, display, width_m=1.5, max_px=512):
+    """Draft wall finishes: floorN__ID__*.png matches space ID, or room group ID-NN; other names match room labels.
+
+    Images are photo snips, so the tile width is nominal and the height keeps the aspect ratio.
+    Unmatched images are skipped; the first image for a room wins.
+    """
+    folder = root / WALL_FINISHES
+    if not folder.is_dir():
+        return
+    key = lambda text: ''.join(c for c in text.lower() if c.isalnum())
+    library = {}
+    for path in sorted(folder.iterdir()):
+        if path.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.webp'):
+            continue
+        parts = path.stem.split('__')
+        floor_key = parts[0] if len(parts) > 1 else None
+        token = parts[1] if len(parts) > 1 else parts[0].removesuffix('_wall')
+        name = key(token.split('-', 1)[1]) if floor_key and '-' in token else key(token)
+        spaces = [s for f in display['floors'] if not floor_key or f['key'] == floor_key
+                  for s in f.get('spaces', []) if 'wall_material' not in s]
+        hits = [s for s in spaces if s['id'] == token or (s['id'].startswith(token + '-') and s['id'][len(token) + 1:].isdigit())]
+        if not hits and len(name) >= 4:
+            hits = [s for s in spaces if key(s.get('label') or '').startswith(name)]
+        if not hits:
+            continue
+        image = Image.open(path).convert('RGB')
+        image.thumbnail((max_px, max_px))
+        buffer = io.BytesIO()
+        image.save(buffer, 'JPEG', quality=80)
+        library[path.stem] = {'url': 'data:image/jpeg;base64,' + base64.b64encode(buffer.getvalue()).decode('ascii'),
+                              'size_m': [width_m, round(width_m * image.height / image.width, 3)]}
+        for space in hits:
+            space['wall_material'] = path.stem
+    display['wall_materials'] = library
+
+
 def provenance(root):
     """Checksums recorded with each preview build."""
     return {name: digest((root / name).read_bytes()) for name in (COVERINGS, MATERIALS) if (root / name).is_file()}

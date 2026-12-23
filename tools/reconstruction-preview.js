@@ -23,6 +23,8 @@
   if (data.report.warnings.length) { $('#build-notice').hidden = false; $('#build-notice').textContent = data.report.warnings.join(' · '); }
 
   const {mesh,material,palette,objectMesh,doorMesh,reviewedFitting,buildStairs,buildHall,furnishings}=createRoomGeometry(THREE,data);
+  // Draft room wall finishes; plan units here are feet.
+  const wallFinishes=createWallFinishes(THREE,data.wall_materials||{},()=>{dirty=true;},ft);
   if(data.staircase){
     $('#entry-view').hidden=false;$('#landing-view').hidden=false;$('#upper-floor-control').hidden=false;
     setText('.subtitle','Entry hall and grand staircase · F1 to floor 2');
@@ -37,7 +39,7 @@
     if (!renderer) return;
     clear(wallGroup); clear(objectGroup); clear(openingGroup);clear(stairGroup);clear(upperGroup);clear(hallGroup);
     const cap = $('#cutaway').checked ? 1.15 : data.display_estimates.wall_height_m;
-    data.walls.forEach(w=>{const top=Math.min(w.top_m,cap);if(top>w.bottom_m+.001)wallGroup.add(mesh(w.polygons,w.bottom_m*ft,top*ft,w.color?material(w.color):palette.wall));});
+    data.walls.forEach(w=>{const top=Math.min(w.top_m,cap);if(top>w.bottom_m+.001)wallGroup.add(w.color?mesh(w.polygons,w.bottom_m*ft,top*ft,material(w.color)):wallFinishes.apply(mesh(w.polygons,w.bottom_m*ft,top*ft,palette.wall),data.spaces,palette.wall,w.bottom_m*ft));});
     data.objects.forEach(o=>{if(!o.major&&!$('#show-details').checked)return;const group=objectMesh(o);selectTag(group,o.id);objectGroup.add(group);});
     data.openings.forEach(o=>{
       const group=new THREE.Group();
