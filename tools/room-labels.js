@@ -106,11 +106,12 @@ function roomLabelPosition(rings) {
 
 function renderRoomLabels(editedId, editedGeometry) {
   const layer = $('room-labels-layer'); layer.replaceChildren();
-  if (!$('show-room-labels').checked || !floor) return;
+  const showLabels = $('show-room-labels').checked, showIds = $('show-space-ids').checked;
+  if (!(showLabels || showIds) || !floor) return;
   for (const room of floor.entities.filter(r => r.entity_type === 'physical_space')) {
-    const label = room.logical_room_id?.slice(floor.floor_id.length + 1) || '';
-    const name = displayedRoomName(room);
-    if (!label && !name) continue;
+    const label = showLabels ? room.logical_room_id?.slice(floor.floor_id.length + 1) || '' : '';
+    const name = showLabels ? displayedRoomName(room) : '';
+    if (!label && !name && !showIds) continue;
     const geometry = room.entity_id === editedId ? editedGeometry : room.geometry_px;
     const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     for (const rings of polygons) {
@@ -130,6 +131,12 @@ function renderRoomLabels(editedId, editedGeometry) {
         if (subtitle.getComputedTextLength() > 260) {
           subtitle.setAttribute('textLength', '260'); subtitle.setAttribute('lengthAdjust', 'spacingAndGlyphs');
         }
+      }
+      if (showIds) {
+        const id = document.createElementNS(NS, 'tspan');
+        id.textContent = room.entity_id; id.setAttribute('class', 'room-id-label');
+        id.setAttribute('x', '0'); id.setAttribute('dy', label || text.childNodes.length ? '32' : '0');
+        id.setAttribute('font-size', '24'); text.append(id);
       }
       // Fit the actual glyph box inside the central clear area, including double letters.
       const glyph = text.getBBox(), diagonal = Math.hypot(glyph.width, glyph.height);
@@ -155,6 +162,12 @@ function initializeRoomLabels() {
   $('room-name-save').onclick = saveRoomName;
   $('room-name-reload').onclick = reloadRoomName;
   try { toggle.checked = localStorage.getItem('9e71-room-labels') === 'true'; } catch {}
+  const ids = $('show-space-ids');
+  try { ids.checked = localStorage.getItem('9e71-space-ids') === 'true'; } catch {}
+  ids.onchange = () => {
+    try { localStorage.setItem('9e71-space-ids', String(ids.checked)); } catch {}
+    renderRoomLabels();
+  };
   toggle.onchange = () => {
     try { localStorage.setItem('9e71-room-labels', String(toggle.checked)); } catch {}
     renderRoomLabels();
