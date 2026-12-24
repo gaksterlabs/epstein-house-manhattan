@@ -14,3 +14,5 @@
 /house-plan/_review-snapshots/2026-12-20/annotations.json filter=lfs diff=lfs merge=lfs -text
 /3d-models/reviews/*/replay-inputs.zip filter=lfs diff=lfs merge=lfs -text
 /3d-models/reviews/** linguist-generated=true
+/house-plan/Stairs-spiral/*.psd filter=lfs diff=lfs merge=lfs -text
+/house-plan/Stairs-spiral/Spiral-*-ref.png filter=lfs diff=lfs merge=lfs -text
