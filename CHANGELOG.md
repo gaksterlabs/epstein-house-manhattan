@@ -29,6 +29,14 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Added
 
+- Add a 50 ft × 92 ft 2 in floor plan alignment guide with imperial and
+  metric rulers, a layered Photoshop template, a transparent PNG, a Visio
+  SVG and a printable A4 PDF.
+- Add straightened base floor plans for every floor, aligned to the
+  footprint guide at 24 px per foot on a 1,600 × 2,800 canvas. Each plan
+  variant is exported with and without measurement guides. The zipped
+  master PSD holds all floors and variants. The Evidence Editor does not
+  use these plans yet.
 - Paint **71st Street** on the road surface in the building preview.
 - Download an offline **Auction catalog** from Object Index with saved objects
   that have an Auction Ref, sorted by floor, room and auction reference. HTTPS

@@ -16,3 +16,6 @@
 /3d-models/reviews/** linguist-generated=true
 /house-plan/Stairs-spiral/*.psd filter=lfs diff=lfs merge=lfs -text
 /house-plan/Stairs-spiral/Spiral-*-ref.png filter=lfs diff=lfs merge=lfs -text
+/docs/floorplans/_MASTER/footprint-guide/*.psd filter=lfs diff=lfs merge=lfs -text
+/house-plan/_base-floorplans-v2/*.zip filter=lfs diff=lfs merge=lfs -text
+/house-plan/_base-floorplans-v2/*.png filter=lfs diff=lfs merge=lfs -text

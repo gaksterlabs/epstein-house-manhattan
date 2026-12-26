@@ -11,9 +11,19 @@ geometric materials without photograph textures.
 
 The large furniture-discovery EFTA batch ZIP, working plan scans, staircase PSDs and latest review snapshot use Git LFS. Install Git LFS and run `git lfs install` before cloning, or `git lfs pull` in an existing checkout to retrieve them. See the [working-source notes](docs/working-plan-sources.md) for the removed `house.zip` and `working.zip` archives and the incomplete cellar copy. The individually tracked Visio, room-by-room documents, schematics and research files are also preserved. The [2.19.0 review snapshot](house-plan/_review-snapshots/README.md) includes saved cameras, objects, plan annotations, reference images, relevance flags and complete revision history; restore it into a new checkout before continuing annotation work. Floor-covering assignments and original samples are tracked directly under `house-plan/_floor-coverings/`.
 
-The master floorplan PSD (`docs/MASTER-FLOORPLANS.psd`) and the large PDFs in
-`docs/research/millea-bros-catalogs/` also use Git LFS. Staircase PSDs now live in
+The large PDFs in `docs/research/millea-bros-catalogs/` also use Git LFS. Staircase PSDs now live in
 `docs/stairs-reconstruction/spiral-staircase/` and retain their Git LFS storage.
+
+To align floor plans, open the [layered Photoshop guide](docs/floorplans/_MASTER/footprint-guide/9E71-footprint.psd)
+or place the [transparent PNG](docs/floorplans/_MASTER/footprint-guide/9E71-footprint.png)
+at 100% on the [1,600 × 2,800 master](docs/floorplans/_MASTER/MASTER-FLOORPLANS.psd).
+The 50 ft × 92 ft 2 in outline starts at the street on the bottom left, at
+24 px per foot. Preserve each floor's setbacks. The PSD includes a hidden
+grid and separate fifth-floor reference lines from A-106.
+Use the [Visio SVG](docs/floorplans/_MASTER/footprint-guide/9E71-footprint.svg)
+at A4 size with a 1:120 drawing scale, or print the
+[A4 PDF](docs/floorplans/_MASTER/footprint-guide/9E71-footprint-A4.pdf)
+at actual size. The 20 ft bar should measure 50.8 mm on paper.
 
 **Editing the code?** The [Windows source editing guide](docs/editing-source.md)
 shows which files to change, when to reload or rebuild, and how to add and
