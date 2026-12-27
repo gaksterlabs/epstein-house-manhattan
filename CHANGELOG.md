@@ -6,6 +6,13 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Changed
 
+- Re-base every level onto the straightened v2 floor plans (1,600 × 2,800 px,
+  24 px per ft). The FBI-marked plan is the master for saved positions. Other
+  plans are display-only overlays in the **Plan layer** menu, and the ruler
+  button (**Show measurement guides**) draws the footprint guide. Saved annotations,
+  their revisions, room outlines, floor coverings and reconstruction inputs
+  moved automatically through a measured per-floor warp that keeps straight
+  edges straight and flush. See `docs/v2-floorplan-rebase.md`.
 - Keep the camera, street and trees in place when using **Cutaway** or
   **Separate floors** in Outside view. **Surroundings** can be enabled in
   any 3D view, including individual floors and views with the facade hidden.

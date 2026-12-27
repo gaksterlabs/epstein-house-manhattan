@@ -58,8 +58,8 @@
         "EFTA00000131-000"
       ],
       "point_px": [
-        302.4,
-        1128.0
+        434.419433,
+        1436.274111
       ],
       "sources": [
         "Auction listing: Arnaud Kasper, life-size bronze sculpture, Millea Bros lot 3194, 13 June 2025; 68 in high, with its hanging rope (docs/furniture/furniture-image-zips/sculpture-photographs-lot-3194)",
@@ -249,54 +249,54 @@
   "selection_note": "Explicit saved F1-D furnishing, entrance-passage and three grand-stair marker IDs. Flight reconciliation, turning platforms and the upper gallery are separate reconstruction interpretations; source annotations remain intact.",
   "staircase": {
     "arrival_px": [
-      540,
-      1351
+      672.076123,
+      1657.109829
     ],
     "flights": [
       {
         "end_px": [
-          241,
-          1013
+          373.004784,
+          1322.39022
         ],
         "inner_side": -1,
         "risers": 12,
         "source_id": "OBJ-29901DAD38E7",
         "start_px": [
-          520,
-          1013
+          652.071351,
+          1322.39022
         ],
-        "width_px": 112
+        "width_px": 110.913006
       },
       {
         "end_px": [
-          185,
-          1295
+          316.991422,
+          1601.653326
         ],
         "inner_side": -1,
         "risers": 10,
         "source_id": "OBJ-E43A10B638C2",
         "start_px": [
-          185,
-          1069
+          316.991422,
+          1377.846723
         ],
-        "width_px": 112
+        "width_px": 112.026723
       },
       {
         "end_px": [
-          520,
-          1351
+          652.071351,
+          1657.109829
         ],
         "inner_side": -1,
         "risers": 12,
         "source_id": "OBJ-B3487442AF6C",
         "start_px": [
-          241,
-          1351
+          373.004784,
+          1657.109829
         ],
-        "width_px": 112
+        "width_px": 110.913006
       }
     ],
-    "footprint_tolerance_px": 30,
+    "footprint_tolerance_px": 29.857627,
     "interpretation": "Three connected flights, two quarter-turn landings and a floor 2 gallery are supported by the F1/F2 plans and photographs. 34 risers (12/10/12), reconciled flight extents, rail height, nosings and repeated scrollwork are estimates. The 5.172075 m rise adopts the drawing second-floor finish at 21 ft 11 5/8 in relative to ground at 5 ft only for this study. The supplied PDF is stamped EFTA00258300 (A-291) and details limestone entrance steps, not this complete wooden stair. Facing the fireplace, the ascent starts on the left in EFTA00000055; flights run image-left along the upper edge, image-down along the left wall, then image-right to the lower gallery arrival.",
     "photo_ids": [
       "EFTA00000053-000",
@@ -320,33 +320,33 @@
     ],
     "turn_landings_px": [
       [
-        129,
-        957,
-        241,
-        1069
+        260.978061,
+        1266.933717,
+        373.004784,
+        1377.846723
       ],
       [
-        129,
-        1295,
-        241,
-        1407
+        260.978061,
+        1601.653326,
+        373.004784,
+        1712.566332
       ]
     ],
     "upper_guard_px": [
       [
-        520,
-        1295
+        652.071351,
+        1601.653326
       ],
       [
-        520,
-        957
+        652.071351,
+        1266.933717
       ]
     ],
     "upper_landing_px": [
-      520,
-      957,
-      787,
-      1407
+      652.071351,
+      1266.933717,
+      919.135056,
+      1712.566332
     ]
   },
   "title": "Room D"

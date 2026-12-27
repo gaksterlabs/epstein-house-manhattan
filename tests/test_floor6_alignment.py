@@ -39,7 +39,8 @@ class Floor6AlignmentTests(unittest.TestCase):
         features = {f["id"]:f for f in rows}
         self.assertEqual(set(features),{"stair","lift","terrace","court"})
         self.assertEqual(perimeter["label"],"Floor 5 exterior")
-        for key,offset,fraction in (("stair",.239,.827),("lift",.065,.888),("court",.270,.972)):
+        # v2 frame (docs/v2-floorplan-rebase.md); before the rebase: stair .239/.827, lift .065/.888, court .270/.972.
+        for key,offset,fraction in (("stair",.2037,.8288),("lift",.1101,.8975),("court",.2791,.9605)):
             with self.subTest(feature=key):
                 row = features[key]
                 self.assertAlmostEqual(row["offset_m"],offset,places=3)
@@ -50,8 +51,8 @@ class Floor6AlignmentTests(unittest.TestCase):
                 restored = Polygon([project(self.to_f5,p) for p in fitted["points"]])
                 self.assertLess(restored.symmetric_difference(Polygon(guide["xy_m"])).area,1e-8)
         terrace = features["terrace"]
-        self.assertAlmostEqual(terrace["setback_m"],2.29,places=2)
-        self.assertAlmostEqual(terrace["terrace_front_offset_m"],.27,places=2)
+        self.assertAlmostEqual(terrace["setback_m"],2.31,places=2)
+        self.assertAlmostEqual(terrace["terrace_front_offset_m"],.32,places=2)
         self.assertAlmostEqual(terrace["overlap_fraction"],1.)
 
     def test_samples_require_the_reviewed_reference_and_valid_geometry(self):

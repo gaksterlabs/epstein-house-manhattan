@@ -580,6 +580,16 @@ def contact_sheet(root, floor, records, physical=False):
     save_image(floor_output(root,floor)/("spaces-contact-sheet.png" if physical else "contact-sheet.png"),im)
 
 
+def rebased_source_geometry(root, floor, geometry):
+    """Map SVG geometry into the trace frame, through the v2 rebase warp when the floor has one."""
+    rebase=floor.get("v2_rebase")
+    if not rebase or not rebase.get("from_svg_to_source"):
+        return transform(geometry,floor["svg_to_source"])
+    from rebase_v2 import load_rebase, map_shape
+    old=transform(geometry,rebase["from_svg_to_source"])
+    return map_shape(load_rebase(root,rebase["warp"]),old)
+
+
 def classify_overlaps(root, floor, spaces, overlaps):
     """Document pinned source conflicts without excusing new or edited intersections."""
     if floor.get("room_layout"):
@@ -597,13 +607,21 @@ def classify_overlaps(root, floor, spaces, overlaps):
         original=first["source_geometry"]["geometry"].intersection(second["source_geometry"]["geometry"])
         if original.is_empty or digest(original.wkb)!=observation["source_intersection_sha256"]:
             raise ValueError("Source-overlap observation does not match pinned SVG geometry")
-        documented[key]=(transform(original,floor["svg_to_source"]),observation)
+        if floor.get("v2_rebase"):
+            # Carry the pinned conflict through the rebase the way the rooms themselves moved.
+            original=rebased_source_geometry(root,floor,first["source_geometry"]["geometry"]).intersection(
+                rebased_source_geometry(root,floor,second["source_geometry"]["geometry"]))
+        else:
+            original=transform(original,floor["svg_to_source"])
+        documented[key]=(original,observation)
     unresolved=[];unexpected=[]
     for overlap in overlaps:
         key=frozenset(overlap["space_ids"]);pinned=documented.get(key)
         first,second=(by_id[eid] for eid in overlap["space_ids"])
         actual=first["geometry"].intersection(second["geometry"])
-        if pinned and actual.symmetric_difference(pinned[0]).area<1e-6:
+        # Re-based outlines are stored rounded, so their intersection agrees to within edge rounding.
+        tolerance=1e-6 if not floor.get("v2_rebase") else 1e-3
+        if pinned and actual.symmetric_difference(pinned[0]).area<tolerance:
             unresolved.append({**overlap,"status":"unresolved_source_conflict","source":floor["svg"],
                 "rationale":pinned[1]["rationale"],"source_intersection_sha256":pinned[1]["source_intersection_sha256"]})
         else:

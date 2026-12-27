@@ -2,63 +2,103 @@
   "schema_version": "1.0.0",
   "corrections": {
     "F3-ADDED-02": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              976.12,
-              848.93
+              1105.551856,
+              1152.43999
             ],
             [
-              977.38,
-              968.88
+              1107.622171,
+              1271.87713
             ],
             [
-              1044.96,
-              968.31
+              1175.211578,
+              1272.118549
             ],
             [
-              1046.12,
-              849.32
+              1176.379332,
+              1152.837452
             ],
             [
-              976.12,
-              848.93
+              1105.551856,
+              1152.43999
             ]
           ]
         ]
       },
       "review_status": "manually_corrected",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  976.12,
+                  848.93
+                ],
+                [
+                  977.38,
+                  968.88
+                ],
+                [
+                  1044.96,
+                  968.31
+                ],
+                [
+                  1046.12,
+                  849.32
+                ],
+                [
+                  976.12,
+                  848.93
+                ]
+              ]
+            ]
+          },
+          "review_status": "manually_corrected",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "F3-UNLABELLED-016": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              1050.04,
-              1020.06
+              1181.271066,
+              1323.512381
             ],
             [
-              1238,
-              1016.74
+              1370.145024,
+              1320.73325
             ],
             [
-              1239.31,
-              831.56
+              1371.456871,
+              1135.725009
             ],
             [
-              1048.78,
-              831.86
+              1179.04378,
+              1135.454297
             ],
             [
-              1050.04,
-              1020.06
+              1181.271066,
+              1323.512381
             ]
           ]
         ]
@@ -99,165 +139,323 @@
           "review_status": "automatically_extracted",
           "reviewer": "MABO",
           "notes": "Corrected"
+        },
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1050.04,
+                  1020.06
+                ],
+                [
+                  1238,
+                  1016.74
+                ],
+                [
+                  1239.31,
+                  831.56
+                ],
+                [
+                  1048.78,
+                  831.86
+                ],
+                [
+                  1050.04,
+                  1020.06
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
         }
-      ]
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "F3-UNLABELLED-001": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              400.39,
-              733.13
+              529.731576,
+              1037.165205
             ],
             [
-              889.23,
-              735.87
+              1016.980713,
+              1040.102126
             ],
             [
-              887.8343626353122,
-              599.9714194808779
+              1014.312582,
+              905.455664
             ],
             [
-              400.93,
-              599.02
+              530.751866,
+              905.187143
             ],
             [
-              400.39,
-              733.13
+              529.731576,
+              1037.165205
             ]
           ]
         ]
       },
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  400.39,
+                  733.13
+                ],
+                [
+                  889.23,
+                  735.87
+                ],
+                [
+                  887.8343626353122,
+                  599.9714194808779
+                ],
+                [
+                  400.93,
+                  599.02
+                ],
+                [
+                  400.39,
+                  733.13
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "F3-P-02": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              907.55,
-              722.1
+              1034.856298,
+              1026.568661
             ],
             [
-              1194.21,
-              721.48
+              1323.540638,
+              1026.089261
             ],
             [
-              1198.18,
-              453.21
+              1324.986225,
+              760.106351
             ],
             [
-              911.25,
-              453.21
+              1037.236,
+              760.106351
             ],
             [
-              907.55,
-              722.1
+              1034.856298,
+              1026.568661
             ]
           ]
         ]
       },
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  907.55,
+                  722.1
+                ],
+                [
+                  1194.21,
+                  721.48
+                ],
+                [
+                  1198.18,
+                  453.21
+                ],
+                [
+                  911.25,
+                  453.21
+                ],
+                [
+                  907.55,
+                  722.1
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "F3-UNLABELLED-008": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              107.54789387549454,
-              1735.275807333215
+              236.642185,
+              2037.582325
             ],
             [
-              783.42,
-              1735.77
+              911.356961,
+              2040.459863
             ],
             [
-              782.16,
-              1659.89
+              910.592751,
+              1965.715785
             ],
             [
-              111.13,
-              1661.98
+              237.99086,
+              1963.887667
             ],
             [
-              107.54789387549454,
-              1735.275807333215
+              236.642185,
+              2037.582325
             ]
           ]
         ]
       },
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  107.54789387549454,
+                  1735.275807333215
+                ],
+                [
+                  783.42,
+                  1735.77
+                ],
+                [
+                  782.16,
+                  1659.89
+                ],
+                [
+                  111.13,
+                  1661.98
+                ],
+                [
+                  107.54789387549454,
+                  1735.275807333215
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "F3-UNLABELLED-014": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              1102.6,
-              1268.44
+              1233.88334,
+              1573.566414
             ],
             [
-              1094.1,
-              1250.07
+              1225.350338,
+              1555.079947
             ],
             [
-              1088.62,
-              1241.38
+              1219.853025,
+              1546.339125
             ],
             [
-              1050.01,
-              1241.21
+              1181.138459,
+              1546.224371
             ],
             [
-              1042.82,
-              1252
+              1173.933612,
+              1557.103108
             ],
             [
-              1005.03,
-              1344.49
+              1135.961269,
+              1650.135472
             ],
             [
-              1019.2,
-              1345.28
+              1150.261209,
+              1650.955942
             ],
             [
-              1019.09,
-              1362.91
+              1150.215488,
+              1668.685918
             ],
             [
-              1117.29,
-              1361.67
+              1249.377579,
+              1667.419476
             ],
             [
-              1118,
-              1346.24
+              1249.90892,
+              1651.880801
             ],
             [
-              1137.86,
-              1345.53
+              1269.886677,
+              1651.122308
             ],
             [
-              1113.86,
-              1290.71
+              1245.247419,
+              1595.969668
             ],
             [
-              1102.6,
-              1268.44
+              1233.88334,
+              1573.566414
             ]
           ]
         ]
@@ -509,83 +707,193 @@
           "review_status": "automatically_extracted",
           "reviewer": "MABO",
           "notes": "Corrected"
+        },
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1102.6,
+                  1268.44
+                ],
+                [
+                  1094.1,
+                  1250.07
+                ],
+                [
+                  1088.62,
+                  1241.38
+                ],
+                [
+                  1050.01,
+                  1241.21
+                ],
+                [
+                  1042.82,
+                  1252
+                ],
+                [
+                  1005.03,
+                  1344.49
+                ],
+                [
+                  1019.2,
+                  1345.28
+                ],
+                [
+                  1019.09,
+                  1362.91
+                ],
+                [
+                  1117.29,
+                  1361.67
+                ],
+                [
+                  1118,
+                  1346.24
+                ],
+                [
+                  1137.86,
+                  1345.53
+                ],
+                [
+                  1113.86,
+                  1290.71
+                ],
+                [
+                  1102.6,
+                  1268.44
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
         }
-      ]
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "F3-ADDED-05": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              963.86,
-              830.46
+              1092.80815,
+              1133.99171
             ],
             [
-              1235.45,
-              825.7
+              1367.529804,
+              1129.831688
             ],
             [
-              1237.82,
-              740.81
+              1368.307523,
+              1045.193711
             ],
             [
-              963.35,
-              744.43
+              1091.815163,
+              1048.365969
             ],
             [
-              963.86,
-              830.46
+              1092.80815,
+              1133.99171
             ]
           ]
         ]
       },
       "review_status": "manually_corrected",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  963.86,
+                  830.46
+                ],
+                [
+                  1235.45,
+                  825.7
+                ],
+                [
+                  1237.82,
+                  740.81
+                ],
+                [
+                  963.35,
+                  744.43
+                ],
+                [
+                  963.86,
+                  830.46
+                ]
+              ]
+            ]
+          },
+          "review_status": "manually_corrected",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "F3-Q-01": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              508.1,
-              544.2
+              636.488875,
+              851.159321
             ],
             [
-              622.2,
-              542.39
+              749.931602,
+              849.163147
             ],
             [
-              621.75,
-              591.93
+              749.415076,
+              897.8516
             ],
             [
-              710.84,
-              592.84
+              837.759047,
+              898.651168
             ],
             [
-              711.3,
-              541.02
+              838.178658,
+              847.63633
             ],
             [
-              779.52,
-              540.06
+              905.747803,
+              846.482181
             ],
             [
-              782.87,
-              141.77
+              909.037707,
+              451.733975
             ],
             [
-              505.47,
-              136.73
+              633.75353,
+              449.750251
             ],
             [
-              508.1,
-              544.2
+              636.488875,
+              851.159321
             ]
           ]
         ]
@@ -642,151 +950,1077 @@
           "review_status": "automatically_extracted",
           "reviewer": "MABO",
           "notes": "Corrected"
+        },
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  508.1,
+                  544.2
+                ],
+                [
+                  622.2,
+                  542.39
+                ],
+                [
+                  621.75,
+                  591.93
+                ],
+                [
+                  710.84,
+                  592.84
+                ],
+                [
+                  711.3,
+                  541.02
+                ],
+                [
+                  779.52,
+                  540.06
+                ],
+                [
+                  782.87,
+                  141.77
+                ],
+                [
+                  505.47,
+                  136.73
+                ],
+                [
+                  508.1,
+                  544.2
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
         }
-      ]
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "F3-UNLABELLED-007": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              100.5,
-              1097.37
+              229.934788,
+              1399.723586
             ],
             [
-              193.15,
-              1098.77
+              322.275662,
+              1401.122472
             ],
             [
-              191.57874435732106,
-              984.0067303823027
+              321.104722,
+              1287.230802
             ],
             [
-              100.34524954848087,
-              984.0067303823027
+              229.681728,
+              1287.230802
             ],
             [
-              100.5,
-              1097.37
+              229.934788,
+              1399.723586
             ]
           ]
         ]
       },
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  100.5,
+                  1097.37
+                ],
+                [
+                  193.15,
+                  1098.77
+                ],
+                [
+                  191.57874435732106,
+                  984.0067303823027
+                ],
+                [
+                  100.34524954848087,
+                  984.0067303823027
+                ],
+                [
+                  100.5,
+                  1097.37
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "F3-ADDED-04": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              917.54,
-              1260.91
+              1047.825755,
+              1565.953366
             ],
             [
-              1022.43,
-              1209.98
+              1153.470179,
+              1514.728616
             ],
             [
-              1021.28,
-              1174.21
+              1152.355658,
+              1478.646263
             ],
             [
-              923.9,
-              1134.74
+              1054.27022,
+              1438.638962
             ],
             [
-              916.78,
-              1140.08
+              1047.086796,
+              1444.028463
             ],
             [
-              916.81,
-              1146.44
+              1047.116846,
+              1450.448854
             ],
             [
-              911.11,
-              1146.08
+              1041.347572,
+              1450.085471
             ],
             [
-              901.49,
-              1146.62
+              1031.625558,
+              1450.63075
             ],
             [
-              901,
-              1237.91
+              1031.131138,
+              1542.762625
             ],
             [
-              917.89,
-              1243.51
+              1048.207466,
+              1548.411884
             ],
             [
-              917.54,
-              1260.91
+              1047.825755,
+              1565.953366
             ]
           ]
         ]
       },
       "review_status": "manually_corrected",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  917.54,
+                  1260.91
+                ],
+                [
+                  1022.43,
+                  1209.98
+                ],
+                [
+                  1021.28,
+                  1174.21
+                ],
+                [
+                  923.9,
+                  1134.74
+                ],
+                [
+                  916.78,
+                  1140.08
+                ],
+                [
+                  916.81,
+                  1146.44
+                ],
+                [
+                  911.11,
+                  1146.08
+                ],
+                [
+                  901.49,
+                  1146.62
+                ],
+                [
+                  901,
+                  1237.91
+                ],
+                [
+                  917.89,
+                  1243.51
+                ],
+                [
+                  917.54,
+                  1260.91
+                ]
+              ]
+            ]
+          },
+          "review_status": "manually_corrected",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "F3-ADDED-08": {
-      "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              1003.79,
-              1042.92
+              1134.526757,
+              1346.423414
             ],
             [
-              1050.95,
-              1147.86
+              1182.252967,
+              1452.091709
             ],
             [
-              1087.56,
-              1147.16
+              1219.089719,
+              1451.418671
             ],
             [
-              1138.44,
-              1047.35
+              1270.551543,
+              1351.354891
             ],
             [
-              1135.09,
-              1040.25
+              1267.185272,
+              1344.247275
             ],
             [
-              1118.41,
-              1039.75
+              1250.375281,
+              1343.705027
             ],
             [
-              1118.41,
-              1027.74
+              1250.375281,
+              1331.712517
             ],
             [
-              1021.98,
-              1028.91
+              1152.827174,
+              1332.370525
             ],
             [
-              1022.48,
-              1042.09
+              1153.413395,
+              1345.611386
             ],
             [
-              1003.79,
-              1042.92
+              1134.526757,
+              1346.423414
             ]
           ]
         ]
       },
       "review_status": "manually_corrected",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "6d7ad11f7ad6a3490bcf8e2fdeab39cdf47f780c109d7a612a5b51edc4dc06e3",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1003.79,
+                  1042.92
+                ],
+                [
+                  1050.95,
+                  1147.86
+                ],
+                [
+                  1087.56,
+                  1147.16
+                ],
+                [
+                  1138.44,
+                  1047.35
+                ],
+                [
+                  1135.09,
+                  1040.25
+                ],
+                [
+                  1118.41,
+                  1039.75
+                ],
+                [
+                  1118.41,
+                  1027.74
+                ],
+                [
+                  1021.98,
+                  1028.91
+                ],
+                [
+                  1022.48,
+                  1042.09
+                ],
+                [
+                  1003.79,
+                  1042.92
+                ]
+              ]
+            ]
+          },
+          "review_status": "manually_corrected",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-S-01": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              292.018043,
+              459.182738
+            ],
+            [
+              292.018043,
+              852.314099
+            ],
+            [
+              347.695744,
+              852.314099
+            ],
+            [
+              347.695744,
+              1008.157178
+            ],
+            [
+              513.570848,
+              1008.157178
+            ],
+            [
+              513.570848,
+              851.930254
+            ],
+            [
+              596.478781,
+              851.930254
+            ],
+            [
+              596.478781,
+              459.182738
+            ],
+            [
+              292.018043,
+              459.182738
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-P-01": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              934.5072,
+              751.067512
+            ],
+            [
+              1295.534292,
+              751.067512
+            ],
+            [
+              1295.534292,
+              452.934441
+            ],
+            [
+              934.5072,
+              452.934441
+            ],
+            [
+              934.5072,
+              751.067512
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-002": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              934.996268,
+              884.180954
+            ],
+            [
+              1018.702545,
+              884.180954
+            ],
+            [
+              1018.702545,
+              768.08193
+            ],
+            [
+              934.996268,
+              768.08193
+            ],
+            [
+              934.996268,
+              884.180954
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-T-01": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              244.452261,
+              1251.272747
+            ],
+            [
+              465.358158,
+              1251.272747
+            ],
+            [
+              465.358158,
+              1043.963036
+            ],
+            [
+              244.452261,
+              1043.963036
+            ],
+            [
+              244.452261,
+              1251.272747
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-R-01": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              496.296784,
+              1233.568404
+            ],
+            [
+              711.153273,
+              1233.568404
+            ],
+            [
+              711.153273,
+              1047.884512
+            ],
+            [
+              496.296784,
+              1047.884512
+            ],
+            [
+              496.296784,
+              1233.568404
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-R-02": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              727.92492,
+              1226.136694
+            ],
+            [
+              879.109323,
+              1226.136694
+            ],
+            [
+              879.109323,
+              1059.308086
+            ],
+            [
+              727.92492,
+              1059.308086
+            ],
+            [
+              727.92492,
+              1226.136694
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-003": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              932.617083,
+              1281.940119
+            ],
+            [
+              1089.012585,
+              1281.940119
+            ],
+            [
+              1089.012585,
+              1047.590753
+            ],
+            [
+              932.617083,
+              1047.590753
+            ],
+            [
+              932.617083,
+              1281.940119
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-004": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              339.569185,
+              1723.903308
+            ],
+            [
+              867.839485,
+              1723.903308
+            ],
+            [
+              867.839485,
+              1291.318388
+            ],
+            [
+              339.569185,
+              1291.318388
+            ],
+            [
+              339.569185,
+              1723.903308
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-005": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              229.258366,
+              1704.378368
+            ],
+            [
+              319.998299,
+              1704.378368
+            ],
+            [
+              319.998299,
+              1584.605689
+            ],
+            [
+              229.258366,
+              1584.605689
+            ],
+            [
+              229.258366,
+              1704.378368
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-006": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              230.225085,
+              1548.887868
+            ],
+            [
+              320.712538,
+              1548.887868
+            ],
+            [
+              320.712538,
+              1406.322659
+            ],
+            [
+              230.225085,
+              1406.322659
+            ],
+            [
+              230.225085,
+              1548.887868
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-009": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              227.093153,
+              1957.904041
+            ],
+            [
+              325.471338,
+              1957.904041
+            ],
+            [
+              325.471338,
+              1752.608951
+            ],
+            [
+              227.093153,
+              1752.608951
+            ],
+            [
+              227.093153,
+              1957.904041
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-010": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              347.073112,
+              1934.322471
+            ],
+            [
+              474.302,
+              1934.322471
+            ],
+            [
+              474.302,
+              1753.268295
+            ],
+            [
+              347.073112,
+              1753.268295
+            ],
+            [
+              347.073112,
+              1934.322471
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-011": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              703.015073,
+              1936.89063
+            ],
+            [
+              872.21812,
+              1936.89063
+            ],
+            [
+              872.21812,
+              1756.533532
+            ],
+            [
+              703.015073,
+              1756.533532
+            ],
+            [
+              703.015073,
+              1936.89063
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-012": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              932.617083,
+              2022.956618
+            ],
+            [
+              1078.17925,
+              2022.956618
+            ],
+            [
+              1078.17925,
+              1697.699717
+            ],
+            [
+              932.617083,
+              1697.699717
+            ],
+            [
+              932.617083,
+              2022.956618
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-013": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              921.064591,
+              1661.503483
+            ],
+            [
+              1029.960294,
+              1661.503483
+            ],
+            [
+              1029.960294,
+              1305.894483
+            ],
+            [
+              921.064591,
+              1305.894483
+            ],
+            [
+              921.064591,
+              1661.503483
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-U-01": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              273.703856,
+              2551.943023
+            ],
+            [
+              652.691784,
+              2551.943023
+            ],
+            [
+              652.691784,
+              2072.19954
+            ],
+            [
+              273.703856,
+              2072.19954
+            ],
+            [
+              273.703856,
+              2551.943023
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-V-01": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              696.152313,
+              2561.880133
+            ],
+            [
+              1315.037215,
+              2561.880133
+            ],
+            [
+              1315.037215,
+              2071.246577
+            ],
+            [
+              696.152313,
+              2071.246577
+            ],
+            [
+              696.152313,
+              2561.880133
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "F3-UNLABELLED-015": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              1166.088316,
+              1900.821851
+            ],
+            [
+              1319.551766,
+              1900.821851
+            ],
+            [
+              1319.551766,
+              1751.083959
+            ],
+            [
+              1166.088316,
+              1751.083959
+            ],
+            [
+              1166.088316,
+              1900.821851
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/floor3.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     }
-  }
+  },
+  "basis_migrations": [
+    {
+      "floor": "floor3",
+      "to": "6e12085278775cc290e00a2703847487c86eb91900a854454e438afc550c2405",
+      "scheme": "v2-rebase",
+      "from_trace_sha256": "b748b9ea779a5bdbf4faa5f86e5c4b45842cba906e6ec29eee9f7fe99bdb055d"
+    }
+  ]
 }

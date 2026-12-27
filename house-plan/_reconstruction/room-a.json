@@ -290,8 +290,8 @@
     {
       "label": "Rear west corner",
       "source_px": [
-        808.8,
-        1680
+        934.478364,
+        1981.267072
       ],
       "legacy_xy_ft": [
         30.7,
@@ -301,8 +301,8 @@
     {
       "label": "Rear east corner",
       "source_px": [
-        1207.2,
-        1680
+        1330.745441,
+        1981.267072
       ],
       "legacy_xy_ft": [
         47.3,
@@ -312,8 +312,8 @@
     {
       "label": "Street east corner",
       "source_px": [
-        1207.2,
-        2232
+        1330.745441,
+        2522.814915
       ],
       "legacy_xy_ft": [
         47.3,
@@ -323,8 +323,8 @@
     {
       "label": "Front west inset",
       "source_px": [
-        808.8,
-        2184
+        934.478364,
+        2475.627104
       ],
       "legacy_xy_ft": [
         30.7,

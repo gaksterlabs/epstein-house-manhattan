@@ -331,7 +331,7 @@ function goToIndexedObject(id) {
   selectEditorObject(id, 'photo');
   if (freshAnnotation(row.data) && row.data.points_px?.length) {
     const xs = row.data.points_px.map(p => p[0]), ys = row.data.points_px.map(p => p[1]);
-    const padding = Math.max(120, (floor.dimensions_px?.[0] || 1344) * .15);
+    const padding = Math.max(120, (floor.dimensions_px?.[0] || 1600) * .15);
     box = planDisplayBounds([Math.min(...xs) - padding, Math.min(...ys) - padding, Math.max(...xs) - Math.min(...xs) + padding * 2, Math.max(...ys) - Math.min(...ys) + padding * 2]);
     setBox();
   }
@@ -645,7 +645,7 @@ function renderRemainingPhotos() {
   const floorGroups = remainingPhotoGroups(inventory.floor);
   const layer = $('remaining-photos-layer'); layer.replaceChildren();
   if ($('show-remaining-photos').checked) {
-    const unit = (floor.dimensions_px?.[0] || 1344) / 1344;
+    const unit = (floor.dimensions_px?.[0] || 1600) / 1600;
     for (const space of floor.entities.filter(r => r.entity_type === 'physical_space')) {
       const ids = new Set(floorGroups.filter(g => g.spaceIds.has(space.entity_id)).flatMap(g => g.photos.map(p => p.image_id)));
       if (!ids.size) continue;

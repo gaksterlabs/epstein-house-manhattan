@@ -101,18 +101,18 @@ class StairGeometryTests(unittest.TestCase):
 class RoomDOrientationTests(unittest.TestCase):
     def test_ascent_starts_left_facing_fireplace_and_arrives_at_clear_gallery_gap(self):
         spec = json.loads((ROOT / 'house-plan/_reconstruction/room-d.json').read_text())['staircase']
-        # Independent F1 footprints; native image-down is south in the model.
+        # Independent F1 footprints in the v2 frame; native image-down is south in the model.
         adapter = Adapter({'source_to_floor': [FT / 24, 0, 0, -FT / 24, 0, 0],
                            'floor_to_building': [1, 0, 0, 1, 0, 0], 'floor_elevation_m': 0},
                           {'legacy_first_floor_z_ft': 0})
         objects = {aid: {'data': {'shape_type': 'stairs', 'points_px': list(p.exterior.coords)[:-1]}}
-                   for aid, p in [('OBJ-29901DAD38E7', box(241, 957, 520, 1069)),
-                                  ('OBJ-E43A10B638C2', box(129, 1069, 241, 1295)),
-                                  ('OBJ-B3487442AF6C', box(241, 1295, 520, 1407))]}
-        stair = build_staircase(spec, adapter, box(118, 947, 797, 1418), objects)
+                   for aid, p in [('OBJ-29901DAD38E7', box(373, 1267, 652, 1378)),
+                                  ('OBJ-E43A10B638C2', box(261, 1378, 373, 1602)),
+                                  ('OBJ-B3487442AF6C', box(373, 1602, 652, 1713))]}
+        stair = build_staircase(spec, adapter, box(250, 1257, 929, 1723), objects)
         # Looking east at the fireplace, north (larger model plan Y) is left.
         first, last = stair['steps'][0], stair['steps'][-1]
-        fireplace_y = adapter.plan([787, (957 + 1407) / 2])[1]
+        fireplace_y = adapter.plan([919, (1267 + 1713) / 2])[1]
         self.assertGreater(sum(p[1] for p in first['vertices'][:4]) / 4, fireplace_y)
         self.assertLess(sum(p[1] for p in last['vertices'][:4]) / 4, fireplace_y)
         self.assertEqual(stair['summary']['flights'][0]['source_id'], 'OBJ-29901DAD38E7')
@@ -121,7 +121,7 @@ class RoomDOrientationTests(unittest.TestCase):
             for a, b in zip(first_rail[-1], next_rail[0]):
                 self.assertAlmostEqual(a, b)
         guard = LineString([p[:2] for p in stair['rails'][-1]])
-        arrival = LineString([adapter.plan([520, 1351]), adapter.plan([540, 1351])])
+        arrival = LineString([adapter.plan([652, 1657]), adapter.plan([672, 1657])])
         self.assertTrue(guard.disjoint(arrival), 'Gallery guard must leave the final flight exit clear')
         self.assertIn('EFTA00000055-000', stair['photo_ids'])
 

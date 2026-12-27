@@ -1,0 +1,16 @@
+{
+  "floor_id": "F5",
+  "floor_key": "floor5",
+  "about": "Registered editor frame after the v2 rebase: the master plan is the editor image.",
+  "editor_image": "house-plan/_base-floorplans-v2/9E71-5th-fbimarkup-noguides.png",
+  "editor_image_sha256": "50ffce13082f687e3acf754bab7836613ba546916e4200b597050324074c19fd",
+  "coordinate_frame": {
+    "basis_sha256": "9b484e40a017242106eb1af318b9a5478834bf862ae7d8d1a32c2643bc01e11b",
+    "dimensions_px": [
+      1600,
+      2800
+    ],
+    "trace_image": "house-plan/_base-floorplans-v2/9E71-5th-fbimarkup-noguides.png",
+    "trace_sha256": "50ffce13082f687e3acf754bab7836613ba546916e4200b597050324074c19fd"
+  }
+}

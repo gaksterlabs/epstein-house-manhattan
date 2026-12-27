@@ -274,6 +274,18 @@ owner curation from generator fixes, vertical/stair research and later furnishin
 
 ## Editor reference plans
 
+**V2 plans.** Every level now shows the straightened v2 plans from
+`house-plan/_base-floorplans-v2/`, in one 1,600 × 2,800 px frame at 24 px per
+ft. The FBI-marked plan is the master for saved positions. Choose other plans,
+such as demolition or air-conditioning plans, as display-only overlays from the
+**Plan layer** menu beside **Viewing aid**. The ruler button next to **Zoom out**
+(**Show measurement guides**) draws the footprint guide. Saved
+data was moved to the new frame automatically. The per-level notes below
+describe the earlier editor backgrounds and their native frame sizes. Their
+rebuild scripts and `*-editor-reference.json` records stay as provenance. See
+[the v2 re-base notes](docs/v2-floorplan-rebase.md), which also explain how to
+add an overlay.
+
 **Subcellar (SUBCELLAR)** is a separate editable level with the M-101 mechanical
 plan from EFTA01223698 and an approximately aligned M-100 piping comparison from
 EFTA01223697. Its native 1490 x 810 saved frame is displayed 90 degrees clockwise,

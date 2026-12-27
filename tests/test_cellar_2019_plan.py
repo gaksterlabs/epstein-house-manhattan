@@ -51,12 +51,12 @@ class Cellar2019PlanTests(unittest.TestCase):
         self.assertIn('not a survey', layer['note'])
         aligned = plan.render_aligned(self.layout)
         self.assertEqual(list(aligned.size), self.layout['trace_frame']['dimensions_px'])
-        self.assertEqual(list(aligned.size), [1400, 2450])
+        self.assertEqual(list(aligned.size), [1600, 2800])
         # The service stair must land on the stair drawn in the saved frame.
         frame = plan.Frame(self.layout['trace_frame']['origin_px'], self.layout['trace_frame']['px_per_ft'])
         stair = next(item for item in self.layout['fixtures'] if item['id'] == 'SERVICE-STAIR')['rect']
         x, y = frame.pt((stair[0] + stair[2]) / 2, (stair[1] + stair[3]) / 2)
-        self.assertTrue(1185 <= x <= 1362 and 830 <= y <= 1010, (x, y))
+        self.assertTrue(1211 <= x <= 1363 and 1142 <= y <= 1308, (x, y))
 
 
 if __name__ == '__main__':

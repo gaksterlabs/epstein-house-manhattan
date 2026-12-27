@@ -19,3 +19,4 @@
 /docs/floorplans/_MASTER/footprint-guide/*.psd filter=lfs diff=lfs merge=lfs -text
 /house-plan/_base-floorplans-v2/*.zip filter=lfs diff=lfs merge=lfs -text
 /house-plan/_base-floorplans-v2/*.png filter=lfs diff=lfs merge=lfs -text
+/house-plan/_base-floorplans-v2/_rebase-check/*.png filter=lfs diff=lfs merge=lfs -text

@@ -93,22 +93,22 @@
   "level_studies": {
     "subcellar": {
       "status": "provisional metric study",
-      "trace_sha256": "64f53a69892a83ce7441f0766e8ffd1b58c9e9586ffd363e4206d71bfa35e66c",
+      "trace_sha256": "d822a86d6fb837842d31b31241ddfb7ebef1b54db5d218e1c1bd25107cdbad63",
       "source_to_building": [
-        0,
-        -0.022359154929577466,
-        -0.022359154929577466,
-        0,
-        17.22699606996284,
-        31.13837793474
+        0.012436751670331883,
+        9.649682159054223e-05,
+        8.998902782643901e-05,
+        -0.012454481873464873,
+        -1.8808161445236173,
+        32.37978089321333
       ],
       "method": "90-degree clockwise orientation from owner-confirmed F1 landmarks; isotropic scale from approximate 355 px stair/elevator separation versus 625 px on F1. Translation anchors the service stairs. This is an estimated fit, not a survey.",
       "landmarks": [
         {
           "label": "Service-stair anchor (estimated)",
           "source_px": [
-            600,
-            155
+            1249.11558,
+            1186.384404
           ],
           "building_m": [
             13.761327055878334,
@@ -118,8 +118,8 @@
         {
           "label": "Independent elevator check (not fitted)",
           "source_px": [
-            955,
-            155
+            1244.5836,
+            1823.610963
           ],
           "building_m": [
             13.182599999999995,
@@ -145,36 +145,36 @@
           "classification": "interior",
           "points_px": [
             [
-              25,
-              80
+              1391.244796,
+              155.807713
             ],
             [
-              1380,
-              70
+              1297.590241,
+              2587.818314
             ],
             [
-              1380,
-              175
+              1297.590241,
+              2640.390431
             ],
             [
-              1440,
-              175
+              1135.006684,
+              2640.390431
             ],
             [
-              1440,
-              250
+              1135.006684,
+              2639.409578
             ],
             [
-              1380,
-              250
+              1068.353617,
+              2639.409578
             ],
             [
-              1390,
-              735
+              195.946076,
+              2597.063628
             ],
             [
-              30,
-              740
+              205.067784,
+              155.118044
             ]
           ],
           "notes": "Approximate M-101 architectural envelope. Not a saved editor room."
@@ -185,20 +185,20 @@
           "classification": "interior",
           "points_px": [
             [
-              565,
-              95
+              1249.559179,
+              1187.220826
             ],
             [
-              635,
-              95
+              1248.667388,
+              1187.220826
             ],
             [
-              635,
-              215
+              1248.667388,
+              1185.557055
             ],
             [
-              565,
-              215
+              1249.559179,
+              1185.557055
             ]
           ],
           "notes": "Approximate upper core extent around the owner-identified landmark, excluding the wider entry/landing area. No flights inferred."
@@ -209,20 +209,20 @@
           "classification": "interior",
           "points_px": [
             [
-              880,
-              95
+              1250.025335,
+              1806.462141
             ],
             [
-              1010,
-              95
+              1248.385834,
+              1806.462141
             ],
             [
-              1010,
-              210
+              1248.385834,
+              1804.913306
             ],
             [
-              880,
-              210
+              1250.025335,
+              1804.913306
             ]
           ],
           "notes": "Approximate owner-identified core, mechanically overlaid on M-101."
@@ -234,22 +234,22 @@
     },
     "cellar": {
       "status": "provisional metric study",
-      "trace_sha256": "7a8fab49f4bdae077e334132d8e56ac045dc180ec69811b5dac212e4ac15304b",
+      "trace_sha256": "c645933fec5aa47bc1fc4567dfd2a5e37487af687c2dee77b45afead20a3b63b",
       "source_to_building": [
-        0.010814416027828356,
-        0,
-        0,
-        -0.01165716578396691,
-        0.03486182562096651,
-        28.647757881520583
+        0.012681169821674386,
+        6.722165134540909e-05,
+        8.496888810895544e-06,
+        -0.012847260304421692,
+        -2.5388458352143757,
+        33.572699405883384
       ],
       "method": "Width: nominal 15 ft 4 in dining-room clear width across 432.164 px. Depth: the saved sheet is not isotropic, so the north-south scale places the service-stair centroid on F1 and the street inner wall (y = 2400 px) on the F1 street inner wall. The rear inner wall and the old Elevator are independent checks.",
       "landmarks": [
         {
           "label": "Service-stair anchor (estimated)",
           "source_px": [
-            1269.2747527869778,
-            937.1808814414367
+            1283.381369,
+            1240.006049
           ],
           "building_m": [
             13.761327055878334,
@@ -259,8 +259,8 @@
         {
           "label": "Street inner wall (fitted)",
           "source_px": [
-            700,
-            2400
+            796.117653,
+            2565.232798
           ],
           "building_m": [
             7.604953045100845,
@@ -270,8 +270,8 @@
         {
           "label": "Rear inner wall check (not fitted)",
           "source_px": [
-            700,
-            60
+            797.913985,
+            442.273287
           ],
           "building_m": [
             7.604953045100845,
@@ -281,8 +281,8 @@
         {
           "label": "Old Elevator against the F1 service lift (not fitted)",
           "source_px": [
-            1093.3334342861933,
-            933.5241118506866
+            1133.217463,
+            1235.918716
           ],
           "building_m": [
             12.035,
@@ -303,22 +303,22 @@
     },
     "floor7": {
       "status": "provisional metric study",
-      "trace_sha256": "0e742ef322979ff5bc605c4b4a86cd0c7bb2c48c743cc3fc52eaabe7ce534fcb",
+      "trace_sha256": "071979e716260ea5a2a29ab308ebe4e60f5d604939b5a702150648a62706e6c3",
       "source_to_building": [
-        0.02288288288288288,
-        0,
-        0,
-        -0.02288288288288288,
-        -2.227506087185022,
-        28.672222790384467
+        0.012783324001551438,
+        8.072798647362547e-05,
+        6.673461006012244e-05,
+        -0.012262645975514574,
+        -2.730262031971007,
+        32.856502151675365
       ],
       "method": "Estimated common 50 ft building width across outer side-wall readings x=94..760; service-stair centroid anchored to F1. Native drawing proportions retained.",
       "landmarks": [
         {
           "label": "Service-stair anchor (estimated)",
           "source_px": [
-            698.7245979842648,
-            478.49468397102163
+            1283.536472,
+            1240.989998
           ],
           "building_m": [
             13.761327055878334,
@@ -328,8 +328,8 @@
         {
           "label": "Independent elevator check (not fitted)",
           "source_px": [
-            658.8736057106978,
-            819.8950897649027
+            1209.666035,
+            1878.485318
           ],
           "building_m": [
             13.182599999999995,
@@ -362,32 +362,32 @@
         {
           "points_px": [
             [
-              118,
-              385
+              245.139253,
+              1060.461272
             ],
             [
-              118,
-              485
+              245.139253,
+              1248.871465
             ],
             [
-              495,
-              485
+              917.67733,
+              1248.871465
             ],
             [
-              495,
-              785
+              917.67733,
+              1808.883748
             ],
             [
-              118,
-              785
+              239.03572,
+              1808.883748
             ],
             [
-              118,
-              1002
+              239.03572,
+              2216.213958
             ],
             [
-              743,
-              1002
+              1358.835185,
+              2216.213958
             ]
           ],
           "height_m": 1.05
@@ -396,22 +396,22 @@
     },
     "roof": {
       "status": "provisional metric study",
-      "trace_sha256": "5e95c003c6c829284fba2d368aff781cb2840c342c00e3608151aa87a8fd25ae",
+      "trace_sha256": "3838488d7ff9b7ae08eba93f84e865bb5f3c011ef14d6d523a6ea31504ff5c77",
       "source_to_building": [
-        0.014583732057416268,
-        0,
-        0,
-        -0.014583732057416268,
-        -1.4419125099965022,
-        31.148567691190948
+        0.012708523401006698,
+        -8.349039512298299e-05,
+        -9.06101363854681e-05,
+        -0.012604193268461171,
+        -1.5312642333752007,
+        32.87694393828341
       ],
       "method": "A-109 printed 50 ft width between dimension extensions x=165..1210; isotropic scale, service bulkhead centroid anchored to F1. Elevator bulkhead is the independent check.",
       "landmarks": [
         {
           "label": "Service-stair anchor (estimated)",
           "source_px": [
-            1042.479353434331,
-            920.5930732504142
+            1212.224649,
+            1192.421135
           ],
           "building_m": [
             13.761327055878334,
@@ -421,8 +421,8 @@
         {
           "label": "Independent elevator check (not fitted)",
           "source_px": [
-            1036.9535522022165,
-            1479.6245174849093
+            1211.724061,
+            1840.115044
           ],
           "building_m": [
             13.182599999999995,
@@ -511,20 +511,20 @@
         {
           "points_px": [
             [
-              165,
-              790
+              207.724272,
+              1045.601553
             ],
             [
-              165,
-              1750
+              207.724272,
+              2156.34435
             ],
             [
-              1200,
-              1750
+              1400.667298,
+              2156.34435
             ],
             [
-              1200,
-              1630
+              1400.667298,
+              2012.725773
             ]
           ],
           "elevation_offset_m": -2.263775,
@@ -533,16 +533,16 @@
         {
           "points_px": [
             [
-              165,
-              420
+              203.436309,
+              621.814852
             ],
             [
-              165,
-              745
+              203.436309,
+              993.798012
             ],
             [
-              879,
-              745
+              1023.680328,
+              993.798012
             ]
           ],
           "elevation_offset_m": -0.3302,
@@ -551,20 +551,20 @@
         {
           "points_px": [
             [
-              880,
-              790
+              1025.566408,
+              1041.443135
             ],
             [
-              880,
-              1040
+              1025.566408,
+              1330.468441
             ],
             [
-              1200,
-              1040
+              1393.058943,
+              1330.468441
             ],
             [
-              1200,
-              790
+              1393.058943,
+              1041.443135
             ]
           ],
           "elevation_offset_m": -0.073025,
@@ -573,20 +573,20 @@
         {
           "points_px": [
             [
-              880,
-              1330
+              1030.923332,
+              1666.606537
             ],
             [
-              880,
-              1630
+              1030.923332,
+              2014.298283
             ],
             [
-              1200,
-              1630
+              1399.213004,
+              2014.298283
             ],
             [
-              1200,
-              1330
+              1399.213004,
+              1666.606537
             ]
           ],
           "elevation_offset_m": -0.073025,
@@ -855,12 +855,12 @@
       "id": "CELLAR-SERVICE-ENTRANCE",
       "label": "Service entrance: street door, platform and blue stair",
       "floor": "cellar",
-      "door_px": [[250, 2405], [345, 2405]],
+      "door_px": [[411.934158, 2566.131796], [492.986616, 2566.131796]],
       "sill_below_street_m": 0.5,
       "height_m": 1.9,
       "stair": {
-        "platform_px": [225, 2300, 350, 2400],
-        "flight_px": [350, 2300, 565, 2400],
+        "platform_px": [390.604563, 2471.134768, 497.252535, 2561.608128],
+        "flight_px": [497.252535, 2471.134768, 680.687046, 2561.608128],
         "risers": 10,
         "rail_height_m": 0.9
       },
@@ -885,7 +885,7 @@
       "id": "CELLAR-EAST-STREET-DOOR",
       "label": "East street door (use not confirmed)",
       "floor": "cellar",
-      "door_px": [[1060, 2405], [1155, 2405]],
+      "door_px": [[1104.476574, 2574.723174], [1185.972224, 2574.723174]],
       "sill_below_street_m": 0,
       "height_m": 2.1,
       "status": "Position from the 1988 sheet; what is behind it is not confirmed",

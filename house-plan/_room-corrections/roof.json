@@ -2,70 +2,158 @@
   "schema_version": "1.0.0",
   "corrections": {
     "ROOF-ADDED-05": {
-      "basis_sha256": "d1bfb3952ccadd8ac9b2e5ac486afe8a65ee1f260b3eda08927b1234531e4fdf",
+      "basis_sha256": "d93119bfcc6d90fa3a2cc02619473776f778b7078913fbc6cd230bec489c67e3",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              887.71,
-              1046.69
+              1036.705817,
+              1339.559767
             ],
             [
-              1201.19,
-              1048.96
+              1395.839859,
+              1339.516044
             ],
             [
-              1200.05,
-              1326.1
+              1397.717336,
+              1661.016664
             ],
             [
-              888.81,
-              1326.3
+              1038.75992,
+              1664.428947
             ],
             [
-              887.71,
-              1046.69
+              1036.705817,
+              1339.559767
             ]
           ]
         ]
       },
       "review_status": "manually_corrected",
       "reviewer": "MABO",
-      "notes": "Making room for corridor"
+      "notes": "Making room for corridor",
+      "history": [
+        {
+          "basis_sha256": "d1bfb3952ccadd8ac9b2e5ac486afe8a65ee1f260b3eda08927b1234531e4fdf",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  887.71,
+                  1046.69
+                ],
+                [
+                  1201.19,
+                  1048.96
+                ],
+                [
+                  1200.05,
+                  1326.1
+                ],
+                [
+                  888.81,
+                  1326.3
+                ],
+                [
+                  887.71,
+                  1046.69
+                ]
+              ]
+            ]
+          },
+          "review_status": "manually_corrected",
+          "reviewer": "MABO",
+          "notes": "Making room for corridor"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/roof.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "ROOF-ADDED-13": {
-      "basis_sha256": "d1bfb3952ccadd8ac9b2e5ac486afe8a65ee1f260b3eda08927b1234531e4fdf",
+      "basis_sha256": "d93119bfcc6d90fa3a2cc02619473776f778b7078913fbc6cd230bec489c67e3",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              1140.2,
-              1773.01
+              1332.056643,
+              2179.322794
             ],
             [
-              1197.11,
-              1774.22
+              1397.599126,
+              2180.234065
             ],
             [
-              1195.9,
-              1950.99
+              1396.824127,
+              2386.372269
             ],
             [
-              1137.78,
-              1950.99
+              1329.904729,
+              2386.372269
             ],
             [
-              1140.2,
-              1773.01
+              1332.056643,
+              2179.322794
             ]
           ]
         ]
       },
       "review_status": "manually_corrected",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "d1bfb3952ccadd8ac9b2e5ac486afe8a65ee1f260b3eda08927b1234531e4fdf",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1140.2,
+                  1773.01
+                ],
+                [
+                  1197.11,
+                  1774.22
+                ],
+                [
+                  1195.9,
+                  1950.99
+                ],
+                [
+                  1137.78,
+                  1950.99
+                ],
+                [
+                  1140.2,
+                  1773.01
+                ]
+              ]
+            ]
+          },
+          "review_status": "manually_corrected",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/roof.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     }
-  }
+  },
+  "basis_migrations": [
+    {
+      "floor": "roof",
+      "to": "d93119bfcc6d90fa3a2cc02619473776f778b7078913fbc6cd230bec489c67e3",
+      "scheme": "v2-rebase",
+      "from_trace_sha256": "5e95c003c6c829284fba2d368aff781cb2840c342c00e3608151aa87a8fd25ae"
+    }
+  ]
 }

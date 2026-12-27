@@ -82,6 +82,61 @@ def legacy_model(viewer):
     return json.loads(match[1])
 
 
+def legacy_rebase(root, floor):
+    """Map legacy-model plan feet onto a floor's v2 frame, or None.
+
+    The legacy model was fitted to the old, unstraightened trace. Its feet pass
+    through the old adapter to old trace pixels, through the stored v2 warp,
+    then through the current adapter. Its comparisons then measure the same
+    geometry as before the rebase.
+    """
+    rebase = floor.get('v2_rebase')
+    if not rebase or not rebase.get('from_source_to_floor'):
+        return None
+    from rebase_v2 import load_rebase, map_ring
+    mapper = load_rebase(root, rebase['warp'])
+    old = inverse(compose(floor['floor_to_building'], rebase['from_source_to_floor']))
+    new = compose(floor['floor_to_building'], floor['source_to_floor'])
+
+    def to_px(xy_ft):
+        return point(old, [v * FT for v in xy_ft[:2]])
+
+    def to_ft(px):
+        return [v / FT for v in point(new, px)]
+
+    def plan(xy_ft):
+        return to_ft(mapper.point(to_px(xy_ft))) + list(xy_ft[2:])
+
+    def many(points_ft):
+        """Batch form of plan for long point lists."""
+        if not points_ft:
+            return []
+        moved = mapper.points([to_px(p) for p in points_ft])
+        return [to_ft(q) + list(p[2:]) for p, q in zip(points_ft, moved)]
+    plan.many = many
+
+    def ring(points_ft):
+        return [to_ft(p) for p in map_ring(mapper, [to_px(p) for p in points_ft])]
+    plan.ring = ring
+    return plan
+
+
+def rebase_legacy_level(level, plan):
+    """Copy of a legacy viewer level with its plan polygons rebased (the idealised slab stays).
+
+    These display bands carry many short jogs, so their vertices move one by one.
+    """
+    ring = plan.many
+
+    def polys(items):
+        return [{**p, 'e': ring(p['e']), 'h': [ring(h) for h in p['h']]} for p in items]
+    out = dict(level)
+    out['bands'] = [{**b, 'p': polys(b['p'])} for b in level.get('bands', [])]
+    out['patches'] = [{**b, 'p': polys(b['p'])} for b in level.get('patches', [])]
+    out['labels'] = [{**l, 'at': plan(l['at'])} for l in level.get('labels', [])]
+    return out
+
+
 def room_object_selection(config, room, records, floor):
     """Capture authored polygon walls and fitted fixtures near this study."""
     selected = config['object_ids']
@@ -167,6 +222,19 @@ def capture(root, config, database, annotations=None):
         room['legacy_alignment_geometry'] = mapping(unary_union([
             Polygon(p['polygon']) for p in legacy_source['spaces']
             if (p.get('zone') or p.get('code')) == config['room_id'].split('-')[-1]]))
+    if (rebase_plan := legacy_rebase(root, native_floor)) is not None:
+        references[native_floor['v2_rebase']['warp']] = digest(source_path(root, native_floor['v2_rebase']['warp']).read_bytes())
+        level = rebase_legacy_level(level, rebase_plan)
+        if legacy_room:
+            legacy_room = rebase_plan.ring(legacy_room)
+        if room.get('legacy_alignment_geometry'):
+            legacy = shape(room['legacy_alignment_geometry'])
+            parts = getattr(legacy, 'geoms', [legacy])
+            room['legacy_alignment_geometry'] = mapping(unary_union([
+                Polygon(rebase_plan.ring(list(g.exterior.coords)), [rebase_plan.ring(list(h.coords)) for h in g.interiors])
+                for g in parts]))
+        config = {**config, 'landmarks': [{**l, 'legacy_xy_ft': rebase_plan(l['legacy_xy_ft'])}
+                                          for l in config.get('landmarks', [])]}
     config = {**config, 'object_ids': room_object_selection(config, room, annotations['furnishings'], floor)}
     needed = {i for r in annotations['furnishings'] if r['annotation_id'] in config['object_ids']
               for i in r['data'].get('photo_ids', [])}

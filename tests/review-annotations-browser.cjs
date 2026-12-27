@@ -372,7 +372,7 @@ const {spawn} = require('node:child_process');
       await until(`document.querySelector('#floor-image').dataset.loadedFloor===${JSON.stringify(floorKey)}`,'orientation reference '+floorKey);
       const orientation=await evaluate(`(()=>{
         const layer=document.querySelector('#plan-orientation-layer'),bounds=layer.getBBox(),[w,h]=floor.dimensions_px;
-        const display=planDisplayBounds([0,0,w,h],floorBaseRotation()),scale=display[2]/1344;
+        const display=planDisplayBounds([0,0,w,h],floorBaseRotation()),scale=display[2]/1600;
         const toPlan=document.querySelector('#plan').getScreenCTM().inverse().multiply(layer.getScreenCTM());
         const corners=[[bounds.x,bounds.y],[bounds.x+bounds.width,bounds.y],[bounds.x,bounds.y+bounds.height],[bounds.x+bounds.width,bounds.y+bounds.height]].map(p=>new DOMPoint(...p).matrixTransform(toPlan));
         return {text:layer.textContent,north:layer.querySelector('[data-north-bearing]').getAttribute('transform'),

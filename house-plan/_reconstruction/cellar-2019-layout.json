@@ -13,10 +13,26 @@
     "Section dimensions were scaled by 1.059 north-south so that the 1989 long section spans the 89.4 ft Floor 1 depth. Expect errors of 2 to 3 ft."
   ],
   "trace_frame": {
-    "note": "Maps this plan onto the saved 1400 x 2450 Cellar annotation frame (the FBI-marked 1988 Building Department sheet). The retained shell, service stair and service lift are the shared landmarks.",
-    "dimensions_px": [1400, 2450],
-    "origin_px": [58, 60],
-    "px_per_ft": [27.63, 25.06]
+    "note": "Maps this plan onto the v2 Cellar frame (1,600 x 2,800 px). Refitted from the old 1400 x 2450 mapping through house-plan/_spatial-reference/v2-rebase/cellar.json; fit residual max 7.58 px.",
+    "dimensions_px": [1600, 2800],
+    "origin_px": [251.166, 441.773],
+    "px_per_ft": [23.55317, 22.74267],
+    "history": [
+      {
+        "origin_px": [
+          58,
+          60
+        ],
+        "px_per_ft": [
+          27.63,
+          25.06
+        ],
+        "dimensions_px": [
+          1400,
+          2450
+        ]
+      }
+    ]
   },
   "confidence_levels": {
     "confirmed": "Seen in photographs and consistent with a drawing.",

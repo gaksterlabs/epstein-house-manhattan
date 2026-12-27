@@ -5,13 +5,13 @@
   "status": "provisional",
   "sources": {
     "svg": "house-plan/_base-floorplans/floor3_plan.svg",
-    "trace_image": "house-plan/_base-floorplans/floor3_trace_check.jpg",
+    "trace_image": "house-plan/_base-floorplans-v2/9E71-3rd-fbimarkup-noguides.png",
     "svg_sha256": "c3fcd859e5bbecc2c3d79054fef17cef84cf7911105e823f8b9aa13bc45cef43",
-    "trace_sha256": "b748b9ea779a5bdbf4faa5f86e5c4b45842cba906e6ec29eee9f7fe99bdb055d"
+    "trace_sha256": "1c3664d4dd8bed6c3b67790e0ea992fdc2017432b6cf3c764f8419416c3a1e03"
   },
   "native_trace_dimensions_px": [
-    1344,
-    2400
+    1600,
+    2800
   ],
   "control_points": [
     {
@@ -21,8 +21,8 @@
         388.4
       ],
       "source_px": [
-        508.0,
-        156.012111
+        636.2193234327681,
+        468.77597173304866
       ]
     },
     {
@@ -32,8 +32,8 @@
         708.4
       ],
       "source_px": [
-        508.0,
-        540.033569
+        636.3887932021032,
+        847.0650342575101
       ]
     },
     {
@@ -43,8 +43,8 @@
         388.4
       ],
       "source_px": [
-        756.452312,
-        156.012111
+        882.6001135895651,
+        466.7059448671142
       ]
     },
     {
@@ -54,8 +54,8 @@
         708.4
       ],
       "source_px": [
-        756.452312,
-        540.033569
+        882.8903575320995,
+        846.5166713732415
       ]
     },
     {
@@ -65,8 +65,8 @@
         874.4
       ],
       "source_px": [
-        112.033333,
-        739.0
+        244.12443739299778,
+        1043.7833024024362
       ]
     },
     {
@@ -76,8 +76,8 @@
         1048.4
       ],
       "source_px": [
-        112.033333,
-        947.951673
+        244.133211348869,
+        1251.221790462144
       ]
     },
     {
@@ -87,8 +87,8 @@
         874.4
       ],
       "source_px": [
-        336.139706,
-        739.0
+        465.8618542783695,
+        1043.6909432232985
       ]
     },
     {
@@ -98,8 +98,8 @@
         1048.4
       ],
       "source_px": [
-        336.139706,
-        947.951673
+        465.8483994426165,
+        1251.2146998347987
       ]
     },
     {
@@ -109,8 +109,8 @@
         1728.4
       ],
       "source_px": [
-        570.848315,
-        1764.200873
+        696.0823028286652,
+        2071.3683173662885
       ]
     },
     {
@@ -120,8 +120,8 @@
         2128.4
       ],
       "source_px": [
-        570.848315,
-        2244.086957
+        696.0819642912719,
+        2561.8428649285165
       ]
     },
     {
@@ -131,8 +131,8 @@
         1728.4
       ],
       "source_px": [
-        1182.849392,
-        1764.200873
+        1314.738123675083,
+        2071.37083161618
       ]
     },
     {
@@ -142,8 +142,8 @@
         2128.4
       ],
       "source_px": [
-        1182.849392,
-        2244.086957
+        1314.7380331315549,
+        2561.843587572924
       ]
     }
   ],
@@ -155,8 +155,8 @@
         378.4
       ],
       "source_px": [
-        809.244919,
-        145.222222
+        935.1531905467027,
+        454.2235061640047
       ]
     },
     {
@@ -166,8 +166,8 @@
         652.4
       ],
       "source_px": [
-        909.66858,
-        472.036765
+        1035.6609832019003,
+        778.909089923027
       ]
     },
     {
@@ -177,8 +177,8 @@
         878.4
       ],
       "source_px": [
-        366.990338,
-        744.495601
+        496.4435633445568,
+        1048.3918927611426
       ]
     },
     {
@@ -188,8 +188,8 @@
         888.4
       ],
       "source_px": [
-        600.0,
-        756.048632
+        728.1952551329654,
+        1059.370078228885
       ]
     },
     {
@@ -199,8 +199,8 @@
         1732.4
       ],
       "source_px": [
-        152.375,
-        1768.268164
+        275.3440616606207,
+        2071.5825364045327
       ]
     },
     {
@@ -210,44 +210,44 @@
         1082.4
       ],
       "source_px": [
-        211.02139,
-        988.0
+        339.8174259794507,
+        1290.516586487539
       ]
     }
   ],
   "svg_to_source": [
-    1.2004407211689503,
+    1.1999573439664835,
     0,
     0,
-    1.2001103465669525,
-    -186.56008281089828,
-    -310.19226735549887
+    1.203903675187432,
+    -57.33059947983077,
+    -5.970542040018017
   ],
   "residual_errors_px": [
-    0.501761175163319,
-    0.4996975181927031,
-    0.6713960624523392,
-    0.6698552123132111,
-    0.3660568435665463,
-    0.32052842578361307,
-    0.5404416722990363,
-    0.5107034953579201,
-    0.14086771659505865,
-    0.0782797659284407,
-    0.317903367521194,
-    0.2955445131556684
+    7.254565522547877,
+    1.0729052735278362,
+    5.473018564165437,
+    1.7819214977453468,
+    3.9681942173728597,
+    5.6529445416146435,
+    3.2647955384845915,
+    5.129133230673387,
+    5.129022732054399,
+    6.600775388972793,
+    4.545498772538253,
+    6.160131624048943
   ],
-  "rms_error_px": 0.447674775570443,
+  "rms_error_px": 5.000534626888693,
   "check_residual_errors_px": [
-    1.442326643801952,
-    0.7575437433053166,
-    0.5317346051841519,
-    0.27859638904914014,
-    1.7231046699486154,
-    0.840851262593859
+    5.167502946409972,
+    2.6270772296778384,
+    3.2020976927904075,
+    4.230999219105308,
+    9.26351785035964,
+    6.618317758672727
   ],
-  "check_rms_error_px": 1.0559874413858665,
-  "check_max_error_px": 1.7231046699486154,
+  "check_rms_error_px": 5.647629272783188,
+  "check_max_error_px": 9.26351785035964,
   "measurement": {
     "method": "Mean coordinate of selected cyan overlay pixels within authored narrow line windows",
     "threshold": "B>130, G>80, R<100, B>R+70, G>R+45 (8-bit RGB)",
@@ -642,6 +642,7 @@
     "Twelve control points from Q, T and V; six independent check points include both P and R components, U and the central unlabelled outline.",
     "No earlier floor raster transform was copied. Alignment residuals describe the existing colored trace, not a measured architectural survey.",
     "Largest check residual is at U (about 1.72 px); P-01 is about 1.44 px. Inspect those corners during review.",
-    "Original source images retain their native pixels and orientation. Original-photo homography and floor elevation remain unresolved."
+    "Original source images retain their native pixels and orientation. Original-photo homography and floor elevation remain unresolved.",
+    "v2 rebase: raster points were warped from the old trace frame and the axis-aligned fit was recomputed. Line-measurement windows describe the old frame. Warp: house-plan/_spatial-reference/v2-rebase/floor3.json"
   ]
 }

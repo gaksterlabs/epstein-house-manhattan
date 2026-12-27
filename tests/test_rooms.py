@@ -117,6 +117,7 @@ class PipelineTests(unittest.TestCase):
         # Synthetic floors own their display assets; do not inherit live overrides.
         floor.pop('editor_image',None)
         floor.pop('editor_layers',None)
+        floor.pop('v2_rebase',None);floor.pop('guides_image',None)
         floor.update(svg_to_source=[1,0,0,1,0,0],source_to_floor=None,floor_to_building=None,metric_status='unresolved',original_image=None)
         self.floor=floor
         save_json(self.root/'house-plan/_spatial-reference/floors.json',{'schema_version':'1.0.0','floors':[floor]})
@@ -128,6 +129,7 @@ class PipelineTests(unittest.TestCase):
         <text class="zcode" x="85" y="15">BB</text><text class="zcode" x="20" y="55">C</text></g></svg>'''
         path=self.root/floor['svg'];path.parent.mkdir(parents=True,exist_ok=True);path.write_text(svg,encoding='utf-8')
         image=Image.new('RGB',(100,100));image.putdata([(x%256,y%256,(x+y)%256) for y in range(100) for x in range(100)])
+        (self.root/floor['trace_image']).parent.mkdir(parents=True,exist_ok=True)
         image.save(self.root/floor['trace_image'])
         spaces=read_svg(path)['spaces'];counts={};bindings=[]
         for s in spaces:
@@ -147,8 +149,8 @@ class PipelineTests(unittest.TestCase):
     def test_new_reference_levels_start_empty_and_accept_first_owner_region(self):
         from room_boundaries import save_boundary, boundary_snapshot
         from rooms import load_spaces
-        for key, prefix, expected_dimensions in [('subcellar','SUBCELLAR',[1490,810]),
-                                                  ('floor7','F7',[860,1260]),('roof','ROOF',[1340,2260])]:
+        for key, prefix, expected_dimensions in [('subcellar','SUBCELLAR',[1600,2800]),
+                                                  ('floor7','F7',[1600,2800]),('roof','ROOF',[1600,2800])]:
             with self.subTest(floor=key):
                 level=next(copy.deepcopy(f) for f in config(PROJECT)[1] if f['key']==key)
                 for name in {level['svg'],level['trace_image']}:
@@ -397,7 +399,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(group['geometry_px']['coordinates']),3)
         box=group['bounding_box_px']
         with Image.open(self.root/'house-plan/_room-extracts/floor6/F6-II'/group['assets']['mask']) as mask:
-            for x,y,value in [(965,1700,0),(1100,1776,0),(500,1700,255),(1100,1700,255),(1100,1850,255)]:
+            for x,y,value in [(1091,1999,0),(1224,2071,0),(634,1999,255),(1224,1999,255),(1224,2142,255)]:
                 self.assertEqual(mask.getpixel((x-box[0],y-box[1])),value)
         self.assertEqual(by_id['F6-UNLABELLED-004']['spatial_classification'],'open_to_below')
         self.assertEqual(by_id['F6-UNLABELLED-005']['spatial_classification'],'exterior')
@@ -431,7 +433,7 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn('CELLAR-PP',by_id)
         unknown=by_id['CELLAR-UNLABELLED-001'];self.assertIsNone(unknown['source_label']);self.assertIsNone(unknown['logical_room_id'])
         for r in records:
-            self.assertEqual(r['source_image_dimensions_px'],[1400,2450])
+            self.assertEqual(r['source_image_dimensions_px'],[1600,2800])
             self.assertEqual(r['source']['efta_document_id'],'EFTA00001491')
             self.assertIsNone(r['transforms']['source_to_floor']);self.assertIsNone(r['transforms']['floor_to_building'])
             self.assertEqual(r['transforms']['metric_status'],'unresolved');self.assertIsNone(r['floor_elevation_m'])

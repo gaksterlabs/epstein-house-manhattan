@@ -2,63 +2,103 @@
   "schema_version": "1.0.0",
   "corrections": {
     "CELLAR-UNLABELLED-001": {
-      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              47.77,
-              1930.86
+              243.111872,
+              2136.069566
             ],
             [
-              661.37,
-              1931.66
+              764.922892,
+              2136.790154
             ],
             [
-              666.19,
-              2271.75
+              767.48021,
+              2448.363556
             ],
             [
-              45.09,
-              2268.87
+              238.208768,
+              2439.392971
             ],
             [
-              47.77,
-              1930.86
+              243.111872,
+              2136.069566
             ]
           ]
         ]
       },
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  47.77,
+                  1930.86
+                ],
+                [
+                  661.37,
+                  1931.66
+                ],
+                [
+                  666.19,
+                  2271.75
+                ],
+                [
+                  45.09,
+                  2268.87
+                ],
+                [
+                  47.77,
+                  1930.86
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "CELLAR-MM-01": {
-      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              61.67,
-              1087.14
+              255.575682,
+              1371.801177
             ],
             [
-              670.17,
-              1088.15
+              772.816168,
+              1373.504057
             ],
             [
-              668.52,
-              1912.65
+              771.027633,
+              2119.52632
             ],
             [
-              60.86,
-              1910.78
+              254.668214,
+              2117.567519
             ],
             [
-              61.67,
-              1087.14
+              255.575682,
+              1371.801177
             ]
           ]
         ]
@@ -132,133 +172,291 @@
           "review_status": "automatically_extracted",
           "reviewer": "MABO",
           "notes": "Corrected"
+        },
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  61.67,
+                  1087.14
+                ],
+                [
+                  670.17,
+                  1088.15
+                ],
+                [
+                  668.52,
+                  1912.65
+                ],
+                [
+                  60.86,
+                  1910.78
+                ],
+                [
+                  61.67,
+                  1087.14
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
         }
-      ]
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "CELLAR-LL-01": {
-      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              50.5,
-              738.9
+              246.965065,
+              1056.638628
             ],
             [
-              672.51,
-              740.21
+              774.722764,
+              1057.730111
             ],
             [
-              671.12,
-              1061.48
+              773.560011,
+              1348.630873
             ],
             [
-              54.4,
-              1068.83
+              249.379888,
+              1353.951458
             ],
             [
-              50.5,
-              738.9
+              246.965065,
+              1056.638628
             ]
           ]
         ]
       },
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  50.5,
+                  738.9
+                ],
+                [
+                  672.51,
+                  740.21
+                ],
+                [
+                  671.12,
+                  1061.48
+                ],
+                [
+                  54.4,
+                  1068.83
+                ],
+                [
+                  50.5,
+                  738.9
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "CELLAR-ADDED-01": {
-      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              889.21,
-              1038.81
+              959.189885,
+              1330.495153
             ],
             [
-              1356.49,
-              1037.25
+              1358.683227,
+              1331.201256
             ],
             [
-              1360.26,
-              1274.48
+              1362.010984,
+              1548.674526
             ],
             [
-              887.88,
-              1271.56
+              958.743562,
+              1544.29196
             ],
             [
-              889.21,
-              1038.81
+              959.189885,
+              1330.495153
             ]
           ]
         ]
       },
       "review_status": "manually_corrected",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  889.21,
+                  1038.81
+                ],
+                [
+                  1356.49,
+                  1037.25
+                ],
+                [
+                  1360.26,
+                  1274.48
+                ],
+                [
+                  887.88,
+                  1271.56
+                ],
+                [
+                  889.21,
+                  1038.81
+                ]
+              ]
+            ]
+          },
+          "review_status": "manually_corrected",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "CELLAR-JJ-03": {
-      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              1240.93,
-              565.41
+              1258.66465,
+              900.85156
             ],
             [
-              1359.14,
-              562.42
+              1361.091753,
+              898.12412
             ],
             [
-              1359.8944054465192,
-              706.1286288486983
+              1361.740019,
+              1029.711472
             ],
             [
-              1240.18,
-              707.19
+              1258.098092,
+              1030.661837
             ],
             [
-              1240.93,
-              565.41
+              1258.66465,
+              900.85156
             ]
           ]
         ]
       },
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1240.93,
+                  565.41
+                ],
+                [
+                  1359.14,
+                  562.42
+                ],
+                [
+                  1359.8944054465192,
+                  706.1286288486983
+                ],
+                [
+                  1240.18,
+                  707.19
+                ],
+                [
+                  1240.93,
+                  565.41
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "CELLAR-JJ-02": {
-      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              1085.11,
-              567.39
+              1125.965044,
+              902.604573
             ],
             [
-              1227.11,
-              567.84
+              1246.88059,
+              903.06773
             ],
             [
-              1233.3,
-              815.35
+              1252.456072,
+              1128.710409
             ],
             [
-              1079.64,
-              813.29
+              1121.339098,
+              1126.141089
             ],
             [
-              1085.11,
-              567.39
+              1125.965044,
+              902.604573
             ]
           ]
         ]
@@ -299,115 +497,373 @@
           "review_status": "automatically_extracted",
           "reviewer": "MABO",
           "notes": "Corrected"
+        },
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  1085.11,
+                  567.39
+                ],
+                [
+                  1227.11,
+                  567.84
+                ],
+                [
+                  1233.3,
+                  815.35
+                ],
+                [
+                  1079.64,
+                  813.29
+                ],
+                [
+                  1085.11,
+                  567.39
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
         }
-      ]
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "CELLAR-NN-02": {
-      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              890.78,
-              1737.23
+              961.23167,
+              1966.678936
             ],
             [
-              1353.58,
-              1743.35
+              1356.455831,
+              1975.942283
             ],
             [
-              1357.73,
-              2376.19
+              1360.220049,
+              2551.519403
             ],
             [
-              894.27,
-              2381.09
+              962.440119,
+              2550.404299
             ],
             [
-              890.78,
-              1737.23
+              961.23167,
+              1966.678936
             ]
           ]
         ]
       },
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  890.78,
+                  1737.23
+                ],
+                [
+                  1353.58,
+                  1743.35
+                ],
+                [
+                  1357.73,
+                  2376.19
+                ],
+                [
+                  894.27,
+                  2381.09
+                ],
+                [
+                  890.78,
+                  1737.23
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "CELLAR-OO-01": {
-      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              879.62,
-              1398.34
+              951.83833,
+              1659.791494
             ],
             [
-              1161.67,
-              1398.34
+              1192.86797,
+              1659.791494
             ],
             [
-              1162.99,
-              1725.81
+              1193.693526,
+              1958.839937
             ],
             [
-              886.08,
-              1723.09
+              957.252737,
+              1953.863881
             ],
             [
-              879.62,
-              1398.34
+              951.83833,
+              1659.791494
             ]
           ]
         ]
       },
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  879.62,
+                  1398.34
+                ],
+                [
+                  1161.67,
+                  1398.34
+                ],
+                [
+                  1162.99,
+                  1725.81
+                ],
+                [
+                  886.08,
+                  1723.09
+                ],
+                [
+                  879.62,
+                  1398.34
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     },
     "CELLAR-NN-01": {
-      "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
       "geometry_px": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              873.65,
-              1287.39
+              946.686919,
+              1557.633761
             ],
             [
-              1359.37,
-              1285.09
+              1361.779964,
+              1557.109434
             ],
             [
-              1363.16,
-              1729.96
+              1364.723982,
+              1963.748123
             ],
             [
-              1173.09,
-              1728.46
+              1202.307983,
+              1961.353795
             ],
             [
-              1171.81,
-              1377.84
+              1201.523226,
+              1641.05955
             ],
             [
-              873.65,
-              1377.62
+              946.686919,
+              1640.858413
             ],
             [
-              873.65,
-              1287.39
+              946.686919,
+              1557.633761
             ]
           ]
         ]
       },
       "review_status": "automatically_extracted",
       "reviewer": "MABO",
-      "notes": "Corrected"
+      "notes": "Corrected",
+      "history": [
+        {
+          "basis_sha256": "940dd43d599bf1dcb2b0f6405070ea82ad6614d8147abb511125529cfccee426",
+          "geometry_px": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [
+                  873.65,
+                  1287.39
+                ],
+                [
+                  1359.37,
+                  1285.09
+                ],
+                [
+                  1363.16,
+                  1729.96
+                ],
+                [
+                  1173.09,
+                  1728.46
+                ],
+                [
+                  1171.81,
+                  1377.84
+                ],
+                [
+                  873.65,
+                  1377.62
+                ],
+                [
+                  873.65,
+                  1287.39
+                ]
+              ]
+            ]
+          },
+          "review_status": "automatically_extracted",
+          "reviewer": "MABO",
+          "notes": "Corrected"
+        }
+      ],
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "CELLAR-KK-01": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              249.964119,
+              453.830669
+            ],
+            [
+              602.882847,
+              453.830669
+            ],
+            [
+              619.295086,
+              1016.186788
+            ],
+            [
+              256.088147,
+              1016.186788
+            ],
+            [
+              249.964119,
+              453.830669
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
+    },
+    "CELLAR-JJ-01": {
+      "review_status": "automatically_extracted",
+      "reviewer": "v2-rebase",
+      "notes": "v2 rebase: SVG-derived outline warped from the old trace frame. The source SVG and its binding are unchanged.",
+      "geometry_px": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              666.173798,
+              463.129038
+            ],
+            [
+              1361.742849,
+              469.563951
+            ],
+            [
+              1360.006945,
+              892.479238
+            ],
+            [
+              1119.67548,
+              892.479238
+            ],
+            [
+              1119.67548,
+              1027.445429
+            ],
+            [
+              670.267637,
+              1027.445429
+            ],
+            [
+              666.173798,
+              463.129038
+            ]
+          ]
+        ]
+      },
+      "basis_sha256": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
+      "basis_migration": {
+        "scheme": "v2-rebase",
+        "warp": "house-plan/_spatial-reference/v2-rebase/cellar.json",
+        "reason": "Frame change to the straightened v2 plan; geometry warped, review unchanged."
+      }
     }
-  }
+  },
+  "basis_migrations": [
+    {
+      "floor": "cellar",
+      "to": "dcd3560b30825803e3773cb54911c061d7b1223d8a2f4de3a0d6b55ffe7a2086",
+      "scheme": "v2-rebase",
+      "from_trace_sha256": "7a8fab49f4bdae077e334132d8e56ac045dc180ec69811b5dac212e4ac15304b"
+    }
+  ]
 }

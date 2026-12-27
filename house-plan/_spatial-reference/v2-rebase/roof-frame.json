@@ -1,0 +1,16 @@
+{
+  "floor_id": "ROOF",
+  "floor_key": "roof",
+  "about": "Registered editor frame after the v2 rebase: the master plan is the editor image.",
+  "editor_image": "house-plan/_base-floorplans-v2/9E71-roof-noguides.png",
+  "editor_image_sha256": "3838488d7ff9b7ae08eba93f84e865bb5f3c011ef14d6d523a6ea31504ff5c77",
+  "coordinate_frame": {
+    "basis_sha256": "d93119bfcc6d90fa3a2cc02619473776f778b7078913fbc6cd230bec489c67e3",
+    "dimensions_px": [
+      1600,
+      2800
+    ],
+    "trace_image": "house-plan/_base-floorplans-v2/9E71-roof-noguides.png",
+    "trace_sha256": "3838488d7ff9b7ae08eba93f84e865bb5f3c011ef14d6d523a6ea31504ff5c77"
+  }
+}

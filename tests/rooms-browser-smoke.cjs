@@ -393,7 +393,7 @@ const {spawn}=require('node:child_process');
     const cellar2019Count=await evaluate('state.floors.find(f=>f.key==="cellar").room_layouts["reconstructed-2019"].entities.length');
     assert.equal(await evaluate('$("room").options.length'),cellar2019Count,'default cellar dropdown uses the 2019 spaces');
     await evaluate("$('plan-layer').value='historic-labelled';$('plan-layer').dispatchEvent(new Event('change'))");
-    await until('$("floor-image").getAttribute("href")?.endsWith("cellar_historic_aligned.png")&&$("floor-image").dataset.loadedFloor==="cellar"','historic cellar reference');
+    await until('$("floor-image").getAttribute("href")?.endsWith("cellar_historic_aligned_v2.png")&&$("floor-image").dataset.loadedFloor==="cellar"','historic cellar reference');
     assert.equal(await evaluate('document.querySelector("#room").options.length'),catalogues.cellar.entities);
     await clickSpace('CELLAR-UNLABELLED-001');
     assert.equal(await evaluate('document.querySelectorAll("#overlays path").length'),catalogues.cellar.spaces);
@@ -416,7 +416,7 @@ const {spawn}=require('node:child_process');
     await until('document.querySelector("#floor-image")?.dataset.loadedFloor==="cellar"','cellar deep link');
     await evaluate("for(const key of ['floor1','floor6','cellar','floor5','floor4','floor3','floor2']){document.querySelector('#floor').value=key;document.querySelector('#floor').dispatchEvent(new Event('change'));}");
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor2"','rapid-switch image generation guard');
-    assert.ok(await evaluate('document.querySelector("#floor-image").getAttribute("href").includes("floor2_editor_base.png")'));
+    assert.ok(await evaluate('document.querySelector("#floor-image").getAttribute("href").includes("9E71-2nd-fbimarkup-noguides.png")'));
     await evaluate("document.querySelector('#floor').value='floor1';document.querySelector('#floor').dispatchEvent(new Event('change'));document.querySelector('#photo-filter').value='all';document.querySelector('#photo-filter').dispatchEvent(new Event('change'))");
     await until('document.querySelector("#floor-image").dataset.loadedFloor==="floor1"','restored first-floor reference');
     const chooseCollection=async id=>{

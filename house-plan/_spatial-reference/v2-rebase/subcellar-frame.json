@@ -1,0 +1,16 @@
+{
+  "floor_id": "SUBCELLAR",
+  "floor_key": "subcellar",
+  "about": "Registered editor frame after the v2 rebase: the master plan is the editor image.",
+  "editor_image": "house-plan/_base-floorplans-v2/9E71-subcellar-noguides.png",
+  "editor_image_sha256": "d822a86d6fb837842d31b31241ddfb7ebef1b54db5d218e1c1bd25107cdbad63",
+  "coordinate_frame": {
+    "basis_sha256": "22df0704794fc0f6c587e52e62f84365135cd5bb29d0a48a0cc4d3c17f282553",
+    "dimensions_px": [
+      1600,
+      2800
+    ],
+    "trace_image": "house-plan/_base-floorplans-v2/9E71-subcellar-noguides.png",
+    "trace_sha256": "d822a86d6fb837842d31b31241ddfb7ebef1b54db5d218e1c1bd25107cdbad63"
+  }
+}

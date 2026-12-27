@@ -140,7 +140,7 @@ function renderRoomLabels(editedId, editedGeometry) {
       }
       // Fit the actual glyph box inside the central clear area, including double letters.
       const glyph = text.getBBox(), diagonal = Math.hypot(glyph.width, glyph.height);
-      const scale = Math.min((floor.dimensions_px?.[0] || 1344) / 1344 * 1.4, point.radius * 1.7 / (diagonal || 1));
+      const scale = Math.min((floor.dimensions_px?.[0] || 1600) / 1600 * 1.4, point.radius * 1.7 / (diagonal || 1));
       text.setAttribute('transform', `translate(${point.x} ${point.y}) scale(${scale}) translate(${-glyph.x - glyph.width / 2} ${-glyph.y - glyph.height / 2})`);
     }
   }

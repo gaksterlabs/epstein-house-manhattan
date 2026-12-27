@@ -197,6 +197,7 @@ SUPPORT = [
     'tools/prepare_cellar_2019_plan.py', 'docs/cellar-layout-review.md',
     'docs/decisions/0045-cellar-2019-room-boundaries.md',
     'house-plan/_room-corrections/cellar.json', 'docs/room-cellar-report.md',
+    'tools/rebase_v2.py', 'tools/json_preserve.py', 'docs/v2-floorplan-rebase.md',
 ]
 SUPPORT += [f'house-plan/_reconstruction/{name}.json' for name in
             ['floor1', 'room-c', 'room-d', 'room-e', 'room-f', 'room-g', 'room-h', 'room-i', 'floor2', 'floor4', 'floor5', 'floor6',
@@ -231,6 +232,17 @@ def plan(root):
     for directory in ('_floor-coverings/materials', '_reconstruction/exterior-materials'):
         for p in sorted((root/'house-plan'/directory).glob('*.jpg')):
             rows.append({'target':p.relative_to(root).as_posix(),'sha256':sha256(p),'size_bytes':p.stat().st_size})
+    # The v2 master plans, overlays and guides that floors.json names, and the stored v2 warps.
+    floors=json.loads((root/'house-plan/_spatial-reference/floors.json').read_text(encoding='utf-8'))['floors']
+    images={f[k] for f in floors for k in ('trace_image','editor_image','guides_image') if f.get(k)}
+    images|={layer[k] for f in floors for layer in f.get('editor_layers',[]) for k in ('image','original_image') if layer.get(k)}
+    extra=sorted(n for n in images if n not in SUPPORT and n.startswith('house-plan/'))
+    extra+=sorted(p.relative_to(root).as_posix() for p in (root/'house-plan/_spatial-reference/v2-rebase').glob('*.json'))
+    listed={r['target'] for r in rows}
+    for name in extra:
+        if name not in listed:
+            p=safe_path(root,name); listed.add(name)
+            rows.append({'target':name,'sha256':sha256(p),'size_bytes':p.stat().st_size})
     names=root/'house-plan/_room-names.json'
     if names.exists():
         rows.append({'target':names.relative_to(root).as_posix(),'sha256':sha256(names),'size_bytes':names.stat().st_size})

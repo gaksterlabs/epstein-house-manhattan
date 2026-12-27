@@ -25,7 +25,7 @@
     "passage_ids": ["OBJ-2BF1786E34A6", "OBJ-386F4FA23B45"],
     "stair_marker_ids": ["OBJ-237E0C840923", "OBJ-7EE6D2A2B4AC", "OBJ-AD8DC8BFFD32"],
     "passage_head_m": 2.6,
-    "passage_extension_m": 0.25
+    "passage_extension_m": 0.26
   },
   "plan_only_openings": [
     "OBJ-6223FEEEEFE1",
@@ -579,20 +579,20 @@
       "boundary_cutouts_px": [
         [
           [
-            587.5,
-            679
+            721.552443,
+            994.722099
           ],
           [
-            733,
-            679
+            866.832126,
+            994.722099
           ],
           [
-            733,
-            781
+            866.832126,
+            1096.45511
           ],
           [
-            587.5,
-            781
+            721.552443,
+            1096.45511
           ]
         ]
       ],
@@ -745,12 +745,12 @@
           "label": "M toilet compartment partition",
           "endpoints_px": [
             [
-              236,
-              753.5
+              370.798466,
+              1068.729432
             ],
             [
-              236,
-              920
+              370.798466,
+              1234.568849
             ]
           ],
           "thickness_m": 0.22,
