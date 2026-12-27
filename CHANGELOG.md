@@ -19,6 +19,9 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Fixed
 
+- Keep the plan layer checkboxes on one line on wide screens, so the plan
+  keeps its full height. The boundary opacity slider now sits beside
+  **Boundaries**, with a **Boundary opacity** tooltip.
 - Make HTTPS URLs in the evidence editor's Object Index notes clickable.
 - Use the corrected A-106 walls, openings and slab in the furnished Floor 5
   overview and building walkthrough. Fit the estimated service flights and
