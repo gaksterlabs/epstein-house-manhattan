@@ -12,6 +12,9 @@
   let userView = false, outsideState = null;
   // Walk-through state: the controller, the study view to restore, and the shown levels.
   let walk = null, walkSaved = null, walkLevelCache = null;
+  // Immersive VR: the session adapter, the pavement start point and the desktop settings to restore.
+  let xr = null, vrActive = false, vrState = null, entrance = null;
+  const entranceLeaves = [];
   const interiorReview=data.focused_stair?null:data.floors.find(f=>f.key==='floor6')?.interior_wall_review;
   const wallReviewLegend=[];
   const wallReviewToggle=document.createElement('input');
@@ -62,9 +65,11 @@
   }
   function buildFloor(f,index) {
     const group=new THREE.Group(), walls=new THREE.Group(), infill=new THREE.Group(), closets=new THREE.Group(), objects=new THREE.Group(), cameras=new THREE.Group(), names=new THREE.Group();
+    // Opening markers and stair guides: study aids that VR hides.
+    const overlays=new THREE.Group();
     // Slabs, room surfaces and stairs: what a person can stand on in the walk-through.
     const ground=[];
-    groups.set(f.key,{group,walls,infill,closets,objects,cameras,names,ground});building.add(group);group.add(walls,infill,closets,objects,cameras,names);
+    groups.set(f.key,{group,walls,infill,closets,objects,cameras,names,ground,overlays});building.add(group);group.add(walls,infill,closets,objects,cameras,names,overlays);
     (f.slabs||[{polygons:f.floor,bottom_m:-f.slab_thickness_m,top_m:0}]).forEach(s=>{const m=mesh(s.polygons,s.bottom_m,s.top_m,slabMat);ground.push(m);group.add(m);});
     // Floor under door openings in thick walls, where the saved room outlines leave a gap in the slab.
     if(f.thresholds){const m=mesh(f.thresholds,-f.slab_thickness_m,0,slabMat);ground.push(m);group.add(m);}
@@ -91,18 +96,18 @@
     };
     f.openings.forEach(o=>{
       const feature=f.objects.find(a=>a.id===o.id), color=o.status.startsWith('unresolved')?'#ba7045':'#2d8c79',low=Math.min(0,o.bottom_m||0);
-      if(o.type==='open_space') group.add(line(o.points,.08,color,true));
+      if(o.type==='open_space') overlays.add(line(o.points,.08,color,true));
       else{
-        group.add(line(o.points,low+.08,color));
+        overlays.add(line(o.points,low+.08,color));
         const [a,b]=o.points, span=Math.hypot(b[0]-a[0],b[1]-a[1]);
         const marker=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.08,span),.07,.14),mat(color));
         marker.position.set((a[0]+b[0])/2,low+.055,-(a[1]+b[1])/2);marker.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);
-        identify(marker,f,{...(feature||o),status:o.status,host_ids:o.host_ids});group.add(marker);
+        identify(marker,f,{...(feature||o),status:o.status,host_ids:o.host_ids});overlays.add(marker);
       }
     });
     f.stairs.forEach(s=>{
       const z=s.elevation_offset_m||0;
-      s.polygons.forEach(p=>group.add(line(p.e,z+.055,s.color,true)));
+      s.polygons.forEach(p=>overlays.add(line(p.e,z+.055,s.color,true)));
       const marker=label(s.label,s.point[0],z+.36,-s.point[1],.48);names.add(marker);
     });
     for(const [kind,stair] of [['spiral',f.spiral_staircase],['service',f.service_staircase]])if(stair){
@@ -359,6 +364,10 @@
     const group=new THREE.Group();group.name='Photographic exterior study';group.visible=false;scene.add(group);
     const materials=new Map(),floorGroups=new Map();group.userData.floorGroups=floorGroups;
     const library=data.exterior_materials||{};
+    // The main street opening: its closed door panel and glazing bars give way to the open leaves in VR.
+    const main=data.exterior_facade.windows?.find(w=>w.plane==='front'&&w.door&&!w.service);
+    const inMain=p=>main&&p.plane==='front'&&['Exterior door','Window joinery'].includes(p.label)&&p.polygons.every(q=>q.e.every(([u,z])=>
+      Math.abs(u-main.center_m)<=main.width_m/2+.01&&z>=main.bottom_m-.01&&z<=main.top_m+.01));
     // Materials stay separate per level: each level has its own cutaway clipping plane.
     const material=(color,key,textureId)=>{
       const id=key+(textureId||color);
@@ -404,6 +413,7 @@
         geometry.computeVertexNormals();shape=new THREE.Mesh(geometry,material(p.color,key,textureId));
       }
       shape.name=p.label;floorGroup.add(shape);
+      if(inMain(p)){shape.userData.mainEntrance=true;entranceLeaves.push(shape);}
       if(p.plane==='surface'){
         const edges=new THREE.LineSegments(new THREE.EdgesGeometry(shape.geometry),new THREE.LineBasicMaterial({color:'#475758'}));
         edges.name=p.label+' seams';floorGroup.add(edges);
@@ -507,6 +517,16 @@
     wells.forEach(([a,b,low])=>nearWalk.push([b,face],[b,low],[a,low],[a,face]));
     nearWalk.push([x0,face],[x0,front],[west,front]);
     slab({e:nearWalk,h:[]},0,'sidewalk-concrete','#b3b0a8');
+    // Main entrance: the sunken landing behind the street doors faces this sidewalk.
+    const entry=f.detail?.entry_stairs?.[0];
+    if(entry&&entry.along==='y'&&entry.low_m<entry.head_m&&entry.low_m>face&&data.street_elevation_m!==undefined){
+      const [d0,d1]=entry.door_m,sill=-entry.drop_m-data.street_elevation_m;
+      // Derived surface: the plans leave no floor between the sidewalk edge and the landing, inside the door opening only.
+      const threshold=mesh([rect(d0,face-.02,d1,entry.low_m+.02)],depth,sill,mat('#d9d2c0'));
+      threshold.name='Main entrance threshold (derived)';threshold.userData.walkable=true;group.add(threshold);
+      // Start on the footpath three metres out from the facade, centred on the doors and facing them.
+      entrance={key:f.key,x:(d0+d1)/2,y:face-3,offset:data.street_elevation_m,yaw:0,face,door:[d0,d1],stair:entry};
+    }
     slab(rect(west,front-walk-kerb,east,front-walk),0,'curb-granite','#9a9a98');
     const asphaltTop=-.15;
     const asphalt=slab(rect(west,far,east,front-walk-kerb),asphaltTop,'asphalt','#4b4d50');
@@ -583,7 +603,10 @@
       g.objects.visible=$('#objects').checked;g.cameras.visible=$('#cameras').checked;g.names.visible=$('#labels').checked;
       if(g.serviceOutlines)g.serviceOutlines.visible=$('#service-outlines').checked;
       if(g.mechanical)g.mechanical.visible=$('#mechanical').checked;
+      g.overlays.visible=!vrActive;
     });
+    // The main street doors stand open in VR.
+    entranceLeaves.forEach(m=>{m.visible=!vrActive;});
     // Heights belong to the joined building: separated floors have no true spacing.
     const mark=$('#heights');mark.parentElement.hidden=!heights;mark.disabled=!heights||chosen!=='all'||mode!=='3d';
     if(heights)heights.visible=!mark.disabled&&mark.checked&&!$('#exploded').checked;
@@ -640,7 +663,7 @@
   }
   // Sidewalks and roadway, when the surroundings show. Ghost massing and trees are not ground.
   let streetGround=null;
-  const walkStreet=()=>surroundings?.visible?streetGround||(streetGround=surroundings.children.filter(m=>m.isMesh&&m.geometry.type==='ExtrudeGeometry'&&!m.name)):[];
+  const walkStreet=()=>surroundings?.visible?streetGround||(streetGround=surroundings.children.filter(m=>m.isMesh&&(m.userData.walkable||m.geometry.type==='ExtrudeGeometry'&&!m.name))):[];
   // Area centroid of a plan ring: [x, y, area].
   const centroid=ring=>{
     let a=0,x=0,y=0;
@@ -704,6 +727,8 @@
   }
   // spot is a picked floor point: {key, x, y, offset}. Without it the walk starts on the chosen or selected level.
   function setWalk(on,spot) {
+    // During VR the session owns the walk: leaving the walk ends the session, which then restores the desktop.
+    if(xr?.presenting){if(!on)xr.end();return false;}
     if(!walk||on===walk.active)return false;
     const button=$('#walk'),show=()=>{button.setAttribute('aria-pressed',String(walk.active));button.classList.toggle('active',walk.active);document.body.classList.toggle('walking',walk.active);updateWalkMap();};
     if(on){
@@ -733,6 +758,35 @@
     if(s.chosen!==chosen)setFloor(s.chosen);
     camera.fov=s.fov;camera.position.copy(s.position);controls.target.copy(s.target);camera.updateProjectionMatrix();controls.update();
     userView=s.userView;lastTop=s.lastTop;dirty=true;
+  }
+  // Immersive VR from the pavement: joined floors at their elevations, full walls, the exterior and the street.
+  // Cutaway, labels, camera markers, guides and the heights pole are hidden; their settings come back on exit.
+  const vrSettings={exterior:true,surroundings:true,labels:false,cameras:false,heights:false,'service-outlines':false,'street-level':false};
+  function prepareVR() {
+    if(!entrance||!walk)return {ok:false,reason:'This preview has no street entrance to start from.'};
+    issueUI?.cancelPlacement();
+    if(walk.active)setWalk(false);
+    vrState={boxes:Object.fromEntries(Object.keys(vrSettings).map(id=>[id,$('#'+id).checked])),hidden:[...hiddenLevels],review:wallReviewToggle.checked};
+    hiddenLevels.clear();syncLevelToggles();
+    Object.entries(vrSettings).forEach(([id,value])=>{$('#'+id).checked=value;});
+    wallReviewToggle.checked=false;vrActive=true;
+    const {key,x,y,offset,yaw}=entrance;
+    if(!setWalk(true,{key,x,y,offset,facing:{yaw,pitch:0}})){
+      restoreVR();
+      return {ok:false,reason:'The pavement start point has no clear, supported ground. Check the sidewalk and entrance geometry.'};
+    }
+    return {ok:true,spawn:{key,x,y,offset,yaw}};
+  }
+  function restoreVR() {
+    const s=vrState;vrState=null;if(!s)return;
+    vrActive=false;
+    setWalk(false);
+    Object.entries(s.boxes).forEach(([id,value])=>{$('#'+id).checked=value;});
+    wallReviewToggle.checked=s.review;
+    hiddenLevels.clear();s.hidden.forEach(k=>hiddenLevels.add(k));syncLevelToggles();writeRoute();
+    updateVisibility();
+    // The canvas may have changed size while the headset presented.
+    renderWidth=renderHeight=0;resize(true);dirty=true;
   }
   function selectFeature(f,feature) {
     updatePreviewLinks(f.key);
@@ -850,6 +904,7 @@
     issueUI?.render();resize();dirty=true;
   }
   function resize(preserveView=false) {
+    if(renderer?.xr.isPresenting)return;
     const width=host.clientWidth, height=host.clientHeight;
     if(!renderer||!width||!height||(width===renderWidth&&height===renderHeight))return;
     renderWidth=width;renderHeight=height;
@@ -863,7 +918,8 @@
     dirty=true;
   }
   function renderFrame() {
-    if(!dirty||mode!=='3d'||!renderWidth||!renderHeight)return;
+    // XR frames render in the animation loop, every frame.
+    if(!dirty||mode!=='3d'||!renderWidth||!renderHeight||renderer.xr.isPresenting)return;
     renderer.render(scene,camera);
     dirty=false;
   }
@@ -983,6 +1039,8 @@
   let lastIssuePin=-Infinity;
   try {
     renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.localClippingEnabled=true;renderer.outputEncoding=THREE.sRGBEncoding;renderer.setPixelRatio(Math.min(devicePixelRatio,2));host.append(renderer.domElement);
+    renderer.domElement.addEventListener('webglcontextlost',()=>{$('#webgl-lost').hidden=false;try{if(xr?.presenting)xr.end();}catch(e){console.error(e);}});
+    $('#webgl-reload').addEventListener('click',()=>location.reload());
     controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.12;controls.addEventListener('change',()=>{dirty=true;});controls.addEventListener('start',()=>{userView=true;});
     let down;
     renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
@@ -1007,17 +1065,35 @@
     const collision=createWalkCollision();
     data.floors.filter(f=>f.metric).forEach(f=>collision.addFloor(f.key,walkSegments(f)));
     walk=createWalkMode(THREE,{camera,dom:renderer.domElement,collision,levels:walkLevels,extraGround:walkStreet,
-      onChange:()=>{dirty=true;updateWalkMap();},onExit:()=>setWalk(false),onLevelKey:direction=>walk.changeLevel(direction,level=>walkSpots(level.floor)),
+      onChange:()=>{dirty=true;updateWalkMap();},onExit:()=>setWalk(false),onLevelKey:direction=>{if(!xr?.presenting)walk.changeLevel(direction,level=>walkSpots(level.floor));},
       onStatus:s=>{$('#view-title').textContent='Walk · '+s.text;$('#view-subtitle').textContent=walkHint;}});
     $('#walk').onclick=()=>setWalk(!walk.active);
     // Double-click a floor to stand there. Outside a walk, this starts one.
     renderer.domElement.addEventListener('dblclick',e=>{
-      if(mode!=='3d'||issueUI?.placing||performance.now()-lastIssuePin<550)return;
+      if(mode!=='3d'||issueUI?.placing||xr?.presenting||performance.now()-lastIssuePin<550)return;
       const spot=walk.pick(e.clientX,e.clientY);if(!spot)return;
       if(walk.active)walk.moveTo(spot.key,spot.x,spot.y,spot.offset);else setWalk(true,spot);
     });
   }
   $('#walk').hidden=!walk;
+  // Enter VR: a user click starts the session. Unavailability is explained on the button and on click.
+  const vrButton=$('#enter-vr'),vrPosture=$('#vr-posture'),vrNote=$('#vr-note');
+  const vrMessage=text=>{vrNote.textContent=text;vrNote.hidden=!text;};
+  if(walk&&entrance&&typeof createBuildingXR==='function'){
+    renderer.xr.enabled=true;
+    xr=createBuildingXR(THREE,{renderer,scene,camera,walk,prepare:prepareVR,restore:restoreVR,onMessage:vrMessage,
+      changeLevel:direction=>walk.changeLevel(direction,level=>walkSpots(level.floor))});
+    let vrReason='';
+    const check=()=>xr.availability().then(a=>{vrReason=a.ok?'':a.reason;vrButton.setAttribute('aria-disabled',String(!a.ok));
+      vrButton.title=a.ok?'Start on the East 71st Street footpath. Left stick moves, right stick turns 30°, hold Y to return to the footpath.':a.reason;});
+    check();navigator.xr?.addEventListener?.('devicechange',check);
+    vrButton.onclick=()=>{
+      if(xr.presenting){xr.end();return;}
+      if(vrReason){vrMessage(vrReason);return;}
+      xr.start(vrPosture.value);
+    };
+  }
+  vrButton.hidden=vrPosture.hidden=!xr;
   if(renderer&&data.review_issues&&location.protocol==='http:'&&location.hostname==='127.0.0.1'){
     issueUI=createBuildingIssues(THREE,{floors:data.floors.filter(f=>f.metric),snapshot:data.snapshot_sha256,
       groupForFloor:key=>groups.get(key)?.group,restoreView:restoreIssueView,repaint:()=>{dirty=true;},canPlace:()=>mode==='3d'});
@@ -1085,14 +1161,15 @@
     // Arrow keys travel over the ground plane. A moved view is the user's own, like a drag.
     const travel=createKeyTravel(THREE,{camera,controls,active:()=>mode==='3d'&&!walk?.active});
     // Paint at the final size before relying on animation frames, which pause in background tabs.
-    function animate(){
+    // One loop serves both: three.js drives it from the window, or from the XR session while the headset presents.
+    function animate(time,frame){
+      if(xr?.presenting){xr.frame(time,frame);renderer.render(scene,camera);return;}
       // The walker owns the camera; orbit controls would turn it back to their target.
       if(walk?.active){if(walk.step())dirty=true;}
       else{if(travel.step()){userView=true;dirty=true;}controls.update();}
       renderFrame();
-      requestAnimationFrame(animate);
     }
-    animate();
+    animate();renderer.setAnimationLoop(animate);
   }
   // BUILDING_PREVIEW_READY
 })();

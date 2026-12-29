@@ -205,6 +205,14 @@ door leaves do not block. See the
 [walk-through rules](docs/specifications/building-reconstruction.md#walk-through).
 Rebuild the preview to load it.
 
+For **House VR on Quest 3**, connect the headset by USB and double-click
+`3d-models\preview-vr.cmd`. Quest Browser opens the preview; select **Enter VR**
+to start on the East 71st Street footpath. Use the left stick to move, the right
+stick left or right to turn 30°, the right stick up or down to change floor, and
+hold Y to return to the footpath. Add `--wifi` to unplug the cable after the
+first connection. See
+[House VR setup, controls and checks](docs/house-vr.md).
+
 For **3D issues**, open the building preview from the local review server. In
 **Walk** or the 3D study, choose **Issues** → **Flag an issue**, or press **M**
 from the canvas. Click the affected surface, describe what should change, and

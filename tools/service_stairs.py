@@ -79,6 +79,38 @@ def access_connector(spec, floor):
     return bridge, dict(space_id=sid, status='Estimated level connector across the registration gap.', gap_m=distance)
 
 
+def access_lobby(spec, floor, core_space_id):
+    """The saved room just outside the landing gap, or an empty polygon.
+
+    The estimated enclosure can overlap the saved service corridor or lobby that leads to the stair. That room
+    is open floor, so enclosure walls inside it are left out and the corridor reaches the landing.
+    """
+    door = Point(placed_point(spec, (0, -spec['length_m']/2 - .2)))
+    for s in floor['spaces']:
+        if s['id'] != core_space_id and geometry(s['polygons']).contains(door):
+            return geometry(s['polygons'])
+    return Polygon()
+
+
+def clear_passages(floor, rects, head_m=2.1):
+    """Clear walls below door height inside explicit plan rectangles and lay floor there. Returns the cleared area."""
+    cut = unary_union([box(*r) for r in rects])
+    walls = []
+    for w in floor['walls']:
+        g = geometry(w['polygons'])
+        if w['bottom_m'] >= head_m or not g.intersects(cut):
+            walls.append(w)
+            continue
+        rest = g.difference(cut)
+        if not rest.is_empty:
+            walls.append({**w, 'polygons': serialize_polygons(rest)})
+        if w['top_m'] > head_m:
+            walls.append({**w, 'bottom_m': head_m, 'polygons': serialize_polygons(g.intersection(cut))})
+    floor['walls'] = walls
+    floor['floor'] = serialize_polygons(geometry(floor['floor']).union(cut).difference(geometry(floor['voids'])))
+    return cut
+
+
 def flight_treads(spec, count, corners, reverse=False):
     """Two quarter-turn winder groups joined by a straight run; no plan gaps."""
     width, length, lane = spec['width_m'], spec['length_m'], spec['flight_width_m']
@@ -236,8 +268,9 @@ def attach_stairs(floors, spec):
         f['walls'] = walls
         fitted = coordinated.get(target) or arriving.get(f['key'])
         access_cut = fitted_access(spec, fitted) if fitted else Polygon()
+        lobby = access_lobby(spec, f, core['space_id'])
         f['walls'].append(dict(bottom_m=0, top_m=height,
-                               polygons=serialize_polygons(enclosure(spec).difference(access_cut))))
+                               polygons=serialize_polygons(enclosure(spec).difference(access_cut).difference(lobby))))
         core.update(polygons=serialize_polygons(cut), point=spec['center_m'], opening=not cut.is_empty,
                     status='Estimated service route; floor landing retained')
         original = geometry(source['polygons'])
@@ -250,6 +283,12 @@ def attach_stairs(floors, spec):
                                 note='Estimated common envelope; saved source regions and authored coordinates unchanged.')
         if fitted:
             f['service_fit']['adjacent_landing_access'] = serialize_polygons(access_cut)
+        if not lobby.is_empty:
+            f['service_fit']['open_to_lobby'] = serialize_polygons(enclosure(spec).intersection(lobby))
+        if rects := spec.get('access_passages_m', {}).get(f['key']):
+            cut = clear_passages(f, rects)
+            f['service_fit']['estimated_passages'] = serialize_polygons(cut)
+            f['warnings'].append(f'Service stair access: {len(rects)} estimated passage(s) cleared to 2.1 m; review against the plans.')
         f['warnings'].append(f"Service stair estimate extends {f['service_fit']['outside_saved_region_m2']:.2f} m² beyond the saved region; compare the source outline.")
         if not spec['levels'][f['key']].get('target'):
             f['warnings'].append(spec['upper_termination_note'])

@@ -166,7 +166,7 @@ const {pathToFileURL} = require('node:url');
       const samples=f.service_staircase.samples.slice(0,2).map(s=>s.point);
       return {
         dining:run([9.60446,21.51172],[[8.65,21.48],[9.62,21.48]]),
-        service:run([10.68479,19.82187],[[10.8,19.36],[12.12,19.36],[12.12,19.79],[13.73,19.79],[13.73,19.12],...samples]),
+        service:run([10.68479,19.82187],[[10.8,19.36],[12.12,19.36],[13.73,19.45],[13.73,19.12],...samples]),
         stairHeight:T.base(f.key)+f.service_staircase.samples[1].z_m};})()`);
     assert.ok(floor1Passages.dining.placed&&floor1Passages.dining.reached===floor1Passages.dining.count,
       `Walk passes between the kitchen and Room F in both directions: ${JSON.stringify(floor1Passages.dining)}`);

@@ -95,7 +95,8 @@ function createWalkMode(THREE,options){
   const ray=new THREE.Raycaster(),origin=new THREE.Vector3(),down=new THREE.Vector3(0,-1,0),up=new THREE.Vector3(0,1,0);
   const state={x:0,y:0,feet:0,shown:0,yaw:0,pitch:0};
   const keys=new Set(),near=[];
-  let active=false,last=0,fast=false,drag=null,status='';
+  // cameraHeld: another controller (the WebXR rig) owns the camera; the walker keeps the body and the status.
+  let active=false,last=0,fast=false,drag=null,status='',cameraHeld=false;
   const bindings={KeyW:'ahead',ArrowUp:'ahead',KeyS:'back',ArrowDown:'back',KeyA:'left',KeyD:'right',ArrowLeft:'turnLeft',ArrowRight:'turnRight'};
   const typing=e=>e.target.closest?.('input:not([type=checkbox]),textarea,select,[contenteditable]:not([contenteditable="false"])');
 
@@ -157,9 +158,18 @@ function createWalkMode(THREE,options){
     return moved;
   }
   function apply(){
-    camera.rotation.order='YXZ';camera.rotation.set(state.pitch,state.yaw,0);
-    camera.position.set(state.x,state.shown+eye,-state.y);
+    if(!cameraHeld){
+      camera.rotation.order='YXZ';camera.rotation.set(state.pitch,state.yaw,0);
+      camera.position.set(state.x,state.shown+eye,-state.y);
+    }
     onChange();report();
+  }
+  // The shown floor height follows the feet smoothly over steps. Returns true when it moved.
+  function settle(seconds){
+    const gap=state.feet-state.shown;
+    if(Math.abs(gap)<=1e-4)return false;
+    state.shown+=Math.abs(gap)<.002?gap:gap*(1-Math.exp(-seconds*14));
+    return true;
   }
   const inside=(polygons,x,y)=>polygons.some(p=>{
     const within=r=>{let hit=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])hit=!hit;}return hit;};
@@ -217,12 +227,13 @@ function createWalkMode(THREE,options){
     if(!active||!place(key,x,y,offset))return false;
     apply();return true;
   }
-  // Go to the next shown level, at the same plan point where that is free.
+  // Go to the next shown level, at the same plan point where that is free. The ground must be that level's
+  // own floor (offset 0), not a lower surface such as the street seen through it.
   function changeLevel(direction,spots){
     const all=levels(),here=current(),target=all[all.indexOf(here)+direction];
     if(!active||!target)return false;
     const options=[[state.x,state.y],...spots(target)];
-    if(!options.some(p=>place(target.key,p[0],p[1])))return false;
+    if(!options.some(p=>place(target.key,p[0],p[1],0)))return false;
     apply();return true;
   }
   // Floor point under the pointer: the first surface that faces up, where no wall stands in front of it.
@@ -255,9 +266,7 @@ function createWalkMode(THREE,options){
       const fx=-Math.sin(state.yaw),fy=Math.cos(state.yaw),length=Math.hypot(ahead,across),reach=(fast?runSpeed:speed)*seconds/length;
       if(travel((fx*ahead+fy*across)*reach,(fy*ahead-fx*across)*reach))changed=true;
     }
-    // The eye follows the feet smoothly over steps.
-    const gap=state.feet-state.shown;
-    if(Math.abs(gap)>1e-4){state.shown+=Math.abs(gap)<.002?gap:gap*(1-Math.exp(-seconds*14));changed=true;}
+    if(settle(seconds))changed=true;
     if(changed)apply();
     return changed;
   }
@@ -292,6 +301,8 @@ function createWalkMode(THREE,options){
     state.shown=state.feet;if(active)apply();
     return {reached:Math.hypot(x-state.x,y-state.y)<.05,x:state.x,y:state.y,feet:state.feet};
   }
-  return {start,stop,step,moveTo,changeLevel,pick,walkTo,obstacle,state,eye,get active(){return active;},get status(){return status;},get level(){return current();}};
+  // travel, settle, refresh and hold let another input source (the WebXR controllers) drive the same body.
+  return {start,stop,step,moveTo,changeLevel,pick,walkTo,obstacle,travel,settle,refresh:apply,hold:v=>{cameraHeld=Boolean(v);},
+    state,eye,get active(){return active;},get status(){return status;},get level(){return current();}};
 }
 if(typeof module!=='undefined')module.exports={createWalkCollision,createWalkMode};

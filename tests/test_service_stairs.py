@@ -138,6 +138,33 @@ class ServiceGeometryTests(unittest.TestCase):
         self.assertTrue(blocked(2.5),'Existing lintel remains above the doorway')
 
 
+    def test_enclosure_opens_into_the_saved_lobby_and_passages_clear_to_door_height(self):
+        spec=copy.deepcopy(self.spec)
+        spec.update(center_m=[0,0],levels={'lower':dict(target='upper',risers=[8,8,8,8],corner_risers=2)},
+                    access_space_ids={},access_passages_m={'lower':[[-3,2.2,-2.4,2.8]]})
+        p=plan(spec)
+        polys=serialize_polygons
+        x0,y0,x1,y1=p['envelope'].bounds
+        lobby=box(x0-.8,y1-.6,x1-.1,y1+.45)
+        lower=dict(key='lower',metric=True,elevation_m=0,warnings=[],slab_thickness_m=.18,
+                   floor=polys(box(-3,-3,3,3)),voids=[],counts={},vertical_bounds_m=[-.18,3],
+                   spaces=[dict(id='core',polygons=polys(p['envelope'])),dict(id='lobby',polygons=polys(lobby))],
+                   stairs=[dict(system='service',space_id='core',polygons=polys(p['well']))],
+                   walls=[dict(bottom_m=0,top_m=3,polygons=polys(box(-3.2,2.4,-2.2,2.6)))])
+        upper=dict(key='upper',metric=True,elevation_m=5.2,floor=[],slab_thickness_m=.18)
+        attach_stairs([lower,upper],spec)
+        enclosure_wall=geometry(lower['walls'][-1]['polygons'])
+        self.assertFalse(enclosure_wall.intersects(box(x0-.1,y1-.5,x1-.2,y1+.1).intersection(lobby.buffer(-.01))),
+                         'No enclosure wall inside the saved lobby')
+        self.assertTrue(enclosure_wall.covers(Point(x0,y0+.3)),'The far walls stay')
+        self.assertIn('open_to_lobby',lower['service_fit'])
+        def blocked(x,y,z):
+            return any(w['bottom_m']<z<w['top_m'] and geometry(w['polygons']).covers(Point(x,y)) for w in lower['walls'])
+        self.assertFalse(blocked(-2.7,2.5,1),'The passage is clear at walking height')
+        self.assertTrue(blocked(-2.7,2.5,2.5),'Wall stays above door height')
+        self.assertTrue(blocked(-2.3,2.5,1),'Wall outside the passage stays')
+        self.assertTrue(any('estimated passage' in w for w in lower['warnings']))
+
 class ServiceBuildingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

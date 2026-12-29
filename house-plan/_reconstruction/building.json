@@ -838,6 +838,11 @@
       "floor5": "F5-ADDED-06",
       "floor6": "F6-ADDED-04"
     },
+    "access_passages_m": {
+      "cellar": [[13.15, 19.45, 13.5, 20.12]],
+      "floor7": [[11.5, 19.7, 12.4, 20.45]]
+    },
+    "access_passages_note": "Estimated 2026-12-29 for walk access. Cellar: the landing gap opens onto a strip outside every saved room; the passage joins it to CELLAR-JJ-02. Floor 7: Door_03 leads west to no modelled floor, and two room-outline walls close the vestibule from F7-ADDED-05; the passage joins them north of the vestibule. Review against the plans.",
     "roof_reference_spaces": {
       "floor6": [
         "F6-UNLABELLED-002"

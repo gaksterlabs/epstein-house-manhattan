@@ -19,6 +19,10 @@ from reconstruct_room import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
+# Lower-level walls stay below a sunken entry landing and below its threshold out to the street, this far beyond the landing.
+ENTRY_THRESHOLD_REACH_M = 1.0
+# Near a stair or a well, walls rise to the floor above's surface; near a grand-stair well, to their full height.
+STAIR_SHAFT_MARGIN_M = 0.4
 
 
 def ring_segments(geometry):
@@ -598,6 +602,13 @@ def clear_entry_pits(floors):
             ends, side = sorted([stair['low_m'], stair['head_m']]), stair['side_m']
             pit = (box(side[0], ends[0], side[1], ends[1]) if stair['along'] == 'y'
                    else box(ends[0], side[0], ends[1], side[1])).buffer(stair['wall_m'] / 2, join_style=2)
+            # The threshold under the street doors, from the landing out through the front wall, door width only.
+            if stair.get('door_m'):
+                out = 1 if stair['low_m'] > stair['head_m'] else -1
+                reach = sorted([stair['low_m'], stair['low_m'] + out * ENTRY_THRESHOLD_REACH_M])
+                door = stair['door_m']
+                pit = pit.union(box(door[0], reach[0], door[1], reach[1]) if stair['along'] == 'y'
+                                else box(reach[0], door[0], reach[1], door[1]))
             underside = floor['elevation_m'] - stair['drop_m'] - stair['slab_m']
             for lower in levels:
                 cap = underside - lower['elevation_m']
@@ -618,6 +629,39 @@ def clear_entry_pits(floors):
                             layers.append({**wall, 'top_m': cap, 'polygons': serialize_polygons(inside)})
                     if key in lower:
                         lower[key] = layers
+
+
+def cap_storeys(floors):
+    """Stop every wall at the floor above, so that no wall shows through it or fills its doorways.
+
+    Walls stop under the slab of the floor above. Within STAIR_SHAFT_MARGIN_M of a stair or a well, they stop
+    at the floor above's surface, so shaft walls close the slab edge. Only walls around a grand-stair well
+    keep their full height: there the floor above relies on the double-height hall walls.
+    """
+    levels = sorted((f for f in floors if f['metric']), key=lambda f: f['elevation_m'])
+    outline = lambda polygons: unary_union([Polygon(p['e'], p.get('h', [])) for p in polygons or []])
+    for floor, upper in zip(levels, levels[1:]):
+        storey = upper['elevation_m'] - floor['elevation_m']
+        ceiling = storey - upper.get('slab_thickness_m', 0)
+        stairs = [s for level in (floor, upper) for s in level.get('stairs', [])]
+        wells = unary_union([outline(level.get('voids')) for level in (floor, upper)])
+        shafts = unary_union([outline(s.get('polygons')) for s in stairs] + [wells]).buffer(STAIR_SHAFT_MARGIN_M, join_style=2)
+        grand = outline(upper.get('voids')).intersection(
+            unary_union([outline(s.get('polygons')) for s in stairs if s.get('system') == 'grand']))
+        halls = grand.buffer(STAIR_SHAFT_MARGIN_M, join_style=2) if grand.area > 1e-9 else Polygon()
+        for key in ('walls', 'stacked_wall_infill'):
+            layers = []
+            for wall in floor.get(key, []):
+                if wall['top_m'] <= ceiling + 1e-9:
+                    layers.append(wall)
+                    continue
+                rest = outline(wall['polygons'])
+                for zone, top in ((halls, wall['top_m']), (shafts, min(wall['top_m'], storey)), (None, ceiling)):
+                    part = rest if zone is None else rest.intersection(zone)
+                    rest = rest.difference(part) if zone is not None else Polygon()
+                    if part.area > 1e-9 and wall['bottom_m'] < top - 1e-9:
+                        layers.append({**wall, 'top_m': top, 'polygons': serialize_polygons(part)})
+            floor[key] = layers
 
 
 def join_floor_walls(floors, minimum_heights):
@@ -740,6 +784,7 @@ def build(bundle, root=ROOT):
     join_floor_walls(floors, minimum_heights)
     attach_court_roofs(floors, cfg.get('court_roofs'))
     clear_entry_pits(floors)
+    cap_storeys(floors)
     if bundle.get('subcellar_mechanical') and cfg.get('subcellar_mechanical'):
         # Traced ducts, piping and plant; plan positions approximate, heights assumed.
         from subcellar_mechanical import building_layer
@@ -805,7 +850,7 @@ def write(root, output, bundle, scene, preview_catalog=None):
     snapshots = output / 'snapshots'; snapshots.mkdir(exist_ok=True)
     (snapshots / f'{token}.json').write_bytes(snapshot_bytes)
     (output / 'scene.json').write_bytes(json_bytes(scene))
-    build_sources = ['tools/reconstruct_building.py', 'tools/plan_object_types.py', 'tools/reconstruct_benchtops.py', 'tools/building-preview.html', 'tools/building-preview.js', 'tools/building-walk.js', 'tools/preview_navigation.py',
+    build_sources = ['tools/reconstruct_building.py', 'tools/plan_object_types.py', 'tools/reconstruct_benchtops.py', 'tools/building-preview.html', 'tools/building-preview.js', 'tools/building-walk.js', 'tools/building-xr.js', 'tools/preview_navigation.py',
                      'tools/building-issues.js', 'tools/spiral_stairs.py', 'tools/service_stairs.py', 'tools/building_facade.py',
                      'tools/subcellar_mechanical.py', 'tools/floor_materials.py', 'tools/floor-covering-materials.js']
     if bundle.get('floor1_study'):
@@ -879,7 +924,7 @@ def write(root, output, bundle, scene, preview_catalog=None):
                    # Packaged releases stay self-contained; only working builds link to the local editor.
                    editor_url=None if preview_catalog is not None else 'http://127.0.0.1:8765/'))
     client = '\n'.join((root / p).read_text(encoding='utf-8') for p in [
-        'tools/floor-covering-materials.js', 'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js', 'tools/building-walk.js', 'tools/building-issues.js', 'tools/building-preview.js'])
+        'tools/floor-covering-materials.js', 'tools/reconstruction-furnishings.js', 'tools/reconstruction-geometry.js', 'tools/building-walk.js', 'tools/building-xr.js', 'tools/building-issues.js', 'tools/building-preview.js'])
     page = template.replace('/* LIBRARIES */', scripts[0] + '\n' + scripts[1]).replace('/* BUILDING_DATA */',
         'const BUILDING_STUDY = ' + json.dumps(display, ensure_ascii=False, allow_nan=False).replace('<', '\\u003c') + ';').replace(
         '/* CLIENT */', client)

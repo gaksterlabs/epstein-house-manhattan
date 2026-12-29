@@ -11,7 +11,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from reconstruct_building import attach_court_roofs, attach_street_doors, build, clear_entry_pits, candidate_opening, connect_grand_stair, door_thresholds, floor_scene, join_floor_walls, layers, metric, stair_core
+from reconstruct_building import attach_court_roofs, attach_street_doors, build, cap_storeys, clear_entry_pits, candidate_opening, connect_grand_stair, door_thresholds, floor_scene, join_floor_walls, layers, metric, stair_core
 
 
 class BuildingGeometryTests(unittest.TestCase):
@@ -513,6 +513,47 @@ class BuildingGeometryTests(unittest.TestCase):
         self.assertTrue(any(w['top_m'] == 2.1 and area(w) > .5 for w in lower['walls']))
         self.assertTrue(any(w['top_m'] == cap and w['bottom_m'] == 2.1 and area(w) > .5 for w in lower['walls']))
         self.assertTrue(any(w['top_m'] == 3.8 and area(w) < 1e-9 for w in lower['stacked_wall_infill']))
+
+    def test_walls_stop_at_the_floor_above_and_only_grand_stair_halls_rise_through_it(self):
+        square = lambda a, b, c, d: [{'e': [[a, b], [c, b], [c, d], [a, d]], 'h': []}]
+        lower = {'key': 'floor1', 'metric': True, 'elevation_m': 0, 'slab_thickness_m': .2,
+                 'stairs': [{'system': 'service', 'polygons': square(10, 0, 12, 4)},
+                            {'system': 'grand', 'polygons': square(3, .3, 5, 2)}], 'voids': [],
+                 'walls': [{'bottom_m': 0, 'top_m': 8, 'kind': 'red markup', 'polygons': square(0, 0, 14, .2)},
+                           {'bottom_m': 5.5, 'top_m': 8, 'polygons': square(0, 6, 1, 6.2)},
+                           {'bottom_m': 0, 'top_m': 3, 'polygons': square(0, 8, 14, 8.2)}],
+                 'stacked_wall_infill': [{'bottom_m': 3, 'top_m': 4.8, 'polygons': square(0, 8, 14, 8.2)}]}
+        upper = {'key': 'floor2', 'metric': True, 'elevation_m': 5, 'slab_thickness_m': .2, 'stairs': [],
+                 'voids': square(3, .3, 5, 2), 'walls': [{'bottom_m': 0, 'top_m': 9, 'polygons': square(0, 0, 1, .2)}]}
+        top_walls = deepcopy(upper['walls'])
+        cap_storeys([upper, lower])
+        footprint = lambda w: unary_union([Polygon(p['e'], p['h']) for p in w['polygons']])
+        top_over = lambda area: max(w['top_m'] for w in lower['walls'] if footprint(w).intersection(area).area > .05)
+        self.assertEqual(top_over(box(3.2, 0, 4.8, .2)), 8)      # grand-stair hall: full height
+        self.assertEqual(top_over(box(10.2, 0, 11.8, .2)), 5)    # service stair: up to the floor above
+        self.assertEqual(top_over(box(6, 0, 8, .2)), 4.8)        # elsewhere: under the slab
+        self.assertFalse(any(footprint(w).intersection(box(0, 6, 1, 6.2)).area > 1e-9 for w in lower['walls']))
+        self.assertTrue(any(w['top_m'] == 3 for w in lower['walls']))
+        self.assertEqual(len(lower['stacked_wall_infill']), 1)
+        self.assertEqual(upper['walls'], top_walls)
+
+    def test_sunken_entry_caps_lower_walls_under_the_threshold_door_width_only(self):
+        square = lambda a, b, c, d: [{'e': [[a, b], [c, b], [c, d], [a, d]], 'h': []}]
+        upper = {'key': 'floor1', 'metric': True, 'elevation_m': 0, 'detail': {'entry_stairs': [{
+            'along': 'y', 'low_m': 0, 'foot_m': 2, 'head_m': 4, 'side_m': [0, 3], 'door_m': [1, 2],
+            'wall_m': .2, 'drop_m': 1.3, 'slab_m': .2}]}}
+        lower = {'key': 'cellar', 'metric': True, 'elevation_m': -4,
+                 'walls': [{'bottom_m': 0, 'top_m': 3, 'polygons': square(-2, -.6, 8, -.5)},
+                           {'bottom_m': 0, 'top_m': 3, 'polygons': square(-2, -1.6, 8, -1.5)}]}
+        beyond = deepcopy(lower['walls'][1])
+        clear_entry_pits([upper, lower])
+        footprint = lambda w: unary_union([Polygon(p['e'], p['h']) for p in w['polygons']])
+        threshold = box(1, -1, 2, 0)
+        tall = [w for w in lower['walls'] if w['top_m'] > 2.5 + 1e-9]
+        self.assertTrue(all(footprint(w).intersection(threshold).area < 1e-9 for w in tall))
+        self.assertTrue(any(w['top_m'] == 3 and footprint(w).intersection(box(-2, -.6, 1, -.5)).area > .2 for w in tall))
+        self.assertTrue(any(w['top_m'] == 2.5 and footprint(w).intersection(threshold).area > .05 for w in lower['walls']))
+        self.assertIn(beyond, lower['walls'])
 
 
 if __name__ == '__main__':
