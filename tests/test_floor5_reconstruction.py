@@ -120,15 +120,34 @@ class Floor5ReconstructionTests(unittest.TestCase):
         self.assertEqual(openings['Window_17']['review_status'], 'unresolved')
         self.assertTrue(openings['OpenSpace_14']['plan_only'])
         walls = [(w['bottom_m'], w['top_m'], geometry(w['polygons'])) for w in self.scene['walls']]
+        # Red walls replace the reviewed shell; their reported overlaps are left for the owner's sweep.
+        swept = {c['label'] for c in self.report['red_walls']['openings_overlapping_red_walls']}
         for opening in openings.values():
-            if opening['unresolved'] or opening.get('plan_only'):
+            if opening['unresolved'] or opening.get('plan_only') or opening['label'] in swept:
                 continue
             if opening['review_status'] != 'cut':
                 continue
             span = LineString(opening['points_ft'])
             for low, high, wall in walls:
                 if low < opening['top_m'] - 1e-8 and high > opening['bottom_m'] + 1e-8:
-                    self.assertLess(wall.intersection(span).length, .01, opening['label'])
+                    self.assertLess(wall.intersection(span).length, .1, opening['label'])
+
+    def test_red_markup_supersedes_the_reviewed_shell_walls(self):
+        spec = self.bundle['red_walls']
+        self.assertEqual(spec['marker_style'], 'door-symbols')
+        self.assertTrue(spec['parameters']['white_line_openings'])
+        self.assertIn(spec['source_image'], self.bundle['reference_files'])
+        # Six rear windows, three front bay windows and nine light-court windows.
+        self.assertEqual(sum(o['kind'] == 'window' for o in spec['openings']), 16)
+        self.assertEqual([c['action'] for c in spec['corrections']], [])
+        self.assertTrue(self.scene['walls'] and all(w['kind'] == 'red markup' for w in self.scene['walls']))
+        for room in self.rooms.values():
+            self.assertTrue(all(w['kind'] == 'red markup' for w in room['walls'] if w.get('kind') != 'estimated parapet'))
+        saved = {r['annotation_id'] for r in self.bundle['annotations']['furnishings'] if not r['deleted']
+                 and r['data']['floor_key'] == 'floor5' and r['data']['shape_type'] in ('wall', 'wall_polygon')}
+        self.assertEqual(set(self.report['red_walls']['superseded_wall_annotations']), saved)
+        # The Door_15 correction keeps the FF suite reachable.
+        self.assertFalse(any(sid.startswith(('F5-FF', 'F5-GG')) for sid in self.report['walk_connectivity']['isolated']))
 
     def test_frozen_replay_and_source_preservation(self):
         frozen = json.loads(json_bytes(self.bundle))

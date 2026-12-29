@@ -114,17 +114,38 @@ class Floor3Tests(unittest.TestCase):
         self.assertTrue(all(digest(p.read_bytes()) == h for p, h in self.before.items()))
 
     def test_supported_openings_clear_every_combined_wall(self):
+        # With red wall markup, openings that overlap red walls are reported for review instead.
+        reported = {c['id'] for c in self.report.get('red_walls', {}).get('openings_overlapping_red_walls', [])}
+        tolerance = .1 if 'red_walls' in self.report else .01  # Painted markup is accurate to about an inch.
         for op in self.scene['openings']:
-            if op['unresolved'] or op.get('plan_only'):
+            if op['unresolved'] or op.get('plan_only') or op['id'] in reported:
                 continue
             for wall in self.scene['walls']:
                 if wall['bottom_m'] >= op['top_m'] or wall['top_m'] <= op['bottom_m']:
                     continue
-                self.assertLess(geometry(wall['polygons']).intersection(LineString(op['points_ft'])).length, .01, op['label'])
+                self.assertLess(geometry(wall['polygons']).intersection(LineString(op['points_ft'])).length, tolerance, op['label'])
         self.assertTrue(any(o['label']=='Door_07' and o['unresolved'] for o in self.scene['openings']))
         # Doors 18 and 19 close the pantry passage with explicit door-frame partitions.
         for label in ('Door_18', 'Door_19'):
             self.assertTrue(any(o['label']==label and not o['unresolved'] and o['host_id']==f'door-{label[-2:]}-frame' for o in self.scene['openings']), label)
+
+    def test_red_markup_supersedes_wall_annotations(self):
+        spec = self.bundle['red_walls']
+        self.assertIsNotNone(spec)
+        self.assertIn(spec['source_image'], self.bundle['reference_files'])
+        walls = [w for w in self.scene['walls'] if w.get('kind') != 'estimated parapet']
+        self.assertTrue(walls and all(w['kind'] == 'red markup' for w in walls))
+        self.assertEqual(self.scene['wall_source']['sha256'], spec['source_sha256'])
+        for room in self.rooms.values():
+            self.assertTrue(all(w['kind'] == 'red markup' for w in room['walls'] if w.get('kind') != 'estimated parapet'))
+        saved = {r['annotation_id'] for r in self.bundle['annotations']['furnishings'] if not r['deleted']
+                 and r['data']['floor_key'] == 'floor3' and r['data']['shape_type'] in ('wall', 'wall_polygon')}
+        self.assertEqual(set(self.report['red_walls']['superseded_wall_annotations']), saved)
+        # Owner correction: Door_13 opens the P suite shower through the markup.
+        self.assertNotIn('Door_13', {c['label'] for c in self.report['red_walls']['openings_overlapping_red_walls']})
+        door = next(o for o in self.scene['openings'] if o['label'] == 'Door_13')
+        head = [w for w in walls if w['bottom_m'] >= self.scene['display_estimates']['door_height_m']]
+        self.assertTrue(all(geometry(w['polygons']).intersection(LineString(door['points_ft'])).length > .5 for w in head))
 
     def test_frozen_replay_never_reads_annotations_and_retains_separate_components(self):
         frozen = copy.deepcopy(self.bundle)

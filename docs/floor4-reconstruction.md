@@ -60,3 +60,12 @@ wall. Each has an explicit door-frame partition on its saved line
 (`door-07-frame`, `door-10-frame`, `door-23-frame` in `floor4.json`), supported by
 the plan and EFTA00000271 and EFTA00000279. Frame thickness and end trims are
 estimates. No Floor 4 opening remains unresolved.
+
+## Red wall markup (2026-12-28)
+
+`house-plan/_base-floorplans-v2/9E71-4th-redwall-guides.png` now sets every
+Floor 4 wall. It uses door symbols: 24 doors and 8 windows. The plan leaves
+the wall between Room Z (4-08) and Room Y (4-07) unpainted but draws a double
+door in it. An `add_wall` correction adds that wall, and an `open_door`
+correction cuts the double door back out. See
+[red-wall-markup.md](red-wall-markup.md).

@@ -166,3 +166,12 @@ snapshot capture. Browser checks exercise WebGL, orbit, evidence selection,
 photo loading, saved viewpoints, room links, labels, cutaway, gallery visibility,
 alignment and compact layouts. Screenshots remain local in
 `.asset-work\browser-previews\`.
+
+## Red wall markup (2026-12-28)
+
+`house-plan/_base-floorplans-v2/9E71-1st-redwall-guides.png` now sets every
+Floor 1 wall. It uses door symbols: 24 doors and 6 windows. The front door gap
+is a door, not a window. The scan's own red ink (the F, D and B letters and
+old room outlines) is darker than the paint, so this floor extracts with
+`red_value_min=175`. Two `add_door` corrections set the diagonal doors through
+the oval room B wall. See [red-wall-markup.md](red-wall-markup.md).

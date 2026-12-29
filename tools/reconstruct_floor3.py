@@ -6,6 +6,7 @@ import sqlite3
 
 from shapely.geometry import mapping
 
+import red_walls
 import rooms
 from reconstruct_floor1 import combined_scene
 from reconstruct_room import (ROOT, build_scene, capture, digest, json_bytes,
@@ -43,6 +44,7 @@ def capture_floor(root, database, annotations=None):
     annotations = read_annotations(database) if annotations is None else annotations
     floor = next(f for f in rooms.config(root)[1] if f['key'] == 'floor3')
     references.update({p: digest((root / p).read_bytes()) for p in [floor['svg'], floor['trace_image']]})
+    walls = red_walls.capture_spec(root, 'floor3', references)
     spaces, _, dimensions = rooms.load_spaces(root, floor)
     names = read_json(root / 'house-plan/_room-names.json')['names']
     entry = {'config': floor, 'dimensions_px': dimensions, 'spaces': [
@@ -72,7 +74,7 @@ def capture_floor(root, database, annotations=None):
     return {'schema_version': '1.0.0', 'kind': 'floor3-room-studies', 'floor_id': 'F3', 'title': 'Floor 3',
             'template_code': 'v', 'notes': NOTES, 'annotations': annotations, 'studies': studies,
             'floor_entry': entry, 'structural_config': structural_config,
-            'shared_study': shared,
+            'shared_study': shared, 'red_walls': walls,
             'configuration_checksums': {p: h for p, h in references.items() if p.startswith('house-plan/_reconstruction/')},
             'reference_files': {p: h for p, h in references.items() if not p.startswith('house-plan/_reconstruction/')},
             'viewer_source_sha256': studies['v']['viewer_source_sha256']}
@@ -92,6 +94,8 @@ def assemble_floor(root, bundle):
     shared, shared_report = build_scene({**bundle['shared_study'], 'annotations': bundle['annotations']}, root)
     scene, report = combined_scene(bundle, scenes, reports, shared)
     scene['label_space_ids'] = [f'F3-{c}-01' for c in 'PQRSTUV']
+    if bundle.get('red_walls'):
+        red_walls.apply_floor(bundle, 'floor3', scene, report, scenes, reports)
     report['source_checksums'] = {**bundle['configuration_checksums'], **bundle['reference_files'],
                                   **report['source_checksums'], **shared_report['source_checksums']}
     report['warnings'] += [f'Shared fittings: {w}' for w in shared_report['warnings']]

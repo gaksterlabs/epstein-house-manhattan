@@ -794,6 +794,15 @@
         "check_rms_error_px": 0.42543528613857434,
         "check_max_error_px": 0.8073911896678794
       },
+      "editor_layers": [
+        {
+          "id": "redwall",
+          "label": "red wall",
+          "kind": "overlay",
+          "image": "house-plan/_base-floorplans-v2/9E71-2nd-redwall-guides.png",
+          "note": "Display-only overlay with red walls. Saved positions use the master plan."
+        }
+      ],
       "guides_image": "house-plan/_base-floorplans-v2/Guides-template.png",
       "v2_rebase": {
         "warp": "house-plan/_spatial-reference/v2-rebase/floor2.json",
@@ -1145,7 +1154,14 @@
           "kind": "overlay",
           "image": "house-plan/_base-floorplans-v2/9E71-3rd-aircon-noguides.png",
           "note": "Display-only overlay on the FBI-marked master plan. Saved positions use the master plan."
-        }
+        },
+		{
+		"id": "redwall",
+		"label": "red wall",
+		"kind": "overlay",
+		"image": "house-plan/_base-floorplans-v2/9E71-3rd-redwall-guides.png",
+		"note": "Display-only overlay with red walls. Saved positions use the master plan."
+		}
       ]
     },
     {
@@ -1507,7 +1523,14 @@
           "kind": "overlay",
           "image": "house-plan/_base-floorplans-v2/9E71-4th-demolition-noguides.png",
           "note": "Display-only overlay on the FBI-marked master plan. Saved positions use the master plan."
-        }
+        },
+		  {
+			  "id": "redwall",
+			  "label": "red wall",
+			  "kind": "overlay",
+			  "image": "house-plan/_base-floorplans-v2/9E71-4th-redwall-guides.png",
+			  "note": "Display-only overlay with red walls. Saved positions use the master plan."
+		  }
       ]
     },
     {
@@ -1902,7 +1925,16 @@
           "street": 2603.5,
           "px_per_ft": 24.0
         }
-      }
+      },
+		"editor_layers": [
+			{
+				"id": "redwall",
+				"label": "red wall",
+				"kind": "overlay",
+				"image": "house-plan/_base-floorplans-v2/9E71-5th-redwall-guides.png",
+				"note": "Display-only overlay with red walls. Saved positions use the master plan."
+			}
+		]
     },
     {
       "key": "floor6",

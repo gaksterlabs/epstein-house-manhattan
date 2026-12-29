@@ -119,6 +119,40 @@ Conflicts and items not modelled:
 - Toilet 3-10 is not on the Pinto sheets. It is unchanged.
 - The Pinto baths, the hollow piers and the vestibule niches are not modelled.
 
+## Red wall markup (2026-12-28)
+
+See [red-wall-markup.md](red-wall-markup.md) for the shared workflow.
+
+The owner's red wall plan, `house-plan/_base-floorplans-v2/9E71-3rd-redwall-guides.png`,
+now sets every Floor 3 wall in the room, floor and building previews. It
+replaces walls built from Wall and Wall polygon annotations and from room
+outlines. The saved annotations are not changed. The report lists them under
+`red_walls.superseded_wall_annotations`.
+
+- Red paint is wall, full height (3.55 m).
+- A white line across a gap is an opening. On the street or rear face it is a
+  window, with wall below the sill (0.65 m) and above the head (3.1 m).
+  Elsewhere it is a door, with wall above the head (2.35 m).
+- A gap without a white line is an open passage.
+- White lines with no red jamb at both ends stay open. The report lists them
+  under `red_walls.unbounded_markers`.
+- Door leaves still come from the saved door objects. Saved openings that
+  overlap red wall by 0.1 ft or more are listed under
+  `red_walls.openings_overlapping_red_walls`. Use that list for the annotation
+  sweep.
+
+Extract the plan again after you edit it, then rebuild:
+
+```cmd
+.venv\Scripts\python tools\red_walls.py floor3 house-plan/_base-floorplans-v2/9E71-3rd-redwall-guides.png --preview .asset-work\floor3-redwalls.png
+.venv\Scripts\python tools\reconstruct_floor3.py
+```
+
+The result is `house-plan/_reconstruction/floor3-redwalls.json`. It pins the
+plan's SHA-256, so the build refuses a changed plan until you extract again.
+Its `corrections` list survives extraction. The first correction opens Door_13
+into the P suite shower: the markup closed it off by mistake.
+
 ## Geometry and remaining review
 
 P/R retain distinct physical components. The builder also reads associated

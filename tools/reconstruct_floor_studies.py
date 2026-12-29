@@ -7,6 +7,7 @@ import sqlite3
 from shapely.geometry import LineString, mapping
 from shapely.ops import unary_union
 
+import red_walls
 import rooms
 from reconstruct_building import floor_scene
 from reconstruct_floor1 import combined_scene, geometry, in_feet
@@ -77,6 +78,7 @@ def capture_floor(root, database, number, level_id, template_code, annotations=N
             if references.setdefault(path, checksum) != checksum:
                 raise ValueError(f'{title} evidence changed during capture; rebuild after saving')
         studies[code] = item
+    walls = red_walls.capture_spec(root, floor_key, references)
     if any(digest(source_path(root, p).read_bytes()) != h for p, h in references.items()):
         raise ValueError(f'{title} evidence changed during capture; rebuild after saving')
     shared = studies.pop('shared')
@@ -85,6 +87,7 @@ def capture_floor(root, database, number, level_id, template_code, annotations=N
             'template_code': template_code, 'notes': config['notes'], 'annotations': annotations, 'studies': studies,
             'shared_study': shared, 'floor_entry': entry, 'structural_config': structural_config,
             'plan_only_openings': config['plan_only_openings'],
+            **({'red_walls': walls} if walls else {}),
             **({'passage_reach_m': config['passage_reach_m']} if config.get('passage_reach_m') else {}),
             **({'shared_surface_colors': config['shared_surface_colors']} if config.get('shared_surface_colors') else {}),
             **({'structure_options': {**structure, 'plan_only_openings': sorted(config['plan_only_openings'])}}
@@ -172,6 +175,9 @@ def assemble_floor(root, bundle, number, *, structural=None):
                                  bundle['reference_files'][entry['config']['trace_image']],
                                  **bundle.get('structure_options', {}))
     scene, report = combined_scene(bundle, scenes, reports, shared, structural=structural)
+    if bundle.get('red_walls'):
+        # Before the reviewed passage cuts, so they still carry through the red walls.
+        red_walls.apply_floor(bundle, f'floor{number}', scene, report, scenes, reports)
     if bundle.get('passage_reach_m'):
         connect_passages(scene, structural, bundle['passage_reach_m'])
     shared_colors = bundle.get('shared_surface_colors', {})
@@ -193,6 +199,8 @@ def assemble_floor(root, bundle, number, *, structural=None):
         for space in report['walk_connectivity']['isolated']:
             report['warnings'].append(f'{space}: isolated from the main walking area')
     walls = [(w['bottom_m'], w['top_m'], geometry(w['polygons'])) for w in scene['walls']]
+    # Red walls are hand-painted, so allow the same 0.1 ft as their overlap report.
+    tolerance = .1 if bundle.get('red_walls') else .01
     for opening in scene['openings']:
         if opening['id'] in bundle['plan_only_openings']:
             opening['plan_only'] = True
@@ -201,7 +209,7 @@ def assemble_floor(root, bundle, number, *, structural=None):
         if opening['unresolved'] or opening.get('plan_only'):
             continue
         span = LineString(opening['points_ft'])
-        if any(wall.intersection(span).length > .01 for low, high, wall in walls
+        if any(wall.intersection(span).length > tolerance for low, high, wall in walls
                if low < opening['top_m'] and high > opening['bottom_m']):
             opening['unresolved'] = 'Generated wall crosses the opening in the floor assembly'
             report['warnings'].append(f"{opening['label']}: {opening['unresolved']}")

@@ -9,6 +9,7 @@ import sqlite3
 from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
+import red_walls
 import rooms
 from reconstruct_building import floor_scene, major_axis
 from reconstruct_room import (Adapter, FT, ROOT, ROOM_SHELL_MARGIN_FT, build_scene, capture, digest, door_leaves, fixture_display, json_bytes,
@@ -62,11 +63,12 @@ def capture_floor(root, database, annotations=None):
                  'house-plan/_room-boundaries/floor1.json', 'house-plan/_room-corrections/floor1.json']:
         if (root / name).exists():
             references[name] = digest((root / name).read_bytes())
+    walls = red_walls.capture_spec(root, 'floor1', references)
     if any(digest(source_path(root, p).read_bytes()) != h for p, h in references.items()):
         raise ValueError('F1 source evidence changed during capture; rebuild after saving')
     return {'schema_version': '1.0.0', 'kind': 'floor1-room-studies', 'annotations': annotations,
             'studies': studies, 'floor_entry': entry, 'structural_config': read_json(root / 'house-plan/_reconstruction/building.json'),
-            'shared_study': shared,
+            'shared_study': shared, 'red_walls': walls,
             'configuration_checksums': {p:h for p,h in references.items() if p.startswith('house-plan/_reconstruction/')},
             'reference_files': {p:h for p,h in references.items() if not p.startswith('house-plan/_reconstruction/')},
             'viewer_source_sha256': studies['a']['viewer_source_sha256']}
@@ -294,6 +296,8 @@ def assemble_floor(root, bundle):
     if bundle.get('shared_study'):
         shared, shared_report = build_scene({**bundle['shared_study'], 'annotations': bundle['annotations']}, root)
     scene, report = combined_scene(bundle, scenes, reports, shared)
+    if bundle.get('red_walls'):
+        red_walls.apply_floor(bundle, 'floor1', scene, report, scenes, reports)
     apply_entry_stairs(scene, bundle['structural_config'].get('entry_stairs'))
     if shared:
         report['source_checksums'].update(shared_report['source_checksums'])

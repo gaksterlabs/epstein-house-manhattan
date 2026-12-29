@@ -64,3 +64,23 @@ Replay that snapshot into a new directory with the same project assets.
 node tests\reconstruction-browser.cjs floor5
 node tests\building-reconstruction-browser.cjs
 ```
+
+## Red wall markup (2026-12-29)
+
+`house-plan/_base-floorplans-v2/9E71-5th-redwall-guides.png` now sets every
+Floor 5 wall. It replaces the reviewed A-106 shell walls in the overview, the
+room studies and the building study. The reviewed openings, slab and voids
+stay.
+
+The plan has 18 doors and 16 windows: six rear, three front bay windows and
+seven onto the light court. Floor 5 reads white lines as openings and needs
+its own parameters; see
+[red-wall-markup.md](red-wall-markup.md#floor-5-options).
+
+The first markup closed Door_15 from Anteroom 5-07 to the lift lobby, so a
+correction reopened it. The owner's revised markup (2026-12-29) paints that
+door open, so the correction is gone. The revision also closes the two
+rear-side light-court windows by bathroom 5-09 and adds a door to closet 5-14.
+
+The owner deleted Wall_15 to Wall_21 from the annotations. Room DD's config no
+longer names them or the two wall hosts built from them.

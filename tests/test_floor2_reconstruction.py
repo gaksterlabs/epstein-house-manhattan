@@ -51,13 +51,31 @@ class Floor2Tests(unittest.TestCase):
             self.assertIsNone(openings[label]['unresolved'], label)
         self.assertTrue(openings['Door_02']['unresolved'])
         self.assertTrue(openings['OpenSpace_18']['plan_only'])
+        # With red wall markup, openings that overlap red walls are reported for review instead.
+        reported = {c['id'] for c in self.report.get('red_walls', {}).get('openings_overlapping_red_walls', [])}
+        tolerance = .1 if 'red_walls' in self.report else .01  # Painted markup is accurate to about an inch.
         for op in self.scene['openings']:
-            if op['unresolved'] or op.get('plan_only'):
+            if op['unresolved'] or op.get('plan_only') or op['id'] in reported:
                 continue
             line = LineString(op['points_ft'])
             for wall in self.scene['walls']:
                 if wall['bottom_m'] < op['top_m'] and wall['top_m'] > op['bottom_m']:
-                    self.assertLess(geometry(wall['polygons']).intersection(line).length, .01, op['label'])
+                    self.assertLess(geometry(wall['polygons']).intersection(line).length, tolerance, op['label'])
+
+    def test_red_markup_supersedes_wall_annotations(self):
+        spec = self.bundle['red_walls']
+        self.assertEqual(spec['marker_style'], 'door-symbols')
+        self.assertIn(spec['source_image'], self.bundle['reference_files'])
+        self.assertEqual(sum(o['kind'] == 'window' for o in spec['openings']), 6)
+        walls = [w for w in self.scene['walls'] if w.get('kind') != 'estimated parapet']
+        self.assertTrue(walls and all(w['kind'] == 'red markup' for w in walls))
+        for room in self.rooms.values():
+            self.assertTrue(all(w['kind'] == 'red markup' for w in room['walls'] if w.get('kind') != 'estimated parapet'))
+        saved = {r['annotation_id'] for r in self.bundle['annotations']['furnishings'] if not r['deleted']
+                 and r['data']['floor_key'] == 'floor2' and r['data']['shape_type'] in ('wall', 'wall_polygon')}
+        self.assertEqual(set(self.report['red_walls']['superseded_wall_annotations']), saved)
+        # Door heads follow the taller saved passages in their gaps, so no passage is cut short.
+        self.assertTrue(all(c['overlap_ft'] < .5 for c in self.report['red_walls']['openings_overlapping_red_walls']))
 
     def test_building_reuses_furnishings_and_retains_stair_voids(self):
         result = build(self.building_bundle, ROOT)

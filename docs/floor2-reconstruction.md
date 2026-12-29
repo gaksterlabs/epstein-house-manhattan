@@ -70,3 +70,11 @@ These commands check the room model, its building integration and the browser pa
 node tests\reconstruction-browser.cjs floor2
 node tests\building-reconstruction-browser.cjs
 ```
+
+## Red wall markup (2026-12-28)
+
+`house-plan/_base-floorplans-v2/9E71-2nd-redwall-guides.png` now sets every
+Floor 2 wall. It uses door symbols: 13 doors and 6 windows. The pale red stub
+beside the door at about (1065, 1035) px counts as wall. Red walls are applied
+before the grand-stair landing, so the gallery passages and guard still cut
+through them. See [red-wall-markup.md](red-wall-markup.md).

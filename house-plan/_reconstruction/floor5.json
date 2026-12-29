@@ -466,13 +466,6 @@
         "OBJ-D0B902572D7C",
         "OBJ-1DC7EA1917A9",
         "OBJ-F5EC4EDD4397",
-        "OBJ-912E5A750BC3",
-        "OBJ-981163C8C1F7",
-        "OBJ-8FCFDB755EDF",
-        "OBJ-92C9963B2235",
-        "OBJ-A373A4076653",
-        "OBJ-E034CD368EA2",
-        "OBJ-8DDA85B9836A",
         "OBJ-83C6D3BBB0F1"
       ],
       "plan_only_object_ids": [
@@ -490,25 +483,7 @@
         "F5-DD-01": "#c2b36c",
         "F5-ADDED-05": "#dbd8d1"
       },
-      "hosts": [
-        {
-          "id": "entry-return",
-          "label": "Entry return",
-          "axis": "vertical",
-          "source_ids": [
-            "OBJ-A373A4076653"
-          ]
-        },
-        {
-          "id": "bath-toilet-divider",
-          "label": "Bath toilet divider",
-          "axis": "vertical",
-          "source_ids": [
-            "OBJ-E034CD368EA2",
-            "OBJ-8DDA85B9836A"
-          ]
-        }
-      ],
+      "hosts": [],
       "alignment_space_ids": [
         "F5-DD-01"
       ],
@@ -519,7 +494,6 @@
         "OBJ-5CE31F1C2CAB": "perimeter-9",
         "OBJ-A7AD50CCB0A7": "perimeter-9",
         "OBJ-D0B902572D7C": "perimeter-4",
-        "OBJ-1DC7EA1917A9": "bath-toilet-divider",
         "OBJ-83C6D3BBB0F1": "perimeter-14"
       },
       "passage_bindings": {

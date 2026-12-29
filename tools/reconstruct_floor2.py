@@ -7,6 +7,7 @@ import sqlite3
 from shapely.geometry import LineString, Polygon, box, mapping, shape
 from shapely.ops import unary_union
 
+import red_walls
 import rooms
 from reconstruct_building import connect_grand_stair, floor_scene
 from reconstruct_floor1 import combined_scene, geometry, in_feet
@@ -44,6 +45,7 @@ def capture_floor(root, database, annotations=None, *, grand_study=None):
              'house-plan/_spatial-reference/floors.json', 'house-plan/_spatial-reference/floor2-spaces.json',
              'house-plan/_room-boundaries/floor2.json', 'house-plan/_room-corrections/floor2.json']
     references = {p: digest(source_path(root, p).read_bytes()) for p in paths}
+    walls = red_walls.capture_spec(root, FLOOR, references)
     config = read_json(root / CONFIG)
     annotations = read_annotations(database) if annotations is None else annotations
     spaces, basis, dimensions = rooms.load_spaces(root, floor)
@@ -92,7 +94,7 @@ def capture_floor(root, database, annotations=None, *, grand_study=None):
     return {'schema_version': '1.0.0', 'kind': 'floor2-room-studies', 'floor_id': 'F2', 'title': 'Floor 2',
             'template_code': 'o', 'notes': NOTES, 'annotations': annotations, 'studies': studies, 'shared_study': shared,
             'floor_entry': entry, 'structural_config': structural_config, 'grand_opening': grand_opening,
-            'plan_only_openings': config['plan_only_openings'],
+            'plan_only_openings': config['plan_only_openings'], 'red_walls': walls,
             **({'grand_stair_landing': landing} if landing else {}),
             'configuration_checksums': {p: references.pop(p) for p in [CONFIG, STRUCTURE]},
             'reference_files': references, 'viewer_source_sha256': studies['o']['viewer_source_sha256']}
@@ -159,6 +161,9 @@ def assemble_floor(root, bundle):
                              bundle['reference_files'][entry['config']['trace_image']])
     connect_grand_stair([structural], {'staircase': {'opening': bundle['grand_opening']}})
     scene, report = combined_scene(bundle, scenes, reports, shared, structural=structural)
+    if bundle.get('red_walls'):
+        # Before the landing, so its gallery passages and guard cut through the red walls.
+        red_walls.apply_floor(bundle, FLOOR, scene, report, scenes, reports)
     if spec := bundle.get('grand_stair_landing'):
         apply_grand_landing(scene, structural, spec)
     walls = [(w['bottom_m'], w['top_m'], geometry(w['polygons'])) for w in scene['walls']]

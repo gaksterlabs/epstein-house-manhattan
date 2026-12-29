@@ -118,6 +118,29 @@ class FloorIntegrationTests(unittest.TestCase):
         cls.shared, _ = build_scene({**cls.bundle['shared_study'], 'annotations': cls.bundle['annotations']}, ROOT)
         cls.scene, cls.report = combined_scene(cls.bundle, cls.scenes, cls.reports, cls.shared)
 
+    def test_red_markup_supersedes_wall_annotations(self):
+        from reconstruct_floor1 import assemble_floor
+        spec = self.bundle['red_walls']
+        self.assertEqual(spec['marker_style'], 'door-symbols')
+        self.assertIn(spec['source_image'], self.bundle['reference_files'])
+        self.assertEqual(spec['skipped_markers'], [])
+        windows = [Polygon(o['fill_px']['coordinates'][0]) for o in spec['openings'] if o['kind'] == 'window']
+        doors = [Polygon(o['fill_px']['coordinates'][0]) for o in spec['openings'] if o['kind'] == 'door']
+        self.assertEqual(len(windows), 6)
+        # The front door gap in the street wall is a door, not a window.
+        self.assertFalse(any(w.intersects(d) for w in windows for d in doors))
+        self.assertEqual([c['action'] for c in spec['corrections']], ['add_door', 'add_door'])
+        scene, report, rooms, _ = assemble_floor(ROOT, copy.deepcopy(self.bundle))
+        walls = [w for w in scene['walls'] if w.get('kind') != 'estimated parapet']
+        self.assertTrue(walls and all(w['kind'] == 'red markup' for w in walls))
+        for room in rooms.values():
+            self.assertTrue(all(w['kind'] == 'red markup' for w in room['walls'] if w.get('kind') != 'estimated parapet'))
+        saved = {r['annotation_id'] for r in self.bundle['annotations']['furnishings'] if not r['deleted']
+                 and r['data']['floor_key'] == 'floor1' and r['data']['shape_type'] in ('wall', 'wall_polygon')}
+        self.assertEqual(set(report['red_walls']['superseded_wall_annotations']), saved)
+        self.assertTrue(all(c['overlap_ft'] < .5 for c in report['red_walls']['openings_overlapping_red_walls']
+                            if c['type'] == 'door'))
+
     def test_all_nine_rooms_and_nineteen_current_spaces_are_present(self):
         self.assertEqual(set(self.scenes), set('abcdefghi'))
         self.assertEqual(len(self.scene['spaces']), 19)

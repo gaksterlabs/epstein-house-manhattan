@@ -98,3 +98,20 @@ markup conceals some Room II partition faces. The source footprints and
 review notes are in [the A-107 wall inputs](../house-plan/_reconstruction/floor6-interior-a107.json).
 Rebuilding the whole-building preview captures those inputs with the Floor 6
 study. Earlier snapshots without a wall review still open in their original mode.
+
+## Red wall markup (2026-12-29)
+
+`house-plan/_base-floorplans-v2/9E71-6th-redwall-guides.png` now sets every
+Floor 6 wall in the overview, the room studies and the building study. The
+6 saved Wall annotations are superseded. The estimated terrace parapet
+stays.
+
+The plan has 11 doors and 14 windows: five rear and nine onto the light court.
+The interior walls match the reviewed alignment of the court, lift, stair and
+terrace within about 12 px. The outer walls were drawn slightly off, so the
+extractor moves the rear wall 25 px onto the Floor 5 rear face and drops the
+front parapet, which ran 27 px past the Floor 5 front face. See
+[red-wall-markup.md](red-wall-markup.md#floor-6-options).
+
+One correction, `floor6-red-correction-01`, adds the east terrace door below
+the II bath. Its white line is too faint to read.
