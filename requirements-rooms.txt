@@ -5,3 +5,5 @@ svgpathtools==1.7.2
 jsonschema==4.25.1
 # Explicit dependency for reproducible control-point least-squares fitting.
 numpy==2.5.5
+# Raster markup reading for red wall plans and v2 rebase warps.
+opencv-python-headless==5.1.0.95
