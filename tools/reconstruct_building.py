@@ -137,6 +137,8 @@ def capture(root, config, database):
     mechanical = config.get('subcellar_mechanical')
     if mechanical:
         paths.append(root / mechanical['trace'])
+        if mechanical.get('warp'):
+            paths.append(root / mechanical['warp'])
     if service.get('source_photo_directory'):
         paths.extend(sorted((root / service['source_photo_directory']).glob('*.png')))
     for study in config.get('level_studies', {}).values():
@@ -191,6 +193,8 @@ def capture(root, config, database):
             'annotations': {k: annotations[k] for k in ['schema_version', 'cameras', 'furnishings']},
             'vertical_evidence': vertical, 'elevation_schedule': schedule,
             'subcellar_mechanical': read_json(root / mechanical['trace']) if mechanical else None,
+            'subcellar_mechanical_warp': (read_json(root / mechanical['warp'])['forward']
+                                          if mechanical and mechanical.get('warp') else None),
             'source_checksums': hashes, 'photos': photos}
 
 
@@ -742,7 +746,7 @@ def build(bundle, root=ROOT):
         level = next((f for f in floors if f['key'] == cfg['subcellar_mechanical']['floor'] and f.get('registration')), None)
         if level:
             level['mechanical'] = building_layer(bundle['subcellar_mechanical'], level['registration']['source_to_building'],
-                                                  level['wall_height_m'])
+                                                  level['wall_height_m'], bundle.get('subcellar_mechanical_warp'))
             level['counts']['mechanical_runs'] = level['mechanical']['counts']['ducts'] + level['mechanical']['counts']['pipes']
     from building_facade import facade
     street = cfg.get('street_elevation_m')

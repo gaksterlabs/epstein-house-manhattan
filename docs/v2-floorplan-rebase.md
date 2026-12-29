@@ -128,3 +128,12 @@ plan must change.
   2.29 → 2.31 m. The tests record the old values beside the new ones.
 - Revision history moved with the snap. An old revision restored from before
   the migration's backup would sit in the old frame.
+
+## Subcellar plant trace (2026-12-29)
+
+The rebase did not move `house-plan/_reconstruction/subcellar-mechanical.json`. Its
+points stay in the old cropped M-101 editor frame. Without a fix, the building view
+placed the plant rotated and squeezed into one corner. `building.json`
+`subcellar_mechanical.warp` now names `v2-rebase/subcellar.json`, and
+`subcellar_mechanical.building_layer` sends each point through that forward warp
+before the Subcellar registration. The trace file and its editor are unchanged.

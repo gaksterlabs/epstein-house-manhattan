@@ -50,5 +50,22 @@ class SubcellarMechanicalTests(unittest.TestCase):
             self.assertTrue(all(0 <= p[2] <= 3.0 for p in run['pts']))
 
 
+    def test_v2_warp_places_the_plant_inside_the_footprint(self):
+        # The trace stays in the old M-101 editor frame; the v2 rebase warp carries it
+        # onto the upright Subcellar plan, so the plant spans the house, not one corner.
+        trace = json.loads((ROOT / TRACE).read_text(encoding='utf-8'))
+        config = json.loads((ROOT / 'house-plan/_reconstruction/building.json').read_text(encoding='utf-8'))
+        warp = json.loads((ROOT / config['subcellar_mechanical']['warp']).read_text(encoding='utf-8'))['forward']
+        # v2 frame to building metres: 24 px per ft, footprint left 199.5 px, street 2603.5 px.
+        ft = .3048 / 24
+        matrix = [ft, 0, 0, -ft, -199.5 * ft, 2603.5 * ft]
+        layer = building_layer(trace, matrix, 3.0, warp)
+        xs = [p[0] for run in layer['ducts'] + layer['pipes'] for p in run['pts']]
+        ys = [p[1] for run in layer['ducts'] + layer['pipes'] for p in run['pts']]
+        self.assertGreater(min(xs), -1.0)
+        self.assertLess(max(xs), 16.3)
+        self.assertGreater(max(xs) - min(xs), 10.0)
+        self.assertGreater(max(ys) - min(ys), 20.0)
+
 if __name__ == '__main__':
     unittest.main()

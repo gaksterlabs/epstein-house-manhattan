@@ -85,19 +85,28 @@ def convert(scene):
     return result
 
 
-def building_layer(trace, matrix, ceiling_m):
+def building_layer(trace, matrix, ceiling_m, warp=None):
     """Place the trace in building metres for the building preview.
 
-    `matrix` is the Subcellar study's source_to_building transform from the
-    cropped editor frame. Heights are assumed and capped at the preview ceiling.
+    The trace is saved in the old cropped M-101 editor frame. `warp`, when
+    given, is the forward model of the v2 rebase warp for the Subcellar
+    (house-plan/_spatial-reference/v2-rebase/subcellar.json): it carries
+    those points into the v2 frame. `matrix` is the Subcellar study's
+    source_to_building transform from that frame. Heights are assumed and
+    capped at the preview ceiling.
     """
     a, b, c, d, e, f = matrix
     unit = math.sqrt(abs(a * d - b * c))
     cx, cy = trace['editor_crop_origin_px']
+    if warp is not None:
+        from rebase_v2 import Warp
+        warp = Warp(warp)
 
     def plan(p, frame):
         dx, dy = trace['frame_offset_px'][frame]
         x, y = p[0] + dx - cx, p[1] + dy - cy
+        if warp is not None:
+            x, y = warp.point([x, y])
         return [round(a * x + c * y + e, 3), round(b * x + d * y + f, 3)]
 
     def height(feet):

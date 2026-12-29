@@ -847,7 +847,8 @@
   },
   "subcellar_mechanical": {
     "floor": "subcellar",
-    "trace": "house-plan/_reconstruction/subcellar-mechanical.json"
+    "trace": "house-plan/_reconstruction/subcellar-mechanical.json",
+    "warp": "house-plan/_spatial-reference/v2-rebase/subcellar.json"
   },
   "street_elevation_m": -1.524,
   "street_doors": [
