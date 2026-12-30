@@ -63,6 +63,49 @@
     const texture=new THREE.CanvasTexture(canvas);textures.push(texture);
     const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:false,transparent:true}));sprite.position.set(x,y,z);sprite.scale.set(size*4,size*.625,1);return sprite;
   }
+  // Floor numbers as solid lettering: stroke glyphs built from boxes and joints, so they are real geometry for screenshots.
+  const numberMat=mat('#1f7a80');
+  const numberGlyphs={
+    '0':[[[.3,0],[.08,.15],[.02,.5],[.08,.85],[.3,1],[.52,.85],[.58,.5],[.52,.15],[.3,0]]],
+    '1':[[[.12,.78],[.32,1],[.32,0]]],
+    '2':[[[.02,.78],[.1,.94],[.3,1],[.5,.94],[.58,.78],[.5,.6],[.02,0],[.6,0]]],
+    '3':[[[.02,.9],[.3,1],[.55,.9],[.58,.72],[.4,.54],[.22,.52],[.4,.5],[.6,.32],[.58,.1],[.3,0],[.02,.1]]],
+    '4':[[[.45,0],[.45,1],[0,.3],[.62,.3]]],
+    '5':[[[.58,1],[.1,1],[.04,.55],[.3,.62],[.5,.58],[.6,.4],[.58,.15],[.3,0],[.02,.1]]],
+    '6':[[[.55,.95],[.3,1],[.08,.8],[.02,.4],[.1,.12],[.3,0],[.52,.1],[.6,.32],[.5,.52],[.3,.58],[.08,.45]]],
+    '7':[[[0,1],[.6,1],[.2,0]]],
+    '8':[[[.3,.52],[.08,.7],[.1,.9],[.3,1],[.5,.9],[.52,.7],[.3,.52],[.05,.32],[.04,.12],[.3,0],[.55,.12],[.56,.32],[.3,.52]]],
+    '-':[[[.05,.5],[.5,.5]]],
+    'R':[[[.02,0],[.02,1],[.4,1],[.58,.85],[.58,.65],[.4,.5],[.02,.5]],[[.35,.5],[.6,0]]],
+    // Capitals for the named levels.
+    'A':[[[0,0],[.3,1],[.6,0]],[[.11,.36],[.49,.36]]],
+    'B':[[[.02,0],[.02,1],[.4,1],[.55,.9],[.55,.62],[.4,.52],[.02,.52]],[[.4,.52],[.6,.4],[.6,.12],[.45,0],[.02,0]]],
+    'C':[[[.58,.85],[.45,.98],[.3,1],[.12,.92],[.02,.7],[.02,.3],[.12,.08],[.3,0],[.45,.02],[.58,.15]]],
+    'E':[[[.56,1],[.02,1],[.02,0],[.56,0]],[[.02,.52],[.46,.52]]],
+    'F':[[[.56,1],[.02,1],[.02,0]],[[.02,.52],[.44,.52]]],
+    'L':[[[.02,1],[.02,0],[.54,0]]],
+    'O':[[[.32,0],[.1,.1],[.02,.5],[.1,.9],[.32,1],[.54,.9],[.62,.5],[.54,.1],[.32,0]]],
+    'S':[[[.56,.86],[.42,.98],[.25,1],[.08,.9],[.04,.72],[.15,.58],[.45,.45],[.58,.3],[.56,.1],[.38,0],[.18,0],[.02,.14]]],
+    'U':[[[.02,1],[.02,.25],[.12,.06],[.3,0],[.48,.06],[.58,.25],[.58,1]]]
+  };
+  numberGlyphs['9']=numberGlyphs['6'].map(st=>st.map(([x,y])=>[.6-x,1-y]));
+  function floorNumber(text,height) {
+    const root=new THREE.Group(),stroke=height*.16,depth=height*.12,advance=height*.9;
+    [...text].forEach((ch,i)=>(numberGlyphs[ch]||[]).forEach(points=>{
+      const at=([x,y])=>new THREE.Vector2(i*advance+x*height,y*height);
+      points.forEach((pt,k)=>{
+        const a=at(pt),joint=new THREE.Mesh(new THREE.CylinderGeometry(stroke/2,stroke/2,depth,14),numberMat);
+        joint.rotation.x=Math.PI/2;joint.position.set(a.x,a.y,0);root.add(joint);
+        if(!k)return;
+        const b=at(points[k-1]),length=a.distanceTo(b);
+        const bar=new THREE.Mesh(new THREE.BoxGeometry(length,stroke,depth),numberMat);
+        bar.position.set((a.x+b.x)/2,(a.y+b.y)/2,0);bar.rotation.z=Math.atan2(a.y-b.y,a.x-b.x);root.add(bar);
+      });
+    }));
+    return root;
+  }
+  // Numbered floors get large figures; the named levels get smaller words so they do not dominate the view.
+  const floorNumberText=key=>({subcellar:'SUBCELLAR',cellar:'CELLAR',roof:'ROOF'})[key]||(/^floor\d+$/.test(key)?key.slice(5):'');
   function buildFloor(f,index) {
     const group=new THREE.Group(), walls=new THREE.Group(), infill=new THREE.Group(), closets=new THREE.Group(), objects=new THREE.Group(), cameras=new THREE.Group(), names=new THREE.Group();
     // Opening markers and stair guides: study aids that VR hides.
@@ -70,6 +113,12 @@
     // Slabs, room surfaces and stairs: what a person can stand on in the walk-through.
     const ground=[];
     groups.set(f.key,{group,walls,infill,closets,objects,cameras,names,ground,overlays});building.add(group);group.add(walls,infill,closets,objects,cameras,names,overlays);
+    // The number stands upright in front of the slab's left end and moves with the floor when floors separate.
+    const numberText=f.metric&&f.bounds?floorNumberText(f.key):'';
+    if(numberText){
+      const number=floorNumber(numberText,/^\d+$/.test(numberText)?2.6:1);number.position.set(f.bounds[0]+.6,.05,-f.bounds[1]+1.3);number.visible=false;
+      group.add(number);groups.get(f.key).number=number;
+    }
     (f.slabs||[{polygons:f.floor,bottom_m:-f.slab_thickness_m,top_m:0}]).forEach(s=>{const m=mesh(s.polygons,s.bottom_m,s.top_m,slabMat);ground.push(m);group.add(m);});
     // Floor under door openings in thick walls, where the saved room outlines leave a gap in the slab.
     if(f.thresholds){const m=mesh(f.thresholds,-f.slab_thickness_m,0,slabMat);ground.push(m);group.add(m);}
@@ -600,6 +649,7 @@
       g.infill.visible=!review&&!data.focused_stair&&chosen==='all'&&!$('#exploded').checked&&!$('#cutaway').checked;
       // The joined view already carries the walls up to the next slab.
       if(g.courtRoofs){g.courtRoofs.visible=!$('#cutaway').checked;g.courtBands.forEach(b=>{b.visible=!g.infill.visible;});}
+      if(g.number)g.number.visible=$('#floor-numbers').checked&&!vrActive;
       g.objects.visible=$('#objects').checked;g.cameras.visible=$('#cameras').checked;g.names.visible=$('#labels').checked;
       if(g.serviceOutlines)g.serviceOutlines.visible=$('#service-outlines').checked;
       if(g.mechanical)g.mechanical.visible=$('#mechanical').checked;
@@ -1154,7 +1204,7 @@
   };
   $('#mechanical').parentElement.hidden=Boolean(data.focused_stair)||!data.floors.some(f=>f.mechanical);
   $('#mechanical').onchange=updateVisibility;
-  ['labels','objects','cameras'].forEach(id=>{$('#'+id).onchange=()=>{updateVisibility();if(mode==='plan')drawPlan(data.floors.find(f=>f.key===(chosen==='all'?data.floors[0].key:chosen)));};});
+  ['labels','objects','cameras','floor-numbers'].forEach(id=>{$('#'+id).onchange=()=>{updateVisibility();if(mode==='plan')drawPlan(data.floors.find(f=>f.key===(chosen==='all'?data.floors[0].key:chosen)));};});
   window.addEventListener('hashchange',()=>{setWalk(false);setFloor(floorFromHash());});
   setFloor(floorFromHash());resize();
   if(renderer&&controls){

@@ -4,6 +4,16 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.20.0] - 2026-12-30
+
+### Added
+
+- Add a **Floor numbers** toggle to the 3D building view. Each level gets a large
+  number built as solid 3D lettering, standing in front of the floor's left end.
+  It follows the floor when **Separate floors** is on. Use it to label
+  screenshots. The Subcellar, Cellar and Roof show their names in smaller
+  capitals.
+
 ### Changed
 
 - Re-base every level onto the straightened v2 floor plans (1,600 × 2,800 px,
