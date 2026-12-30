@@ -3,6 +3,7 @@
   "wall_thickness_m": 0.18,
   "wall_height_m": 3.0,
   "slab_thickness_m": 0.18,
+  "solid_floor_gap_m": 0.8,
   "door_height_m": 2.1,
   "window_sill_m": 0.8,
   "window_head_m": 2.3,
@@ -598,6 +599,7 @@
   "spiral_reconstruction": {
     "schema_version": "1.0.0",
     "system_id": "SPIRAL-STAIR",
+    "closed_base_well": true,
     "center_m": [
       12.65,
       14.18

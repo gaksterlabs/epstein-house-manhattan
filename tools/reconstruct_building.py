@@ -421,7 +421,8 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash, *, plan_
         core = stair_core(s['g'], config['stair_core_scale'])
         if system_id == 'spiral' and spiral_layout:
             core = spiral_layout['opening']
-        has_cut = f['key'] in system['opening_floors'] or (system_id == 'spiral' and spiral_layout is not None)
+        has_cut = f['key'] in system['opening_floors'] or (system_id == 'spiral' and spiral_layout is not None
+                                                          and not core.is_empty)
         if has_cut:
             voids.append(core)
         result['stairs'].append({'system': system_id, 'label': system['label'], 'space_id': sid, 'color': system['color'],
@@ -664,6 +665,41 @@ def cap_storeys(floors):
             floor[key] = layers
 
 
+KEPT_OPEN_CLASSES = ('exterior', 'open_to_below', 'elevator_shaft')
+
+
+def solid_floors(floors, gap_m):
+    """Make red-wall floors one solid slab, open only at marked voids.
+
+    Saved room outlines stop at wall faces, and red walls do not follow them. So the slab had
+    holes between rooms, under passages and beside walls. Fill every hole that walls, slab and
+    voids enclose, and every gap narrower than 2 * gap_m. Stair, shaft and open-to-below voids
+    and exterior spaces stay as they are.
+    """
+    def geometry(values):
+        return unary_union([Polygon(p['e'], p.get('h', [])) for p in values or []])
+    for floor in floors:
+        if not floor['metric'] or floor.get('slabs') or not floor.get('detail_report', {}).get('red_walls'):
+            continue
+        slab = geometry(floor['floor'])
+        walls = unary_union([geometry(w['polygons']) for w in floor['walls']
+                             if w['bottom_m'] <= 1e-6 and w.get('kind') != 'estimated parapet'])
+        kept = unary_union([geometry(floor.get('voids')), *[geometry(s['polygons']) for s in floor['spaces']
+                                                            if s.get('classification') in KEPT_OPEN_CLASSES]])
+        outline = slab.union(walls).union(kept)
+        closed = outline.buffer(gap_m, join_style=2).buffer(-gap_m, join_style=2)
+        enclosed = unary_union([Polygon(p.exterior) for p in getattr(outline, 'geoms', [outline])
+                                if p.geom_type == 'Polygon'])
+        added = closed.union(enclosed).difference(outline).difference(kept)
+        if added.area < 1e-6:
+            continue
+        slab = slab.union(added)
+        floor['floor'] = serialize_polygons(slab)
+        floor['filled_floor_gaps_m2'] = round(added.area, 3)
+        floor['warnings'].append(f'Floor filled between room outlines ({added.area:.1f} m2); '
+                                 'openings come only from stair, shaft and open-to-below voids.')
+
+
 def join_floor_walls(floors, minimum_heights):
     """Estimate upper wall bands for the assembled view without stretching room details."""
     levels = sorted((f for f in floors if f['metric']), key=lambda f: f['elevation_m'])
@@ -775,6 +811,8 @@ def build(bundle, root=ROOT):
     attach_stairs(floors, cfg.get('spiral_reconstruction'))
     from service_stairs import attach_stairs as attach_service_stairs
     attach_service_stairs(floors, cfg.get('service_reconstruction'))
+    if cfg.get('solid_floor_gap_m'):
+        solid_floors(floors, cfg['solid_floor_gap_m'])
     minimum_heights = {f['key']: cfg['wall_height_m'] for f in floors}
     for key in ('floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6'):
         study = bundle.get(key + '_study')

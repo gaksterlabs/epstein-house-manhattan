@@ -19,6 +19,13 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Fixed
 
+- Close the floor holes between rooms on the red-wall levels in the building
+  preview and VR walk-through. These floors are now one solid slab, open only
+  at stair, lift, shaft and open-to-below voids. The spiral stair well on
+  Floor 2 is now floor. See decision 0068.
+- Remove 31 open-space objects on Floors 1–6 that only marked gaps between
+  walls. The red wall markup now supplies those gaps. Each removal is a saved
+  revision that can be restored.
 - Keep the plan layer checkboxes on one line on wide screens, so the plan
   keeps its full height. The boundary opacity slider now sits beside
   **Boundaries**, with a **Boundary opacity** tooltip.

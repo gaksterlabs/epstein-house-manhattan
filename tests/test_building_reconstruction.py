@@ -11,7 +11,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from reconstruct_building import attach_court_roofs, attach_street_doors, build, cap_storeys, clear_entry_pits, candidate_opening, connect_grand_stair, door_thresholds, floor_scene, join_floor_walls, layers, metric, stair_core
+from reconstruct_building import attach_court_roofs, attach_street_doors, build, cap_storeys, clear_entry_pits, candidate_opening, connect_grand_stair, door_thresholds, floor_scene, join_floor_walls, layers, metric, solid_floors, stair_core
 
 
 class BuildingGeometryTests(unittest.TestCase):
@@ -38,6 +38,38 @@ class BuildingGeometryTests(unittest.TestCase):
         self.assertEqual(json.dumps([floor['floor'], floor['voids']]), before, 'slab and voids are unchanged')
         for other in (sunken, roof, plan):
             self.assertNotIn('thresholds', other)
+
+    def test_solid_floors_fill_gaps_between_rooms_and_keep_marked_voids(self):
+        ring = lambda g: {'e': [list(p) for p in g.exterior.coords[:-1]], 'h': [[list(p) for p in r.coords[:-1]] for r in g.interiors]}
+        # Two rooms with a 1.2 m strip between them; the outer wall leaves a doorway in the strip.
+        # A shaft and an open-to-below area stay open. A walled, untraced 3 m area becomes floor.
+        outer = box(-.2, -.2, 14.2, 4.2).difference(box(0, 0, 14, 4)).difference(box(4, -.3, 5.2, 0))
+        floor = {'metric': True, 'detail_report': {'red_walls': {'wall_polygons': 1}}, 'warnings': [],
+                 'floor': [ring(box(0, 0, 4, 4)), ring(box(5.2, 0, 8, 4).difference(box(6, 1, 7, 2))), ring(box(11, 0, 14, 4))],
+                 'voids': [ring(box(6, 1, 7, 2))],
+                 'walls': [{'bottom_m': 0, 'top_m': 3, 'kind': 'red markup', 'polygons': [ring(outer)]},
+                           {'bottom_m': 0, 'top_m': 1, 'kind': 'estimated parapet', 'polygons': [ring(box(8, 0, 11, 4))]}],
+                 'spaces': [{'classification': 'open_to_below', 'polygons': [ring(box(4, 3, 5.2, 4))]}]}
+        unmarked = {**deepcopy(floor), 'detail_report': {}}
+        fitted = {**deepcopy(floor), 'slabs': [{'polygons': [], 'bottom_m': -.2, 'top_m': 0}]}
+        solid_floors([floor, unmarked, fitted], .8)
+        slab = unary_union([Polygon(p['e'], p['h']) for p in floor['floor']])
+        self.assertTrue(slab.contains(box(4.01, .01, 5.19, 2.99)), 'the strip between rooms has a floor')
+        self.assertLess(slab.intersection(box(6, 1, 7, 2)).area, 1e-6, 'a stair or shaft void stays open')
+        self.assertLess(slab.intersection(box(4, 3, 5.2, 4)).area, 1e-6, 'an open-to-below space stays open')
+        self.assertTrue(slab.contains(box(8.01, .01, 10.99, 3.99)), 'an enclosed, unmarked area is floor')
+        self.assertAlmostEqual(floor['filled_floor_gaps_m2'], 1.2 * 3 + 3 * 4 + 1.2 * .2, places=2)  # strip, area, doorway sill
+        for other in (unmarked, fitted):
+            self.assertNotIn('filled_floor_gaps_m2', other)
+
+    def test_spiral_base_well_closes_only_when_configured(self):
+        from spiral_stairs import layout
+        spec = {'center_m': [0, 0], 'outer_apothem_m': 1.5, 'inner_apothem_m': .4,
+                'levels': {'floor2': {}, 'floor3': {}}}
+        self.assertGreater(layout(spec, 'floor2')['opening'].area, 0)
+        closed = {**spec, 'closed_base_well': True}
+        self.assertTrue(layout(closed, 'floor2')['opening'].is_empty)
+        self.assertEqual(layout(closed, 'floor3')['opening'].area, layout(spec, 'floor3')['opening'].area)
 
     def test_assembled_infill_joins_each_clear_height_without_stretching_openings_or_low_walls(self):
         from reconstruct_room import serialize_polygons as polys

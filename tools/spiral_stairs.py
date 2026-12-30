@@ -42,7 +42,9 @@ def layout(spec, key):
     outer = octagon(spec, spec['outer_apothem_m'])
     well = octagon(spec, spec['inner_apothem_m'])
     landing = sector(spec, 157.5, 202.5)
-    opening = well if key == 'floor2' else outer.difference(landing)
+    # Flights start on F2. With closed_base_well, the F2 floor under the well is solid.
+    base = Polygon() if spec.get('closed_base_well') else well
+    opening = base if key == 'floor2' else outer.difference(landing)
     return {'envelope': outer, 'well': well, 'landing': landing, 'opening': opening}
 
 
