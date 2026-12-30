@@ -702,6 +702,48 @@
       "floor": "floor4",
       "revision": 1,
       "updated_at": "2026-12-12T11:29:09.872164+00:00"
+    },
+    "F7-ADDED-02": {
+      "name": "Service Corridor",
+      "floor": "floor7",
+      "revision": 1,
+      "updated_at": "2026-12-30T05:21:36.716726+00:00"
+    },
+    "F7-ADDED-03": {
+      "name": "Roof Terrace",
+      "floor": "floor7",
+      "revision": 1,
+      "updated_at": "2026-12-30T05:21:36.721509+00:00"
+    },
+    "F7-ADDED-07": {
+      "name": "Elevator Bulkhead",
+      "floor": "floor7",
+      "revision": 1,
+      "updated_at": "2026-12-30T05:21:36.728083+00:00"
+    },
+    "F7-ADDED-08": {
+      "name": "Copper Roof",
+      "floor": "floor7",
+      "revision": 1,
+      "updated_at": "2026-12-30T05:21:36.735097+00:00"
+    },
+    "F7-7A": {
+      "name": "Storage",
+      "floor": "floor7",
+      "revision": 1,
+      "updated_at": "2026-12-30T05:21:36.740222+00:00"
+    },
+    "F7-7B": {
+      "name": "Mechanical Equipment",
+      "floor": "floor7",
+      "revision": 1,
+      "updated_at": "2026-12-30T05:21:36.746132+00:00"
+    },
+    "F7-7C": {
+      "name": "Mechanical Equipment",
+      "floor": "floor7",
+      "revision": 1,
+      "updated_at": "2026-12-30T05:21:36.751158+00:00"
     }
   }
 }

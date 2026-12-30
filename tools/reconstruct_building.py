@@ -171,7 +171,10 @@ def capture(root, config, database):
     from reconstruct_floor6 import capture_floor as capture_floor6
     sixth = capture_floor6(root, database, annotations)
     sixth.pop('annotations')
-    for study in [detailed, second, third, fourth, fifth, sixth]:
+    from reconstruct_floor7 import capture_floor as capture_floor7
+    seventh = capture_floor7(root, database, annotations)
+    seventh.pop('annotations')
+    for study in [detailed, second, third, fourth, fifth, sixth, seventh]:
         for name, checksum in {**study['configuration_checksums'], **study['reference_files']}.items():
             if name in hashes and hashes[name] != checksum:
                 raise ValueError('Plan inputs changed during capture; run again after the save completes')
@@ -193,7 +196,7 @@ def capture(root, config, database):
     photos = {p['image_id']: p['source_path'] for p in read_json(photo_path)['photographs']}
     return {'schema_version': '1.10.0', 'config': config, 'floors': captured,
             'floor1_study': detailed, 'floor2_study': second, 'floor3_study': third,
-            'floor4_study': fourth, 'floor5_study': fifth, 'floor6_study': sixth,
+            'floor4_study': fourth, 'floor5_study': fifth, 'floor6_study': sixth, 'floor7_study': seventh,
             'annotations': {k: annotations[k] for k in ['schema_version', 'cameras', 'furnishings']},
             'vertical_evidence': vertical, 'elevation_schedule': schedule,
             'subcellar_mechanical': read_json(root / mechanical['trace']) if mechanical else None,
@@ -509,14 +512,28 @@ def detailed_floor(floor, scene, report):
                            unresolved=sum(bool(o['unresolved']) for o in scene['openings']))
 
 
-def connect_grand_stair(floors, detail):
-    """Use the room study's actual upper void instead of the schematic inner core."""
+def narrow_parts(geom, width):
+    """The parts of a shape narrower than width."""
+    if geom.is_empty:
+        return geom
+    core = geom.buffer(-width / 2, join_style=2).buffer(width / 2, join_style=2)
+    return geom.difference(core)
+
+
+def connect_grand_stair(floors, detail, min_opening_m=None):
+    """Use the room study's actual upper void instead of the schematic inner core.
+
+    The opening is the Room D outline less the landing, which is drawn separately. With
+    min_opening_m, strips narrower than that between the two stay floor, not opening.
+    """
     upper = next((f for f in floors if f['key'] == 'floor2' and f['metric']), None)
     if upper is None:
         return
     def geometry(values):
         return unary_union([Polygon(p['e'], p['h']) for p in values])
     opening = geometry(metric(detail['staircase']['opening']))
+    if min_opening_m:
+        opening = opening.difference(narrow_parts(opening, min_opening_m))
     grand = next(s for s in upper['stairs'] if s['system'] == 'grand')
     old_core = geometry(grand['polygons'])
     other_voids = geometry(upper['voids']).difference(old_core)
@@ -668,18 +685,20 @@ def cap_storeys(floors):
 KEPT_OPEN_CLASSES = ('exterior', 'open_to_below', 'elevator_shaft')
 
 
-def solid_floors(floors, gap_m):
+def solid_floors(floors, gap_m, every_level=False):
     """Make red-wall floors one solid slab, open only at marked voids.
 
     Saved room outlines stop at wall faces, and red walls do not follow them. So the slab had
     holes between rooms, under passages and beside walls. Fill every hole that walls, slab and
     voids enclose, and every gap narrower than 2 * gap_m. Stair, shaft and open-to-below voids
-    and exterior spaces stay as they are.
+    and exterior spaces stay as they are. With every_level, levels without red walls also get
+    their enclosed holes filled, but not their gaps: no walls bound their outer edge.
     """
     def geometry(values):
         return unary_union([Polygon(p['e'], p.get('h', [])) for p in values or []])
     for floor in floors:
-        if not floor['metric'] or floor.get('slabs') or not floor.get('detail_report', {}).get('red_walls'):
+        red = bool(floor.get('detail_report', {}).get('red_walls'))
+        if not floor['metric'] or floor.get('slabs') or not (red or every_level):
             continue
         slab = geometry(floor['floor'])
         walls = unary_union([geometry(w['polygons']) for w in floor['walls']
@@ -687,7 +706,7 @@ def solid_floors(floors, gap_m):
         kept = unary_union([geometry(floor.get('voids')), *[geometry(s['polygons']) for s in floor['spaces']
                                                             if s.get('classification') in KEPT_OPEN_CLASSES]])
         outline = slab.union(walls).union(kept)
-        closed = outline.buffer(gap_m, join_style=2).buffer(-gap_m, join_style=2)
+        closed = outline.buffer(gap_m, join_style=2).buffer(-gap_m, join_style=2) if red else Polygon()
         enclosed = unary_union([Polygon(p.exterior) for p in getattr(outline, 'geoms', [outline])
                                 if p.geom_type == 'Polygon'])
         added = closed.union(enclosed).difference(outline).difference(kept)
@@ -698,6 +717,46 @@ def solid_floors(floors, gap_m):
         floor['filled_floor_gaps_m2'] = round(added.area, 3)
         floor['warnings'].append(f'Floor filled between room outlines ({added.area:.1f} m2); '
                                  'openings come only from stair, shaft and open-to-below voids.')
+
+
+def floor_gaps(floor, min_opening_m):
+    """Openings in a level's floor that are not intended.
+
+    A hole is an area the slab encloses that no void, stair, open space or wall base
+    explains. A sliver is a part of a void narrower than min_opening_m that no wall
+    covers. Pieces under 0.01 m2 are rounding noise.
+    """
+    def geometry(values):
+        return unary_union([Polygon(p['e'], p.get('h', [])) for p in values or [] if len(p['e']) >= 3]).buffer(0)
+    def pieces(geom):
+        return [p for p in getattr(geom, 'geoms', [geom]) if p.geom_type == 'Polygon' and p.area >= .01]
+    if not floor.get('metric'):
+        return []
+    slabs = floor.get('slabs')
+    slab = unary_union([geometry(s['polygons']) for s in slabs]) if slabs else geometry(floor['floor'])
+    voids = geometry(floor.get('voids'))
+    walls = unary_union([geometry(w['polygons']) for w in floor.get('walls', []) if w['bottom_m'] <= 1e-6])
+    explained = unary_union([voids, walls, *[geometry(s['polygons']) for s in floor.get('stairs', [])],
+                             *[geometry(s['polygons']) for s in floor['spaces']
+                               if s.get('classification') in KEPT_OPEN_CLASSES]])
+    outline = slab.union(voids)
+    enclosed = unary_union([Polygon(p.exterior) for p in pieces(outline)])
+    gaps = [('hole', p) for p in pieces(enclosed.difference(slab).difference(explained))]
+    gaps += [('sliver', p) for p in pieces(narrow_parts(voids, min_opening_m).difference(walls))]
+    return [{'kind': kind, 'area_m2': round(p.area, 3), 'bounds_m': [round(c, 2) for c in p.bounds]}
+            for kind, p in gaps]
+
+
+def check_floor_gaps(floors, min_opening_m):
+    """Record unintended floor openings on each level, as a count and a warning."""
+    for floor in floors:
+        gaps = floor_gaps(floor, min_opening_m)
+        if not floor.get('metric'):
+            continue
+        floor.setdefault('counts', {})['floor_gaps'] = len(gaps)
+        for gap in gaps:
+            floor['warnings'].append(f"Unintended floor {gap['kind']} ({gap['area_m2']} m2) at "
+                                     f"{gap['bounds_m']}; mark it as a void or close it.")
 
 
 def join_floor_walls(floors, minimum_heights):
@@ -764,7 +823,7 @@ def build(bundle, root=ROOT):
         from reconstruct_floor1 import assemble_floor
         detail, report, _, _ = assemble_floor(root, {**bundle['floor1_study'], 'annotations': bundle['annotations']})
         detailed_floor(next(f for f in floors if f['key'] == 'floor1'), detail, report)
-        connect_grand_stair(floors, detail)
+        connect_grand_stair(floors, detail, cfg.get('min_slab_opening_m'))
     if bundle.get('floor2_study'):
         from reconstruct_floor2 import assemble_floor as assemble_floor2, cut_wall_band
         from reconstruct_floor1 import geometry
@@ -807,14 +866,21 @@ def build(bundle, root=ROOT):
         if 'interior_wall_review' in detail:
             sixth['interior_wall_review'] = detail.pop('interior_wall_review')
         detailed_floor(sixth, detail, report)
+    if bundle.get('floor7_study'):
+        # Optional, so snapshots from before Floor 7 had its own page still replay.
+        from reconstruct_floor7 import assemble_floor as assemble_floor7
+        seventh = next(f for f in floors if f['key'] == 'floor7')
+        detail, report, _, _ = assemble_floor7(
+            root, {**bundle['floor7_study'], 'annotations': bundle['annotations']}, structural=seventh)
+        detailed_floor(seventh, detail, report)
     from spiral_stairs import attach_stairs
     attach_stairs(floors, cfg.get('spiral_reconstruction'))
     from service_stairs import attach_stairs as attach_service_stairs
     attach_service_stairs(floors, cfg.get('service_reconstruction'))
     if cfg.get('solid_floor_gap_m'):
-        solid_floors(floors, cfg['solid_floor_gap_m'])
+        solid_floors(floors, cfg['solid_floor_gap_m'], every_level=bool(cfg.get('min_slab_opening_m')))
     minimum_heights = {f['key']: cfg['wall_height_m'] for f in floors}
-    for key in ('floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6'):
+    for key in ('floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6', 'floor7'):
         study = bundle.get(key + '_study')
         if study:
             minimum_heights[key] = min(cfg['wall_height_m'], *[
@@ -837,6 +903,8 @@ def build(bundle, root=ROOT):
                      for s in f.get('detail', {}).get('entry_stairs', [])), None)
     street_doors = attach_street_doors(floors, cfg.get('street_doors'), street)
     exterior = facade(floors, cfg.get('exterior_facade'), street, entrance, street_doors)
+    if cfg.get('min_slab_opening_m'):
+        check_floor_gaps(floors, cfg['min_slab_opening_m'])
     version = next((f'1.{minor}.0' for n, minor in ((6, 10), (5, 9), (4, 8), (2, 7))
                     if bundle.get(f'floor{n}_study')), None)
     if version is None:
@@ -909,6 +977,8 @@ def write(root, output, bundle, scene, preview_catalog=None):
         build_sources += ['tools/reconstruct_floor6.py']
         if bundle['floor6_study'].get('interior_wall_review'):
             build_sources += ['tools/floor6_walls.py']
+    if bundle.get('floor7_study'):
+        build_sources += ['tools/reconstruct_floor7.py']
     report = {'snapshot_sha256': token, 'snapshot_path': f'snapshots/{token}.json',
               'scene_sha256': digest(json_bytes(scene)),
               'floors': [{k: f[k] for k in ('key', 'metric', 'elevation_m', 'registration', 'warnings', 'counts') if k in f} for f in scene['floors']],
@@ -1001,6 +1071,10 @@ def main():
         print(json.dumps({'preview': str(output / 'index.html'), 'snapshot': report['snapshot_sha256'],
                           'floors': [{k: f[k] for k in ('key', 'metric', 'elevation_m', 'counts') if k in f}
                                      for f in report['floors']]}, indent=2))
+        # The preview is still written, so the gaps can be inspected in it.
+        gaps = [w for f in scene['floors'] for w in f['warnings'] if w.startswith('Unintended floor ')]
+        if gaps:
+            parser.exit(1, 'Floor check failed:\n' + '\n'.join(gaps) + '\n')
     except (ValueError, OSError, KeyError, sqlite3.Error) as exc:
         parser.exit(1, f'Building reconstruction failed: {exc}\n')
 

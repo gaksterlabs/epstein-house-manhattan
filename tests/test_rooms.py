@@ -176,6 +176,35 @@ class PipelineTests(unittest.TestCase):
                 self.assertEqual(source_basis(self.root,level),basis)
                 self.assertEqual(validate(self.root,key)['errors'],[])
 
+    def test_added_room_labels_group_spaces_on_plans_outside_the_fbi_set(self):
+        from room_boundaries import save_boundary, added_room_labels
+        from rooms import load_spaces
+        level=next(copy.deepcopy(f) for f in config(PROJECT)[1] if f['key']=='floor7')
+        self.assertIn('7A',added_room_labels(level))
+        for name in {level['svg'],level['trace_image']}:
+            destination=self.root/name;destination.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(PROJECT/name,destination)
+        save_json(self.root/'house-plan/_spatial-reference/floors.json',{'schema_version':'1.0.0','floors':[level]})
+        extract(self.root,'floor7')
+        manifest=read_json(self.root/'house-plan/_room-extracts/manifest.json')
+        self.assertEqual(manifest['floors'][0]['labels'],{label:0 for label in added_room_labels(level)},'offered before use')
+        _,basis,_=load_spaces(self.root,level)
+        body={'floor':'floor7','basis_sha256':basis,'expected_revision':0,'operation':'add',
+              'geometry_px':mapping(Polygon([(100,100),(300,100),(300,300),(100,300)])),
+              'reviewer':'Owner','notes':'Mechanical room','evidence':'A-108'}
+        # FBI letters, including ones used on other floors, are not Floor 7 rooms.
+        for label in ('PP','A','8A'):
+            with self.assertRaisesRegex(ValueError,'existing room designation'):
+                save_boundary(self.root,{**body,'room_label':label})
+        save_boundary(self.root,{**body,'room_label':'7A'})
+        extract(self.root,'floor7')
+        records={r['entity_id']:r for r in read_json(self.root/'house-plan/_room-extracts/floor7/rooms.json')['entities']}
+        self.assertEqual(records['F7-ADDED-01']['logical_room_id'],'F7-7A')
+        self.assertEqual(records['F7-7A']['component_ids'],['F7-ADDED-01'])
+        self.assertEqual(validate(self.root,'floor7')['errors'],[])
+        with self.assertRaisesRegex(ValueError,'digit then a letter'):
+            added_room_labels({**level,'added_room_labels':['PP']})
+
     def test_additive_boundaries_preserve_ids_corrections_cameras_and_coverings(self):
         from room_boundaries import save_boundary, physical_space_ids
         from review_annotations import AnnotationStore

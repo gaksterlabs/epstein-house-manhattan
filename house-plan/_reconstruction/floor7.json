@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "legacy_model": false,
+  "building_registration": true,
+  "reference_files": [],
+  "display_estimates": {
+    "binding_tolerance_m": 0.62,
+    "camera_height_m": 1.64,
+    "camera_pitch_deg": 0,
+    "closet_height_m": 2.4,
+    "closet_panel_thickness_m": 0.06,
+    "door_height_m": 2.12,
+    "door_pose_deg": 35,
+    "perimeter_thickness_m": 0.19,
+    "wall_height_m": 2.78,
+    "window_head_m": 2.44,
+    "window_sill_m": 0.77
+  },
+  "presentation": {
+    "accent_color": "#788786",
+    "door_color": "#e1dcd2",
+    "floor": "none",
+    "floor_color": "#c9c3b9",
+    "wall_color": "#e6e1d7",
+    "wood_color": "#6a594a"
+  },
+  "notes": [
+    "Floor 7 follows drawing A-108 in EFTA00258226, found in the DoJ release. The FBI photographs do not include this floor, so its rooms use the added labels 7A to 7C.",
+    "7A is storage. 7B and 7C are the east and west mechanical equipment rooms. The corridor, roof terrace, copper roof, service stairs and elevator bulkhead are shared spaces.",
+    "The light court is open to below. Its edges, the party wall beside the roof terrace and the front of the terrace have estimated 1.05 m parapets.",
+    "The plan has no metric frame of its own. This page uses the building study's estimated scale and position, so it lines up with the building view.",
+    "The drawing schedule places this floor 27.2 m above the ground floor finish. Wall heights, finishes and camera poses are estimates."
+  ],
+  "plan_only_openings": {
+    "OBJ-7BDC5256D315": "Broad marker for the open-to-below light court. The court opening and its parapets follow the plan."
+  },
+  "shared_surface_colors": {
+    "F7-ADDED-02": "#746f66",
+    "F7-ADDED-03": "#cfcbc0",
+    "F7-ADDED-08": "#6f9b86"
+  },
+  "structure_options": {
+    "parapets": [
+      {
+        "points_px": [[239.0, 1249.0], [239.0, 1809.0]],
+        "height_m": 1.05
+      }
+    ]
+  },
+  "studies": {
+    "7a": {
+      "subtitle": "Storage",
+      "space_ids": ["F7-ADDED-04"],
+      "objects": {},
+      "marker_ids": ["OBJ-EE89F76E441E", "OBJ-E5B84105A8F0"],
+      "opening_bindings": {"OBJ-EE89F76E441E": "perimeter-0"}
+    },
+    "7b": {
+      "subtitle": "Mechanical equipment room (east)",
+      "space_ids": ["F7-ADDED-05"],
+      "objects": {},
+      "marker_ids": ["OBJ-621A0F1083CB", "OBJ-1E6B7829BB0E"],
+      "opening_bindings": {"OBJ-621A0F1083CB": "perimeter-27"},
+      "presentation": {"wall_color": "#e6e2d8", "floor_color": "#a6a098", "accent_color": "#2a708d", "floor": "tile"},
+      "space_surface_colors": {"F7-ADDED-05": "#a6a098"}
+    },
+    "7c": {
+      "subtitle": "Mechanical equipment room (west)",
+      "space_ids": ["F7-ADDED-06"],
+      "objects": {},
+      "presentation": {"wall_color": "#e6e2d8", "floor_color": "#a6a098", "accent_color": "#2a708d", "floor": "tile"},
+      "space_surface_colors": {"F7-ADDED-06": "#a6a098"}
+    },
+    "shared": {
+      "subtitle": "Corridor, roof terrace and copper roof",
+      "room_id": "F7-ADDED-02",
+      "space_ids": ["F7-ADDED-02", "F7-ADDED-03", "F7-ADDED-08"],
+      "objects": {
+        "OBJ-EAEE20FEF744": {"style": "extinguishers", "height_m": 0.64, "bottom_m": 0.58, "placement": "wall", "major": true}
+      },
+      "marker_ids": ["OBJ-E77060D5B4F9", "OBJ-825ECC36930B", "OBJ-30769559C641", "OBJ-5008F5D18D83",
+                     "OBJ-A04157E1C3EE", "OBJ-7BDC5256D315"],
+      "opening_bindings": {"OBJ-E77060D5B4F9": "perimeter-26", "OBJ-30769559C641": "perimeter-14"}
+    }
+  }
+}

@@ -23,6 +23,11 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
   preview and VR walk-through. These floors are now one solid slab, open only
   at stair, lift, shaft and open-to-below voids. The spiral stair well on
   Floor 2 is now floor. See decision 0068.
+- Close the four thin gaps at the corners of the Floor 2 mezzanine, beside
+  the grand stair well. Also close 2.5 m² of holes between Cellar rooms and
+  8.0 m² between Floor 7 regions. The building build now checks every level
+  and fails if a floor has a hole that no void explains, or a void strip
+  narrower than 0.3 m. See decision 0069.
 - Remove 31 open-space objects on Floors 1–6 that only marked gaps between
   walls. The red wall markup now supplies those gaps. Each removal is a saved
   revision that can be restored.
@@ -46,6 +51,22 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ### Added
 
+- Add room labels for plans outside the FBI set. Floor 7 rooms use the floor
+  number and a letter, from **F7-7A** to **F7-7H**, so they never match an
+  FBI room letter. Assign them in **Room assignment** in the boundary editor.
+- Show each room's saved name in the **Room assignment** list, such as
+  **F7-7A · Storage**.
+- Add a furnished Floor 7 overview page with its own **Floor 7** button and
+  room pages for 7A, 7B and 7C. The building view uses the same Floor 7 rooms
+  and red walls. See decision 0070.
+- Read Floor 7 windows and louvres from the red wall plan. The light court and
+  terrace front are 1.05 m parapets, and the greenhouse gap is an open passage.
+  Red wall specs accept `passage_zones_px` for areas with no doors.
+- Group Floor 7 into Storage (F7-7A) and two Mechanical Equipment rooms
+  (F7-7B, F7-7C), and name the corridor, terrace, elevator bulkhead and
+  copper roof.
+- Add the Floor 7 red wall plan as a **red wall** layer in the editor, and
+  extract its walls to `house-plan/_reconstruction/floor7-redwalls.json`.
 - Add a 50 ft × 92 ft 2 in floor plan alignment guide with imperial and
   metric rulers, a layered Photoshop template, a transparent PNG, a Visio
   SVG and a printable A4 PDF.

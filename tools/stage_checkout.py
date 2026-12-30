@@ -127,6 +127,8 @@ SUPPORT = [
     'docs/floor5-reconstruction.md', 'docs/decisions/0043-floor5-room-studies.md',
     'tools/reconstruct_floor6.py', 'tests/test_floor6_reconstruction.py', '3d-models/preview-floor6.cmd',
     'docs/floor6-reconstruction.md', 'docs/decisions/0044-floor6-room-studies.md',
+    'tools/reconstruct_floor7.py', 'tests/test_floor7_reconstruction.py', '3d-models/preview-floor7.cmd',
+    'docs/floor7-reconstruction.md', 'docs/decisions/0070-floor7-room-studies.md',
     'tools/floor_materials.py', 'tools/floor-covering-materials.js', 'tests/test_floor_materials.py',
     'house-plan/_floor-coverings/floor-materials.json', 'house-plan/_reconstruction/exterior-materials.json',
     'docs/decisions/0045-plan-view-floor-materials.md',

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "revision": 9,
+  "revision": 12,
   "basis_sha256": "c60919cfb362bf7a4cf565deee7232ef336b000aed5c9c972340727c7c3cc039",
   "added_spaces": {
     "F7-ADDED-01": {
@@ -643,27 +643,27 @@
     },
     "F7-ADDED-04": {
       "reviewer": "MABO",
-      "notes": "EFTA-F7",
+      "notes": "Grouping supplied by the reviewer in chat; saved by Claude Code.",
       "evidence": "EFTA-F7",
-      "recorded_at": "2026-12-12T08:08:04.314728+00:00",
+      "recorded_at": "2026-12-30T05:21:25.218371+00:00",
       "review_status": "manually_corrected",
-      "room_label": null
+      "room_label": "7A"
     },
     "F7-ADDED-05": {
       "reviewer": "MABO",
-      "notes": "EFTA-F7",
+      "notes": "Grouping supplied by the reviewer in chat; saved by Claude Code.",
       "evidence": "EFTA-F7",
-      "recorded_at": "2026-12-12T08:10:28.592352+00:00",
+      "recorded_at": "2026-12-30T05:21:25.279251+00:00",
       "review_status": "manually_corrected",
-      "room_label": null
+      "room_label": "7B"
     },
     "F7-ADDED-06": {
       "reviewer": "MABO",
-      "notes": "EFTA-F7",
+      "notes": "Grouping supplied by the reviewer in chat; saved by Claude Code.",
       "evidence": "EFTA-F7",
-      "recorded_at": "2026-12-12T08:12:05.882012+00:00",
+      "recorded_at": "2026-12-30T05:21:25.330661+00:00",
       "review_status": "manually_corrected",
-      "room_label": null
+      "room_label": "7C"
     },
     "F7-ADDED-07": {
       "reviewer": "MABO",
@@ -1406,6 +1406,72 @@
           ]
         }
       }
+    },
+    {
+      "revision": 10,
+      "operation": "assign",
+      "space_id": "F7-ADDED-04",
+      "previous_assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F7",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-12T08:08:04.314728+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "Grouping supplied by the reviewer in chat; saved by Claude Code.",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-30T05:21:25.218371+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "7A"
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 11,
+      "operation": "assign",
+      "space_id": "F7-ADDED-05",
+      "previous_assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F7",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-12T08:10:28.592352+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "Grouping supplied by the reviewer in chat; saved by Claude Code.",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-30T05:21:25.279251+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "7B"
+      },
+      "added_boundary": null
+    },
+    {
+      "revision": 12,
+      "operation": "assign",
+      "space_id": "F7-ADDED-06",
+      "previous_assignment": {
+        "reviewer": "MABO",
+        "notes": "EFTA-F7",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-12T08:12:05.882012+00:00",
+        "review_status": "manually_corrected",
+        "room_label": null
+      },
+      "assignment": {
+        "reviewer": "MABO",
+        "notes": "Grouping supplied by the reviewer in chat; saved by Claude Code.",
+        "evidence": "EFTA-F7",
+        "recorded_at": "2026-12-30T05:21:25.330661+00:00",
+        "review_status": "manually_corrected",
+        "room_label": "7C"
+      },
+      "added_boundary": null
     }
   ]
 }

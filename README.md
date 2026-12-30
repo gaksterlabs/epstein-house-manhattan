@@ -146,6 +146,13 @@ includes the mechanical room, sitting room, washroom, kitchenette and outdoor
 terrace. The building preview includes the same layout and connected service
 stairs. See the [Floor 6 build and evidence guide](docs/floor6-reconstruction.md).
 
+For **Floor 7 rooms 7A to 7C**, double-click `3d-models\preview-floor7.cmd`,
+or run `.venv\Scripts\python tools\reconstruct_floor7.py`. The
+[Floor 7 overview](.asset-work/floor7-reconstruction/index.html) shows the
+storage room, two mechanical rooms, corridor, roof terrace and light court.
+Floor 7 comes from the DoJ release, not the FBI set. See the
+[Floor 7 build guide](docs/floor7-reconstruction.md).
+
 The [Floor 6 alignment review](.asset-work/floor6-alignment/index.html) compares
 the stair, lift, terrace and court with Floor 5. Rebuild it with
 `.venv\Scripts\python tools\inspect_floor6.py`.

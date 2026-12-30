@@ -65,6 +65,10 @@ PARAMETERS = {
     # More window faces, such as light court walls: [axis, edge_px, step, lo_px, hi_px]. A face
     # scans from edge_px into the wall (step +1 or -1); axis 'h' runs along x, 'v' along y.
     'window_faces_px': [],
+    # Boxes [x0, y0, x1, y1] with no doors, such as the edge of a green room highlight across an
+    # open passage, or white lining lines in wall recesses. A green symbol or a white door line whose
+    # centre falls inside is ignored. White window lines still count.
+    'passage_zones_px': [],
 }
 MARKER_STYLES = ('white-lines', 'door-symbols')
 # Template drawings use lighter, flatter colours than paint over a scan.
@@ -334,6 +338,12 @@ def kind(marker, p=PARAMETERS):
     return 'door'
 
 
+def in_passage_zone(marker, p):
+    axis, across, lo, hi = marker
+    x, y = ((lo + hi) / 2, across) if axis == 'h' else (across, (lo + hi) / 2)
+    return any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in p['passage_zones_px'])
+
+
 def rounded(geometry):
     # Snap to a 0.1 px grid with shapely so the stored polygons stay valid.
     snapped = set_precision(geometry, .1)
@@ -384,6 +394,7 @@ def extract(level, image_path, root=ROOT, corrections=(), style='door-symbols', 
     walls = polygons(mask, p)
     openings, skipped = [], []
     found = symbol_markers(image, mask, p) if style == 'door-symbols' else markers(image, p)
+    found = [m for m in found if not in_passage_zone(m, p)]
     for n, marker in enumerate(found):
         axis, across, lo, hi = marker
         line = [[lo, across], [hi, across]] if axis == 'h' else [[across, lo], [across, hi]]
@@ -402,6 +413,8 @@ def extract(level, image_path, root=ROOT, corrections=(), style='door-symbols', 
             # and a symbol door is kept only where no white line marks the same symbol.
             lines = []
             for n, marker in enumerate(m for m in markers(image, p) if m[3] - m[2] <= p['max_marker_px']):
+                if kind(marker, p) == 'door' and in_passage_zone(marker, p):
+                    continue
                 fill, reason = opening_fill(mask, marker, p)
                 axis, across, lo, hi = marker
                 record = {'id': f'{level}-red-line-{n + 1:02d}', 'kind': kind(marker, p),

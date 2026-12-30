@@ -10,7 +10,10 @@ function syncBoundaryControls() {
   const enabled = !!floor.boundary_edits && floor.extraction_enabled;
   const label = $('boundary-room').value;
   $('boundary-room').replaceChildren(new Option('Unassigned / no room group', ''));
-  for (const name of Object.keys(floor.labels || {}).sort()) $('boundary-room').append(new Option(`${floor.floor_id}-${name}`, name));
+  for (const name of Object.keys(floor.labels || {}).sort()) {
+    const id = `${floor.floor_id}-${name}`, title = state.room_names?.names[id]?.name;
+    $('boundary-room').append(new Option(title ? `${id} · ${title}` : id, name));
+  }
   $('boundary-room').value = draft ? label : entity?.logical_room_id?.slice(floor.floor_id.length + 1) || '';
   $('boundary-target').textContent = draft ? 'New physical space (stable ID assigned on save)' : physical
     ? `${entity.entity_id} (original source label: ${entity.source_label || 'unlabelled'})` : 'Select a physical space on the plan to assign it.';

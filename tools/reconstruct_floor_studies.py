@@ -53,7 +53,10 @@ def capture_floor(root, database, number, level_id, template_code, annotations=N
         spec = config['studies'][code]
         room_id = f'{floor_id}-{code.upper()}' if code != 'shared' else spec.get('room_id', f'{floor_id}-UNLABELLED-001')
         room_config = {
-            'schema_version': '1.0.0', 'floor_key': floor['key'], 'room_id': room_id, 'legacy_level_key': str(number),
+            'schema_version': '1.0.0', 'floor_key': floor['key'], 'room_id': room_id,
+            # Floor 7 was never in the legacy model; it takes the building study's frame.
+            'legacy_level_key': str(number) if config.get('legacy_model', True) else None,
+            **({'building_registration': True} if config.get('building_registration') else {}),
             'elevation_reference': {'path': SCHEDULE, 'level_id': level_id},
             'display_estimates': config['display_estimates'], 'reference_files': config['reference_files'],
             'floor_navigation': navigation, 'title': f'Room {code.upper()}' if code != 'shared' else f'Shared {title} fittings',

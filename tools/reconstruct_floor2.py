@@ -159,7 +159,8 @@ def assemble_floor(root, bundle):
     structural = floor_scene(entry, bundle['annotations']['furnishings'], bundle['annotations']['cameras'],
                              bundle['structural_config'], bundle['studies']['o']['floor']['floor_elevation_m'],
                              bundle['reference_files'][entry['config']['trace_image']])
-    connect_grand_stair([structural], {'staircase': {'opening': bundle['grand_opening']}})
+    connect_grand_stair([structural], {'staircase': {'opening': bundle['grand_opening']}},
+                        bundle['structural_config'].get('min_slab_opening_m'))
     scene, report = combined_scene(bundle, scenes, reports, shared, structural=structural)
     if bundle.get('red_walls'):
         # Before the landing, so its gallery passages and guard cut through the red walls.

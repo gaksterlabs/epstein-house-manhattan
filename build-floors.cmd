@@ -1,5 +1,5 @@
 @echo off
-rem Rebuild the furnished Floor 1-6 previews and the whole-building study.
+rem Rebuild the furnished Floor 1-7 previews and the whole-building study.
 rem Extra arguments, for example --database, pass to every floor builder.
 setlocal EnableDelayedExpansion
 pushd "%~dp0"
@@ -18,7 +18,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 
 set "FAILED="
-for %%N in (1 2 3 4 5 6) do (
+for %%N in (1 2 3 4 5 6 7) do (
     echo.
     echo === Building Floor %%N ===
     ".venv\Scripts\python.exe" tools\reconstruct_floor%%N.py %*
@@ -42,7 +42,7 @@ if defined FAILED (
 )
 
 echo All builds finished. Open the previews under .asset-work\:
-for %%N in (1 2 3 4 5 6) do echo   .asset-work\floor%%N-reconstruction\index.html
+for %%N in (1 2 3 4 5 6 7) do echo   .asset-work\floor%%N-reconstruction\index.html
 echo   .asset-work\building-reconstruction\index.html
 popd
 exit /b 0

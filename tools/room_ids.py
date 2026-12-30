@@ -33,7 +33,7 @@ def rows(floor, names):
     for s in sorted(spaces, key=lambda s: s['space_id']):
         sid = s['space_id']
         label = s.get('room_label') or s.get('source_label')
-        group = f"{floor['floor_id']}-{label}" if label and re.fullmatch(r'[A-Z]{1,2}', label) else ''
+        group = f"{floor['floor_id']}-{label}" if label and re.fullmatch(r'[A-Z]{1,2}|[0-9][A-Z]', label) else ''
         name = names.get(sid, {}).get('name') or s.get('source_description') or ''
         result.append((sid, group, '' if name == sid else name.replace('|', '/')))
     return result

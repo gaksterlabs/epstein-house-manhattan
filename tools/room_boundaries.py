@@ -15,6 +15,27 @@ def added_space_prefix(floor):
     return f"{floor['floor_id']}-2019-ADDED" if floor.get("room_layout") else f"{floor['floor_id']}-ADDED"
 
 
+ADDED_ROOM_LABEL = re.compile(r'[0-9][A-Z]')
+
+
+def added_room_labels(floor):
+    """Room labels for plans outside the FBI set, such as 7A on Floor 7.
+
+    FBI plans use letters only, so a leading digit marks these as added. The floor's
+    record in floors.json lists them under added_room_labels.
+    """
+    labels = floor.get('added_room_labels', [])
+    if (not isinstance(labels, list) or len(set(labels)) != len(labels)
+            or not all(isinstance(l, str) and ADDED_ROOM_LABEL.fullmatch(l) for l in labels)):
+        raise ValueError(f"Invalid added room labels for {floor['key']}: use a digit then a letter, such as 7A")
+    return labels
+
+
+def room_labels(floor, records):
+    """Room labels a space on this floor may take: the plan's own letters and its added labels."""
+    return {s['source_label'] for s in records if s['source_label']} | set(added_room_labels(floor))
+
+
 def boundary_snapshot(root, floor):
     from rooms import read_json, source_basis
     path = boundary_path(root, floor)
@@ -44,7 +65,7 @@ def apply_boundaries(root, floor, records, dimensions):
     for eid, assignment in data['room_assignments'].items():
         if eid not in ids:
             raise ValueError('Room assignment references a missing physical space')
-        if assignment['room_label'] is not None and assignment['room_label'] not in {s['source_label'] for s in records if s['source_label']}:
+        if assignment['room_label'] is not None and assignment['room_label'] not in room_labels(floor, records):
             raise ValueError('Room assignment references an unknown source designation')
         space = next(s for s in records if s['space_id'] == eid)
         space['room_label'] = assignment['room_label']
@@ -90,8 +111,7 @@ def save_boundary(root, body):
             raise ValueError(f'A {name} value is required (maximum {limit} characters)')
         fields[name] = value.strip()
     label = body.get('room_label') or None
-    labels = {s['source_label'] for s in spaces if s['source_label']}
-    if label is not None and label not in labels:
+    if label is not None and label not in room_labels(floor, spaces):
         raise ValueError('Choose an existing room designation, or leave the space unassigned')
     stamp = datetime.now(timezone.utc).isoformat(timespec='microseconds')
     authored = {**fields, 'recorded_at': stamp, 'review_status': 'manually_corrected'}

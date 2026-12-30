@@ -21,6 +21,7 @@ from room_geometry import compose, inverse, point, transform
 ROOT = Path(__file__).resolve().parents[1]
 FT = 0.3048
 ROOT_OFFSET = [-25, 0, 46]
+BUILDING_STUDIES = 'house-plan/_reconstruction/building.json'
 WALL_TYPES = {'wall', 'wall_polygon'}
 ROOM_SHELL_MARGIN_FT = .65
 
@@ -173,14 +174,27 @@ def capture(root, config, database, annotations=None):
         floor['floor_elevation_m'] = (level['elevation_inches'] - schedule['datum']['ground_elevation_inches']) * .0254
         if not math.isfinite(floor['floor_elevation_m']):
             raise ValueError('Invalid room-study elevation')
+    registration = None
+    if config.get('building_registration'):
+        # A plan with no metric editor frame, such as Floor 7, uses the building study's
+        # preview adapter, so the floor page and the building view stay aligned.
+        registration = BUILDING_STUDIES, source_path(root, BUILDING_STUDIES).read_bytes()
+        study = json.loads(registration[1])['level_studies'][floor['key']]
+        if study.get('trace_sha256') != digest(source_path(root, floor['trace_image']).read_bytes()):
+            raise ValueError('Stale building-study registration frame')
+        floor['source_to_floor'], floor['floor_to_building'] = study['source_to_building'], [1, 0, 0, 1, 0, 0]
     if floor['source_to_floor'] is None or floor['floor_to_building'] is None or floor['floor_elevation_m'] is None:
         raise ValueError('Reconstruction requires an explicit metric/vertical adapter')
     photos = read_json(root / 'house-plan/_room-extracts/photographs.json')['photographs']
     associated = [p for p in photos if any(a.get('room_id') == config['room_id'] for a in p['associations'])]
     viewer = root / '3d-models/9E71_3d_viewer_offline.html'
-    level = next(l for l in legacy_model(viewer)['levels'] if l['key'] == config['legacy_level_key'])
+    # Floors outside the legacy model, such as Floor 7, have no legacy level to compare with.
+    legacy_key = config['legacy_level_key']
+    level = next(l for l in legacy_model(viewer)['levels'] if l['key'] == legacy_key) if legacy_key else None
     room = read_json(root / f"house-plan/_room-extracts/{config['floor_key']}/{config['room_id']}/room.json")
     references = {name: digest(source_path(root, name).read_bytes()) for name in (floor['trace_image'], floor['svg'])}
+    if registration:
+        references[registration[0]] = digest(registration[1])
     if elevation_reference:
         references[elevation_reference['path']] = digest(schedule_bytes)
     for name in config.get('reference_files', []):
@@ -216,13 +230,14 @@ def capture(root, config, database, annotations=None):
                      f"house-plan/_room-corrections/{floor['key']}.json"]:
             if (root / name).exists():
                 references[name] = digest(source_path(root, name).read_bytes())
-    legacy_source = read_json(root / 'house-plan/9E71_all_floors_geometry.json')['levels'][config['legacy_level_key']]
+    legacy_source = (read_json(root / 'house-plan/9E71_all_floors_geometry.json')['levels'][legacy_key]
+                     if legacy_key else {'spaces': []})
     legacy_room = next((p['polygon'] for p in legacy_source['spaces'] if (p.get('zone') or p.get('code')) == config['room_id'].split('-')[-1]), None)
-    if config.get('alignment_space_ids'):
+    if config.get('alignment_space_ids') and legacy_key:
         room['legacy_alignment_geometry'] = mapping(unary_union([
             Polygon(p['polygon']) for p in legacy_source['spaces']
             if (p.get('zone') or p.get('code')) == config['room_id'].split('-')[-1]]))
-    if (rebase_plan := legacy_rebase(root, native_floor)) is not None:
+    if level and (rebase_plan := legacy_rebase(root, native_floor)) is not None:
         references[native_floor['v2_rebase']['warp']] = digest(source_path(root, native_floor['v2_rebase']['warp']).read_bytes())
         level = rebase_legacy_level(level, rebase_plan)
         if legacy_room:
@@ -760,7 +775,9 @@ def build_scene(bundle, root):
                                'bottom_m': op['bottom_m'], 'top_m': op['top_m'],
                                'points_ft': [adapter.plan(p) for p in line.coords],
                                'leaves': [p for g in leaves for p in serialize_polygons(g, adapter)]})
-    slab = unary_union([Polygon(p['e'], p['h']) for p in bundle['legacy_level']['slab']])
+    legacy_level = bundle['legacy_level']
+    # Without a legacy level, the room's own outline is the supported floor.
+    slab = unary_union([Polygon(p['e'], p['h']) for p in legacy_level['slab']]) if legacy_level else room_plan
     camera_data = []
     for r in camera_records:
         d = r['data']; xy = [d['x_px'], d['y_px']]
@@ -788,7 +805,8 @@ def build_scene(bundle, root):
                             'fov_deg': d['fov_deg'], 'outside_room': not boundary.covers(pos), 'warnings': reasons})
     minx, miny, maxx, maxy = room_plan.bounds
     context_slab = slab.intersection(room_plan.buffer(5))
-    legacy_flat = unary_union([Polygon(p['e'], p['h']) for b in bundle['legacy_level']['bands'] for p in b['p']]).intersection(room_plan.buffer(4))
+    legacy_flat = unary_union([Polygon(p['e'], p['h']) for b in (legacy_level or {}).get('bands', [])
+                               for p in b['p']]).intersection(room_plan.buffer(4))
     legacy_px = transform(legacy_flat, compose(adapter.to_pixels, [FT, 0, 0, FT, 0, 0]))
     title = config.get('title', 'Room ' + config['room_id'].split('-')[-1])
     scene = {'room_id': config['room_id'], 'title': title, 'origin_z_ft': adapter.origin_z, 'root_offset': ROOT_OFFSET,

@@ -15,6 +15,12 @@ The existing ID, such as `F3-UNLABELLED-010`, stays fixed. Its source label rema
 
 Choose **Unassigned / no room group** and save another decision to undo a grouping. To restore an original labelled grouping, select that original designation again. Previous decisions remain in authored history.
 
+### Rooms on plans outside the FBI set
+
+The FBI plans label rooms with letters only (A to Z, then AA, BB and so on). Floor 7 came later from the DoJ files and has no room letters. Its rooms use the floor number and a letter: **F7-7A**, **F7-7B** and so on. The digit shows that the room is not part of the FBI set, and the label can never match an FBI letter.
+
+The floor's record in `house-plan/_spatial-reference/floors.json` lists the labels it offers under `added_room_labels`. Floor 7 offers 7A to 7H. Add more to that list if needed. Each label is a digit and then a letter. Extract the floor again, and restart the review server, before the new labels appear and save.
+
 ## Draw a missed area
 
 1. Click **New boundary**.

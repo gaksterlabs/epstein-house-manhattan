@@ -11,7 +11,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from reconstruct_building import attach_court_roofs, attach_street_doors, build, cap_storeys, clear_entry_pits, candidate_opening, connect_grand_stair, door_thresholds, floor_scene, join_floor_walls, layers, metric, solid_floors, stair_core
+from reconstruct_building import attach_court_roofs, attach_street_doors, build, cap_storeys, check_floor_gaps, clear_entry_pits, candidate_opening, connect_grand_stair, door_thresholds, floor_gaps, floor_scene, join_floor_walls, layers, metric, solid_floors, stair_core
 
 
 class BuildingGeometryTests(unittest.TestCase):
@@ -61,6 +61,40 @@ class BuildingGeometryTests(unittest.TestCase):
         self.assertAlmostEqual(floor['filled_floor_gaps_m2'], 1.2 * 3 + 3 * 4 + 1.2 * .2, places=2)  # strip, area, doorway sill
         for other in (unmarked, fitted):
             self.assertNotIn('filled_floor_gaps_m2', other)
+
+    def test_every_level_fills_enclosed_holes_but_not_edge_gaps_without_red_walls(self):
+        ring = lambda g: {'e': [list(p) for p in g.exterior.coords[:-1]], 'h': [[list(p) for p in r.coords[:-1]] for r in g.interiors]}
+        # A slab with an untraced 0.5 m hole, a marked lift void, and a 1 m notch in its edge.
+        slab = box(0, 0, 10, 4).difference(box(2, 1, 2.5, 3)).difference(box(5, 1, 6, 2)).difference(box(8, 3, 9, 4))
+        floor = {'metric': True, 'detail_report': {}, 'warnings': [], 'floor': [ring(slab)],
+                 'voids': [ring(box(5, 1, 6, 2))], 'walls': [], 'spaces': []}
+        untouched = deepcopy(floor)
+        solid_floors([untouched], .8)
+        self.assertNotIn('filled_floor_gaps_m2', untouched, 'off unless configured')
+        solid_floors([floor], .8, every_level=True)
+        filled = unary_union([Polygon(p['e'], p['h']) for p in floor['floor']])
+        self.assertTrue(filled.contains(box(2.01, 1.01, 2.49, 2.99)), 'the enclosed hole is floor')
+        self.assertLess(filled.intersection(box(5, 1, 6, 2)).area, 1e-6, 'the lift void stays open')
+        self.assertLess(filled.intersection(box(8, 3, 9, 4)).area, 1e-6, 'an edge notch is not bridged')
+        self.assertAlmostEqual(floor['filled_floor_gaps_m2'], 1.0)
+
+    def test_floor_gaps_report_unmarked_holes_and_thin_void_strips_only(self):
+        ring = lambda g: {'e': [list(p) for p in g.exterior.coords[:-1]], 'h': [[list(p) for p in r.coords[:-1]] for r in g.interiors]}
+        # The strip leaves the stair well as a 0.15 m tongue, like the Floor 2 landing ends.
+        stair, strip, hole, walled, court = box(1, 1, 3, 3), box(3, 1, 4, 1.15), box(6, 1, 7, 2), box(8, 1, 8.2, 3), box(4, 3, 5, 4)
+        voids = stair.union(strip).union(walled)
+        slab = box(0, 0, 10, 5).difference(voids).difference(hole).difference(court)
+        floor = {'metric': True, 'warnings': [], 'floor': [ring(slab)], 'voids': [ring(p) for p in voids.geoms],
+                 'walls': [{'bottom_m': 0, 'top_m': 3, 'polygons': [ring(walled)]}],
+                 'stairs': [{'polygons': [ring(stair)]}],
+                 'spaces': [{'classification': 'open_to_below', 'polygons': [ring(court)]}]}
+        found = {(g['kind'], tuple(g['bounds_m'])) for g in floor_gaps(floor, .3)}
+        self.assertEqual(found, {('hole', (6, 1, 7, 2)), ('sliver', (3, 1, 4, 1.15))})
+        check_floor_gaps([floor, {'metric': False, 'warnings': []}], .3)
+        self.assertEqual(floor['counts']['floor_gaps'], 2)
+        self.assertTrue(all(w.startswith('Unintended floor ') for w in floor['warnings']))
+        fitted = {**floor, 'slabs': [{'polygons': [ring(box(0, 0, 10, 5).difference(voids))]}]}
+        self.assertEqual([g['kind'] for g in floor_gaps(fitted, .3)], ['sliver'], 'a fitted slab replaces the floor')
 
     def test_spiral_base_well_closes_only_when_configured(self):
         from spiral_stairs import layout
@@ -129,6 +163,20 @@ class BuildingGeometryTests(unittest.TestCase):
         self.assertLess(actual.symmetric_difference(Polygon(surface['e'], surface['h'])).area, 1e-8)
         self.assertEqual(detail, before)
         self.assertAlmostEqual(Polygon(metric(detail['staircase']['opening'])[0]['e']).area, 25)
+
+    def test_grand_stair_opening_drops_strips_between_room_outline_and_landing(self):
+        from reconstruct_room import serialize_polygons as polys
+        # The room outline runs 0.14 m past the landing on three sides, as on Floor 2.
+        room, landing = box(0, 0, 9, 6), box(5, .14, 8.87, 5.86)
+        upper = {'key': 'floor2', 'metric': True, 'floor': polys(box(-1, -1, 10, 7).difference(room)),
+                 'voids': [], 'spaces': [], 'stairs': [{'system': 'grand', 'polygons': polys(room)}], 'warnings': []}
+        plain = deepcopy(upper)
+        opening = polys(scale(room.difference(landing), xfact=1/.3048, yfact=1/.3048, origin=(0, 0)))
+        connect_grand_stair([plain], {'staircase': {'opening': opening}})
+        connect_grand_stair([upper], {'staircase': {'opening': opening}}, .3)
+        void = lambda f: unary_union([Polygon(p['e'], p['h']) for p in f['voids']])
+        self.assertGreater(void(plain).difference(box(0, 0, 5, 6)).area, .5, 'without the setting the strips stay open')
+        self.assertLess(void(upper).symmetric_difference(box(0, 0, 5, 6)).area, 1e-6, 'only the stair well stays open')
 
     def closet_fixture(self):
         entry, record, cfg = self.fixture('closet')

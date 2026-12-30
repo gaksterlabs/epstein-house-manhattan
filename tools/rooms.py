@@ -121,6 +121,9 @@ def inventory(root, floors):
         if svg.exists():
             data = read_svg(svg)
             labels = Counter(s["source_label"] for s in data["spaces"] if s["source_label"])
+            # Labels for rooms on plans outside the FBI set, offered for assignment before any space uses them.
+            from room_boundaries import added_room_labels
+            labels.update({label: 0 for label in added_room_labels(floor)})
             record.update(svg_sha256=sha(svg), view_box=data["view_box"],
                           labels=dict(sorted(labels.items())), physical_spaces=len(data["spaces"]),
                           unlabelled_spaces=sum(s["source_label"] is None for s in data["spaces"]))

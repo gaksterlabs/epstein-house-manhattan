@@ -2360,7 +2360,17 @@
           "street": 2603.5,
           "px_per_ft": 24.0
         }
-      }
+      },
+      "editor_layers": [
+        {
+          "id": "redwall",
+          "label": "red wall",
+          "kind": "overlay",
+          "image": "house-plan/_base-floorplans-v2/9E71-7th-redwall-guides.png",
+          "note": "Display-only overlay with red walls. Saved positions use the master plan."
+        }
+      ],
+      "added_room_labels": ["7A", "7B", "7C", "7D", "7E", "7F", "7G", "7H"]
     },
     {
       "key": "roof",
