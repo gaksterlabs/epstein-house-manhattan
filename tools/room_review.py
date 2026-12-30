@@ -19,7 +19,57 @@ from building_issues import list_issues, save_issue
 from rooms import (APP_VERSION, OUTPUT, read_json, save_json, config, source_basis, load_spaces,
                    validate_correction, safe, extract, annotations, authored_floor_key,
                    floor_output, layout_floors, review_floor)
-from room_geometry import mapping, valid_geometry
+from room_geometry import compose, mapping, valid_geometry
+
+
+_display_roles_cache = {}
+
+
+def object_display_roles(root):
+    """3D style per annotation ID from the reconstruction configs, for front arrows on the plan.
+
+    A role is 'detailed' when its config (or an enclosing one) has a presentation block,
+    which is when the 3D build uses the styled furnishing builders.
+    """
+    paths = sorted((root/"house-plan/_reconstruction").glob("*.json"))
+    key = tuple((p.name, p.stat().st_mtime_ns) for p in paths)
+    if _display_roles_cache.get('key') == key:
+        return _display_roles_cache['roles']
+    roles = {}
+
+    def walk(node, detailed):
+        if isinstance(node, dict):
+            detailed = detailed or 'presentation' in node
+            objects = node.get('objects')
+            if isinstance(objects, dict):
+                for aid, role in objects.items():
+                    if isinstance(role, dict) and isinstance(role.get('style'), str):
+                        previous = roles.get(aid, {})
+                        roles[aid] = {"style": role['style'], "detailed": detailed or previous.get('detailed', False)}
+            for value in node.values():
+                walk(value, detailed)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value, detailed)
+
+    for path in paths:
+        walk(read_json(path), False)
+    _display_roles_cache.update(key=key, roles=roles)
+    return roles
+
+
+def plan_metric(root, definition, trace_sha256):
+    """The plan-pixel to building-metre matrix the 3D build uses for this floor, if any."""
+    path = root/"house-plan/_reconstruction/building.json"
+    studies = read_json(path).get('level_studies', {}) if path.exists() else {}
+    study = studies.get(definition['key'], {})
+    if study.get('source_to_building') and study.get('trace_sha256') == trace_sha256:
+        return {"source_to_building": study['source_to_building'],
+                "basis": f"Level study · {study.get('status', 'provisional')}"}
+    if definition.get('source_to_floor') and definition.get('floor_to_building'):
+        return {"source_to_building": compose(definition['floor_to_building'], definition['source_to_floor']),
+                "basis": f"Floor registration · {definition.get('metric_status', 'estimated')}"}
+    return None
 
 
 class ReviewHTTPServer(ThreadingHTTPServer):
@@ -168,10 +218,12 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                                 "room_layouts":layouts,
                                 "building_orientation_status":definition.get('building_orientation_status','assumed'),
                                 "display_rotation_clockwise_deg":definition.get('display_rotation_clockwise_deg',0),
+                                "plan_metric":plan_metric(root,definition,f.get('trace_sha256')),
                                 **review_rooms(definition)})
                         return self.reply(200,{"token":token,"app_version":APP_VERSION,"room_names":name_store.snapshot(),"building":config(root)[0],"floors":floors,
                             **photo_state,
                             "annotations":annotations(root),"editor":annotation_store.snapshot(),
+                            "object_display_roles":object_display_roles(root),
                             "floor_coverings":covering_store.snapshot(),"floor_covering_areas":True,"floor_covering_stretch":True})
                 except (OSError,ValueError) as exc:
                     return self.reply(409,{"error":f"Run rooms.py extract first: {exc}"})

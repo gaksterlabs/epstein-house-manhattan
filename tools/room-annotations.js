@@ -7,7 +7,7 @@ const annotationEditor = {
   photoRelevance: new Map(), relevanceSaving: new Set(), relevanceStatus: '',
   remainingScope: 'floor', remainingGroup: '', remainingSignature: '',
   photoId: null, objectId: null, activeKind: null, mode: 'select', gesture: null,
-  polygon: [], hover: null, visiblePhotos: [], photoQueue: [], lastFloor: null
+  polygon: [], hover: null, visiblePhotos: [], photoQueue: [], lastFloor: null, measure: null
 };
 const annotationKey = (kind, id) => kind + ':' + id;
 const cloneAnnotation = value => value == null ? null : structuredClone(value);
@@ -51,6 +51,7 @@ const TOOLBAR_SHORTCUTS = [
   {key: '9', label: '9', id: 'draw-polygon'}, {key: 'v', label: 'V', id: 'editor-pan'},
   {key: '0', label: '0', id: 'draw-open-space'},
   {key: 'k', label: 'K', id: 'draw-benchtop'},
+  {key: 'm', label: 'M', id: 'measure-tape'},
   {key: 'f', label: 'F', id: 'fit'},
   {key: 'p', label: 'P', id: 'toggle-reference-panel', name: 'Toggle reference panel'},
   {key: 'u', label: 'U', id: 'toggle-plan-controls', name: 'Toggle top toolbars'},
@@ -460,6 +461,113 @@ function objectHeading(data) {
   if (Math.hypot(b[0] - a[0], b[1] - a[1]) < .001) return null;
   return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + (isArchitecturalObject(data) ? 90 : 0);
 }
+// Plan pixels → building metres, with the matrix the 3D build uses for this floor.
+function planMetric(targetFloor = floor) {
+  const metric = targetFloor?.plan_metric, m = metric?.source_to_building;
+  return Array.isArray(m) && m.length === 6 && m.every(Number.isFinite) ? metric : null;
+}
+function planDistanceMm(p, q, metric = planMetric()) {
+  if (!metric) return null;
+  const [a, b, c, d] = metric.source_to_building, dx = q[0] - p[0], dy = q[1] - p[1];
+  return Math.hypot(a * dx + c * dy, b * dx + d * dy) * 1000;
+}
+const formatMm = mm => Math.round(mm).toLocaleString('en-AU') + ' mm';
+const hasRectangleFootprint = data => RECTANGLE_TYPES.has(data?.shape_type) && data.points_px?.length === 4;
+function objectSizeMm(data) {
+  if (!hasRectangleFootprint(data) || !planMetric()) return null;
+  const [a, b, , d] = data.points_px;
+  return {width: planDistanceMm(a, b), depth: planDistanceMm(a, d)};
+}
+// Keep the centre and corner order, so the 3D facing is unchanged.
+function resizeObjectMm(draft, axis, mm) {
+  const size = objectSizeMm(draft?.data);
+  if (!size || !Number.isFinite(mm) || mm < 10) return false;
+  const [a, b, , d] = draft.data.points_px;
+  const center = draft.data.points_px.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4], [0, 0]);
+  const fu = axis === 'width' ? mm / size.width : 1, fv = axis === 'depth' ? mm / size.depth : 1;
+  const u = [(b[0] - a[0]) * fu, (b[1] - a[1]) * fu], v = [(d[0] - a[0]) * fv, (d[1] - a[1]) * fv];
+  const start = [center[0] - (u[0] + v[0]) / 2, center[1] - (u[1] + v[1]) / 2];
+  rememberAnnotation(draft);
+  draft.data.points_px = [start, [start[0] + u[0], start[1] + u[1]], [start[0] + u[0] + v[0], start[1] + u[1] + v[1]], [start[0] + v[0], start[1] + v[1]]];
+  return true;
+}
+// Front side of each 3D style, read from the builders. Keep in step with
+// tools/reconstruction-furnishings.js (render) and tools/reconstruction-geometry.js (objectMesh).
+// Styles the detailed builder handles when the room config has a presentation block:
+const DETAILED_FURNISHING_STYLES = new Set(['bed', 'massage-table', 'wardrobe', 'steam-room', 'round-seat', 'ottoman', 'candelabrum', 'vanity', 'bench',
+  'dining-table', 'dining-chair', 'bar-stool', 'counter', 'pantry-unit', 'fridge', 'double-oven', 'range-hood', 'lantern', 'clothes-rack', 'ladder',
+  'mirror', 'framed-art', 'fireplace', 'floor-lamp', 'vase', 'gong', 'water-cooler', 'bin', 'appliance', 'clock', 'sink', 'side-table', 'bookcase',
+  'grand-piano', 'column', 'range', 'canopy', 'canopy-cord', 'chandelier', 'pleated-curtain', 'powder-vanity', 'exercise-bike', 'cross-trainer',
+  'strength-trainer', 'exercise-bench', 'weight-rack', 'punching-bag', 'exercise-mats', 'exercise-ball', 'fitness-rings', 'pedestal-fan',
+  'mirror-panel', 'tv', 'bathtub', 'bidet', 'plotter', 'printer', 'desktop-computer', 'ductwork', 'luggage', 'storage-box', 'dishwasher',
+  'microwave', 'air-conditioner', 'radiator', 'binder-shelf', 'book-stack', 'display-model', 'cat-post', 'cat-tunnel', 'kitchen-base',
+  'kitchen-upper', 'air-handler', 'pipe-bank', 'flat-file', 'rolled-carpets', 'daybed', 'color-desk', 'speaker', 'panel-bank', 'glass-case',
+  'book-stand', 'planter', 'tree-planter', 'outdoor-table', 'trolley', 'garden-bags', 'extinguishers', 'checked-rug']);
+// Detailed frame: x runs from corner A along its longer side, z along its shorter side.
+// Value = the side the object faces (bed: away from the headboard; cupboards: their doors).
+const DETAILED_FRONTS = {
+  bed: '-x', 'steam-room': '-x', 'exercise-bike': '+x', 'cross-trainer': '+x', bathtub: '+x', bidet: '+x',
+  'grand-piano': '-z', plotter: '-z', printer: '-z', 'desktop-computer': '-z', 'color-desk': '-z',
+  ...Object.fromEntries(['wardrobe', 'dining-chair', 'bar-stool', 'pantry-unit', 'fridge', 'double-oven', 'range-hood', 'bookcase', 'range',
+    'powder-vanity', 'sink', 'mirror', 'framed-art', 'fireplace', 'clothes-rack', 'luggage', 'kitchen-base', 'kitchen-upper', 'dishwasher',
+    'microwave', 'air-conditioner', 'radiator', 'binder-shelf', 'flat-file', 'speaker', 'panel-bank', 'appliance'].map(style => [style, '+z']))
+};
+// Generic builder: 'ab' frame is x = A→B, z = A→D; 'north' is fixed to building +y.
+const GENERIC_FRONTS = {toilet: {frame: 'ab', side: '+z'}, sink: {frame: 'ab', side: '+z'}, armchair: {frame: 'ab', side: '+z'},
+  sofa: {frame: 'long', side: '+z'}, chair: {frame: 'north'}};
+function objectFront(draft) {
+  const d = draft?.data, role = state?.object_display_roles?.[draft?.id];
+  if (!role) return {status: 'unstyled'};
+  const spec = role.detailed && DETAILED_FURNISHING_STYLES.has(role.style)
+    ? DETAILED_FRONTS[role.style] && {frame: 'long', side: DETAILED_FRONTS[role.style]} : GENERIC_FRONTS[role.style];
+  if (!spec || !(d?.points_px?.length >= 4)) return {status: 'none', style: role.style};
+  const pts = d.points_px, a = pts[0], length = q => planMetric() ? planDistanceMm(a, q) : Math.hypot(q[0] - a[0], q[1] - a[1]);
+  let b = pts[1], dd = pts[3], dir;
+  if (spec.frame === 'long' && length(dd) > length(b)) [b, dd] = [dd, b];
+  if (spec.frame === 'north') {
+    const m = planMetric()?.source_to_building, det = m && m[0] * m[3] - m[2] * m[1];
+    dir = m && Math.abs(det) > 1e-12 ? [-m[2] / det, m[0] / det] : [0, -1];
+  } else {
+    const axis = spec.side.endsWith('x') ? b : dd, sign = spec.side.startsWith('-') ? -1 : 1;
+    dir = [(axis[0] - a[0]) * sign, (axis[1] - a[1]) * sign];
+  }
+  const len = Math.hypot(dir[0], dir[1]);
+  return len > 1e-9 ? {status: 'front', style: role.style, dir: [dir[0] / len, dir[1] / len]} : {status: 'none', style: role.style};
+}
+function drawFrontArrow(layer, d, front, unit, selected) {
+  const center = d.points_px.reduce((s, p) => [s[0] + p[0] / d.points_px.length, s[1] + p[1] / d.points_px.length], [0, 0]);
+  const reach = Math.max(...d.points_px.map(p => (p[0] - center[0]) * front.dir[0] + (p[1] - center[1]) * front.dir[1]));
+  const [u, v] = front.dir, n = [-v, u], head = Math.min(12 * unit, reach * .5), color = selected ? '#1d4ed8' : '#2563ebcc';
+  const tip = [center[0] + u * reach * .92, center[1] + v * reach * .92], tail = [center[0] - u * reach * .35, center[1] - v * reach * .35];
+  const group = annotationSvg('g', {class: 'front-arrow', 'pointer-events': 'none'}, layer);
+  annotationSvg('path', {d: `M${tail[0]} ${tail[1]}L${tip[0] - u * head * .6} ${tip[1] - v * head * .6}`, fill: 'none', stroke: color, 'stroke-width': selected ? 3 : 2, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round'}, group);
+  annotationSvg('path', {d: `M${tip[0]} ${tip[1]}L${tip[0] - u * head + n[0] * head * .55} ${tip[1] - v * head + n[1] * head * .55}L${tip[0] - u * head - n[0] * head * .55} ${tip[1] - v * head - n[1] * head * .55}Z`, fill: color, stroke: '#ffffff', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke'}, group);
+}
+function drawDimension(layer, p, q, away, text, unit, color = '#1d5b2a') {
+  // Offset the dimension line outside the footprint, away from its centre.
+  const len = Math.hypot(q[0] - p[0], q[1] - p[1]); if (len < .001) return;
+  const t = [(q[0] - p[0]) / len, (q[1] - p[1]) / len];
+  let n = [-t[1], t[0]];
+  const mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  if (away && (mid[0] - away[0]) * n[0] + (mid[1] - away[1]) * n[1] < 0) n = [-n[0], -n[1]];
+  const gap = away ? 18 * unit : 0, tick = 6 * unit, head = 7 * unit;
+  const a = [p[0] + n[0] * gap, p[1] + n[1] * gap], b = [q[0] + n[0] * gap, q[1] + n[1] * gap];
+  const group = annotationSvg('g', {class: 'plan-dimension', 'pointer-events': 'none'}, layer);
+  const line = d => annotationSvg('path', {d, fill: 'none', stroke: color, 'stroke-width': 1.6, 'vector-effect': 'non-scaling-stroke', 'stroke-linecap': 'round'}, group);
+  if (away) for (const [o, e] of [[p, a], [q, b]]) line(`M${o[0] + n[0] * 3 * unit} ${o[1] + n[1] * 3 * unit}L${e[0] + n[0] * tick} ${e[1] + n[1] * tick}`);
+  line(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`);
+  const arrow = (tip, dir) => line(`M${tip[0] + (dir[0] * head - n[0] * head * .45)} ${tip[1] + (dir[1] * head - n[1] * head * .45)}L${tip[0]} ${tip[1]}L${tip[0] + (dir[0] * head + n[0] * head * .45)} ${tip[1] + (dir[1] * head + n[1] * head * .45)}`);
+  if (len > head * 3) { arrow(a, t); arrow(b, [-t[0], -t[1]]); }
+  let angle = Math.atan2(t[1], t[0]) * 180 / Math.PI + planRotation;
+  angle = ((angle % 360) + 540) % 360 - 180;
+  const flip = angle > 90 || angle < -90 ? 180 : 0;
+  const transform = `translate(${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2}) rotate(${Math.atan2(t[1], t[0]) * 180 / Math.PI + flip})`;
+  const backing = annotationSvg('rect', {transform, fill: '#ffffff', stroke: color, 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke', rx: 2 * unit}, group);
+  const label = annotationSvg('text', {x: 0, y: 0, 'font-size': 13 * unit, 'font-weight': 600, fill: color, 'text-anchor': 'middle', 'dominant-baseline': 'central', transform}, group);
+  label.textContent = text;
+  const box = label.getBBox(), pad = 3 * unit;
+  for (const [key, value] of Object.entries({x: box.x - pad, y: box.y - pad / 2, width: box.width + pad * 2, height: box.height + pad})) backing.setAttribute(key, value);
+}
 function alignmentKeyDown(event) {
   const e = annotationEditor, heading = NUMPAD_HEADINGS[event.code];
   if (heading === undefined || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
@@ -504,6 +612,7 @@ function renderAnnotationOverlays() {
   {
     // Open spaces overlay walls; door/window symbols and furnishings stay above both.
     const order = {wall: 0, wall_polygon: 0, open_space: 1, closet: 1.5, benchtop: 1.5};
+    let selectedFootprint = null;
     for (const draft of editableObjects().sort((a, b) => (order[a.data.shape_type] ?? 2) - (order[b.data.shape_type] ?? 2))) {
       const d = draft.data, selected = e.activeKind === 'furnishing' && e.objectId === draft.id;
       if (!objectVisibilityControl(d).checked) continue;
@@ -522,7 +631,21 @@ function renderAnnotationOverlays() {
       const opening = isOpening(d) ? openingGeometry(d) : null;
       const label = annotationSvg('text', {x: center[0] - (opening ? opening.n[0] * 30 * unit : 0), y: center[1] - (opening ? opening.n[1] * 30 * unit : 0), 'font-size': 13 * unit, fill: '#23163d', stroke: '#ffffff', 'stroke-width': 1.5 * unit, 'paint-order': 'stroke', 'text-anchor': 'middle', 'pointer-events': 'none'}, group);
       label.textContent = d.label;
+      if (selected) selectedFootprint = {d, center};
+      if (selected || $('show-object-fronts').checked) {
+        const front = objectFront(draft);
+        if (front.status === 'front') drawFrontArrow(layer, d, front, unit, selected);
+      }
       if (selected && e.mode !== 'pan') d.points_px.forEach((p, index) => annotationSvg('circle', {cx: p[0], cy: p[1], r: radius, fill: '#ffffff', stroke: style.stroke, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'data-vertex': index, 'data-object-id': draft.id}, group));
+    }
+    // Dimensions go above every object label.
+    if (selectedFootprint) {
+      const {d, center} = selectedFootprint, size = objectSizeMm(d);
+      if (size) {
+        const [a, b, , dd] = d.points_px;
+        drawDimension(layer, a, b, center, formatMm(size.width), unit);
+        drawDimension(layer, a, dd, center, formatMm(size.depth), unit);
+      } else if (isOpening(d) && planMetric()) drawDimension(layer, d.points_px[0], d.points_px[1], null, formatMm(planDistanceMm(d.points_px[0], d.points_px[1])), unit);
     }
   }
   const cameraIds = new Set([...e.records.values()].filter(r => r.kind === 'camera').map(r => r.annotation_id));
@@ -550,6 +673,13 @@ function renderAnnotationOverlays() {
       const preview = annotationSvg('g', {opacity: .7, 'pointer-events': 'none', class: 'symbol-preview'}, layer);
       drawPlanSymbol({shape_type: e.gesture.shapeType, points_px: points.slice(0, 4)}, preview);
     } else annotationSvg('polyline', {...style, points: points.map(p => p.join(',')).join(' '), fill: wall || openSpace ? style.fill : 'none', 'stroke-dasharray': '6 4', 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'pointer-events': 'none'}, layer);
+  }
+  if (e.measure) {
+    const {start, end} = e.measure, mm = planDistanceMm(start, end);
+    const group = annotationSvg('g', {class: 'tape-measure', 'pointer-events': 'none'}, layer);
+    for (const q of [start, end]) annotationSvg('circle', {cx: q[0], cy: q[1], r: radius * .6, fill: '#c2410c', stroke: '#ffffff', 'stroke-width': 1.5, 'vector-effect': 'non-scaling-stroke'}, group);
+    if (Math.hypot(end[0] - start[0], end[1] - start[1]) > .001)
+      drawDimension(group, start, end, null, mm === null ? 'No metric scale for this floor' : formatMm(mm), unit, '#c2410c');
   }
   if (e.gesture?.type === 'opening' && e.hover) {
     const group = annotationSvg('g', {class: 'opening-preview', 'pointer-events': 'none', opacity: .7}, layer);
@@ -728,7 +858,7 @@ function syncAnnotationUI() {
   if (indexed) renderObjectIndex();
   $('annotation-empty').hidden = !!(e.photoId || e.objectId || e.mode.startsWith('draw'));
   document.body.dataset.annotationMode = e.mode;
-  for (const [id, mode] of [['camera-place', 'place_camera'], ['camera-aim', 'aim_camera'], ...Object.entries(DRAW_TOOLS).map(([id, type]) => [id, 'draw_' + type]), ['editor-pan', 'pan']]) {
+  for (const [id, mode] of [['camera-place', 'place_camera'], ['camera-aim', 'aim_camera'], ...Object.entries(DRAW_TOOLS).map(([id, type]) => [id, 'draw_' + type]), ['editor-pan', 'pan'], ['measure-tape', 'measure']]) {
     $(id).setAttribute('aria-pressed', String(e.mode === mode));
   }
   $('annotation-editor').hidden = !opened;
@@ -836,6 +966,21 @@ function syncAnnotationUI() {
     $(id).checked = !!d?.[property];
     $(id).disabled = !available || !canDuplicateEditorObject(draft);
   }
+  const size = objectSelected ? objectSizeMm(d) : null;
+  $('object-size-controls').hidden = !objectSelected || !hasRectangleFootprint(d);
+  for (const [id, value] of [['object-width-mm', size?.width], ['object-depth-mm', size?.depth]]) {
+    $(id).disabled = !size || !canDuplicateEditorObject(draft);
+    if (document.activeElement !== $(id)) $(id).value = size ? Math.round(value) : '';
+  }
+  $('object-turn').disabled = !hasRectangleFootprint(d) || !canDuplicateEditorObject(draft);
+  const metric = planMetric();
+  $('object-size-basis').textContent = !hasRectangleFootprint(d) ? '' : metric ?
+    `Scale: ${metric.basis} · ${planDistanceMm([0, 0], [1, 0], metric).toFixed(1)} mm per plan pixel` : 'No metric scale for this floor';
+  const front = objectSelected ? objectFront(draft) : null;
+  $('object-front').hidden = !objectSelected || isArchitecturalObject(d) || d?.shape_type === 'open_space';
+  $('object-front').textContent = !front ? '' : front.status === 'front' ? `3D style: ${front.style} · blue arrow = the way it faces in 3D` :
+    front.status === 'none' ? `3D style: ${front.style} · no front in 3D` : 'Not in the 3D build: no display role';
+  syncMeasureReadout();
   $('opening-controls').hidden = e.activeKind !== 'furnishing' || !isOpening(d);
   $('door-controls').hidden = d?.shape_type !== 'door';
   if (isOpening(d)) {
@@ -919,7 +1064,8 @@ function annotationFloorChanged() {
   if (!e.initialized) return;
   if (e.lastFloor !== floor.key) {
     markupFloorChanged();
-    e.lastFloor = floor.key; e.gesture = null; e.polygon = []; e.mode = e.photoId ? 'camera' : 'select';
+    e.lastFloor = floor.key; e.gesture = null; e.polygon = []; e.measure = null;
+    if (e.mode !== 'measure') e.mode = e.photoId ? 'camera' : 'select';
     if (e.activeKind === 'furnishing' && activeAnnotation()?.data?.floor_key !== floor.key) {
       e.objectId = null; e.activeKind = e.photoId ? 'camera' : null;
     }
@@ -1132,6 +1278,23 @@ async function restoreEditorHistory() {
   } catch (error) { $('annotation-status').textContent = 'Not restored: ' + error.message; }
 }
 
+function syncMeasureReadout() {
+  const e = annotationEditor, readout = $('measure-readout');
+  readout.hidden = e.mode !== 'measure';
+  if (readout.hidden) return;
+  const metric = planMetric();
+  if (!metric) { readout.textContent = 'Tape measure · no metric scale for this floor'; return; }
+  const mm = e.measure ? planDistanceMm(e.measure.start, e.measure.end, metric) : null;
+  readout.textContent = (e.measure ? formatMm(mm) + (e.measure.done ? '' : ' · click the second point') : 'Tape measure · click two points') + ' · scale: ' + metric.basis;
+}
+function measurePoint(event) {
+  const p = svgPoint(event), start = annotationEditor.measure?.start;
+  if (!event.shiftKey || !start) return [p.x, p.y];
+  // Shift keeps the tape level or plumb on screen, whatever the plan rotation.
+  const screen = new DOMPoint(p.x - start[0], p.y - start[1]).matrixTransform(new DOMMatrix().rotate(planRotation));
+  const v = planSourceVector(Math.abs(screen.x) >= Math.abs(screen.y) ? screen.x : 0, Math.abs(screen.x) >= Math.abs(screen.y) ? 0 : screen.y);
+  return [start[0] + v.x, start[1] + v.y];
+}
 function annotationPointerDown(event) {
   const e = annotationEditor;
   if (event.button !== 0 || !e.initialized) return;
@@ -1139,7 +1302,14 @@ function annotationPointerDown(event) {
   const point = svgPoint(event), camera = event.target.closest('[data-camera-id]'), object = event.target.closest('[data-object-id]');
   const drawingType = e.mode.startsWith('draw_') ? e.mode.slice(5) : null;
   let handled = true;
-  if (e.mode === 'place_camera' && e.photoId) {
+  if (e.mode === 'measure') {
+    if (e.measure && !e.measure.done) { e.measure.end = measurePoint(event); e.measure.done = true; }
+    else {
+      const q = [point.x, point.y];
+      e.measure = {start: q, end: q, done: false};
+      e.gesture = {type: 'measure', pointerId: event.pointerId, client: [event.clientX, event.clientY]};
+    }
+  } else if (e.mode === 'place_camera' && e.photoId) {
     const draft = annotationDraft('camera', e.photoId); rememberAnnotation(draft);
     draft.data = {...annotationFrame(), image_id: e.photoId, x_px: point.x, y_px: point.y, heading_deg: draft.data?.heading_deg || 0,
       fov_deg: draft.data?.fov_deg || 60, cone_length_px: draft.data?.cone_length_px || 240,
@@ -1181,6 +1351,11 @@ function annotationPointerDown(event) {
 function annotationPointerMove(event) {
   const e = annotationEditor, gesture = e.gesture;
   if (e.mode === 'draw_polygon' && !gesture) { e.hover = svgPoint(event); renderAnnotationOverlays(); }
+  if (e.mode === 'measure' && e.measure && !e.measure.done && (!gesture || gesture.type === 'measure')) {
+    e.measure.end = measurePoint(event); renderAnnotationOverlays(); syncMeasureReadout();
+    if (gesture) event.stopImmediatePropagation();
+    return;
+  }
   if (!gesture || gesture.pointerId !== event.pointerId) return;
   if (gesture.type === 'object' && isArchitecturalObject(gesture.draft.data) && !event.ctrlKey) {
     annotationPointerUp(event, true); return;
@@ -1218,6 +1393,11 @@ function annotationPointerUp(event, cancel = false) {
   if (!gesture || gesture.pointerId !== event.pointerId) return;
   if (gesture.type === 'object' && isArchitecturalObject(gesture.draft.data) && !event.ctrlKey) cancel = true;
   event.stopImmediatePropagation(); e.gesture = null;
+  if (gesture.type === 'measure' && e.measure) {
+    // A drag finishes the tape; a click waits for the second point.
+    if (Math.hypot(event.clientX - gesture.client[0], event.clientY - gesture.client[1]) >= 4) { e.measure.end = measurePoint(event); e.measure.done = true; }
+    else if (cancel) e.measure = null;
+  }
   if (cancel && gesture.draft) gesture.draft.data = cloneAnnotation(gesture.original);
   if (!cancel && gesture.type === 'rectangle') {
     const a = gesture.start, b = svgPoint(event);
@@ -1378,6 +1558,11 @@ function annotationKeyDown(event) {
   if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
   const e = annotationEditor, draft = activeAnnotation();
   if (e.savingAll && ['enter', 'delete'].includes(event.key.toLowerCase())) return;
+  if (event.key === 'Escape' && e.mode === 'measure') {
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (e.measure) e.measure = null; else e.mode = draft?.kind === 'furnishing' ? 'object' : draft ? 'camera' : 'select';
+    e.gesture = null; syncAnnotationUI(); return;
+  }
   if (event.key === 'Escape' && (e.gesture || e.polygon.length || e.mode.startsWith('draw') || e.mode === 'place_camera' || e.mode === 'aim_camera')) {
     event.preventDefault(); event.stopImmediatePropagation();
     if (e.gesture?.draft) e.gesture.draft.data = cloneAnnotation(e.gesture.original);
@@ -1454,6 +1639,21 @@ function initializeAnnotationEditor(saved) {
   $('camera-place').onclick = () => { e.mode = 'place_camera'; e.activeKind = 'camera'; e.polygon = []; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
   $('camera-aim').onclick = () => { e.activeKind = 'camera'; e.mode = 'aim_camera'; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
   $('editor-pan').onclick = () => { e.mode = 'pan'; e.polygon = []; syncAnnotationUI(); };
+  $('measure-tape').onclick = () => {
+    if (e.mode === 'measure') { e.mode = e.activeKind === 'furnishing' ? 'object' : e.activeKind ? 'camera' : 'select'; e.measure = null; }
+    else { e.mode = 'measure'; e.polygon = []; }
+    syncAnnotationUI(); $('plan').focus({preventScroll: true});
+  };
+  for (const [id, axis] of [['object-width-mm', 'width'], ['object-depth-mm', 'depth']]) $(id).onchange = () => {
+    const draft = activeAnnotation(), mm = Number($(id).value);
+    if (!resizeObjectMm(draft, axis, mm)) $('annotation-status').textContent = 'Size must be at least 10 mm; the object was not changed.';
+    syncAnnotationUI();
+  };
+  $('show-object-fronts').onchange = () => renderAnnotationOverlays();
+  $('object-turn').onclick = () => {
+    const draft = activeAnnotation(); if (!hasRectangleFootprint(draft?.data)) return;
+    rememberAnnotation(draft); draft.data.points_px = rotatedObjectPoints(draft.data.points_px, 180); syncAnnotationUI();
+  };
   for (const [id, type] of Object.entries(DRAW_TOOLS)) $(id).onclick = () => { e.referenceView = 'photo'; e.mode = 'draw_' + type; e.polygon = []; objectVisibilityControl({shape_type: type}).checked = true; syncAnnotationUI(); $('plan').focus({preventScroll: true}); };
   const footprintType = $('object-footprint-type');
   footprintType.replaceChildren(...Object.entries(FOOTPRINT_TYPE_LABELS)

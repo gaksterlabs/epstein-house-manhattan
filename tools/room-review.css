@@ -72,3 +72,4 @@ input[aria-invalid="true"]{border-color:#ff7373;background:#461e28;outline:2px s
 #plan .boundary[data-reconstruction-confidence]{fill:#1ac8b30a;stroke-width:1}
 #plan .boundary[data-reconstruction-confidence=possible],#plan .boundary[data-reconstruction-confidence=unknown]{stroke-dasharray:4 3}
 #plan .boundary[data-reconstruction-confidence]:hover,#plan .boundary[data-reconstruction-confidence]:focus-visible{stroke-width:3}
+.measure-readout{font-weight:600;color:#c2410c;padding:0 .5rem;align-self:center}

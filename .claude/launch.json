@@ -11,6 +11,17 @@
       "port": 8765
     },
     {
+      "name": "room-review-test",
+      "runtimeExecutable": ".venv\\Scripts\\python.exe",
+      "runtimeArgs": [
+        "tools\\rooms.py",
+        "review",
+        "--port",
+        "8766"
+      ],
+      "port": 8766
+    },
+    {
       "name": "subcellar-mechanical",
       "runtimeExecutable": "python",
       "runtimeArgs": [
