@@ -4,6 +4,14 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+### Changed
+
+- Moved the evidence list and vehicle-parking research PDFs to `docs/__unsorted/` and the NYC ACRIS reference to `docs/building-details/`.
+
+### Removed
+
+- Removed two duplicate rear satellite images from `docs/__unsorted-new/`. The copies under `docs/images-of-building/` are the ones referenced by the reconstruction.
+
 ## [2.20.0] - 2026-12-30
 
 ### Added
