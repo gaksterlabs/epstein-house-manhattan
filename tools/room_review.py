@@ -214,7 +214,7 @@ def handler(root, token, port, annotations_db=None, test_shutdown=False, floor_c
                             layouts = {layout['layout_id']: review_rooms(layout) for layout in layout_floors(definition)}
                             floors.append({**f,"editor_image":definition.get('editor_image',f['trace_image']),
                                 "editor_layers":definition.get('editor_layers',[]),"guides_image":definition.get('guides_image'),
-                                "default_editor_layer":definition.get('default_editor_layer'),
+                                "default_editor_layer":definition.get('default_editor_layer'),"base_layer_label":definition.get('base_layer_label'),
                                 "room_layouts":layouts,
                                 "building_orientation_status":definition.get('building_orientation_status','assumed'),
                                 "display_rotation_clockwise_deg":definition.get('display_rotation_clockwise_deg',0),

@@ -9,6 +9,32 @@ boundaries and their saved floor coverings.
 This is a reconstruction from photographs and partial drawings. It is not a
 survey. Expect position errors of 2 to 3 ft.
 
+**2027-01-01: the 2019 layout is now the Cellar plan everywhere.** The owner
+checked the Cellar model in VR.
+
+- **Evidence review:** the base plan is
+  `house-plan/_base-floorplans/cellar_2019_editor_base.png`, in the same
+  1600 x 2800 frame. It shows walls, doors, stairs and lifts only. The rooms are
+  the 22 layout rooms (IDs `CELLAR-2019-…`).
+- **Placed objects:** the 114 objects placed on the 1988 sheet (walls, doors,
+  benchtops, sinks and others) were deleted, as revisions that can be restored.
+  The database was backed up first, to
+  `house-plan/_review-data/backups/manual-20270101-101414-776782-AEST-a5cbff.sqlite3`.
+  The 14 cameras and 3 markups were kept at the same pixel positions, on the new
+  base. Check them against the 2019 rooms.
+- **Earlier room edits:** the 1988-based boundaries and corrections are in the
+  `_superseded` folders under `house-plan/_room-boundaries/` and
+  `house-plan/_room-corrections/`. The 11 floor coverings saved on the old rooms
+  are kept in `floor-coverings.json` but no longer apply.
+- **Building model:** the Cellar is placed at true scale. Its rear wall is on the
+  Floor 1 rear wall, and its street wall falls on the Floor 1 street wall. The
+  layout doors and openings become wall openings. The service-stair room is 0.11 m
+  from the Floor 1 stair anchor. The street door, landing and 9-riser stair use
+  the layout positions.
+- **Service-stair access:** the stair model puts the Cellar landing on its north
+  side. An estimated passage joins it west to the pantry passage. In 2019 the
+  stair was reached from the south landing.
+
 ## Why the photographs do not match the current plan
 
 The FBI-marked sheet (EFTA00001491, EFTA00000771, EFTA00025137, EFTA00257881)
@@ -84,8 +110,15 @@ Entrance, Comms Tech Room, Laundry, Cisco Room, Staff Bathroom, Kitchen.
   switchgear room inside the staff suite. They are drawn as one tinted block.
 - The room behind the cream door in the west wall of the corridor
   (EFTA00000384).
-- The Laundry door position along the corridor, and the internal walls of LL.
-- The east part of the kitchen and the size of the dumbwaiter block.
+- The internal walls of LL.
+- The extent of the dumbwaiter block south and east of the shaft.
+- The pantry passage length. The photographs put the stair-passage door about
+  2 ft north of where the layout keeps it.
+
+On 2026-12-31 the kitchen, the corridor, the vestibule doors, the corridor doors
+and the corridor artworks in the layout file were updated from photograph
+measurements. See [Cellar kitchen (JJ) dimensions](cellar-kitchen-dimensions.md)
+and [Cellar corridor structure](cellar-corridor-structure.md).
 - Rooms 0-04, 0-05 (wine cellars in 1989) and 0-09 (workshop in 1989) have no
   2019 photograph. One of them can be the "Art Storage Room" in EFTA00569711.
 - The wall between the two parts of the Comms tech room.

@@ -196,7 +196,8 @@ class PreviewTests(unittest.TestCase):
         self.assertTrue(floors['floor1']['detail']['hall_floor_covered'])
         hall = next(l for l in floors['floor1']['floor_coverings'] if l['space_id'] == 'F1-D-01')
         self.assertEqual(hall['material'], 'limestone-octagon-cabochon')
-        for key in ('cellar', 'floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6', 'roof'):
+        # The Cellar moved to the 2019 layout on 2027-01-01; its earlier coverings belong to the 1988 rooms.
+        for key in ('floor1', 'floor2', 'floor3', 'floor4', 'floor5', 'floor6', 'roof'):
             self.assertTrue(floors[key]['floor_coverings'], key)
             for layer in floors[key]['floor_coverings']:
                 self.assertIn(layer['material'], display['floor_materials'])

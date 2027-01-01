@@ -4,12 +4,54 @@ All notable changes are recorded here using Keep a Changelog conventions. This p
 
 ## [Unreleased]
 
+## [2.21.0] - 2027-01-01
+
+### Added
+
+- Add a walkable 3D model of the 2019 Cellar, built from
+  `house-plan/_reconstruction/cellar-2019-layout.json` by
+  `tools/build_cellar_2019_model.py`. It has an orbit view, a walk mode and
+  WebXR for Quest Browser. `3d-models/preview-cellar-2019-vr.cmd` builds it and
+  serves it to the headset.
+- Add `tools/repin_floor_frame.py`. It re-pins a floor's saved annotations after
+  its base plan is redrawn in the same pixel frame, backs up the database first
+  and updates the building study checksum.
+- Add photograph measurements of the Cellar kitchen (about 23.5 ft by 22.7 ft)
+  and the staff corridor, with overlays and a kitchen schematic, in
+  `docs/cellar-kitchen-dimensions.md` and `docs/cellar-corridor-structure.md`.
+- Add `docs/neighborhood/` with a list of the neighbouring houses, a Visio
+  drawing and the 1981 Upper East Side Historic District Designation Report.
+- Add the Visio camera location drawing `docs/building-details/Epstein-Camera-Locations.vsdx`.
+  Visio files under `docs/` are stored with Git LFS.
+- Add the NYC Department of City Planning 2014 3-D Building Model extract for
+  the house, with its block and an offline viewer, in
+  `3d-models/reviews/nyc_3dmodel_mn08/`. Its README records the source,
+  checksums, roof heights and limits.
+- Add ADR 0071. The inspection report's 120 ft height is the top of the rear
+  bulkheads, which reach 120.7 to 120.9 ft in the NYC model. The main roof is
+  110.0 ft. The model keeps the drawing schedule, and a gap of about 4.7 ft at
+  the main roof is still open.
+
 ### Changed
 
+- The 2019 layout is now the Cellar plan in every view. The evidence review uses
+  its 22 rooms and the new base plan
+  `house-plan/_base-floorplans/cellar_2019_editor_base.png`, in the same
+  1,600 × 2,800 frame. **Plan layer** adds the kitchen fit-out with measured
+  sizes. The building study takes the Cellar rooms, doors, openings and rough
+  kitchen fit-out from the layout, at true scale under Floor 1. The house plan
+  viewer shows the 2019 layout for the Cellar.
+- Update the Cellar kitchen, corridor, vestibule doors, corridor doors and
+  corridor artworks in the layout from photograph measurements.
+- Show the Floor 6 red-wall guides as a display-only **Plan layer** overlay.
 - Moved the evidence list and vehicle-parking research PDFs to `docs/__unsorted/` and the NYC ACRIS reference to `docs/building-details/`.
 
 ### Removed
 
+- Retire the 1988-based Cellar room boundaries and corrections. They are kept in
+  the `_superseded` folders under `house-plan/_room-boundaries/` and
+  `house-plan/_room-corrections/`. The 114 objects placed on the 1988 sheet were
+  deleted as revisions that can be restored; the 14 cameras and 3 markups stay.
 - Removed two duplicate rear satellite images from `docs/__unsorted-new/`. The copies under `docs/images-of-building/` are the ones referenced by the reconstruction.
 
 ## [2.20.0] - 2026-12-30

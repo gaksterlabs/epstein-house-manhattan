@@ -443,12 +443,11 @@ class PipelineTests(unittest.TestCase):
         self.run_extract()
         prior={p:(sha(p),p.stat().st_mtime_ns) for p in (self.root/'house-plan/_room-extracts/floor1').rglob('*') if p.is_file()}
         cellar=next(copy.deepcopy(f) for f in config(PROJECT)[1] if f['key']=='cellar')
-        for key in ['svg','trace_image']:shutil.copyfile(PROJECT/cellar[key],self.root/cellar[key])
-        variant = next(layer for layer in cellar['editor_layers'] if layer.get('room_layout'))
-        for key in ['room_layout', 'image']:
-            target = self.root / variant[key]
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(PROJECT / variant[key], target)
+        # The Cellar's rooms and base plan come from the 2019 layout (floors.json room_layout).
+        self.assertEqual(cellar['extraction_image'],cellar['trace_image'])
+        for key in ['svg','trace_image','room_layout']:
+            target=self.root/cellar[key];target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(PROJECT/cellar[key],target)
         save_json(self.root/'house-plan/_room-corrections/cellar.json',{'schema_version':'1.0.0','corrections':{}})
         data=read_json(self.root/'house-plan/_spatial-reference/floors.json');data['floors'].append(cellar)
         save_json(self.root/'house-plan/_spatial-reference/floors.json',data)
@@ -456,11 +455,13 @@ class PipelineTests(unittest.TestCase):
         shutil.copyfile(self.root/'house-plan/1st/A/EFTA00000014-000.png',photo)
         catalogue=read_json(self.root/'assets/efta-catalog.json');catalogue['folders']['house-plan/Cellar/PP']=[photo.name]
         save_json(self.root/'assets/efta-catalog.json',catalogue);extract(self.root,'cellar')
-        records=read_json(self.root/'house-plan/_room-extracts/cellar/rooms.json')['entities'];self.assertEqual(len(records),16)
+        index=self.root/'house-plan/_room-extracts/cellar/rooms.json'
+        records=read_json(index)['entities'];self.assertEqual(len(records),28)
         by_id={r['entity_id']:r for r in records}
-        self.assertEqual(len(by_id['CELLAR-JJ']['component_ids']),3);self.assertEqual(len(by_id['CELLAR-NN']['component_ids']),2)
+        self.assertEqual(by_id['CELLAR-JJ']['component_ids'],
+                         ['CELLAR-2019-KITCHEN','CELLAR-2019-SERVICE-BLOCK','CELLAR-2019-PANTRY'])
         self.assertNotIn('CELLAR-PP',by_id)
-        unknown=by_id['CELLAR-UNLABELLED-001'];self.assertIsNone(unknown['source_label']);self.assertIsNone(unknown['logical_room_id'])
+        self.assertFalse(any(r['entity_id'].startswith('CELLAR-ADDED') for r in records),'1988 boundaries are not loaded')
         for r in records:
             self.assertEqual(r['source_image_dimensions_px'],[1600,2800])
             self.assertEqual(r['source']['efta_document_id'],'EFTA00001491')
@@ -472,23 +473,14 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(imported['associations'][0]['floorplan_link_status'],'unresolved')
         self.assertIsNone(imported['camera_room_id'])
         self.assertEqual(prior,{p:(sha(p),p.stat().st_mtime_ns) for p in prior})
-        variant_index = self.root/'house-plan/_room-extracts/cellar'/variant['id']/'rooms.json'
-        variant_records = {r['entity_id']:r for r in read_json(variant_index)['entities']}
-        self.assertEqual(len(variant_records),27)
-        self.assertEqual(variant_records['CELLAR-JJ']['component_ids'],
-                         ['CELLAR-2019-KITCHEN','CELLAR-2019-SERVICE-BLOCK','CELLAR-2019-PANTRY'])
-        corridor = variant_records['CELLAR-2019-CORRIDOR']
-        self.assertEqual(corridor['source']['sha256']['trace_image'],by_id['CELLAR-JJ']['source']['sha256']['trace_image'])
-        self.assertEqual(corridor['source']['extraction_image'],variant['image'])
-        historical_corrections = self.root/'house-plan/_room-corrections/cellar.json'
-        original = historical_corrections.read_bytes()
-        save_correction(self.root, {'floor':'cellar', 'layout_id':variant['id'],
+        corridor = by_id['CELLAR-2019-CORRIDOR']
+        self.assertEqual(corridor['source']['extraction_image'],cellar['extraction_image'])
+        save_correction(self.root, {'floor':'cellar',
             'space_id':corridor['entity_id'], 'basis_sha256':corridor['basis_sha256'],
             'geometry_px':corridor['geometry_px'], 'review_status':'manually_corrected',
-            'reviewer':'Test reviewer', 'notes':'Confirm that layout edits are scoped to 2019.'})
-        extract(self.root,'cellar',layout_id=variant['id'])
-        self.assertEqual(historical_corrections.read_bytes(),original)
-        saved = next(r for r in read_json(variant_index)['entities'] if r['entity_id']==corridor['entity_id'])
+            'reviewer':'Test reviewer', 'notes':'Confirm that Cellar reviews use the 2019 rooms.'})
+        extract(self.root,'cellar')
+        saved = next(r for r in read_json(index)['entities'] if r['entity_id']==corridor['entity_id'])
         self.assertEqual(saved['review_records'][0]['reviewer'],'Test reviewer')
         self.assertFalse(validate(self.root)['errors'])
 

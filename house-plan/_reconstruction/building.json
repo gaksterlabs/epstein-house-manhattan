@@ -40,7 +40,7 @@
       "label": "Service stairs",
       "color": "#397f82",
       "spaces": {
-        "cellar": "CELLAR-ADDED-03",
+        "cellar": "CELLAR-2019-SERVICE-STAIR",
         "floor1": "F1-UNLABELLED-003",
         "floor2": "F2-UNLABELLED-004",
         "floor3": "F3-UNLABELLED-016",
@@ -236,66 +236,55 @@
     },
     "cellar": {
       "status": "provisional metric study",
-      "trace_sha256": "c645933fec5aa47bc1fc4567dfd2a5e37487af687c2dee77b45afead20a3b63b",
+      "trace_sha256": "b23b5c7613e84cff34c75bb2ba19507412dad4b059d125af68061741d07eaa1e",
       "source_to_building": [
-        0.012681169821674386,
-        6.722165134540909e-05,
-        8.496888810895544e-06,
-        -0.012847260304421692,
-        -2.5388458352143757,
-        33.572699405883384
+        0.012940933216208265,
+        0.0,
+        0.0,
+        -0.013402120331517805,
+        -2.744322432182164,
+        33.840694905215614
       ],
-      "method": "Width: nominal 15 ft 4 in dining-room clear width across 432.164 px. Depth: the saved sheet is not isotropic, so the north-south scale places the service-stair centroid on F1 and the street inner wall (y = 2400 px) on the F1 street inner wall. The rear inner wall and the old Elevator are independent checks.",
+      "method": "True scale from the 2019 layout (house-plan/_reconstruction/cellar-2019-layout.json, trace_frame): 47.2 ft by 89.4 ft interior. The rear inner wall is placed on the F1 rear inner wall (27.92 m); the street inner wall then falls on the F1 street inner wall (0.67 m). East-west, the layout is centred on the earlier 1988-sheet fit (west inner wall at 0.506 m). The service stair and the 1988 Elevator are checks.",
       "landmarks": [
         {
-          "label": "Service-stair anchor (estimated)",
+          "label": "Rear inner wall (fitted)",
           "source_px": [
-            1283.381369,
-            1240.006049
+            807.021,
+            441.773
           ],
           "building_m": [
-            13.761327055878334,
-            17.72288497699352
-          ]
-        },
-        {
-          "label": "Street inner wall (fitted)",
-          "source_px": [
-            796.117653,
-            2565.232798
-          ],
-          "building_m": [
-            7.604953045100845,
-            0.67056
-          ]
-        },
-        {
-          "label": "Rear inner wall check (not fitted)",
-          "source_px": [
-            797.913985,
-            442.273287
-          ],
-          "building_m": [
-            7.604953045100845,
+            7.6993,
             27.92
           ]
         },
         {
-          "label": "Old Elevator against the F1 service lift (not fitted)",
+          "label": "Street inner wall check (not fitted)",
           "source_px": [
-            1133.217463,
-            1235.918716
+            807.021,
+            2474.968
           ],
           "building_m": [
-            12.035,
-            17.815
+            7.6993,
+            0.67056
+          ]
+        },
+        {
+          "label": "Service-stair anchor check (not fitted)",
+          "source_px": [
+            1280.44,
+            1209.338
+          ],
+          "building_m": [
+            13.761327055878334,
+            17.72288497699352
           ]
         }
       ],
       "landmark_tolerance_m": 1,
       "notes": [
         "Cellar alignment is provisional. The Elevator on the 1988 sheet lies on the F1 service lift, not on the passenger elevator; the passenger shaft is not on that sheet.",
-        "The saved Cellar regions follow the 1988 Building Department sheet. The 2019 layout differs; see docs/cellar-layout-review.md."
+        "From 2027-01-01 the Cellar rooms come from the 2019 layout, drawn from photographs with the floor tiles as the ruler. See docs/cellar-layout-review.md, docs/cellar-kitchen-dimensions.md and docs/cellar-corridor-structure.md."
       ],
       "evidence_paths": [
         "house-plan/_base-floorplans/cellar_trace_check.jpg",
@@ -842,10 +831,10 @@
       "floor6": "F6-ADDED-04"
     },
     "access_passages_m": {
-      "cellar": [[13.15, 19.45, 13.5, 20.12]],
+      "cellar": [[11.6, 18.7, 13.4, 19.35]],
       "floor7": [[11.5, 19.7, 12.4, 20.45]]
     },
-    "access_passages_note": "Estimated 2026-12-29 for walk access. Cellar: the landing gap opens onto a strip outside every saved room; the passage joins it to CELLAR-JJ-02. Floor 7: Door_03 leads west to no modelled floor, and two room-outline walls close the vestibule from F7-ADDED-05; the passage joins them north of the vestibule. Review against the plans.",
+    "access_passages_note": "Estimated 2026-12-29 for walk access. Cellar (revised 2027-01-01 for the 2019 layout): the stair envelope puts the Cellar landing on its north side, against the shaft block; the passage joins it west to the pantry passage, CELLAR-2019-PANTRY. In 2019 the stair was reached from the stair landing on the south (EFTA00000383, EFTA00000704). Floor 7: Door_03 leads west to no modelled floor, and two room-outline walls close the vestibule from F7-ADDED-05; the passage joins them north of the vestibule. Review against the plans.",
     "roof_reference_spaces": {
       "floor6": [
         "F6-UNLABELLED-002"
@@ -864,13 +853,13 @@
       "id": "CELLAR-SERVICE-ENTRANCE",
       "label": "Service entrance: street door, platform and blue stair",
       "floor": "cellar",
-      "door_px": [[411.934158, 2566.131796], [492.986616, 2566.131796]],
+      "door_px": [[500.83, 2474.968], [566.778, 2474.968]],
       "sill_below_street_m": 0.5,
       "height_m": 1.9,
       "stair": {
-        "platform_px": [390.604563, 2471.134768, 497.252535, 2561.608128],
-        "flight_px": [497.252535, 2471.134768, 680.687046, 2561.608128],
-        "risers": 10,
+        "platform_px": [496.119, 2383.997, 590.332, 2474.968],
+        "flight_px": [590.332, 2383.997, 748.138, 2474.968],
+        "risers": 9,
         "rail_height_m": 0.9
       },
       "areaway": {
@@ -887,14 +876,14 @@
       ],
       "notes": [
         "The staff door is west of the main door, under the west ground-floor window. Outside, about three steps go down from the sidewalk between two railings. Inside, a platform leads to a blue stair that goes down to the east along the street wall, to the Cellar floor 2.30 m below the sidewalk.",
-        "Plan positions come from the 1988 sheet through the Cellar registration. The platform is 0.5 m below the sidewalk, from A-209a. Ten risers inside and three outside are estimates from the photographs. Door size, railings and colours are approximate."
+        "Plan positions come from the 2019 layout (ENTRY-LANDING, ENTRY-STAIR and D-STREET), measured from floor tiles in EFTA00001311 and EFTA00001312. The platform is 0.5 m below the sidewalk, from A-209a. Nine risers inside are counted in EFTA00001312; three outside are an estimate. Door size, railings and colours are approximate."
       ]
     },
     {
       "id": "CELLAR-EAST-STREET-DOOR",
       "label": "East street door (use not confirmed)",
       "floor": "cellar",
-      "door_px": [[1104.476574, 2574.723174], [1185.972224, 2574.723174]],
+      "door_px": [[1099.875, 2474.968], [1179.735, 2474.968]],
       "sill_below_street_m": 0,
       "height_m": 2.1,
       "status": "Position from the 1988 sheet; what is behind it is not confirmed",

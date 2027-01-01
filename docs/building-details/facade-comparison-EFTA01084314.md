@@ -1,6 +1,6 @@
 # Facade comparison: Cycle 7 inspection report and current 3D study
 
-Version 1.0.0. Reviewed 2026-12-17. This compares the inspection report with the
+Version 1.1.0. Reviewed 2026-12-17; height section updated 2026-12-30. This compares the inspection report with the
 original photo-based facade. The [inspection-based revision](../decisions/0040-inspection-report-facade.md)
 implements the north elevation, rooftop bulkheads and east court.
 
@@ -10,6 +10,7 @@ implements the north elevation, rooftop bulkheads and east court.
 - [Current facade generator](../../tools/building_facade.py), exterior scene schema 1.1.0.
 - Current generated building scene, snapshot `b8e53db5842b395bd47bbd4091e9ac0b0897919a5c5fc47fa8a143eaa7aeeb2f`.
 - [Existing drawing elevation schedule](../../house-plan/_room-evidence/level-elevations.json).
+- [NYC DCP 3-D Building Model, 2014, extract for this house](../../3d-models/reviews/nyc_3dmodel_mn08/README.md), added 2026-12-30 for the height conflict.
 
 Page numbers below are one-based PDF page numbers, which agree with the printed
 report page numbers. Relevant pages were rendered and visually inspected in
@@ -82,6 +83,16 @@ binding it to a room. Rear doors/vents below F1 are additional features.
 
 ## Height conflict requiring reconciliation
 
+**Update, 2026-12-30:** the NYC 2014 3-D Building Model explains the 120 ft.
+In that model, the rear bulkheads reach 120.7 to 120.9 ft and the main roof is
+110.0 ft. So the report's 120 ft measures the top of the rear bulkheads, not
+the main roof. The model keeps the drawing schedule. A gap of about 4.7 ft
+between the NYC main roof and the schedule roof is still open, and the NYC
+model's zero datum is unverified. See
+[ADR 0071](../decisions/0071-nyc-3d-model-roof-heights.md) and the
+[NYC model extract](../../3d-models/reviews/nyc_3dmodel_mn08/README.md).
+The original 2026-12-17 analysis follows.
+
 The inspection summary on page 4 states 120 ft. The existing drawing schedule
 records roof EL 105 ft 3 3/8 in and chimney EL 108 ft, with ground main finish at
 EL 5 ft and sidewalk at EL 0. The facade roof coping currently reaches about
@@ -104,7 +115,8 @@ schedule until source sections/datums establish the reason for the discrepancy.
    retain estimated height/pitch where the source does not dimension them.
 4. Add off-street beige brickwork and refine limestone sills, window types and
    front balcony/cornice details using the close-up photographs.
-5. Resolve grade and the 120 ft height discrepancy against the existing section
-   drawings before changing floor elevations or the street datum.
+5. Resolve grade and the remaining 4.7 ft roof-height gap against the existing
+   section drawings before changing floor elevations or the street datum. The
+   120 ft value itself is explained by ADR 0071.
 
 The model and saved annotations have not been revised as part of this review.

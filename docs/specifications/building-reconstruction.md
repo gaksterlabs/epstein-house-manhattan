@@ -214,8 +214,10 @@ storey. Drawing left maps to building east. Basement openings and the exterior
 stair use the same elevation, with estimated depth and returns. Page 26 locates
 the roof bulkheads, court and skylight. The roof trace uses the registered wall
 width, rear wall and front setback line for alignment. Roof pitches, bulkhead
-cap heights and the court depth are approximate. The report's 120 ft summary
-height remains unresolved and the drawing elevation schedule governs the model.
+cap heights and the court depth are approximate. The drawing elevation schedule
+governs the model. The report's 120 ft summary height is the top of the rear
+bulkheads, as the NYC 2014 3-D Building Model shows
+([ADR 0071](../decisions/0071-nyc-3d-model-roof-heights.md)).
 Exterior cuts belong to the shell and are independent of authored room openings.
 Snapshots predating the inspection opt-in retain their original photographic
 mass and opening pattern.

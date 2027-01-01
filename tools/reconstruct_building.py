@@ -150,6 +150,8 @@ def capture(root, config, database):
     for f in floors:
         paths += [root / f['svg'], root / f['trace_image'], root / f"house-plan/_spatial-reference/{f['key']}-spaces.json"]
         paths += [root / f"house-plan/{directory}/{f['key']}.json" for directory in ['_room-boundaries', '_room-corrections']]
+        if f.get('room_layout'):
+            paths.append(root / f['room_layout'])
     hashes = {p.relative_to(root).as_posix(): digest(p.read_bytes()) for p in paths if p.exists()}
     annotations = read_annotations(database)
     # Reuse the same SQLite transaction for the detailed rooms and every level.
@@ -183,7 +185,12 @@ def capture(root, config, database):
     captured = []
     for f in floors:
         spaces, basis, dimensions = rooms.load_spaces(root, f)
-        captured.append({'config': f, 'basis': basis, 'dimensions_px': dimensions, 'spaces': [
+        entry = {'config': f, 'basis': basis, 'dimensions_px': dimensions}
+        if f.get('room_layout'):
+            layout = read_json(root / f['room_layout'])
+            entry['layout_openings'] = layout_openings(layout)
+            entry['layout_fixtures'] = layout_fixtures(layout)
+        captured.append({**entry, 'spaces': [
             {'id': s['space_id'], 'label': names.get(s['space_id'], {}).get('name') or s.get('source_description') or s['space_id'],
              'room_label': s.get('room_label', s.get('source_label')), 'classification': s.get('spatial_classification', 'unknown'),
              'authored': bool(s.get('authored_boundary')), 'corrected': bool(s.get('correction')),
@@ -218,6 +225,82 @@ def study_registration(study, trace_hash):
     return matrix, {'status': study['status'], 'method': study['method'],
                     'source_to_building': matrix, 'landmarks': checks,
                     'notes': study.get('notes', [])}
+
+
+def layout_openings(layout):
+    """Doors, windows and open passages of a reconstructed room layout, in trace pixels.
+
+    A floor whose rooms come from a layout file (floors.json room_layout) takes its openings
+    from the same file, so the rooms are not sealed. Saved door objects still add cuts.
+    """
+    frame = layout['trace_frame']
+    (ox, oy), (sx, sy) = frame['origin_px'], frame['px_per_ft']
+    to_px = lambda x, y: [round(ox + sx * x, 3), round(oy + sy * y, 3)]
+    result = []
+    street = layout['interior_ft'][1]
+    for item in layout['doors']:
+        x1, y1, x2, y2 = item['at']
+        if item['kind'] != 'window' and y1 == y2 == street:
+            continue  # Street doors sit above the floor; building.json street_doors models them.
+        kind = {'window': 'window', 'opening': 'open_space'}.get(item['kind'], 'door')
+        if kind == 'open_space':
+            area = LineString([(x1, y1), (x2, y2)]).buffer(0.7, cap_style='flat')
+            points = [to_px(x, y) for x, y in list(area.exterior.coords)[:-1]]
+        else:
+            points = [to_px(x1, y1), to_px(x2, y2)]
+        result.append({'id': f"LAYOUT-{item['id']}", 'label': item['id'], 'type': kind, 'points_px': points,
+                       'notes': item.get('note', ''), 'confidence': item.get('confidence', 'unknown')})
+    return result
+
+
+FT_M = 0.3048
+STEEL, STEEL_TOP, WHITE, WHITE_TOP, KICK, BURNERS = '#aeb5b8', '#d9dee0', '#efefea', '#f7f7f3', '#34383a', '#2b2e30'
+
+
+def layout_fixtures(layout):
+    """Kitchen fit-out items of a room layout (fixtures with a kitchen_no key) as rough 3D boxes in trace pixels.
+
+    Each item gives plan parts with a bottom, a top and a colour. Sizes come from photo measurement;
+    heights are from the layout (height_ft, bottom_ft) and are partly assumed.
+    """
+    frame = layout['trace_frame']
+    (ox, oy), (sx, sy) = frame['origin_px'], frame['px_per_ft']
+    to_px = lambda x, y: [round(ox + sx * x, 3), round(oy + sy * y, 3)]
+    rect_px = lambda x0, y0, x1, y1: [to_px(x0, y0), to_px(x1, y0), to_px(x1, y1), to_px(x0, y1)]
+    result = []
+    for item in layout['fixtures']:
+        if 'kitchen_no' not in item or item.get('plan_only'):
+            continue
+        x0, y0, x1, y1 = item['rect']
+        kind, white = item['kind'], item.get('finish') == 'white'
+        top, bottom = item['height_ft'] * FT_M, item.get('bottom_ft', 0) * FT_M
+        inset = 0.15  # ft: toe-kick and table-leg inset
+        parts = []
+        if kind == 'counter':
+            parts += [(rect_px(x0 + inset, y0 + inset, x1 - inset, y1 - inset), 0, .1, KICK),
+                      (rect_px(x0, y0, x1, y1), .1, top - .04, WHITE if white else STEEL),
+                      (rect_px(x0, y0, x1, y1), top - .04, top, WHITE_TOP if white else STEEL_TOP)]
+        elif kind == 'table':
+            leg = .15
+            for lx, ly in ((x0 + inset, y0 + inset), (x1 - inset - leg, y0 + inset),
+                           (x0 + inset, y1 - inset - leg), (x1 - inset - leg, y1 - inset - leg)):
+                parts.append((rect_px(lx, ly, lx + leg, ly + leg), 0, top - .04, STEEL))
+            parts.append((rect_px(x0, y0, x1, y1), top - .04, top, STEEL_TOP))
+        else:
+            colour = WHITE if white else STEEL
+            parts.append((rect_px(x0, y0, x1, y1), bottom, top, colour))
+            if item['id'] in ('K-08', 'K-09'):  # range and char-broiler: dark cooking surface
+                parts.append((rect_px(x0 + .2, y0 + .2, x1 - .2, y1 - .2), top, top + .02, BURNERS))
+        result.append({'id': f"LAYOUT-{item['id']}", 'label': item['name'], 'type': 'kitchen_fixture',
+                       'points_px': rect_px(x0, y0, x1, y1),
+                       'parts': [{'points_px': pts, 'bottom_m': round(b, 3), 'top_m': round(t, 3), 'color': c}
+                                 for pts, b, t, c in parts],
+                       'notes': ' '.join(filter(None, [f"Kitchen item {item['kitchen_no']}." if item['kitchen_no'] else '',
+                                                       f"Measured size {item['size_in']} in." if item.get('size_in') else '',
+                                                       item.get('note', ''),
+                                                       'Rough box from the room layout; photo measurement, about 7% scale uncertainty.'])),
+                       'confidence': item.get('confidence', 'unknown')})
+    return result
 
 
 def floor_scene(entry, records, cameras, config, elevation, trace_hash, *, plan_reference_spaces=(),
@@ -271,6 +354,19 @@ def floor_scene(entry, records, cameras, config, elevation, trace_hash, *, plan_
              'points': pts, 'points_px': d['points_px'], 'notes': d.get('notes', ''), 'confidence': d.get('confidence', 'unknown'),
              'photo_ids': d.get('photo_ids', []), 'revision': r['revision']}
         annotations.append(a)
+    for o in entry.get('layout_openings', []):
+        pts = [point(matrix, p) for p in o['points_px']]
+        geom = LineString(pts) if o['type'] in ('door', 'window') else Polygon(pts)
+        annotations.append({**o, 'g': geom, 'object_id': '', 'points': pts, 'photo_ids': [], 'revision': 0,
+                            'source': 'room_layout'})
+    for o in entry.get('layout_fixtures', []):
+        pts = [point(matrix, p) for p in o['points_px']]
+        parts = [{k: v for k, v in part.items() if k != 'points_px'} |
+                 {'polygons': serialize_polygons(Polygon([point(matrix, q) for q in part['points_px']]))}
+                 for part in o['parts']]
+        annotations.append({k: v for k, v in o.items() if k != 'parts'} | {
+            'g': Polygon(pts), 'object_id': '', 'points': pts, 'photo_ids': [], 'revision': 0,
+            'source': 'room_layout', 'fixture_parts': parts})
     region = unary_union([s['g'] for s in spaces])
     w, h = entry['dimensions_px']
     bounds = region.bounds if not region.is_empty else transform(

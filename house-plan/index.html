@@ -103,6 +103,9 @@ const FLOORS = Array.from({length:7}, (_, i) => {
     svg:i ? base + "_plan.svg" : null, trace:i ? base + "_trace_check.jpg" : null,
     source:folder + "/" + stem + "-000.png", raw:folder + "/" + stem + ".png", pdf:folder + "/" + stem + ".pdf"};
 });
+// The Cellar uses the 2019 layout, reconstructed from photographs; the 1988 source sheet stays as "Source image".
+Object.assign(FLOORS[0], {svg:"_base-floorplans/cellar_2019_plan.png", trace:"_base-floorplans/cellar_2019_editor_base.png",
+  labels:{svg:"2019 layout (reconstructed, true scale)", trace:"2019 layout base plan (editor frame)"}});
 (() => {
   const $ = s => document.querySelector(s);
   let floorIndex = 1, format = "svg", zoom = 1, mode = "plans", modelLoaded = false;
@@ -116,7 +119,7 @@ const FLOORS = Array.from({length:7}, (_, i) => {
   function showPlan() {
     const floor = FLOORS[floorIndex], actual = floor[format] ? format : "source", file = floor[actual];
     $("#plan-title").textContent = floor.name;
-    $("#plan-subtitle").textContent = actual === "source" ? "Original source sheet · upright image" : actual === "trace" ? "Trace-check image" : actual === "pdf" ? "Original PDF source sheet" : "Extracted SVG floor plan";
+    $("#plan-subtitle").textContent = floor.labels?.[actual] || (actual === "source" ? "Original source sheet · upright image" : actual === "trace" ? "Trace-check image" : actual === "pdf" ? "Original PDF source sheet" : "Extracted SVG floor plan");
     $("#open-file").href = file; $("#raw-image").href = floor.raw;
     $("#file-path").textContent = file;
     $("#plan-message").hidden = actual === format;

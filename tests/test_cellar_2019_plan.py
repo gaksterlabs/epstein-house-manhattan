@@ -45,7 +45,13 @@ class Cellar2019PlanTests(unittest.TestCase):
     def test_aligned_layer_matches_the_saved_annotation_frame(self):
         floors = json.loads((PROJECT / 'house-plan/_spatial-reference/floors.json').read_text(encoding='utf-8'))
         cellar = next(floor for floor in floors['floors'] if floor['key'] == 'cellar')
-        layer = next(entry for entry in cellar['editor_layers'] if entry['id'] == 'reconstructed-2019')
+        # The 2019 layout is the Cellar's room set and base plan; the detailed plan is an overlay.
+        self.assertEqual(Path(cellar['room_layout']), plan.LAYOUT.relative_to(PROJECT))
+        self.assertEqual(Path(cellar['trace_image']), plan.EDITOR_BASE.relative_to(PROJECT))
+        self.assertEqual(cellar['extraction_image'], cellar['trace_image'])
+        base = plan.render_editor_base(self.layout)
+        self.assertEqual(list(base.size), [1600, 2800])
+        layer = next(entry for entry in cellar['editor_layers'] if entry['id'] == 'layout-2019-detail')
         self.assertEqual(Path(layer['image']), plan.ALIGNED.relative_to(PROJECT))
         self.assertEqual(Path(layer['original_image']), plan.SHEET.relative_to(PROJECT))
         self.assertIn('not a survey', layer['note'])
@@ -57,6 +63,26 @@ class Cellar2019PlanTests(unittest.TestCase):
         stair = next(item for item in self.layout['fixtures'] if item['id'] == 'SERVICE-STAIR')['rect']
         x, y = frame.pt((stair[0] + stair[2]) / 2, (stair[1] + stair[3]) / 2)
         self.assertTrue(1211 <= x <= 1363 and 1142 <= y <= 1308, (x, y))
+
+    def test_kitchen_fit_out_sits_in_the_kitchen_and_has_a_layer(self):
+        from shapely.geometry import Polygon, box
+        kitchen = Polygon(next(room for room in self.layout['rooms'] if room['id'] == 'KITCHEN')['polygon'])
+        items = [item for item in self.layout['fixtures'] if 'kitchen_no' in item]
+        numbers = {item['kitchen_no'] for item in items if item['kitchen_no']}
+        self.assertEqual(numbers, set(range(1, 18)))  # items 1 to 17 of docs/cellar-kitchen-dimensions.md
+        for item in items:
+            self.assertIn(item['kind'], plan.KITCHEN_STYLE, item['id'])
+            self.assertGreater(item['height_ft'], item.get('bottom_ft', 0), item['id'])
+            footprint = box(*item['rect'])
+            self.assertGreater(footprint.intersection(kitchen).area / footprint.area, 0.99, item['id'])
+        floors = json.loads((PROJECT / 'house-plan/_spatial-reference/floors.json').read_text(encoding='utf-8'))
+        cellar = next(floor for floor in floors['floors'] if floor['key'] == 'cellar')
+        layer = next(entry for entry in cellar['editor_layers'] if entry['id'] == 'kitchen-2019')
+        self.assertEqual(Path(layer['image']), plan.KITCHEN.relative_to(PROJECT))
+        self.assertEqual(list(plan.render_kitchen(self.layout).size), [1600, 2800])
+        # Kitchen items stay off the base plan, so its SHA-256 (pinned by saved objects) does not change.
+        self.assertEqual(plan.render_editor_base(self.layout).tobytes(),
+                         plan.Image.open(plan.EDITOR_BASE).convert('RGB').tobytes())
 
 
 if __name__ == '__main__':

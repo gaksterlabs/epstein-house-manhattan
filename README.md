@@ -772,11 +772,21 @@ review still starts. Keep the console open and press **Ctrl+C** to stop the serv
 
 Open [the local review page](http://127.0.0.1:8765/) after starting the server. Generated references live under `house-plan/_room-extracts/floor1/`: `contact-sheet.png`, `spaces-contact-sheet.png`, `validation-overlay.png`, `reconstruction.png`, room directories and processing reports. Generated outputs are ignored by Git; authored spatial configuration, evidence annotations and corrections are kept separately. No existing source asset is changed.
 
-[Cellar review](http://127.0.0.1:8765/?floor=cellar) opens with the editable 2019
-reconstruction. Choose **FBI-marked historic plan** in **Plan layer** to review
-the earlier boundaries and floor coverings. Rebuild both sets with
-`.venv\Scripts\python tools\rooms.py extract --floor cellar`. The [Cellar layout
-review](docs/cellar-layout-review.md) records the evidence and open questions.
+[Cellar review](http://127.0.0.1:8765/?floor=cellar) uses the 2019 layout
+(`house-plan/_reconstruction/cellar-2019-layout.json`) as its rooms and base plan,
+`house-plan/_base-floorplans/cellar_2019_editor_base.png`, in the same 1600 x 2800
+frame. **Plan layer** offers the kitchen fit-out with measured sizes, the 2019 plan
+with fixtures and codes, the superseded 1988 sheet and the labelled historic plan.
+The building study takes the Cellar rooms, doors, openings and kitchen fit-out
+(rough boxes) from the same layout. The earlier 1988-based boundaries and
+corrections are kept in `house-plan/_room-boundaries/_superseded/` and
+`house-plan/_room-corrections/_superseded/`. After editing the layout, run
+`.venv\Scripts\python tools\prepare_cellar_2019_plan.py` and
+`.venv\Scripts\python tools\rooms.py extract --floor cellar`. To redraw the base plan
+too, add `--editor-base`, then run
+`.venv\Scripts\python tools\repin_floor_frame.py --floor cellar` so that saved objects
+follow the new image. The [Cellar layout review](docs/cellar-layout-review.md)
+records the evidence and open questions.
 
 See [discovery and revised plan](docs/room-extraction-discovery.md), [coordinate conventions](house-plan/_spatial-reference/coordinate-system.md), and [commands, review and unresolved issues](docs/room-extraction.md). To move an EFTA photo, open its thumbnail, expand **Reassign room**, choose a room on its current floor and click **Reassign room** (save/link icon). Use **Reassign & next** to work through the current queue, change **Floor** for another level, or **Undo room reassignment** to restore its previous assignment. Room names appear alongside IDs. Changes update galleries and remaining-photo counts immediately and persist through restarts and extraction. Restart the review server and refresh to load the new controls. See the [reassignment workflow](docs/room-extraction.md#reassigning-a-photograph-to-another-room-or-floor). The unregistered original photo produces no aligned `_plan.png`; metric scale and room B's curved outline remain estimates. Photo folder placement and room-sign evidence do not establish camera location or viewing direction.
 

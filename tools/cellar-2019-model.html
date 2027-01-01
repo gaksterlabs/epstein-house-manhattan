@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cellar 2019 · 3D reconstruction</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1d2127; color: #e8eaed; font: 14px/1.4 system-ui, Segoe UI, Arial, sans-serif; }
+  #view { position: fixed; inset: 0; }
+  #panel { position: fixed; left: 12px; top: 12px; max-width: 360px; padding: 12px 14px; background: rgba(20, 24, 30, .88);
+           border: 1px solid #3a414b; border-radius: 8px; }
+  h1 { margin: 0 0 4px; font-size: 16px; }
+  #panel p { margin: 4px 0; color: #b9c0c8; font-size: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  button, select { font: inherit; color: #e8eaed; background: #2f3640; border: 1px solid #4a5361; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  button[aria-disabled="true"] { opacity: .55; }
+  label { font-size: 12px; color: #c9cfd6; }
+  #status { margin-top: 8px; font-weight: 600; }
+  #note { margin-top: 6px; color: #f2c46d; font-size: 12px; }
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="panel">
+  <h1>Cellar, July 2019 · reconstruction</h1>
+  <p id="subtitle"></p>
+  <p>Photo-led reconstruction, not a survey. Grey areas between rooms are unresolved and drawn as solid wall.</p>
+  <div class="row">
+    <button id="walk" type="button">Walk</button>
+    <button id="enter-vr" type="button" aria-disabled="true">Enter VR</button>
+    <select id="vr-posture" aria-label="VR posture"><option value="standing">Standing</option><option value="seated">Seated</option></select>
+  </div>
+  <div class="row">
+    <label><input id="ceiling" type="checkbox"> Ceiling</label>
+    <label><input id="labels" type="checkbox" checked> Room labels</label>
+  </div>
+  <div id="status"></div>
+  <div id="note" hidden></div>
+  <p>Walk: W A S D or arrows, drag to look, Shift to run, Esc to stop. Double-click a floor to stand there.
+     VR: left stick moves, right stick turns, hold Y to return to the corridor start.</p>
+</div>
+<script>/*THREE*/</script>
+<script>/*ORBIT*/</script>
+<script>/*WALK*/</script>
+<script>/*XR*/</script>
+<script>
+(function () {
+  "use strict";
+  const DATA = /*DATA*/null;
+  const $ = s => document.querySelector(s);
+  const host = $('#view');
+  $('#subtitle').textContent = DATA.status;
+  const note = text => { $('#note').textContent = text; $('#note').hidden = !text; };
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  host.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x1d2127);
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 400);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6b6358, 0.85));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.45); sun.position.set(-8, 20, 6); scene.add(sun);
+
+  const [bx0, by0, bx1, by1] = DATA.bounds;
+  const centre = new THREE.Vector3((bx0 + bx1) / 2, 0, -(by0 + by1) / 2);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.target.copy(centre);
+  camera.position.set(centre.x - 4, 26, centre.z + 22);
+  controls.update();
+
+  function decode(b64) {
+    const s = atob(b64), bytes = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i);
+    return new Float32Array(bytes.buffer);
+  }
+  function tileTexture() {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d');
+    g.fillStyle = '#e9e2d0'; g.fillRect(0, 0, 64, 64);
+    g.fillStyle = '#1b1b1d'; g.fillRect(0, 0, 32, 32); g.fillRect(32, 32, 32, 32);
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return t;
+  }
+  const tiles = tileTexture();
+  const ground = [], blockers = [], boxes = [];
+  for (const m of DATA.meshes) {
+    const geometry = new THREE.BufferGeometry();
+    const positions = decode(m.positions);
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('normal', new THREE.BufferAttribute(decode(m.normals), 3));
+    const colour = new THREE.Color().setRGB(...m.colour).convertSRGBToLinear();
+    const material = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.9, metalness: 0 });
+    if (m.tiles) {
+      const uv = new Float32Array(positions.length / 3 * 2), span = DATA.tile_m * 2;
+      for (let i = 0, j = 0; i < positions.length; i += 3, j += 2) { uv[j] = positions[i] / span; uv[j + 1] = -positions[i + 2] / span; }
+      geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+      material.map = tiles; material.color.set(0xffffff);
+    }
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.name = m.name;
+    scene.add(mesh);
+    if (m.kind === 'floor') {
+      ground.push(mesh);
+      geometry.computeBoundingBox();
+      const b = geometry.boundingBox;
+      boxes.push([mesh, b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z]);
+    } else if (m.kind === 'wall' || m.kind === 'fixture') blockers.push(mesh);
+  }
+
+  const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(bx1 - bx0, by1 - by0),
+    new THREE.MeshStandardMaterial({ color: 0xf4f4f1, roughness: 1 }));
+  ceiling.rotation.x = Math.PI / 2;
+  ceiling.position.set(centre.x, DATA.ceiling_m, centre.z);
+  ceiling.visible = false;
+  scene.add(ceiling);
+
+  const labels = new THREE.Group();
+  for (const s of DATA.spaces) {
+    const c = document.createElement('canvas'), g = c.getContext('2d'), size = 44;
+    g.font = `600 ${size}px Arial`;
+    const width = Math.ceil(g.measureText(s.label).width) + 24;
+    c.width = width; c.height = size + 20;
+    g.font = `600 ${size}px Arial`;
+    g.fillStyle = 'rgba(20,24,30,.78)'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = '#ffffff'; g.textBaseline = 'middle'; g.fillText(s.label, 12, c.height / 2);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: true }));
+    // Just below the ceiling, above head height, so that a label never blocks the walk view.
+    const h = 0.14;
+    sprite.scale.set(h * c.width / c.height, h, 1);
+    sprite.position.set(s.label_at[0], DATA.ceiling_m - 0.16, -s.label_at[1]);
+    labels.add(sprite);
+  }
+  scene.add(labels);
+  $('#labels').onchange = e => { labels.visible = e.target.checked; };
+  $('#ceiling').onchange = e => { if (!walk.active) ceiling.visible = e.target.checked; };
+
+  const collision = createWalkCollision();
+  collision.addFloor('cellar', DATA.segments);
+  const level = { key: 'cellar', base: 0, ground, boxes, blockers,
+    floor: { label: 'Cellar 2019', spaces: DATA.spaces, bounds: DATA.bounds } };
+  const spawn = DATA.spawn;
+  let orbitView = null;
+  const walk = createWalkMode(THREE, { camera, dom: renderer.domElement, collision, levels: () => [level],
+    onStatus: s => { $('#status').textContent = s.text; }, onExit: () => setWalk(false) });
+
+  function setWalk(on, spot) {
+    if (on) {
+      if (!walk.active) orbitView = { position: camera.position.clone(), target: controls.target.clone(), fov: camera.fov };
+      const ok = spot ? walk.start('cellar', [[spot.x, spot.y]], spot.offset)
+                      : walk.start('cellar', [[spawn.x, spawn.y]], 0, { yaw: spawn.yaw, pitch: 0 });
+      if (!ok) { note('No free floor at the start point.'); return false; }
+      controls.enabled = false; ceiling.visible = true; $('#walk').textContent = 'Stop walking';
+      return true;
+    }
+    walk.stop(); controls.enabled = true; ceiling.visible = $('#ceiling').checked;
+    $('#walk').textContent = 'Walk'; $('#status').textContent = '';
+    if (orbitView) {
+      camera.fov = orbitView.fov; camera.updateProjectionMatrix();
+      camera.position.copy(orbitView.position); controls.target.copy(orbitView.target); controls.update();
+      orbitView = null;
+    }
+    return true;
+  }
+  $('#walk').onclick = () => setWalk(!walk.active);
+  renderer.domElement.addEventListener('dblclick', e => {
+    if (xr.presenting) return;
+    const spot = walk.pick(e.clientX, e.clientY);
+    if (!spot) return;
+    if (walk.active) walk.moveTo(spot.key, spot.x, spot.y, spot.offset); else setWalk(true, spot);
+  });
+
+  renderer.xr.enabled = true;
+  const xr = createBuildingXR(THREE, { renderer, scene, camera, walk, onMessage: note, changeLevel: () => false,
+    prepare: () => {
+      if (walk.active) setWalk(false);
+      if (!setWalk(true)) return { ok: false, reason: 'The corridor start point has no clear floor.' };
+      return { ok: true, spawn: { key: 'cellar', x: spawn.x, y: spawn.y, offset: 0, yaw: spawn.yaw } };
+    },
+    restore: () => { setWalk(false); resize(); } });
+  const vrButton = $('#enter-vr');
+  let vrReason = 'Checking for a VR headset...';
+  const check = () => xr.availability().then(a => {
+    vrReason = a.ok ? '' : a.reason;
+    vrButton.setAttribute('aria-disabled', String(!a.ok));
+    vrButton.title = a.ok ? 'Start in the corridor, facing the kitchen.' : a.reason;
+  });
+  check(); navigator.xr?.addEventListener?.('devicechange', check);
+  vrButton.onclick = () => {
+    if (xr.presenting) { xr.end(); return; }
+    if (vrReason) { note(vrReason); return; }
+    xr.start($('#vr-posture').value);
+  };
+
+  function resize() {
+    if (renderer.xr.isPresenting) return;
+    const w = host.clientWidth, h = host.clientHeight;
+    renderer.setSize(w, h, false);
+    renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
+    camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  renderer.setAnimationLoop((time, frame) => {
+    if (xr.presenting) xr.frame(time, frame);
+    else if (walk.active) walk.step();
+    else controls.update();
+    renderer.render(scene, camera);
+  });
+  window.cellarModel = { walk, xr, level, scene, setWalk };
+})();
+</script>
+</body>
+</html>

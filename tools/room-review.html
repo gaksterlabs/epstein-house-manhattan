@@ -282,7 +282,7 @@ function roomAssetPrefix(record){
   return 'house-plan/_room-extracts/'+record.key+'/'+(record.layout_id?record.layout_id+'/':'');
 }
 function configurePlanLayers(record){
-  const select=$('plan-layer');select.replaceChildren(new Option(record.default_editor_layer?'FBI-marked historic plan':'FBI-marked plan (master)',''));
+  const select=$('plan-layer');select.replaceChildren(new Option(record.base_layer_label||(record.default_editor_layer?'FBI-marked historic plan':'FBI-marked plan (master)'),''));
   for(const layer of record.editor_layers||[])select.append(new Option(layer.label,layer.id));
   select.value=selectedPlanLayer(record)?.id||'';
   $('plan-layer-controls').hidden=!(record.editor_layers||[]).length;

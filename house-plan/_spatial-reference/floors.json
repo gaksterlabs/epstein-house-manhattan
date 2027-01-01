@@ -74,8 +74,11 @@
       "key": "cellar",
       "floor_id": "CELLAR",
       "svg": "house-plan/_base-floorplans/cellar_plan.svg",
-      "trace_image": "house-plan/_base-floorplans-v2/9E71-cellar-noguides.png",
-      "editor_image": "house-plan/_base-floorplans-v2/9E71-cellar-noguides.png",
+      "trace_image": "house-plan/_base-floorplans/cellar_2019_editor_base.png",
+      "editor_image": "house-plan/_base-floorplans/cellar_2019_editor_base.png",
+      "base_layer_label": "2019 layout (base plan)",
+      "room_layout": "house-plan/_reconstruction/cellar-2019-layout.json",
+      "extraction_image": "house-plan/_base-floorplans/cellar_2019_editor_base.png",
       "original_image": "house-plan/Cellar/EFTA00001491-000.png",
       "efta_document_id": "EFTA00001491",
       "extraction_enabled": true,
@@ -92,6 +95,7 @@
       "metric_status": "unresolved",
       "floor_elevation_m": null,
       "source_notes": [
+        "From 2027-01-01 the Cellar uses the 2019 layout (house-plan/_reconstruction/cellar-2019-layout.json) as its rooms and base plan. The base plan image is drawn by tools/prepare_cellar_2019_plan.py in the same 1600 x 2800 frame as the earlier v2 trace, so saved pixel positions keep their meaning. The 1988 sheet and its SVG remain as comparison layers only.",
         "Cellar SVG cites EFTA00001491; the legacy basement model cites EFTA00000771. Relationship remains unresolved; legacy geometry/scale is not substituted.",
         "SVG states no verified dimensions or scale. Metric XY, building alignment and vertical position remain unresolved.",
         "Street end/orientation is inferred in the SVG; image registration does not verify building orientation or inter-floor alignment.",
@@ -422,16 +426,30 @@
         "check_rms_error_px": 0.7559239703368478,
         "check_max_error_px": 1.0298136570761862
       },
-      "default_editor_layer": "reconstructed-2019",
       "editor_layers": [
         {
-          "id": "reconstructed-2019",
-          "label": "2019 layout (reconstructed)",
-          "room_layout": "house-plan/_reconstruction/cellar-2019-layout.json",
+          "id": "kitchen-2019",
+          "label": "2019 layout with kitchen fit-out (sizes)",
+          "image": "house-plan/_base-floorplans/cellar_2019_kitchen.png",
+          "original_image": "docs/cellar-kitchen-schematic.svg",
+          "note": "The base plan with the kitchen benches, appliances, hoods and tables, numbered as in docs/cellar-kitchen-dimensions.md, with measured sizes in inches. Photo measurement with the 9 in floor tiles; about 7% scale uncertainty. Use it to judge object sizes. The same frame as the base plan.",
+          "kind": "overlay"
+        },
+        {
+          "id": "layout-2019-detail",
+          "label": "2019 layout with fixtures and codes",
           "image": "house-plan/_base-floorplans/cellar_2019_aligned.png",
           "original_image": "house-plan/_base-floorplans/cellar_2019_plan.png",
-          "note": "Reconstruction from the 2019 photographs and the 1989-91 Despont sections; not a survey. Dashed or tinted areas are uncertain. Expect errors of 2 to 3 ft. Saved walls and fixtures may reflect the historic plan.",
-          "kind": "room_layout"
+          "note": "The base plan with counters, wall artworks and FBI and 1989 room codes. Reconstruction from the 2019 photographs and the 1989-91 Despont sections; not a survey. Expect errors of 2 to 3 ft.",
+          "kind": "overlay"
+        },
+        {
+          "id": "historic-1988",
+          "label": "1988 sheet (FBI-marked, superseded)",
+          "image": "house-plan/_base-floorplans-v2/9E71-cellar-noguides.png",
+          "original_image": "house-plan/Cellar/EFTA00001491-000.png",
+          "note": "The earlier base plan: the 1988 Building Department sheet with FBI room markings. Known to be wrong in the kitchen and service areas. Display only.",
+          "kind": "overlay"
         },
         {
           "id": "historic-labelled",
@@ -1926,7 +1944,7 @@
           "px_per_ft": 24.0
         }
       },
-		"editor_layers": [
+	  "editor_layers": [
 			{
 				"id": "redwall",
 				"label": "red wall",
@@ -2304,7 +2322,16 @@
           "street": 2603.5,
           "px_per_ft": 24.0
         }
-      }
+      },
+	  "editor_layers": [
+			{
+				"id": "redwall",
+				"label": "red wall",
+				"kind": "overlay",
+				"image": "house-plan/_base-floorplans-v2/9E71-6th-redwall-guides.png",
+				"note": "Display-only overlay with red walls. Saved positions use the master plan."
+			}
+		]
     },
     {
       "key": "floor7",
